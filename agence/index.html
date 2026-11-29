@@ -12,7 +12,7 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rappels de commandes</title>
+<title>Commandes</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2350D8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -48,6 +48,32 @@ h2{font-size:17px;margin-bottom:6px}
 .ios ol{margin:6px 0 0 20px}
 .vide{color:var(--soft);font-size:14px}
 .err{background:#FBE3E3;color:var(--err);border-radius:14px;padding:14px;margin-top:16px;font-weight:700}
+.outils{display:flex;gap:8px;margin:4px 0 10px}
+.outils input,.outils select{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+.outils select{flex:0 0 46%}
+.cmd{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.cmd .l1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cmd .l1 b{font-size:16px}
+.cmd .meta{color:var(--soft);font-size:13px;margin-top:2px}
+.cmd .det{font-size:14.5px;margin-top:6px}
+.cmd .com{font-size:13.5px;margin-top:6px;background:var(--surface);border-radius:10px;padding:7px 10px}
+.cmd .act{display:flex;gap:8px;margin-top:10px}
+.cmd .act a,.cmd .act button{flex:1;border:0;border-radius:999px;padding:10px 6px;font-size:14px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit}
+.a-tel{background:var(--okbg);color:#0B6B35}.a-wa{background:#E3F6EC;color:#0B6B35}.a-st{background:var(--main);color:#fff}
+.st{flex:0 0 auto;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--surface);color:var(--soft)}
+.st.ok{background:var(--okbg);color:#0B6B35}.st.ko{background:#FBE3E3;color:var(--err)}.st.bl{background:#E4EBFF;color:#1736A6}.st.or{background:#FFF3CD;color:#7A5A00}
+.item{cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(20,26,46,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
+.sheet h3{font-size:18px}
+.opts{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opts button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:13px 14px;font-size:16px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opts button:first-child{border-top:0}
+.opts button.on{background:#E4EBFF;font-weight:800;color:#1736A6}
+.opts button.on::after{content:"✓";font-weight:900}
+.sheet textarea{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;min-height:74px;resize:vertical}
+.plus{display:block;width:100%;margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:60;font-size:15px}
 </style>
 </head>
 <body>
@@ -64,22 +90,97 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
   let D = null, osOk = false, osErr = '';
   const appel = async o => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'agence', k}, o || {}))}); const j = await r.json(); if (!j.ok) throw new Error(j.erreur || 'Erreur'); return j; };
   const tel = t => 'tel:' + String(t || '').replace(/[^\d+]/g, '');
+  // Commandes du pays : la closeuse met le statut et ce que le client a dit
+  let C = null, STS = [], filtre = 'traiter', cherche = '', nVue = 40, cErr = '';
+  const FINIS = ['Livrée', 'Annulée', 'Retournée', 'Injoignable'];
+  const classeSt = s => s === 'Livrée' ? 'ok' : /Annul|Retourn|Injoign/.test(s) ? 'ko' : /Confirm|Expédition|En livraison/.test(s) ? 'bl' : (!s || s === 'Nouvelle') ? '' : 'or';
+  const FILTRES = [['traiter', 'À traiter'], ['toutes', 'Toutes les commandes'], ['nouvelles', 'Nouvelles'], ['rappel', 'À rappeler / reportées'], ['confirmees', 'Confirmées / en livraison'], ['livrees', 'Livrées'], ['annulees', 'Annulées / retournées / injoignables']];
+  const garde = c => {
+    const s = c.statut || 'Nouvelle';
+    if (filtre === 'traiter' && FINIS.indexOf(s) >= 0) return false;
+    if (filtre === 'nouvelles' && s !== 'Nouvelle') return false;
+    if (filtre === 'rappel' && ['À rappeler', 'J’arrive', 'Nous revenir demain', 'Ne décroche pas', 'Lui écrire sur WhatsApp'].indexOf(s) < 0) return false;
+    if (filtre === 'confirmees' && !/Confirm|Expédition|En livraison/.test(s)) return false;
+    if (filtre === 'livrees' && s !== 'Livrée') return false;
+    if (filtre === 'annulees' && !/Annul|Retourn|Injoign/.test(s)) return false;
+    if (cherche){ const q = cherche.toLowerCase(), t = (c.nom + ' ' + c.tel + ' ' + c.numero + ' ' + c.adresse + ' ' + c.produit).toLowerCase(); if (t.indexOf(q) < 0 && String(c.tel).replace(/\D/g, '').indexOf(q.replace(/\D/g, '') || '§') < 0) return false; }
+    return true;
+  };
+  const wa = t => { let d = String(t || '').replace(/\D/g, ''); return d ? 'https://wa.me/' + d : ''; };
+  function carte(c){
+    const s = c.statut || 'Nouvelle', w = wa(c.tel);
+    return `<div class="cmd"><div class="l1"><b>${esc(c.nom || 'Sans nom')}</b><span class="st ${classeSt(s)}">${esc(s)}</span></div>
+      <div class="meta">n°${esc(c.numero)} · ${esc(c.date)}${c.heure ? ' à ' + esc(c.heure) : ''}</div>
+      <div class="det"><b>${esc(c.produit)}</b>${c.offre ? ' · ' + esc(c.offre) : ''}${c.total ? ' · ' + esc(c.total) + ' ' + esc(c.devise || '') : ''}</div>
+      <div class="det">${esc(c.tel)}${c.adresse ? ' · ' + esc(c.adresse) : ''}${c.quand ? ' · livraison : ' + esc(c.quand) : ''}</div>
+      ${c.commentaire ? `<div class="com">${esc(c.commentaire)}</div>` : ''}
+      <div class="act">${c.tel ? `<a class="a-tel" href="${esc(tel(c.tel))}">Appeler</a>` : ''}${w ? `<a class="a-wa" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="a-st" data-st="${esc(c.numero)}">Statut</button></div></div>`;
+  }
+  function blocCommandes(){
+    if (cErr) return `<div class="err">${esc(cErr)}</div>`;
+    if (!C) return '<p class="vide">Chargement des commandes…</p>';
+    const L = C.filter(garde);
+    return `<div class="outils"><input id="q" type="search" placeholder="Nom, téléphone, n°…" value="${esc(cherche)}"><select id="f">${FILTRES.map(([k, l]) => `<option value="${k}"${k === filtre ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <p class="sub">${L.length} commande${L.length > 1 ? 's' : ''} · 45 derniers jours</p>
+      ${L.length ? L.slice(0, nVue).map(carte).join('') : '<p class="vide" style="margin-top:10px">Aucune commande ici.</p>'}
+      ${L.length > nVue ? `<button class="plus" id="plus">Voir plus (${L.length - nVue})</button>` : ''}`;
+  }
+  function brancherCommandes(){
+    const z = document.getElementById('cmds'); if (!z) return;
+    z.innerHTML = blocCommandes();
+    const q = z.querySelector('#q'); if (q) q.oninput = () => { cherche = q.value.trim(); nVue = 40; const pos = q.selectionStart; brancherCommandes(); const q2 = document.getElementById('q'); q2.focus(); try { q2.setSelectionRange(pos, pos); } catch(e){} };
+    const f = z.querySelector('#f'); if (f) f.onchange = () => { filtre = f.value; nVue = 40; brancherCommandes(); };
+    const pl = z.querySelector('#plus'); if (pl) pl.onclick = () => { nVue += 40; brancherCommandes(); };
+    z.querySelectorAll('[data-st]').forEach(b => b.onclick = () => feuilleStatut(b.dataset.st));
+  }
+  async function chargerCommandes(){
+    try { const j = await appel({action: 'commandes'}); C = j.commandes || []; STS = j.statuts || []; cErr = ''; }
+    catch(e){ cErr = /inconnue|introuvable/i.test(e.message) ? 'Liste des commandes pas encore disponible.' : e.message; }
+    brancherCommandes();
+  }
+  const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
+  function feuilleStatut(numero){
+    const c = (C || []).find(x => String(x.numero) === String(numero)) || {numero, nom: '', statut: 'Nouvelle', commentaire: ''};
+    let choix = c.statut || 'Nouvelle';
+    const ov = document.createElement('div'); ov.className = 'ov';
+    const liste = (STS.length ? STS : ['Nouvelle', 'À rappeler', 'J’arrive', 'Nous revenir demain', 'Ne décroche pas', 'Lui écrire sur WhatsApp', 'Confirmée', 'Expédition : dépôt attendu', 'En livraison', 'Livrée', 'Annulée', 'Injoignable', 'Retournée']);
+    const des = () => {
+      ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${esc(c.nom || 'Commande')} · n°${esc(c.numero)}</h3><p class="sub">${esc(c.produit || '')}${c.tel ? ' · ' + esc(c.tel) : ''}</p>
+        <div class="opts">${liste.map(s => `<button type="button" data-v="${esc(s)}" class="${s === choix ? 'on' : ''}">${esc(s)}</button>`).join('')}</div>
+        <textarea id="com" placeholder="Ce que le client a dit (ex. livrer demain à 10 h, rappeler à 15 h…)">${esc(c.commentaire || '')}</textarea>
+        <button class="btn bleu" id="ok">Enregistrer</button><button class="btn gris" id="non">Annuler</button></div>`;
+      ov.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const t = ov.querySelector('#com').value; choix = b.dataset.v; c.commentaire = t; des(); });
+      ov.querySelector('#non').onclick = () => ov.remove();
+      ov.querySelector('#ok').onclick = async e => {
+        const b = e.currentTarget, com = ov.querySelector('#com').value.trim(); b.disabled = true; b.textContent = 'Enregistrement…';
+        try { await appel({action: 'statut', numero: c.numero, statut: choix, commentaire: com});
+          const x = (C || []).find(y => String(y.numero) === String(c.numero)); if (x){ x.statut = choix; x.commentaire = com; }
+          ov.remove(); toast('Statut enregistré'); try { D = await appel(); } catch(e){} dessiner(); }
+        catch(x){ b.disabled = false; b.textContent = 'Enregistrer'; alert(x.message || 'Enregistrement impossible. Réessaie.'); }
+      };
+    };
+    ov.onclick = e => { if (e.target === ov) ov.remove(); };
+    des(); document.body.appendChild(ov);
+  }
   function dessiner(msg){
     const A = D.aFaire || {rappeler: [], statut: []};
-    const liste = (L, vide) => L.length ? L.map(x => `<div class="item"><div><b>${esc(x.nom || 'Sans nom')}${x.relance ? '<span class="tag">Relance</span>' : ''}</b><small>n°${esc(x.numero)} · ${esc(x.produit)}${x.statut ? ' · ' + esc(x.statut) : ''}</small></div>${x.tel ? `<a href="${esc(tel(x.tel))}">Appeler</a>` : ''}</div>`).join('') : `<p class="vide">${vide}</p>`;
+    const liste = (L, vide) => L.length ? L.map(x => `<div class="item" data-st="${esc(x.numero)}"><div><b>${esc(x.nom || 'Sans nom')}${x.relance ? '<span class="tag">Relance</span>' : ''}</b><small>n°${esc(x.numero)} · ${esc(x.produit)}${x.statut ? ' · ' + esc(x.statut) : ''}</small></div>${x.tel ? `<a href="${esc(tel(x.tel))}">Appeler</a>` : ''}</div>`).join('') : `<p class="vide">${vide}</p>`;
     const peut = 'Notification' in window && 'serviceWorker' in navigator;
-    app.innerHTML = `<div class="top"><img src="icon-192.png" alt=""><div><h1>Rappels de commandes</h1><p class="sub">${esc(D.boutique)} · ${esc(D.pays)}</p></div></div>
+    app.innerHTML = `<div class="top"><img src="icon-192.png" alt=""><div><h1>Commandes</h1><p class="sub">${esc(D.boutique)} · ${esc(D.pays)}</p></div></div>
       ${D.actif && osOk ? `<div class="etat ok"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Rappels activés sur ce téléphone</b><span class="sub">Toutes les 30 min : statuts à changer. Chaque heure : clients à rappeler (de 7 h à 21 h).</span></div></div>`
         : `<div class="etat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>Active les rappels (une seule fois)</b><span class="sub">Tu recevras sur ce téléphone, même verrouillé : toutes les 30 min les commandes dont tu dois changer le statut, et chaque heure les clients à rappeler.</span></div></div>
-        ${ios && !installe ? `<div class="ios"><b>Sur iPhone, d’abord :</b><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Rappels</b> depuis ton écran d’accueil et touche « Activer les rappels ».</li></ol></div>` : ''}
+        ${ios && !installe ? `<div class="ios"><b>Sur iPhone, d’abord :</b><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Commandes</b> depuis ton écran d’accueil et touche « Activer les rappels ».</li></ol></div>` : ''}
         ${peut ? `<button class="btn bleu" id="act">Activer les rappels</button>` : `<div class="err">Ce navigateur ne peut pas recevoir de notifications. Ouvre ce lien avec Chrome (Android) ou Safari (iPhone).</div>`}`}
       ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
-      <div class="card"><h2>Statut à changer (${A.statut.length})</h2><p class="sub" style="margin-bottom:6px">Encore « Nouvelle » depuis plus de 30 min : mets le statut et ce que le client a dit.</p>${liste(A.statut, 'Rien à changer pour le moment.')}</div>
-      <div class="card"><h2>Clients à rappeler (${A.rappeler.length})</h2><p class="sub" style="margin-bottom:6px">Ils n’ont pas annulé : à rappeler, demain, WhatsApp, ne décroche pas…</p>${liste(A.rappeler, 'Personne à rappeler pour le moment.')}</div>
-      ${D.fichier ? `<a class="btn bleu" href="${esc(D.fichier)}" target="_blank" rel="noopener">Ouvrir ma feuille des commandes</a>` : ''}
+      ${A.statut.length ? `<div class="card"><h2>Statut à changer (${A.statut.length})</h2><p class="sub" style="margin-bottom:6px">Encore « Nouvelle » depuis plus de 30 min : touche le client pour mettre le statut.</p>${liste(A.statut, '')}</div>` : ''}
+      ${A.rappeler.length ? `<div class="card"><h2>Clients à rappeler (${A.rappeler.length})</h2><p class="sub" style="margin-bottom:6px">Ils n’ont pas annulé : à rappeler, demain, WhatsApp, ne décroche pas…</p>${liste(A.rappeler, '')}</div>` : ''}
+      <div class="card"><h2>Toutes les commandes</h2><div id="cmds"></div></div>
+      ${D.fichier && !D.closeuse ? `<a class="btn gris" href="${esc(D.fichier)}" target="_blank" rel="noopener">Ouvrir la feuille Google Sheets</a>` : ''}
       <button class="btn gris" id="maj">↻ Actualiser</button>`;
     const a = document.getElementById('act'); if (a) a.onclick = activer;
-    document.getElementById('maj').onclick = () => charger();
+    document.getElementById('maj').onclick = () => { C = null; charger(); };
+    app.querySelectorAll('.item[data-st]').forEach(x => x.onclick = e => { if (e.target.closest('a')) return; feuilleStatut(x.dataset.st); });
+    brancherCommandes();
   }
   function initOS(){
     return new Promise(ok => {
@@ -106,9 +207,9 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
     } catch(x){ b.disabled = false; b.textContent = 'Activer les rappels'; dessiner(x.message || 'Activation impossible. Réessaie.'); }
   }
   async function charger(){
-    if (!k){ app.innerHTML = '<div class="err">Lien incomplet. Ouvre le lien reçu par e-mail (« Active tes rappels de commandes »).</div>'; return; }
+    if (!k){ app.innerHTML = '<div class="err">Lien incomplet. Ouvre le lien envoyé par la boutique.</div>'; return; }
     try { D = await appel(); } catch(e){ app.innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
-    dessiner(); await initOS(); dessiner(osErr && !osOk && D.actif ? '' : '');
+    dessiner(); chargerCommandes(); await initOS(); dessiner(osErr && !osOk && D.actif ? '' : '');
   }
   charger();
 })();

@@ -2297,6 +2297,7 @@ function nettoyerHtml(h){
         ${!L ? '<div class="charge"><span class="spin"></span></div>' : !L.length ? '<div class="empty">Aucun pays actif dans cette boutique.</div>' : L.map(p => { const A = p.agences || (p.agence ? p.agence.split(/\s*,\s*/) : []); return `<div class="bqrow agbloc" style="grid-template-columns:1fr">
           <div class="bqi"><b>${esc(p.nom)}</b><small>${A.length ? A.length + ' agence' + (A.length > 1 ? 's' : '') + ' reçoi' + (A.length > 1 ? 'vent' : 't') + ' les commandes' : 'Pas d’agence (tu livres toi-même)'}${p.fichier ? ` · <a href="${esc(p.fichier)}" target="_blank" rel="noopener">📄 Fichier des commandes</a>` : ''}</small></div>
           ${A.map(e => { const rp = (p.rappels || []).find(r => r.email.toLowerCase() === e.toLowerCase()); return `<div class="agrow"><span>📧 ${esc(e)}${rp ? `<small class="agrap ${rp.actif ? 'on' : ''}">${rp.actif ? '🔔 Rappels activés' : '🔕 Rappels pas encore activés'}</small>` : ''}</span>${rp ? `<button class="bqdel aglien" data-agl="${esc(rp.lien)}" data-age="${esc(e)}">🔔 Lien</button>` : ''}<button class="bqdel" data-agx="${esc(p.code)}" data-agn="${esc(e)}">Retirer</button></div>`; }).join('')}
+          ${p.closeuse ? `<div class="agrow"><span>👩‍💼 Lien de la closeuse<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Commandes du pays + statuts'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cpn="${esc(p.nom)}" data-cpc="${esc(p.code)}">🔗 Lien</button></div>` : ''}
           <div class="agadd"><input class="field" data-agm="${esc(p.code)}" type="email" placeholder="E-mail Google de l’agence à ajouter"><button data-ags="${esc(p.code)}">➕ Ajouter</button></div></div>`; }).join('')}
         <button class="btn ghost" id="agR" style="margin-top:12px">← Retour</button></div>`;
       ov.querySelector('#agR').onclick = () => retour();
@@ -2317,6 +2318,7 @@ function nettoyerHtml(h){
         if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('🔗 Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
         if (o === 'ou') window.open(lien, '_blank');
       });
+      ov.querySelectorAll('[data-clo]').forEach(b => b.onclick = async () => { const r = await lienCloseuse(code, nom, b.dataset.cpc, b.dataset.cpn, b.dataset.clo); if (r){ L = r; dess('🔗 Nouveau lien créé : l’ancien ne marche plus.'); } });
       ov.querySelectorAll('[data-agx]').forEach(b => b.onclick = async () => {
         const code = b.dataset.agx, em = b.dataset.agn, reste = liste(code).filter(e => e.toLowerCase() !== em.toLowerCase());
         if (!(await confirmer({titre: 'Retirer cette agence ?', texte: `<b>${esc(em)}</b> va perdre l'accès à toutes les commandes de cette boutique.${reste.length ? ' Les autres agences de ce pays gardent leur accès.' : ' C’était la dernière agence de ce pays : son fichier part à la corbeille.'} Tes commandes restent dans ton Google Sheets.`, ok: 'Retirer'}))) return;
@@ -2325,6 +2327,50 @@ function nettoyerHtml(h){
     };
     dess();
     try { await appel({action: 'agences'}); if (ov.isConnected) dess(); } catch(e){ dess('Impossible de charger : ' + esc(/inconnue|introuvable/i.test(e.message) ? 'mets à jour le code Apps Script (Code.gs).' : e.message)); }
+  }
+  // Lien de la closeuse d'un pays : elle voit les commandes de ce pays et met leur statut (sans compte Google)
+  async function lienCloseuse(code, nomB, pays, paysNom, lien){
+    const txt = 'Bonjour 👋 Voici ton lien pour voir les commandes ' + nomB + ' (' + paysNom + ') et mettre leur statut après chaque appel : ' + lien + '\n\nOuvre-le sur ton téléphone, puis touche « Activer les rappels » pour être prévenue des commandes à traiter.';
+    const o = await menuListe('', 'Closeuse · ' + paysNom + ' · ' + nomB, [['wa', '📤 Envoyer le lien par WhatsApp'], ['cp', '🔗 Copier le lien'], ['ou', '👁 Ouvrir la page'], ['nv', '♻️ Nouveau lien (l’ancien ne marchera plus)']]);
+    if (o === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('🔗 Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
+    if (o === 'ou') window.open(lien, '_blank');
+    if (o === 'nv'){
+      if (!(await confirmer({titre: 'Créer un nouveau lien ?', texte: 'L’ancien lien de la closeuse (' + esc(paysNom) + ') ne marchera plus. Envoie ensuite le nouveau lien à la bonne personne.', ok: 'Nouveau lien'}))) return null;
+      const r = await fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID, code, action: 'nouveauLienCloseuse', pays})}); const j = await r.json();
+      if (!j.ok){ alert(frErr(j.erreur) || 'Erreur'); return null; }
+      return j.pays;
+    }
+    return null;
+  }
+  async function liensCloseuses(){
+    const ov = document.createElement('div'); ov.className = 'overlay'; ov.onclick = e => { if (e.target === ov) ov.remove(); }; document.body.appendChild(ov);
+    let R = null, err = '', msg = '';
+    const dess = () => {
+      ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Liens des closeuses"><div class="grab"></div>
+        <h2>Liens des closeuses</h2><p class="sub">Un lien par pays et par boutique. La closeuse l’ouvre sur son téléphone : elle voit <b>les commandes de ce pays</b>, appelle le client et <b>met le statut</b> avec ce qu’il a dit. Tout arrive dans ton application. Elle ne voit jamais les autres pays ni tes chiffres.</p>
+        ${msg ? `<div class="okmsg">${msg}</div>` : ''}${err ? `<div class="iaerr">${esc(err)}</div>` : ''}
+        ${!R ? '<div class="charge"><span class="spin"></span></div>' : R.map(b => `<div class="bqrow agbloc" style="grid-template-columns:1fr"><div class="bqi"><b>${esc(b.nom)}</b><small>${b.err ? esc(b.err) : b.pays.length + ' pays actif' + (b.pays.length > 1 ? 's' : '')}</small></div>
+          ${(b.pays || []).filter(p => p.closeuse).map(p => `<div class="agrow"><span>${esc(p.nom)}<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Pas encore ouvert avec les rappels'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cb="${esc(b.code)}" data-cbn="${esc(b.nom)}" data-cpc="${esc(p.code)}" data-cpn="${esc(p.nom)}">🔗 Lien</button></div>`).join('')}</div>`).join('')}
+        <button class="btn ghost" id="clR" style="margin-top:12px">Fermer</button></div>`;
+      ov.querySelector('#clR').onclick = () => ov.remove();
+      ov.querySelectorAll('[data-clo]').forEach(x => x.onclick = async () => {
+        const r = await lienCloseuse(x.dataset.cb, x.dataset.cbn, x.dataset.cpc, x.dataset.cpn, x.dataset.clo);
+        if (r){ const b = R.find(y => y.code === x.dataset.cb); if (b) b.pays = r; msg = '🔗 Nouveau lien créé pour ' + esc(x.dataset.cpn) + ' : l’ancien ne marche plus.'; dess(); }
+      });
+    };
+    dess();
+    try {
+      let L = BQS && BQS.boutiques;
+      if (!L){ const r = await fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID})}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur'); BQS = j; L = j.boutiques; }
+      L = (L || []).filter(b => b.active !== false);
+      R = await Promise.all(L.map(async b => {
+        try { const r = await fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID, code: b.code || '', action: 'agences'})}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur');
+          return {code: b.code || '', nom: b.nom || 'Boutique', pays: j.pays || []}; }
+        catch(e){ return {code: b.code || '', nom: b.nom || 'Boutique', pays: [], err: e.message}; }
+      }));
+    } catch(e){ err = e.message; R = []; }
+    if (ov.isConnected) dess();
   }
   /* ---------- Point hebdomadaire : bénéfice net de la semaine, par boutique ---------- */
   const lundi = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
@@ -5794,7 +5840,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '156';
+  const VERSION_APP = '157';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -5852,6 +5898,7 @@ function nettoyerHtml(h){
           ${b ? L('pixelsMeta', 'pixels', 'Pixels Meta', 'Plusieurs pixels, communs ou par pays') : ''}
           ${b ? L('reglages', 'reglages', 'Réglages de la boutique', 'TikTok, WhatsApp, commandes, apparence') : ''}
           ${L('agences', 'agences', 'Agences de livraison', 'L’e-mail de l’agence de chaque pays')}
+          ${L('closeuses', 'agences', 'Liens des closeuses', 'Commandes de chaque pays et mise à jour des statuts')}
           ${L('corbeille', 'corbeille', 'Corbeille des commandes', 'Restaurer ou supprimer · 30 jours')}
           ${L('tests', 'test', 'Commandes de test', 'Tes numéros de test, jamais comptés')}
           ${L('voix', 'micro', 'Voix off enregistrées', 'Classées par page produit')}
@@ -5908,6 +5955,7 @@ function nettoyerHtml(h){
       if (k === 'copier') return b && copierBq(b, ret);
       if (k === 'coller') return b && collerBq(b, ret);
       if (k === 'agences'){ const ov = document.createElement('div'); ov.className = 'overlay'; ov.onclick = e => { if (e.target === ov) ov.remove(); }; document.body.appendChild(ov); return agences(ov, BQ, (D && D.boutique) || 'Ma boutique', () => ov.remove()); }
+      if (k === 'closeuses') return liensCloseuses();
       if (k === 'ia') return brancherIA();
       if (k === 'aide'){ fermer(); setTimeout(() => { const b = document.getElementById('iaBtn'); if (b) b.click(); }, 200); return; }
       if (k === 'abo') return open(PAYER, '_blank');

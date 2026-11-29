@@ -1,7 +1,7 @@
 {
-  "name": "Rappels de commandes",
-  "short_name": "Rappels",
-  "description": "Les clients à rappeler et les statuts à changer, sur ton téléphone.",
+  "name": "Commandes",
+  "short_name": "Commandes",
+  "description": "Les commandes du pays : statuts à mettre à jour et clients à rappeler.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
