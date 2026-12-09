@@ -1032,16 +1032,19 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     form.addEventListener('change', update);
     form.addEventListener('change', e => { if (e.target.name === 'offre' && e.target.closest('.gift')) eclat(e.target.closest('.gift').querySelector('.gic')); });
     const gb = $('giftBan'); if (gb) gb.onclick = () => { const r = form.querySelector(`input[name=offre][value="${CSS.escape(gb.dataset.k)}"]`); if (!r) return; r.checked = true; update(); $('commande').scrollIntoView({behavior: 'smooth', block: 'start'}); setTimeout(() => eclat(r.closest('.gift').querySelector('.gic')), 550); };
-    const villeVal = () => { const v = $('ville').value; return v === '__autre' ? $('villeAutre').value.trim() : v; };
+    /* Lecture sûre des champs : l'écran du formulaire peut avoir été remplacé (confirmation, « déjà commandé », nouveau rendu) */
+    const fv = id => { const e = $(id); return e && typeof e.value === 'string' ? e.value : ''; };
+    const formVivant = () => form.isConnected && !!$('tel');
+    const villeVal = () => { const v = fv('ville'); return v === '__autre' ? fv('villeAutre').trim() : v; };
     $('ville').addEventListener('change', () => { $('fAutre').classList.toggle('hidden', $('ville').value !== '__autre'); if ($('ville').value === '__autre') $('villeAutre').focus(); });
     /* Formulaire abandonné : on garde le numéro si la personne ne valide pas */
     let abTimer = null, abSent = '', ordered = false;
     const abData = () => {
       const s = state();
-      return {type:'abandon', produit: P.id, pays: pays.code, offre: s.o.key, nom: $('nom').value.trim(),
-        tel: $('tel').value.trim(), ville: villeVal(), adresse: $('adr').value.trim(), page: location.href.split('#')[0], attrib: attribution()};
+      return {type:'abandon', produit: P.id, pays: pays.code, offre: s.o.key, nom: fv('nom').trim(),
+        tel: fv('tel').trim(), ville: villeVal(), adresse: fv('adr').trim(), page: location.href.split('#')[0], attrib: attribution()};
     };
-    const abReady = () => !ordered && !dejaPour(P.id) && telValide($('tel').value, pays);
+    const abReady = () => !ordered && formVivant() && !dejaPour(P.id) && telValide(fv('tel'), pays);
     const abSend = (beacon) => {
       if (!abReady()) return;
       const body = JSON.stringify(abData());
@@ -1062,11 +1065,11 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     form.__unmarkOrdered = () => { ordered = false; abSent = ''; rappel(); };
     /* Rappel « validez votre commande » : dès que le client a commencé à remplir, et brouillon gardé sur son téléphone */
     const K_BR = 'brouillon_' + (BQ || '') + '_' + P.id;
-    const commence = () => ($('nom').value.trim().length >= 2 || $('tel').value.replace(/\D/g,'').length >= 6 || $('adr').value.trim().length >= 3);
+    const commence = () => formVivant() && (fv('nom').trim().length >= 2 || fv('tel').replace(/\D/g,'').length >= 6 || fv('adr').trim().length >= 3);
     // Progression du formulaire : quand tout est rempli, le rappel passe au vert « Tout est prêt »
     const etapes = () => {
       const vl = $('ville') ? $('ville').value : '', autre = $('villeAutre') ? $('villeAutre').value.trim() : '';
-      return [$('nom').value.trim().length >= 2, telValide($('tel').value, pays), !!vl && (vl !== '__autre' || autre.length >= 2), $('adr').value.trim().length >= 3, !!($('ok') && $('ok').checked)];
+      return [fv('nom').trim().length >= 2, telValide(fv('tel'), pays), !!vl && (vl !== '__autre' || autre.length >= 2), fv('adr').trim().length >= 3, !!($('ok') && $('ok').checked)];
     };
     let vIdle = null, vDernier = 0;
     const rappel = () => {
