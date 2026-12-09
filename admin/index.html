@@ -5668,7 +5668,7 @@ function nettoyerHtml(h){
   /* ---------- Promotions TikTok ---------- */
   let TT = null, ttPer = S.get('adm_ttper') || '7j', ttBusy = false;
   // Devise d'affichage des promotions (les montants sont gardés en FCFA, convertis au taux du jour)
-  let ttDev = S.get('adm_ttdev') || 'FCFA';
+  let ttDev = S.get('adm_ttdev2') || 'USD';   // promotions : affichées en dollars par défaut
   const ttConv = n => { n = Number(n) || 0; return ttDev === 'USD' ? n / ((TT && TT.usd) || 600) : ttDev === 'EUR' ? n / 655.957 : n; };
   const ttMoney = v => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + (ttDev === 'USD' ? ' $' : ' €');
   const F = n => ttDev === 'FCFA' ? fmt(Math.round(Number(n) || 0), 'FCFA') : ttMoney(ttConv(n));
@@ -5739,7 +5739,7 @@ function nettoyerHtml(h){
       <div class="block"><h3>Réglages TikTok</h3>
         <div class="usdbox"><span>${ICN.change}</span><div><b>1 $ = ${esc(String(TT.usd).replace('.', ','))} FCFA · 1 € = 655,957 FCFA</b><small>${TT.usdAuto ? 'Taux du jour, mis à jour automatiquement' + (TT.usdHeure ? ' · ' + esc(TT.usdHeure) : '') : 'Taux automatique indisponible pour le moment, nouvel essai dans 1 heure'}</small></div></div>
         <label class="lbl" for="ttCible">Coût maximum accepté par commande</label>
-        <div class="frow"><input class="field" id="ttCible" type="number" inputmode="decimal" placeholder="Ex : 2500" value="${TT.cibleBrut || TT.cible ? esc(TT.cibleBrut || TT.cible) : ''}"><select class="field" id="ttCibleDev" aria-label="Devise">${['FCFA','USD','EUR'].map(d => `<option ${d === (TT.cibleDevise || 'FCFA') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+        <div class="frow"><input class="field" id="ttCible" type="number" inputmode="decimal" placeholder="Ex : 2500" value="${TT.cibleBrut || TT.cible ? esc(TT.cibleBrut || TT.cible) : ''}"><select class="field" id="ttCibleDev" aria-label="Devise">${['USD','EUR','FCFA'].map(d => `<option ${d === (TT.cibleDevise || 'USD') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         ${TT.cible && TT.cibleDevise && TT.cibleDevise !== 'FCFA' ? `<p class="tag" style="margin-top:6px">Soit environ ${esc(F(TT.cible))} au taux du jour.</p>` : ''}
         <p class="tag" style="margin-top:6px">Au-dessus de ce coût, la promotion est marquée « Trop chère ».</p>
         <button class="btn blue" id="ttSave" style="margin-top:12px">Enregistrer</button>
@@ -5749,8 +5749,8 @@ function nettoyerHtml(h){
   function bindTT(){
     document.querySelectorAll('[data-ttf]').forEach(b => b.onclick = () => { ttFiltre = b.dataset.ttf; SS.set('adm_ttfil', ttFiltre); drawTT(); });
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
-      const o = await menuListe('', 'Afficher les montants en', [['FCFA', 'FCFA (franc CFA)'], ['USD', '$ Dollar américain'], ['EUR', '€ Euro']]);
-      if (!o) return; ttDev = o; S.set('adm_ttdev', o); drawTT(); };
+      const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
+      if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawTT(); };
     const tpd = document.getElementById('ttPd'); if (tpd) tpd.onclick = () => choisirPeriode(ttPer, true, k => { ttPer = k; S.set('adm_ttper', ttPer); TT = ttCache(); drawTT(); loadTT(true); });
     const n = document.getElementById('ttNew'); if (n) n.onclick = newPromo;
     app.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => promoDetail(b.dataset.autre ? TT.autres[b.dataset.tt] : TT.promos[b.dataset.tt], !!b.dataset.autre));
@@ -5806,7 +5806,7 @@ function nettoyerHtml(h){
       <div class="pays" id="npPays"><span class="spin"></span></div>
       <p class="tag" style="margin-top:6px">Coche jusqu'à 20 de tes pays actifs. Sur le site, le client choisit toujours parmi tous tes pays actifs.</p>
       <label class="lbl" for="npBud">Budget total de la promotion</label>
-      <div class="frow"><input class="field" id="npBud" type="number" inputmode="decimal" placeholder="Ex : 10000"><select class="field" id="npDev"><option>FCFA</option><option>USD</option><option>EUR</option></select></div>
+      <div class="frow"><input class="field" id="npBud" type="number" inputmode="decimal" placeholder="Ex : 5"><select class="field" id="npDev"><option selected>USD</option><option>EUR</option><option>FCFA</option></select></div>
       <label class="lbl" for="npDur">Durée de la promotion (jours)</label>
       <input class="field" id="npDur" type="number" inputmode="numeric" placeholder="Ex : 3">
       <p class="tag" style="margin-top:6px">Mets le même budget et la même durée que dans TikTok : la dépense sera calculée toute seule chaque jour.</p>
@@ -5883,11 +5883,11 @@ function nettoyerHtml(h){
       </div>
       ${autre ? '' : `<div class="card" style="margin-top:12px"><h3>Dépense exacte (coût TikTok)</h3>
         <p class="tag">Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Coût des annonces</b>. Recopie ce montant ici : tous les calculs seront exacts.</p>
-        <div class="frow" style="margin-top:10px"><input class="field" id="pdDep" type="number" inputmode="decimal" step="0.01" value="${esc(p.estimee ? '' : (p.depenseTotal || ''))}" placeholder="Ex : 1,09" aria-label="Coût des annonces"><select class="field" id="pdDev">${['USD','FCFA','EUR'].map(d => `<option ${d === (p.estimee || !p.depenseTotal ? 'USD' : p.devise) ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+        <div class="frow" style="margin-top:10px"><input class="field" id="pdDep" type="number" inputmode="decimal" step="0.01" value="${esc(p.estimee ? '' : (p.depenseTotal || ''))}" placeholder="Ex : 1,09" aria-label="Coût des annonces"><select class="field" id="pdDev">${['USD','EUR','FCFA'].map(d => `<option ${d === (p.estimee || !p.depenseTotal ? 'USD' : p.devise) ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         <button class="btn blue" id="pdSave" style="margin-top:10px">Enregistrer le coût TikTok</button>
         ${p.estimee ? `<p class="tag" style="margin-top:8px">Pour l'instant : estimation ≈ ${esc(fmt(Math.round(p.depenseTotal), p.devise))} (budget réparti heure par heure). Elle est remplacée dès que tu mets le coût TikTok.</p>` : ''}
         <details class="pays1" style="margin-top:12px"><summary><b>Estimation automatique (budget et durée)</b><span class="tag">si tu n'as pas le temps</span></summary>
-          <div class="frow" style="margin-top:10px"><input class="field" id="pdBud" type="number" inputmode="decimal" value="${esc(p.budget || '')}" placeholder="Budget total" aria-label="Budget total"><select class="field" id="pdBudDev">${['FCFA','USD','EUR'].map(d => `<option ${d === p.devise ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+          <div class="frow" style="margin-top:10px"><input class="field" id="pdBud" type="number" inputmode="decimal" value="${esc(p.budget || '')}" placeholder="Budget total" aria-label="Budget total"><select class="field" id="pdBudDev">${['USD','EUR','FCFA'].map(d => `<option ${d === p.devise ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
           <input class="field" id="pdDur" type="number" inputmode="numeric" value="${esc(p.duree || '')}" placeholder="Durée (jours)" aria-label="Durée en jours" style="margin-top:8px">
           <button class="btn ghost" id="pdBudOk" style="margin-top:8px">Enregistrer le budget</button></details></div>
         <label class="lbl">Lien de la promotion</label>
@@ -6003,7 +6003,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '162';
+  const VERSION_APP = '163';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
