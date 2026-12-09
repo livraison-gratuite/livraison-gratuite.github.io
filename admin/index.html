@@ -738,6 +738,10 @@ body.v-settings{background:var(--bg)}
 .pmsheet>button:active,.pmsheet>a:active{background:var(--surface)}
 .pmsheet .danger{color:#B42318}
 .pmsheet .annul{text-align:center;background:var(--surface);margin-top:6px}
+.tpsheet>button{display:flex;flex-direction:column;gap:2px}
+.tpsheet>button small{font-weight:500;font-size:13px;color:var(--muted,#667085);line-height:1.35}
+.tpsheet>button.annul{display:block}
+.autph img{display:block;width:100%;max-width:260px;border-radius:12px;margin:8px 0;border:1px solid var(--line,#e4e7ec)}
 .prod .pname{text-align:left;padding:0}
 .pst{color:#B45309;font-weight:700}.pst.on{color:#0B6B35}.pst.off{color:#6B7280}.pst.pause{color:#8A5A00}
 .prod .info .pca{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0 0;font-size:12.5px;color:var(--soft)}.prod .info .pca b{display:inline;line-height:inherit;color:var(--ink,#0F1B3D);font-weight:700}.prod .info .pca .pcl b{color:#0B6B35}
@@ -4188,6 +4192,7 @@ function nettoyerHtml(h){
         P.description = h;
       } else P.description = (await Promise.all(String(P.description || '').split('\n').map(resoudre))).filter(Boolean).join('\n');
       for (const a of P.avis || []) for (const c of ['photo', 'avatar', 'audio', 'video']) a[c] = await resoudre(a[c]);
+      if (P.options && P.options.autorite && P.options.autorite.photo) P.options.autorite.photo = await resoudre(P.options.autorite.photo) || '';
     }
     return Object.assign({type: 'produits'}, o);
   }
@@ -4348,7 +4353,7 @@ function nettoyerHtml(h){
         await loadPR(); drawProducts();
       } catch(e){ if (b){ b.disabled = false; b.textContent = '📥 Coller ici'; } alert('Collage impossible : ' + e.message); }
     }
-    const pn = document.getElementById('prNew'); if (pn) pn.onclick = () => { if (!pret()) return; editer(null); };
+    const pn = document.getElementById('prNew'); if (pn) pn.onclick = async () => { if (!pret()) return; const t = await choisirTypeProduit(); if (t) editer(null, '', t); };
   }
   function supprimerProduits(ids){
     PR.produits = PR.produits.filter(p => !ids.includes(p.id)); memoPR();
@@ -4929,9 +4934,31 @@ function nettoyerHtml(h){
     return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = !!multiple; i.onchange = () => ok([...i.files]); i.click(); });
   }
 
-  function editer(src, message){
+  /* Type de produit : la fiche s'adapte (ex. santé → avis d'un professionnel + conseil de prudence) */
+  const TYPES_PRODUIT = [
+    ['sante', 'Santé et bien-être', 'Compléments, soins du corps, douleurs… Ajoute l’avis d’un professionnel et un conseil de prudence.'],
+    ['beaute', 'Beauté et soins', 'Crèmes, cheveux, maquillage, parfums'],
+    ['maison', 'Maison et cuisine', 'Ustensiles, électroménager, rangement'],
+    ['mode', 'Mode et accessoires', 'Vêtements, chaussures, montres, sacs'],
+    ['autre', 'Autre produit', 'Tout le reste']];
+  const PRUDENCE_DEF = 'Demandez l’avis de votre médecin ou pharmacien avant de commencer si vous :\n• êtes enceinte ou allaitez ;\n• suivez un traitement médical ;\n• avez une maladie des reins, du foie ou du cœur.\nNe pas dépasser la dose indiquée sur la boîte.';
+  function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : ''}; }
+  function choisirTypeProduit(){
+    return new Promise(ok => {
+      const ov = document.createElement('div'); ov.className = 'overlay';
+      ov.innerHTML = `<div class="detail pmsheet tpsheet" role="dialog" aria-modal="true" aria-label="Type de produit"><div class="grab"></div>
+        <div class="pmtete"><b>Quel type de produit veux-tu ajouter ?</b></div>
+        ${TYPES_PRODUIT.map(([k, n, d]) => `<button data-tp="${k}"><span class="tpn">${esc(n)}</span><small>${esc(d)}</small></button>`).join('')}
+        <button data-tp="" class="annul">Annuler</button></div>`;
+      ov.onclick = e => { if (e.target === ov){ ov.remove(); return ok(''); } const b = e.target.closest('[data-tp]'); if (!b) return; ov.remove(); ok(b.dataset.tp); };
+      document.body.appendChild(ov);
+    });
+  }
+
+  function editer(src, message, typeNeuf){
     let neuf = !src;
-    const P = JSON.parse(JSON.stringify(src || { id: '', enLigne: false, nom: '', accroche: '', photos: [], description: '', avantages: '', boite: '', stock: '', faq: '', prix: [], avis: [] }));
+    const P = JSON.parse(JSON.stringify(src || { id: '', enLigne: false, nom: '', accroche: '', photos: [], description: '', avantages: '', boite: '', stock: '', faq: '', prix: [], avis: [], options: optionsVides(typeNeuf) }));
+    P.options = Object.assign(optionsVides(), P.options || {}); P.options.autorite = Object.assign(optionsVides().autorite, P.options.autorite || {});
     // Description mise en forme (comme Shopify) : ancien format converti automatiquement
     let descHtml = /<(p|img|h[1-6]|br|ul|ol|li|div|table|b|strong|em|i|u|a|span|blockquote|figure)\b[^>]*>/i.test(String(P.description || '')) ? String(P.description) : String(P.description || '').split(/\n/).map(l => l.trim()).filter(Boolean).map(l =>
       /^(https?:\/\/\S+|upload:\S+)$/.test(l) ? `<p><img src="${esc(l)}"></p>` : /^##\s*/.test(l) ? `<h3>${esc(l.replace(/^##\s*/, ''))}</h3>` : `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('');
@@ -4963,6 +4990,10 @@ function nettoyerHtml(h){
         <div class="card"><div class="seg" role="radiogroup" aria-label="Statut">
           <button class="${P.enLigne ? 'on' : ''}" data-st="1">🟢 En ligne</button><button class="${!P.enLigne ? 'on' : ''}" data-st="0">📝 Brouillon</button></div>
           <p class="tag" style="margin-top:8px">${P.enLigne ? 'Visible sur le site par tes clients.' : 'Caché du site. Tu recevras un rappel chaque matin pour le mettre en ligne.'}</p></div>
+
+        <div class="card"><label class="lbl" for="eType">Type de produit</label><select class="field" id="eType">
+          <option value="" ${P.options.type ? '' : 'selected'}>Non précisé</option>${TYPES_PRODUIT.map(([k, n]) => `<option value="${k}" ${P.options.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+          <p class="tag" style="margin-top:6px">${P.options.type === 'sante' ? 'Produit de santé : la fiche affiche l’avis d’un professionnel et un conseil de prudence (plus bas).' : 'Choisis « Santé et bien-être » pour ajouter l’avis d’un professionnel et un conseil de prudence.'}</p></div>
 
         <div class="card iacard"><button class="ianote" data-ia="note"><span>${ICN.loupe}</span><div><b>Un client achèterait-il ?</b><small>Une note sur 10 et la liste de ce qu’il faut améliorer avant de publier</small></div></button></div>
 
@@ -5020,6 +5051,17 @@ function nettoyerHtml(h){
           ${faq.map((f, i) => `<div class="blk"><div class="blkh"><span>Question ${i + 1}</span><button data-fx="${i}" aria-label="Supprimer">✕</button></div><input class="field" data-fq="${i}" value="${esc(f.q)}" placeholder="Question"><textarea class="field" data-fr="${i}" rows="2" placeholder="Réponse" style="margin-top:6px">${esc(f.r)}</textarea></div>`).join('')}
           <div class="addrow"><button id="fAdd">+ Ajouter une question</button></div></div>
 
+        ${P.options.type === 'sante' ? `<div class="card"><h3>Avis d’un professionnel de santé</h3>
+          <p class="tag">Une photo du professionnel qui tient le produit et son conseil, affichés dans une partie à part sur la page. Mets uniquement l’avis réel d’un vrai médecin ou pharmacien qui accepte de recommander le produit. Sans qualité renseignée, la partie s’affiche comme « Le conseil de notre équipe ».</p>
+          <div class="autph">${P.options.autorite.photo ? `<img src="${esc(img(P.options.autorite.photo))}" alt=""><div class="addrow"><button id="auPh">Changer la photo</button><button id="auPhX" class="danger">Retirer</button></div>` : `<div class="addrow"><button id="auPh">+ Photo (le professionnel tient le produit)</button><button id="auPhU">Coller un lien</button></div>`}</div>
+          <div class="g2"><label>Qualité<input class="field" id="auQ" value="${esc(P.options.autorite.qualite)}" placeholder="Ex : Médecin généraliste"></label><label>Nom affiché (facultatif)<input class="field" id="auN" value="${esc(P.options.autorite.titre)}" placeholder="Ex : Dr K."></label></div>
+          <label class="lbl" for="auT">Son conseil</label><textarea class="field" id="auT" rows="4" maxlength="600" placeholder="Ses propres mots, 2 à 3 phrases.">${esc(P.options.autorite.texte)}</textarea>
+          <p class="tag" style="margin-top:6px">${P.options.autorite.photo && P.options.autorite.texte.trim() ? 'Visible sur la page produit.' : 'Cachée sur la page tant que la photo et le conseil ne sont pas remplis.'}</p></div>
+
+        <div class="card"><div class="iah"><h3>Conseil de prudence</h3><button class="iab" id="pruDef">Texte conseillé</button></div>
+          <p class="tag">Encadré discret affiché juste avant le formulaire de commande. Une ligne qui commence par « • » devient une puce. Laisse vide pour le cacher.</p>
+          <textarea class="field" id="ePru" rows="6" maxlength="900">${esc(P.options.prudence)}</textarea></div>` : ''}
+
         <div class="card"><h3>Avis clients</h3>
           <p class="tag">Pour chaque avis, mets ce que tu as : un texte, une capture d'écran WhatsApp, une note vocale ou une vidéo du client.</p>
           ${P.avis.map((a, i) => `<div class="blk avblk"><div class="blkh"><span>Avis ${i + 1}</span><button class="iab" data-ia="avis" data-iai="${i}">Reformuler</button><button data-ax="${i}" aria-label="Supprimer">✕</button></div>
@@ -5052,6 +5094,9 @@ function nettoyerHtml(h){
     function lire(){
       const v = id => { const e = ed.querySelector('#' + id); return e ? e.value : ''; };
       P.nom = v('eNom'); P.accroche = v('eAcc'); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
+      if (ed.querySelector('#eType')) P.options.type = v('eType');
+      if (ed.querySelector('#auT')){ P.options.autorite.texte = v('auT'); P.options.autorite.qualite = v('auQ'); P.options.autorite.titre = v('auN'); }
+      if (ed.querySelector('#ePru')) P.options.prudence = v('ePru');
       const z = ed.querySelector('#eDesc'); if (z) descHtml = lireDesc(z);
       ed.querySelectorAll('[data-fq]').forEach(t => faq[t.dataset.fq].q = t.value);
       ed.querySelectorAll('[data-fr]').forEach(t => faq[t.dataset.fr].r = t.value);
@@ -5326,6 +5371,15 @@ function nettoyerHtml(h){
       ed.querySelector('#aAdd').onclick = maj(() => P.avis.push({nom: '', texte: '', note: 5, photo: '', age: '', avatar: '', audio: '', video: '', verifie: true}));
       ed.querySelectorAll('[data-ax]').forEach(b => b.onclick = async () => { if (await confirmer({titre: 'Retirer cet avis ?', texte: 'L’avis sera retiré du produit quand tu enregistreras.', ok: 'Retirer l’avis'})) maj(() => P.avis.splice(+b.dataset.ax, 1))(); });
       ed.querySelectorAll('[data-amed]').forEach(b => b.onclick = () => { const [i, c] = b.dataset.amed.split('|'); ajouterMediaAvis(+i, c); });
+      { const t = ed.querySelector('#eType'); if (t) t.onchange = maj(() => { if (P.options.type === 'sante' && !P.options.prudence.trim()) P.options.prudence = PRUDENCE_DEF; }); }
+      { const b = ed.querySelector('#pruDef'); if (b) b.onclick = async () => { lire(); if (P.options.prudence.trim() && P.options.prudence.trim() !== PRUDENCE_DEF && !(await confirmer({titre: 'Remplacer le texte ?', texte: 'Ton texte actuel sera remplacé par le texte conseillé.', ok: 'Remplacer', annuler: 'Garder le mien'}))) return; P.options.prudence = PRUDENCE_DEF; sale = true; dessiner(); }; }
+      { const b = ed.querySelector('#auPh'); if (b) b.onclick = async () => {
+          const files = await choisirPhotos(false); if (!files.length) return; lire();
+          try { const tok = await photoInstantanee(files[0], (P.nom || 'produit') + ' professionnel'); P.options.autorite.photo = tok; sale = true;
+            uploads[tok].then(url => { if (P.options.autorite.photo === tok) P.options.autorite.photo = url; }).catch(e => alert('Envoi impossible : ' + e.message));
+            dessiner(); } catch(e){ alert('Photo illisible : ' + e.message); } }; }
+      { const b = ed.querySelector('#auPhU'); if (b) b.onclick = () => { const u = prompt('Colle le lien de la photo :'); if (u && /^https?:\/\//.test(u.trim())) maj(() => P.options.autorite.photo = u.trim())(); }; }
+      { const b = ed.querySelector('#auPhX'); if (b) b.onclick = maj(() => P.options.autorite.photo = ''); }
       ed.querySelectorAll('[data-amx]').forEach(b => b.onclick = maj(() => { const [i, c] = b.dataset.amx.split('|'); P.avis[+i][c] = ''; }));
       ed.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '✓ Lien copié'; } catch(e){ prompt('Copie ce lien :', b.dataset.copy); } });
       ed.querySelectorAll('input, textarea, select').forEach(i => i.addEventListener('input', () => sale = true));
@@ -5860,7 +5914,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '158';
+  const VERSION_APP = '159';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;

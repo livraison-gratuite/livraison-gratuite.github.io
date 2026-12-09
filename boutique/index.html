@@ -216,6 +216,21 @@ section h2{font-size:23px;font-weight:800;margin-bottom:14px}
 .perks.top li{font-size:16px;font-weight:600}
 .perks li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
 .box{margin-top:18px;background:var(--surface);border-radius:12px;padding:14px 16px}
+/* Produits de santé : avis d'un professionnel (argument d'autorité) et conseil de prudence */
+.autc{display:grid;gap:16px;background:var(--surface);border-radius:18px;padding:14px;align-items:center}
+.autc img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.autq{position:relative;margin:0;padding:6px 6px 0 6px;font-size:17px;line-height:1.55;color:var(--ink)}
+.autq:before{content:"\201C";position:absolute;left:-4px;top:-18px;font:700 54px/1 Georgia,serif;color:var(--main);opacity:.18}
+.autq p+p{margin-top:8px}
+.autsig{display:flex;align-items:center;gap:10px;margin:14px 6px 2px;padding-top:12px;border-top:1px solid var(--line)}
+.autsig i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--main);display:grid;place-items:center}
+.autsig i svg{width:18px;height:18px;fill:#fff}
+.autsig b{display:block;font-size:15px}.autsig span{display:block;font-size:13.5px;color:var(--soft)}
+@media (min-width:700px){.autc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:18px;gap:24px}.autq{font-size:18px}}
+.pru{margin:18px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5;color:var(--soft)}
+.pru h3{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);margin:0 0 6px}
+.pru h3 i{flex:0 0 20px;height:20px;border-radius:50%;border:1.6px solid var(--soft);display:grid;place-items:center;font:700 12px/1 Georgia,serif;font-style:italic;color:var(--soft)}
+.pru p{margin:0}.pru ul{margin:4px 0 4px 0;padding-left:18px}.pru li{margin:2px 0}
 .box h3{font-size:16px;margin-bottom:6px}
 .box ul{padding-left:20px}
 details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -946,6 +961,18 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 
     const desc = P.description || P.boite.length;
     const nAvis = P.avis.length;
+    // Santé : conseil de prudence juste avant le formulaire, avis d'un professionnel en tête des sections
+    const prudence = (P.type === 'sante' && P.prudence && form) ? (() => {
+      const L = String(P.prudence).split(/\n/).map(l => l.trim()).filter(Boolean); let h = '', ul = [];
+      const vider = () => { if (ul.length){ h += `<ul>${ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; ul = []; } };
+      L.forEach(l => { if (/^[•\-–*]\s*/.test(l)) ul.push(l.replace(/^[•\-–*]\s*/, '')); else { vider(); h += `<p>${esc(l)}</p>`; } }); vider();
+      return `<aside class="pru" aria-label="Conseil d'utilisation"><h3><i>i</i>Conseil d'utilisation</h3>${h}</aside>`; })() : '';
+    const A = P.type === 'sante' && P.autorite && P.autorite.photo && P.autorite.texte ? P.autorite : null;
+    const autorite = A ? `<section class="auto"><h2>${A.qualite ? 'L’avis d’un professionnel de santé' : 'Le conseil de notre équipe'}</h2>
+      <div class="autc"><img ${srcset(A.photo)} alt="${esc(A.qualite || 'Notre équipe')} avec le produit" width="600" height="600" loading="lazy" decoding="async">
+        <div><blockquote class="autq">${String(A.texte).split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('')}</blockquote>
+        <div class="autsig"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 12c5 0 9 2.5 9 5.5V22H3v-2.5C3 16.5 7 14 12 14z"/></svg></i>
+          <div><b>${esc(A.qualite ? (A.titre || A.qualite) : 'L’équipe ' + NOM())}</b>${A.qualite && A.titre ? `<span>${esc(A.qualite)}</span>` : (A.qualite ? '' : '<span>Service client</span>')}</div></div></div></div></section>` : '';
     app.innerHTML = `<div class="wrap">${header(avail)}
       <div class="ptop"><div class="pgal">
       <div class="gallery"><div class="slides" id="slides" tabindex="0" aria-label="Photos du produit">${photos.map((s,i)=>`<img ${srcset(s)} alt="${esc(P.nom)} photo ${i+1}" width="600" height="600" ${i?'decoding="async" loading="lazy"':'fetchpriority="high"'}>`).join('')}</div></div>
@@ -956,8 +983,9 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
         <div class="stars">★★★★★<small>(4.5/5 basé sur 1120 avis)</small></div>
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
-      ${form}
+      ${prudence}${form}
       </div></div><div class="pbelow">
+      ${autorite}
       ${desc ? `<section><h2>Description</h2><div class="rich">${rich(P.description)}</div>
         ${P.boite.length ? `<div class="box"><h3>Dans la boîte</h3><ul>${P.boite.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}</section>` : ''}
       ${nAvis ? `<section><h2>Ils l'ont déjà reçu</h2><div class="reviews" id="revs" tabindex="0" aria-label="Avis des clients">${P.avis.map(a=>`<div class="review"><div class="rhead">${a.avatar?`<img class="rav" src="${esc(img(a.avatar))}" alt="" loading="lazy">`:`<span class="rav rini">${esc((a.nom||'C').trim().charAt(0).toUpperCase())}</span>`}<div><div class="who">${esc(a.nom)}${a.age?`<span class="rage">, ${esc(/an/i.test(a.age)?a.age:a.age+' ans')}</span>`:''}</div><div class="rs">${'★'.repeat(a.note)}${'☆'.repeat(5-a.note)}${a.verifie?' <span class="rok">' + ico('coche') + 'Achat vérifié</span>':''}</div></div></div>${(a.lieu||a.date)?`<div class="rlieu">${esc([a.lieu, a.date && 'commandé le ' + a.date].filter(Boolean).join(' · '))}</div>`:''}${a.texte?`<p>${esc(a.texte)}</p>`:''}${String(a.audio||'').split(/\s+/).filter(Boolean).map(audioAvis).join('')}${String(a.photo||'').split(/\s+/).filter(Boolean).length>1?`<div class="rphotos">${String(a.photo).split(/\s+/).filter(Boolean).map(u=>`<img src="${esc(img(u))}" alt="" loading="lazy">`).join('')}</div>`:a.photo?`<img src="${esc(img(a.photo))}" alt="" loading="lazy">`:''}${String(a.video||'').split(/\s+/).filter(Boolean).map(video).join('')}</div>`).join('')}</div>
