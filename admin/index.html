@@ -169,6 +169,7 @@ button:active,.btn:active,.chip:active,.order:active,.prod:active{transform:scal
 .tile{border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;background:#fff}
 .tile small{color:var(--soft);font-weight:600;font-size:14px;display:block}
 .tile b{font:800 24px "Bricolage Grotesque",sans-serif;display:block;margin-top:4px}
+.tile .tsub{display:block;margin-top:2px;color:var(--soft);font-size:12.5px;font-weight:600}
 .tile.warn b{color:var(--err)}
 .tile.yes b{color:var(--ok)}
 .block{margin-bottom:24px}
@@ -3248,7 +3249,9 @@ function nettoyerHtml(h){
           <button class="tile ${D.commandes.some(o=>o.statut==='Nouvelle')?'warn':''}" data-go="orders"><small>À traiter</small><b>${D.commandes.filter(o => o.statut === 'Nouvelle').length}</b></button>
           <button class="tile" data-go="abandons"><small>Abandons à relancer</small><b>${D.abandons.filter(a => !a.suivi || a.suivi === 'À relancer').length}</b></button>
           <div class="tile yes"><small>Livrées</small><b>${c.livrees}</b></div>
-          <div class="tile"><small>Taux de livraison</small><b>${c.commandes ? Math.round(c.livrees / c.commandes * 100) : 0} %</b></div>
+          ${(() => { // Taux sur les MÊMES commandes : celles de la période déjà terminées (livrées, annulées ou retournées)
+            const liv = c.livreesCmd != null ? c.livreesCmd : 0, fin = liv + (c.annulees || 0) + (c.retournees || 0);
+            return `<div class="tile"><small>Taux de livraison</small><b>${fin ? Math.min(100, Math.round(liv / fin * 100)) + ' %' : '–'}</b><span class="tsub">${fin ? liv + ' livrée' + (liv > 1 ? 's' : '') + ' sur ' + fin + ' terminée' + (fin > 1 ? 's' : '') : 'Aucune commande terminée'}</span></div>`; })()}
         </div>
         <button class="ptile" id="ptOpen"><span>${ICN.argent}</span><div><b>Point du jour et de la semaine</b><small>Tes revenus réels : chiffre d’affaires, livrés, pub, bénéfice net</small></div><i>›</i></button>
         <div class="block"><h3>Chiffre d'affaires</h3><div class="money">
@@ -6003,7 +6006,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '163';
+  const VERSION_APP = '164';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
