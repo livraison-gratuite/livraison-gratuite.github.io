@@ -299,7 +299,7 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .pm b{font:800 16px "Bricolage Grotesque",sans-serif;white-space:nowrap}
 .vd{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .v-ok{background:var(--okbg);color:#0B6B35}.v-bad{background:var(--errbg);color:#9B1C1C}.v-mid{background:#FFE6D1;color:#8A3D00}.v-wait{background:#ECEDF2;color:#4A5068}
-.st-on{color:#0B6B35;font-weight:700;font-size:13px}.st-wait{color:#B45309;font-weight:700;font-size:13px}
+.st-on{color:#0B6B35;font-weight:700;font-size:13px}.ttfil{display:flex;gap:8px;margin:2px 0 14px;overflow-x:auto}.ttfil .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.ttfil .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ttfil .chip span{opacity:.6;font-weight:600;margin-left:2px}.st-wait{color:#B45309;font-weight:700;font-size:13px}
 .btn.red{background:var(--errbg);color:#9B1C1C}.st-off{color:var(--soft);font-weight:700;font-size:13px}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .mgrid .tile{padding:12px}
@@ -1453,7 +1453,9 @@ window.ICN = (function(){
     const u = new URLSearchParams(location.search); let b = u.get('b');
     if (b === null && u.get('cmd')) b = '';
     if (b === null) { try { const s = sessionStorage.getItem(K_B); if (s !== null) b = s; } catch(e){} }
-    try { if (b !== null) localStorage.setItem(K_B, b); else b = localStorage.getItem(K_B) || ''; } catch(e){ b = b || ''; }
+    // La « dernière boutique » n'est changée que par ton choix (menu des boutiques) : une notification ou un lien qui ouvre
+    // une autre boutique ne la remplace pas, sinon l'application repartait sur la principale au retour de TikTok
+    try { if (b === null) b = localStorage.getItem(K_B) || ''; else if (localStorage.getItem(K_B) === null) localStorage.setItem(K_B, b); } catch(e){ b = b || ''; }
     b = String(b || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
     try { sessionStorage.setItem(K_B, b); } catch(e){}
     try { if (u.get('b') !== b){ u.set('b', b); history.replaceState(history.state, '', location.pathname + '?' + u.toString() + location.hash); } } catch(e){}
@@ -3006,7 +3008,18 @@ function nettoyerHtml(h){
     clearTimeout(timer);
     timer = setTimeout(async () => { if (view === 'tiktok') loadTT(); await refresh(true); schedule(); }, document.visibilityState === 'visible' ? 15000 : 60000);
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && key){ setBusy(true); refresh(true); schedule(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && key){ setBusy(true); refresh(true); schedule(); monIP(); } });
+  /* Adresse IP du propriétaire (au plus toutes les 10 min) : ses visites de vérification d'un lien de promo, même depuis
+     le navigateur de TikTok, ne sont pas comptées et n'activent pas la promotion */
+  async function monIP(){
+    if (!key) return;
+    try { const t = Number(localStorage.getItem('adm_ipt') || 0); if (Date.now() - t < 10 * 6e4) return; localStorage.setItem('adm_ipt', String(Date.now())); } catch(e){}
+    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
+      const j = await (await fetch('https://api64.ipify.org?format=json', {signal: ac.signal, cache: 'no-store'})).json();
+      if (j && j.ip) await call({type: 'tiktok', action: 'monip', ip: j.ip});
+    } catch(e){ try { localStorage.removeItem('adm_ipt'); } catch(x){} }
+  }
+  setTimeout(monIP, 4000);
 
   /* ---------- Connexion ---------- */
   function login(msg){
@@ -5618,7 +5631,8 @@ function nettoyerHtml(h){
   const nomsPays = p => { const l = p.pays || []; if (!l.length) return ''; const n = l.map(c => { const x = pubData && pubData.pays.find(q => q.code === c); return x ? x.nom : c; }); return ' · ' + esc(n.length > 3 ? n.slice(0, 3).join(', ') + ' +' + (n.length - 3) : n.join(', ')); };
   function verdict(p){
     if (p.statut && p.statut !== 'Active' && p.statut !== 'En attente') return '';
-    if (!p.depense && !p.commandes) return '<span class="vd v-wait">En attente</span>';
+    if (p.statut === 'En attente') return '<span class="vd v-wait">En cours</span>';
+    if (!p.depense && !p.commandes) return '<span class="vd v-wait">Démarrage</span>';
     if (p.depense && !p.commandes) return '<span class="vd v-bad">Aucune commande</span>';
     if (!p.depense) return `<span class="vd v-wait">${p.budget ? 'Pas encore diffusée' : 'Budget à saisir'}</span>`;
     const cpa = p.depense / p.commandes, c = TT.cible;
@@ -5647,27 +5661,32 @@ function nettoyerHtml(h){
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' : p.statut === 'En attente' ? '<span class="st-wait">● En attente d’approbation</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre ? '' : verdict(p)}</div>
+      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre ? '' : verdict(p)}</div>
       <div class="pm">
         <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
         <div><small>Commandes</small><b>${p.commandes}</b></div>
         <div><small>Coût/cmd</small><b>${!autre && p.commandes && p.depense ? FD(p.depense / p.commandes) : '–'}</b></div>
         <div><small>Livrées</small><b>${p.livrees}</b></div>
       </div></button>`;
+  let ttFiltre = SS.get('adm_ttfil') || 'tous';
   function drawTT(){
     if (view !== 'tiktok') return;
     if (!TT){ app.innerHTML = ttTop() + `<div class="sheet"><div class="charge"><span class="spin"></span></div></div>`; bindTT(); return; }
     const actives = TT.promos.filter(p => p.statut === 'Active'), attente = TT.promos.filter(p => p.statut === 'En attente'), finies = TT.promos.filter(p => p.statut !== 'Active' && p.statut !== 'En attente');
+    const fT = ttFiltre === 'cours' || ttFiltre === 'actif' ? ttFiltre : 'tous', voir = k => fT === 'tous' || fT === k;
     app.innerHTML = ttTop() + `<div class="sheet">
+      ${TT.promos.length ? `<div class="ttfil" role="tablist" aria-label="Filtrer les promotions">${[['tous', 'Tous', TT.promos.length], ['cours', 'En cours', attente.length], ['actif', 'Actif', actives.length]].map(([k, l, n]) => `<button role="tab" aria-selected="${fT === k}" class="chip${fT === k ? ' on' : ''}" data-ttf="${k}">${l} <span>${n}</span></button>`).join('')}</div>` : ''}
+      ${fT === 'cours' && !attente.length ? '<p class="tag" style="margin:6px 2px 14px">Aucune promotion en cours : toutes ont déjà reçu leur première visite.</p>' : ''}
+      ${fT === 'actif' && !actives.length ? '<p class="tag" style="margin:6px 2px 14px">Aucune promotion active pour le moment.</p>' : ''}
       ${!TT.promos.length ? `<div class="block"><h3>Comment ça marche</h3><ol class="steps">
         <li>Appuie sur <b>+ Nouvelle promotion</b> et choisis le produit.</li>
         <li>Copie le lien qu'on te donne.</li>
         <li>Dans TikTok : <b>Promouvoir</b> → objectif <b>Plus de visites sur le site web</b> → colle ce lien.</li>
         <li>Chaque visite et chaque commande venant de cette promotion est comptée ici. Mets à jour le montant dépensé pour voir le coût par commande.</li></ol></div>` : ''}
-      ${attente.length ? `<div class="block"><h3>En attente d’approbation TikTok</h3><p class="tag" style="margin:-4px 0 10px">Elle passe toute seule en « Active » dès la première visite venue de TikTok.</p>${attente.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
-      ${actives.length ? `<div class="block"><h3>Promotions actives</h3>${actives.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
-      ${TT.autres.length ? `<div class="block"><h3>Autres commandes venues de TikTok</h3>${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div>` : ''}
-      ${finies.length ? `<div class="block"><h3>Promotions terminées</h3>${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+      ${voir('cours') && attente.length ? `<div class="block"><h3>En cours</h3><p class="tag" style="margin:-4px 0 10px">TikTok examine la promotion. Elle passe toute seule en « Active », et le décompte commence, à la première visite d’un vrai client par son lien. Tes propres visites de vérification ne comptent pas.</p>${attente.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+      ${voir('actif') && actives.length ? `<div class="block"><h3>Promotions actives</h3>${actives.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+      ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3>Autres commandes venues de TikTok</h3>${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div>` : ''}
+      ${fT === 'tous' && finies.length ? `<div class="block"><h3>Promotions terminées</h3>${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
       <div class="block"><h3>Réglages TikTok</h3>
         <div class="usdbox"><span>${ICN.change}</span><div><b>1 $ = ${esc(String(TT.usd).replace('.', ','))} FCFA · 1 € = 655,957 FCFA</b><small>${TT.usdAuto ? 'Taux du jour, mis à jour automatiquement' + (TT.usdHeure ? ' · ' + esc(TT.usdHeure) : '') : 'Taux automatique indisponible pour le moment, nouvel essai dans 1 heure'}</small></div></div>
         <label class="lbl" for="ttCible">Coût maximum accepté par commande</label>
@@ -5679,6 +5698,7 @@ function nettoyerHtml(h){
     bindTT();
   }
   function bindTT(){
+    document.querySelectorAll('[data-ttf]').forEach(b => b.onclick = () => { ttFiltre = b.dataset.ttf; SS.set('adm_ttfil', ttFiltre); drawTT(); });
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
       const o = await menuListe('', 'Afficher les montants en', [['FCFA', 'FCFA (franc CFA)'], ['USD', '$ Dollar américain'], ['EUR', '€ Euro']]);
       if (!o) return; ttDev = o; S.set('adm_ttdev', o); drawTT(); };
@@ -5778,7 +5798,7 @@ function nettoyerHtml(h){
       try {
         const r = await call({type: 'tiktok', action: 'creer', nom, produit: ov.querySelector('#npProd').value, pays: coches(),
           budget: ov.querySelector('#npBud').value, duree: ov.querySelector('#npDur').value, devise: ov.querySelector('#npDev').value, site: SITE, rid});
-        ov.remove();
+        ov.remove(); try { localStorage.removeItem('adm_ipt'); } catch(e){} monIP();
         sheet(`<h2>Lien prêt ✓</h2><p class="sub">Promotion n°${esc(r.code)} · ${esc(nom)}</p>
           <div class="linkbox">${esc(r.lien)}</div>
           <button class="btn tt" data-copy="${esc(r.lien)}">📋 Copier le lien</button>
@@ -5827,7 +5847,7 @@ function nettoyerHtml(h){
       <div class="block" style="margin-top:6px"><h3>Commandes (${p.liste.length})</h3>
         ${p.liste.length ? p.liste.map(o => `<button class="order" data-onum="${esc(o.numero)}"><div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div><div class="l2">${esc(o.nom || 'Sans nom')} · ${esc(dayName(o.date))} ${esc(o.heure)}</div><div class="l3">${badge(o.statut)}<span class="tag">${esc(o.pays)}</span></div></button>`).join('') : '<div class="empty">Aucune commande sur cette période.</div>'}
       </div>
-      ${autre ? '' : `<button class="btn ghost" id="pdStat">${p.statut === 'Active' ? 'Marquer comme terminée' : p.statut === 'En attente' ? 'TikTok a approuvé : passer en active' : 'Réactiver la promotion'}</button>
+      ${autre ? '' : `<button class="btn ghost" id="pdStat">${p.statut === 'Active' ? 'Marquer comme terminée' : p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>
         <button class="btn red" id="pdDel" style="margin-top:10px">🗑 Supprimer cette promotion</button>`}
       <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
     ov.querySelectorAll('[data-onum]').forEach(b => b.onclick = () => { if (D && D.commandes.some(o => o.numero === b.dataset.onum)){ ov.remove(); detail(b.dataset.onum); } });
@@ -5934,7 +5954,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '160';
+  const VERSION_APP = '161';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;

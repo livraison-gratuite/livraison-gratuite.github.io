@@ -108,7 +108,7 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .intro{padding:18px 18px 4px}
 .intro h1{font-size:28px;font-weight:800}
 .intro p{color:var(--soft);margin-top:8px;font-size:17px}
-.stars{color:#E9A300;font-size:15px;margin-top:8px}
+.stars{display:block;color:#E9A300;font-size:15px;margin-top:8px;text-decoration:none}
 .stars small{color:var(--soft);margin-left:6px}
 .pricetag{margin:16px 18px 0;background:var(--sun);border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
 .pricetag .now{font-family:"Inter",sans-serif;font-size:32px;font-weight:800;line-height:1}
@@ -490,6 +490,44 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 .sav .savbar i{display:block;height:100%;width:0;background:var(--main)}
 @media (prefers-reduced-motion:reduce){.sav .savson{animation:none}}
 .thanks .plan b{color:var(--main)}
+/* Célébration après la commande (confettis et paillettes, puis la page de remerciement) */
+.fete{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 35%,#2A4FD6 0%,#1736A6 42%,#0B1A55 100%);transition:opacity .45s ease;cursor:pointer}
+.fete.sort{opacity:0;pointer-events:none}
+.fete canvas{position:absolute;inset:0;width:100%;height:100%}
+.fete .fc{position:relative;text-align:center;color:#fff;padding:0 28px;transform:translateY(8px);opacity:0;animation:feteIn .6s cubic-bezier(.2,.9,.25,1.2) .15s forwards}
+.fete .badge{width:104px;height:104px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#FFE08A,#F2B705);box-shadow:0 0 0 8px rgba(255,214,102,.18),0 0 0 18px rgba(255,214,102,.08),0 18px 40px rgba(0,0,0,.35);transform:scale(.4);animation:feteBadge .7s cubic-bezier(.2,1.4,.3,1) .1s forwards}
+.fete .badge svg{width:54px;height:54px;fill:none;stroke:#0B1A55;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:feteTrait .45s ease .55s forwards}
+.fete h2{font:800 34px/1.1 "Inter",sans-serif;letter-spacing:-.5px;margin:0 0 10px;background:linear-gradient(90deg,#fff 0%,#FFE7A3 45%,#fff 55%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:feteBrille 2.2s linear .5s infinite}
+.fete p{font-size:17px;opacity:.9;margin:0}
+.fete small{display:block;margin-top:26px;font-size:13px;opacity:.55;letter-spacing:.3px}
+@keyframes feteIn{to{transform:none;opacity:1}}
+@keyframes feteBadge{to{transform:scale(1)}}
+@keyframes feteTrait{to{stroke-dashoffset:0}}
+@keyframes feteBrille{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.fete .fc,.fete .badge,.fete .badge svg,.fete h2{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}
+/* Après la commande : cadeau, suivi, contacts */
+.apres{text-align:left;margin:6px 0 18px}
+.apres h2{font-size:20px;margin:0 0 12px;text-align:center}
+.apc{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 18px rgba(18,48,143,.05)}
+.apc .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#EEF2FD}
+.apc .ic svg{width:22px;height:22px;fill:none;stroke:var(--main);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.apc.or .ic{background:#FFF4D6}.apc.or .ic svg{stroke:#B87400}
+.apc.vert .ic{background:#E3F5EA}.apc.vert .ic svg{stroke:var(--ok)}
+.apc b{display:block;font-size:16px;margin-bottom:3px}
+.apc p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+.apc p q{color:var(--ink);font-weight:700;quotes:"« " " »"}
+.contacts{background:var(--surface);border-radius:16px;padding:16px;margin:16px 0 4px}
+.contacts h3{font-size:16px;margin:0 0 4px}.contacts>p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.ctc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 12px 12px 14px;margin-top:8px;text-decoration:none;color:var(--ink)}
+.ctc .av{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#EEF2FD}
+.ctc .av svg{width:21px;height:21px;fill:none;stroke:var(--main);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ctc .av.r{background:#0B1A55}.ctc .av.r svg{stroke:#fff}
+.ctc .tx{flex:1;min-width:0}.ctc b{display:block;font-size:15px;line-height:1.3}.ctc .nm{display:block;font:700 15px "Inter",sans-serif;color:var(--main);white-space:nowrap;margin:2px 0 1px;font-variant-numeric:tabular-nums}
+.ctc small{display:block;color:var(--soft);font-size:13px}
+.ctc i{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#25D366;box-shadow:0 4px 12px rgba(37,211,102,.35)}
+.ctc i svg{width:22px;height:22px;fill:#fff}
+.rass{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:14px 0 18px;color:var(--soft);font-size:13px;font-weight:600}
+.rass span{display:flex;align-items:center;gap:6px}.rass svg{width:15px;height:15px;fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -579,12 +617,14 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   }
   // Adresse IP du visiteur (demandée en arrière-plan, sans jamais ralentir la page) :
   // Meta en a besoin, avec le navigateur, pour relier l'achat envoyé par le serveur à la bonne personne.
-  let ipClient = '';
+  let ipClient = '', ipPret = Promise.resolve();
   try {
     const ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(() => ac.abort(), 4000);
-    fetch('https://api64.ipify.org?format=json', ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'})
+    ipPret = fetch('https://api64.ipify.org?format=json', ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'})
       .then(r => r.json()).then(j => { if (j && /^[0-9a-f:.]{7,45}$/i.test(j.ip || '')) ipClient = j.ip; }).catch(() => {});
   } catch(e){}
+  // Téléphone du propriétaire (l'application de gestion est ouverte sur ce navigateur) : ses visites de vérification ne comptent pas
+  const PROPRIO = (() => { try { for (let i = 0; i < localStorage.length; i++) if (/(^|_)adm_key$/.test(localStorage.key(i) || '') && localStorage.getItem(localStorage.key(i))) return true; } catch(e){} return false; })();
 
   /* ---------- Outils ---------- */
   function money(n, dev){
@@ -980,7 +1020,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
         <div class="thumbs" id="thumbs">${photos.map((s,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}" aria-label="Photo ${i+1}"><img src="${esc(imgM(s))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div><div class="pinfo">
       <div class="intro"><h1>${esc(titre(P.nom).t)}</h1>${titre(P.nom).s ? `<p class="psub">Avec ${esc(titre(P.nom).s)}</p>` : ''}${P.accroche?`<p>${esc(P.accroche)}</p>`:''}
-        <div class="stars">★★★★★<small>(4.5/5 basé sur 1120 avis)</small></div>
+        ${nAvis ? (() => { const m = P.avis.reduce((x, a) => x + (Number(a.note) || 5), 0) / nAvis, e = Math.round(m);
+          return `<a class="stars" href="#revs" aria-label="Note moyenne ${m.toFixed(1).replace('.', ',')} sur 5, ${nAvis} avis">${'★'.repeat(e)}${'☆'.repeat(5 - e)}<small>${m.toFixed(1).replace('.', ',')}/5 · ${nAvis} avis client${nAvis > 1 ? 's' : ''} vérifié${nAvis > 1 ? 's' : ''}</small></a>`; })() : ''}
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
       ${prudence}${form}
@@ -1239,7 +1280,7 @@ Heure de la livraison : ${r.livraison}`;
       try { if (!APERCU && !r.test){ etape = 'achat'; beacon('ping'); } } catch(x){}
       // Lance tout de suite les notifications (WhatsApp, email, application) et l'envoi aux agences
       try { const bd = avecB(JSON.stringify(r.b ? {type: 'apres', numero: r.numero, b: r.b} : {type: 'apres', numero: r.numero})); if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([bd], {type: 'text/plain'})); else fetch(API, {method: 'POST', body: bd, keepalive: true}); } catch(x){}
-      if (modeMerci){ const n = $('numCmd'); if (n){ n.textContent = r.numero; document.querySelectorAll('.savNum').forEach(x => x.textContent = r.numero); } else merci(r, P, pays); savNumero(r.numero, r.b); return; }
+      if (modeMerci){ const n = $('numCmd'); if (n){ n.textContent = r.numero; document.querySelectorAll('.savNum').forEach(x => x.textContent = r.numero); const z = $('apresZ'); if (z) z.outerHTML = apresHtml(r); } else merci(r, P, pays); savNumero(r.numero, r.b); return; }
       $('mNum').textContent = r.numero;
       $('waLink').href = url;
       $('overlay').classList.add('show');
@@ -1329,6 +1370,65 @@ Heure de la livraison : ${r.livraison}`;
     let pr; try { pr = v.play(); } catch(x){}
     if (pr && pr.catch) pr.catch(() => { v.muted = true; son.classList.remove('hidden'); v.play().catch(() => { jouer.classList.remove('hidden'); }); });
   }
+  /* Célébration (paillettes et confettis) avant la page de remerciement : 2,6 s, ou moins si le client touche l'écran */
+  function feter(prenom){
+    return new Promise(fin => {
+      const reduit = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const f = document.createElement('div'); f.className = 'fete'; f.setAttribute('role', 'status'); f.setAttribute('aria-live', 'polite');
+      f.innerHTML = `<canvas aria-hidden="true"></canvas><div class="fc"><div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></div>
+        <h2>Félicitations${prenom ? ' ' + esc(prenom) : ''} !</h2><p>Votre commande est confirmée</p><small>Touchez pour continuer</small></div>`;
+      document.body.appendChild(f);
+      const cv = f.querySelector('canvas'), cx = cv.getContext && cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+      let W = 0, H = 0; const taille = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; if (cx) cx.setTransform(dpr, 0, 0, dpr, 0, 0); }; taille();
+      const COUL = ['#FFD45E', '#F2B705', '#FFF1C2', '#FFFFFF', '#6F95FF', '#3D6BFF', '#22C55E'], R = (a, b) => a + Math.random() * (b - a), parts = [];
+      const salve = (x, y, n, ang, ouv, v) => { for (let i = 0; i < n; i++){ const a = ang + R(-ouv, ouv), s = R(v * .55, v);
+        parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: R(3, 7), rot: R(0, 6.3), vr: R(-.25, .25), c: COUL[i % COUL.length], t: Math.random() < .22 ? 'o' : Math.random() < .5 ? 'r' : 's', vie: R(80, 140), age: 0}); } };
+      const pluie = n => { for (let i = 0; i < n; i++) parts.push({x: R(0, W), y: R(-H * .4, 0), vx: R(-.4, .4), vy: R(1.2, 2.6), r: R(1.2, 2.6), rot: 0, vr: 0, c: Math.random() < .7 ? '#FFE08A' : '#fff', t: 'p', vie: R(120, 200), age: 0, ph: R(0, 6.3)}); };
+      if (!reduit && cx){ salve(-10, H * .78, 70, -Math.PI / 3.2, .45, 17); salve(W + 10, H * .78, 70, -Math.PI + Math.PI / 3.2, .45, 17); setTimeout(() => salve(W / 2, H * .42, 60, -Math.PI / 2, Math.PI, 11), 380); pluie(90); }
+      let raf = 0, fini = false;
+      const dessin = () => {
+        if (!cx) return; cx.clearRect(0, 0, W, H);
+        for (const p of parts){
+          p.age++; if (p.t === 'p'){ p.y += p.vy; p.x += p.vx; } else { p.vy += .32; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; }
+          const a = Math.max(0, 1 - p.age / p.vie); if (a <= 0) continue;
+          cx.save(); cx.globalAlpha = p.t === 'p' ? a * (.45 + .55 * Math.abs(Math.sin(p.ph + p.age * .18))) : a; cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c;
+          if (p.t === 'r') cx.fillRect(-p.r, -p.r * .38, p.r * 2, p.r * .76);
+          else if (p.t === 'o'){ cx.beginPath(); cx.arc(0, 0, p.r * .55, 0, 6.3); cx.fill(); }
+          else { const k = p.t === 'p' ? p.r : p.r * .9; cx.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? k * .28 : k; cx.lineTo(Math.cos(i * Math.PI / 4) * rr, Math.sin(i * Math.PI / 4) * rr); } cx.closePath(); cx.fill(); }
+          cx.restore();
+        }
+        if (!fini) raf = requestAnimationFrame(dessin);
+      };
+      dessin();
+      const sortir = () => { if (fini) return; fini = true; cancelAnimationFrame(raf); f.classList.add('sort'); setTimeout(() => f.remove(), 480); fin(); };
+      f.addEventListener('click', sortir); setTimeout(sortir, reduit ? 1400 : 2600);
+    });
+  }
+  const telAff = n => { n = String(n || '').replace(/\D/g, ''); if (!n) return ''; const m = n.match(/^(22[5-9]|23\d|24\d|2[0-1]\d)(\d+)$/); const i = m ? m[1] : n.slice(0, 3), r = m ? m[2] : n.slice(3);
+    return '+' + i + ' ' + (r.match(/.{1,2}/g) || []).join(' '); };
+  const IC_AP = {
+    cadeau: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2.5 0-4.5-1.2-4.5-3s2.2-2.4 4.5 3c2.3-5.4 4.5-4.8 4.5-3s-2 3-4.5 3z"/>',
+    photo: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/>',
+    suivi: '<path d="M12 21s-7.5-4.6-7.5-10.4A4.4 4.4 0 0 1 12 8a4.4 4.4 0 0 1 7.5 2.6C19.5 16.4 12 21 12 21z"/><path d="M9 12.6l2 2 4-4"/>',
+    ok: '<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>'
+  };
+  const WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
+  function apresHtml(r){
+    const ic = (n, c) => `<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC_AP[n]}</svg></div>`;
+    const guide = r.cadeau ? `le guide <q>${esc(r.cadeau)}</q>` : 'votre guide d’accompagnement';
+    const msg = encodeURIComponent(`Bonjour, j’ai passé la commande n°${r.numero || ''} (${r.produit || ''}). J’ai une question : `);
+    const AV = {c: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>', r: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'};
+    const ctc = (n, titre, sous, cls) => n ? `<a class="ctc" href="https://wa.me/${esc(n)}?text=${msg}" target="_blank" rel="noopener" aria-label="${titre} sur WhatsApp"><span class="av${cls ? ' ' + cls : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${AV[cls ? 'r' : 'c']}</svg></span><span class="tx"><b>${titre}</b><span class="nm">${esc(telAff(n))}</span><small>${sous}</small></span><i>${WA_SVG}</i></a>` : '';
+    const contacts = ctc(r.conseil, 'Votre conseillère dédiée', 'Votre commande et votre livraison') + ctc(r.responsable, 'Responsable du service client', 'Toute autre question sur le produit', 'r');
+    return `<div id="apresZ"><section class="apres" aria-label="Après votre commande">
+      <h2>Ce qui vous attend</h2>
+      <div class="apc or">${ic('cadeau')}<div><b>Un cadeau vous est offert</b><p>Avec votre produit, vous recevez gratuitement ${guide}, pour en profiter pleinement au quotidien.</p></div></div>
+      <div class="apc">${ic('photo')}<div><b>Comment recevoir votre cadeau</b><p>Après la livraison, notre service client vous demandera une photo de votre produit sur WhatsApp. Envoyez-la simplement : votre guide vous est envoyé automatiquement, en quelques instants.</p></div></div>
+      <div class="apc vert">${ic('suivi')}<div><b>Un suivi personnalisé pendant 30 jours</b><p>Nous restons à vos côtés pendant 30 jours : conseils d’utilisation et réponses à toutes vos questions, sur WhatsApp.</p></div></div>
+      ${contacts ? `<div class="contacts"><h3>Une question ? Nous sommes là pour vous</h3><p>Écrivez-nous à tout moment, en indiquant votre numéro de commande.</p>${contacts}</div>` : ''}
+    </section>
+    <div class="rass"><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement à la livraison</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Livraison gratuite</span></div></div>`;
+  }
   function merci(r, P, pays){
     const st = $('sticky'); if (st) st.remove();
     document.body.classList.remove('has-sticky');
@@ -1354,7 +1454,7 @@ Heure de la livraison : ${r.livraison}`;
         <p class="lead">Merci pour votre commande de <b>${esc(r.produit)}</b>.</p>
         <p class="num">Commande n°<span id="numCmd">${numAff}</span></p>
         ${avecVideo ? `<div class="sav" id="sav" role="region" aria-label="Vidéo : comment va se passer votre livraison">
-          <video id="savV" poster="sav/affiche.jpg" playsinline webkit-playsinline preload="auto"><source src="${src}.mp4" type='video/mp4; codecs="avc1.64001F, mp4a.40.2"'><source src="${src}.webm" type='video/webm; codecs="vp9, opus"'></video>
+          <video id="savV" poster="sav/affiche.jpg" playsinline webkit-playsinline preload="auto"><source src="${src}.mp4?v=2" type='video/mp4; codecs="avc1.64001F, mp4a.40.2"'><source src="${src}.webm?v=2" type='video/webm; codecs="vp9, opus"'></video>
           <div class="ov" data-w="sA"><div class="ic">${svgS('coche')}</div><div><div class="k">Bienvenue</div><div class="v">Merci${prenom ? ', ' + esc(prenom) : ''}</div><div class="w">Commande n°<span class="savNum">${numAff}</span></div></div></div>
           <div class="ov" data-w="sB"><div class="ic">${photo}</div><div><div class="k">Votre produit</div><div class="v s">${esc(r.produit)}</div><div class="w">${esc(r.offre)}</div></div></div>
           <div class="ov" data-w="sD" data-d="0.36"><div class="ic">${svgS('cal')}</div><div><div class="k">Votre jour de livraison</div><div class="v">${esc(majus(PL.lib))}</div><div class="w">Entre 9 h et 16 h</div></div></div>
@@ -1371,12 +1471,13 @@ Heure de la livraison : ${r.livraison}`;
           <div class="row"><span>Téléphone</span><span>${esc(r.tel)}</span></div>
           <div class="row total"><span>À payer à la livraison</span><span>${money(r.total, r.devise)}</span></div>
         </div>
+        ${apresHtml(r)}
         <a class="cta" href="./?c=${esc(country || '')}">Voir nos autres produits</a>
       </div>
       ${trust()}
       <footer>${LEGAL()}© ${new Date().getFullYear()} ${esc(NOM())}</footer></div>`;
     scrollTo({top: 0});
-    if (avecVideo) lancerSav(PL.cas);
+    feter(prenom).then(() => { if (avecVideo) lancerSav(PL.cas); });
   }
 
   function oui(v){ return /^(oui|yes|o|1|true|vrai)$/i.test(String(v || '').trim()); }
@@ -1461,7 +1562,10 @@ Heure de la livraison : ${r.livraison}`;
     if (!lieuEnvoye()) beacon('ping');
   }
   let VUES = 0;
+  let ttAttente = false;
   function beacon(type){
+    // Visite venue d'un lien de promo TikTok : on attend l'adresse IP (2,5 s au plus) pour reconnaître les visites du propriétaire
+    if (type === 'visite' && params.get('tt') && !ipClient && !ttAttente){ ttAttente = true; Promise.race([ipPret, new Promise(r => setTimeout(r, 2500))]).then(() => beacon(type)); return; }
     try {
       if (!sid){ sid = sessionStorage.getItem('sid') || (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); sessionStorage.setItem('sid', sid); }
     } catch(e){ if (!sid) sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -1469,6 +1573,7 @@ Heure de la livraison : ${r.livraison}`;
     let ttCode = ttUrl;
     if (!ttCode){ try { const a = attribGardee(); if (a.tt && a.t && Date.now() - a.t < 7*864e5) ttCode = a.tt; } catch(e){} }
     const o = {type, sid, produit: pid, pays: country || '', tt: ttCode.slice(0, 20), ttNew: type === 'visite' && ttUrl ? 1 : 0, et: etape || (pid ? 'produit' : '')};
+    if (o.ttNew){ if (PROPRIO) o.moi = 1; if (ipClient) o.ip = ipClient; if (params.get('ttclid')) o.ttc = 1; }
     // Analyse publicitaire : la visite qui arrive d'une pub dit de quelle campagne / quel ensemble / quelle publicité elle vient
     if (type === 'visite'){ const c = params.get('utm_campaign') || '', e = params.get('utm_term') || '', a = params.get('utm_content') || '';
       if (c || e || a) o.pub = {s: (params.get('utm_source') || '').slice(0, 40), c: c.slice(0, 120), e: e.slice(0, 120), a: a.slice(0, 120)}; }
