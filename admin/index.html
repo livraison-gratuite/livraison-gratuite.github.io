@@ -3820,6 +3820,7 @@ function nettoyerHtml(h){
 
 
   /* ---------- Corbeille des commandes : 30 jours pour restaurer (même numéro), puis suppression définitive ---------- */
+  const finTT = p => { if (!p.fin) return ''; const ms = p.fin - Date.now(); if (ms <= 0) return ' · se termine…'; const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return ' · se termine dans ' + (h >= 24 ? Math.floor(h / 24) + ' j ' + (h % 24) + ' h' : h ? h + ' h ' + String(m).padStart(2, '0') : m + ' min'); };
   const dureeRestante = ms => { if (ms <= 0) return 'suppression en cours…'; const s = Math.floor(ms / 1000), j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (j ? j + ' j ' : '') + String(h).padStart(2, '0') + ' h ' + String(m).padStart(2, '0') + ' min ' + String(x).padStart(2, '0') + ' s'; };
   async function corbeille(){
@@ -5720,7 +5721,7 @@ function nettoyerHtml(h){
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre ? '' : verdict(p)}</div>
+      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' + finTT(p) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre ? '' : verdict(p)}</div>
       <div class="pm">
         <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
         <div><small>Commandes</small><b>${p.commandes}</b></div>
@@ -5819,7 +5820,7 @@ function nettoyerHtml(h){
       <div class="frow"><input class="field" id="npBud" type="number" inputmode="decimal" placeholder="Ex : 5"><select class="field" id="npDev"><option selected>USD</option><option>EUR</option><option>FCFA</option></select></div>
       <label class="lbl" for="npDur">Durée de la promotion (jours)</label>
       <input class="field" id="npDur" type="number" inputmode="numeric" placeholder="Ex : 3">
-      <p class="tag" style="margin-top:6px">Mets le même budget et la même durée que dans TikTok : la dépense sera calculée toute seule chaque jour.</p>
+      <p class="tag" style="margin-top:6px">Mets le même budget et la même durée que dans TikTok : la dépense sera calculée toute seule chaque jour. La durée démarre à la 1re vraie visite ; une fois écoulée, la promotion passe toute seule à « Terminée ».</p>
       <button class="btn tt" id="npGo">Créer le lien</button>
       <button class="btn ghost" data-close style="margin-top:10px">Annuler</button>`);
     try {
@@ -6013,7 +6014,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '168';
+  const VERSION_APP = '169';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
