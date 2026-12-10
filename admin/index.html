@@ -659,6 +659,13 @@ body.v-settings{background:var(--bg)}
 .vstat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
 .vstat div{background:var(--surface);border-radius:14px;padding:10px;text-align:center}
 .vstat b{display:block;font-size:20px}
+.vcontact{background:var(--surface);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.vcontact .vt{padding:12px 14px 4px;font-size:12.5px;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.4px}
+.vcontact button{display:flex;width:100%;align-items:center;gap:12px;padding:12px 14px;background:none;border:0;border-top:1px solid var(--line,rgba(0,0,0,.06));text-align:left;font:inherit;color:inherit;cursor:pointer}
+.vcontact button:first-of-type{border-top:0}
+.vcontact button span{flex:1;min-width:0}
+.vcontact button small{display:block;opacity:.6;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcontact button i{font-style:normal;font-size:13px;font-weight:800;color:var(--blue,#1a73e8)}
 .vstat small{color:var(--soft);font-size:12px}
 .vpay{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
 .vpay.av{border-color:#E0B200;background:#FFFBEB}
@@ -2288,6 +2295,11 @@ function nettoyerHtml(h){
   async function vendooAdmin(){
     const ov = document.createElement('div'); ov.className = 'overlay';
     let V = null, onglet = 'payer';
+    const VCONTACT = [
+      {l: 'Numéro WhatsApp', v: '+229 01 60 42 21 39', ok: 'Numéro copié'},
+      {l: 'Lien WhatsApp direct', v: 'https://wa.me/2290160422139', ok: 'Lien WhatsApp copié'},
+      {l: 'Site Vendoo', v: 'https://livraison-gratuite.github.io/vendoo/', ok: 'Lien du site copié'},
+      {l: 'Message prêt à envoyer', v: 'Bonjour 👋 Pour créer ta boutique en ligne avec paiement à la livraison et ton application de gestion, découvre Vendoo : https://livraison-gratuite.github.io/vendoo/ — Essai gratuit. Une question ? Écris-nous sur WhatsApp : +229 01 60 42 21 39', ok: 'Message copié'}];
     const LIB = {actif: 'Actif', essai: 'Essai', grace: 'Grâce', attente: 'Pas payé', expire: 'Coupé', bloque: 'Suspendu'};
     const appel = async (o) => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'vendoo', action: 'admin', key}, o))}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur'); V = j; return j; };
     const dessiner = msg => {
@@ -2297,6 +2309,7 @@ function nettoyerHtml(h){
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
         ${!V ? '<div class="charge"><span class="spin"></span></div>' : `
         <div class="vstat"><div><b>${V.stats.actifs}</b><small>abonnés actifs</small></div><div><b>${V.stats.essais || 0}</b><small>en essai</small></div><div><b>${V.stats.aValider}</b><small>à valider</small></div><div><b>${short(V.stats.encaisse30)}</b><small>F sur 30 j</small></div></div>
+        <div class="vcontact"><div class="vt">Contact Vendoo à partager</div>${VCONTACT.map((c, i) => `<button data-vk="${i}"><span><b>${c.l}</b><small>${esc(c.v)}</small></span><i>Copier</i></button>`).join('')}</div>
         <div class="seg" style="display:flex;margin:6px 0 4px">${[['payer', 'Paiements' + (av.length ? ' (' + av.length + ')' : '')], ['abos', 'Abonnés (' + V.comptes.length + ')'], ['codes', 'Codes promo']].map(([k, l]) => `<button data-vo="${k}" class="${onglet === k ? 'on' : ''}" style="flex:1">${l}</button>`).join('')}</div>
         ${onglet === 'payer' ? (V.paiements.length ? V.paiements.map(p => `<div class="vpay ${/valider/i.test(p.statut) ? 'av' : ''}">
             <div class="l"><b>${esc(p.nom || p.email)}</b><b>${fmt(p.montant)} F</b></div>
@@ -2318,6 +2331,7 @@ function nettoyerHtml(h){
         <button class="btn ghost" id="vX" style="margin-top:10px">Fermer</button></div>`;
       ov.querySelector('#vX').onclick = () => ov.remove();
       ov.querySelectorAll('[data-vo]').forEach(b => b.onclick = () => { onglet = b.dataset.vo; dessiner(); });
+      ov.querySelectorAll('[data-vk]').forEach(b => b.onclick = async () => { const c = VCONTACT[+b.dataset.vk], i = b.querySelector('i'); try { await navigator.clipboard.writeText(c.v); toast('✓ ' + c.ok); i.textContent = '✓ Copié'; setTimeout(() => { i.textContent = 'Copier'; }, 1600); } catch(x){ prompt('Copie ce texte :', c.v); } });
       const act = async (b, o, ok) => { b.disabled = true; const t = b.textContent; b.innerHTML = '<span class="spin spin-s"></span>'; try { await appel(o); dessiner(ok); } catch(e){ b.disabled = false; b.textContent = t; alert(e.message); } };
       ov.querySelectorAll('[data-vv]').forEach(b => b.onclick = async () => {
         if (!(await confirmer({titre: 'Valider ce paiement ?', texte: 'Vérifie d’abord dans tes SMS MoMo que tu as bien reçu l’argent avec cet ID de transaction.', ok: 'Oui, valider', danger: false, icone: '💳'}))) return;
@@ -6006,7 +6020,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '165';
+  const VERSION_APP = '166';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
