@@ -1677,7 +1677,7 @@ function nettoyerHtml(h){
     const carte = (p, k) => `<div class="apc ${k}">${nomPub(p)}<p>${esc(chiffres(p))}</p><p class="apv">${k === 'reproduire' ? '👉 Tu peux refaire cette vidéo (ou en faire une proche) et lui remettre du budget.' : k === 'arreter' ? (p.commandes ? '👉 Ne la reprends plus : ses commandes ne sont presque jamais livrées.' : '👉 Ne la reprends plus : ' + p.visites + ' visites et aucune commande.') : '👉 Pas encore assez de commandes pour décider : laisse-la tourner encore un peu.'}</p></div>`;
     const guideHtml = () => `<div class="apguide"><h3>Comment ça marche</h3>
       <ol><li><b>Dans Meta (Gestionnaire de publicités)</b>, ouvre chaque <b>publicité</b>, descends jusqu’à <b>« Paramètres de l’URL »</b> et colle ceci :<div class="utmbox"><code>${esc(UTM)}</code><button type="button" id="apCopy">📋 Copier</button></div></li>
-      <li><b>Donne des noms clairs</b> : campagne (ex : « Calcium – octobre »), ensemble (ex : « Femmes 35-55 »), publicité (ex : « Vidéo 3 – témoignage »). Ce sont ces noms que l’analyse affichera.</li>
+      <li><b>Donne des noms clairs</b> : campagne (ex : « Montre – octobre »), ensemble (ex : « Femmes 35-55 »), publicité (ex : « Vidéo 3 – témoignage »). Ce sont ces noms que l’analyse affichera.</li>
       <li>Chaque visite et chaque commande venant d’une pub est alors comptée toute seule, avec sa campagne, son ensemble et sa publicité.</li>
       <li>Tous les 2 jours, une notification te rappelle de venir voir <b>les pubs à refaire</b> et <b>celles à ne plus reprendre</b>.</li></ol>
       <p class="sub">Une pub sans ces paramètres d’URL ne peut pas être suivie. Les commandes déjà passées avant ne sont pas rattachées à une pub.</p></div>`;
@@ -2805,7 +2805,7 @@ function nettoyerHtml(h){
         <button class="lnk ptback" id="stBack">← Mes stocks</button>
         <h2>${x.id ? '✏️ Modifier le stock' : '📦 Nouveau stock'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
         <div class="ptcard" style="margin-top:6px"><h3>La commande</h3>
-          <label class="lbl" for="sk_prod">Nom du produit<small style="display:block;font-weight:500;color:var(--soft)">Écris-le comme tu veux (ex : Calcium Premium)</small></label><input class="field" id="sk_prod" value="${esc(x.produit || '')}" placeholder="Ex : Calcium Premium">
+          <label class="lbl" for="sk_prod">Nom du produit<small style="display:block;font-weight:500;color:var(--soft)">Écris-le comme tu veux (ex : Montre connectée X8)</small></label><input class="field" id="sk_prod" value="${esc(x.produit || '')}" placeholder="Ex : Montre connectée X8">
           <label class="lbl">Pages produits de ce stock <small style="font-weight:500;color:var(--soft)">(facultatif, coche toutes celles qui vendent ce produit)</small></label>
           <div class="skpages">${PRD ? PRD.produits.map(p => `<label class="skpage"><input type="checkbox" data-pp="${esc(p.id)}" ${String(x.produitId || '').split(',').includes(p.id) ? 'checked' : ''}><span>${esc(p.nom)}</span></label>`).join('') || '<small>Aucune page produit.</small>' : '<span class="spin"></span>'}</div>
           <label class="lbl" for="sk_cd">Jour où tu as passé la commande</label><input class="field" type="date" id="sk_cd" value="${esc(x.commandeLe || isoJ(new Date()))}" max="${esc(isoJ(new Date()))}">
@@ -5082,7 +5082,7 @@ function nettoyerHtml(h){
 
         <div class="card iacard"><button class="ianote" data-ia="note"><span>${ICN.loupe}</span><div><b>Un client achèterait-il ?</b><small>Une note sur 10 et la liste de ce qu’il faut améliorer avant de publier</small></div></button></div>
 
-        <div class="card"><div class="iah"><label class="lbl" for="eNom">Titre</label><button class="iab" data-ia="titre">Rédiger</button></div><input class="field" id="eNom" value="${esc(P.nom)}" placeholder="Ex : Calcium Complexe Premium">
+        <div class="card"><div class="iah"><label class="lbl" for="eNom">Titre</label><button class="iab" data-ia="titre">Rédiger</button></div><input class="field" id="eNom" value="${esc(P.nom)}" placeholder="Ex : Montre connectée Sport X8">
           <div class="iah"><label class="lbl" for="eAcc">Accroche (sous le titre)</label><button class="iab" data-ia="accroche">Rédiger</button></div><input class="field" id="eAcc" value="${esc(P.accroche)}" placeholder="Ex : Marcher enfin librement sans douleur"></div>
 
         <div class="card"><div class="iah"><h3>Photos</h3><button class="iab" data-ia="photo">Améliorer</button></div><p class="tag">La première photo est la photo principale. Touche ⋮ sur une photo pour la retoucher, la modifier avec l’IA ou la télécharger.</p>
@@ -5802,7 +5802,7 @@ function nettoyerHtml(h){
   async function newPromo(){
     const {ov, close} = sheet(`<h2>Nouvelle promotion</h2><p class="sub">Tu obtiens un lien unique à coller dans ta promotion TikTok.</p>
       <label class="lbl" for="npNom">Nom de la promotion</label>
-      <input class="field" id="npNom" placeholder="Ex : Vidéo témoignage calcium" maxlength="100">
+      <input class="field" id="npNom" placeholder="Ex : Vidéo témoignage montre" maxlength="100">
       <label class="lbl" for="npProd">Produit</label>
       <select class="field" id="npProd"><option value="">Chargement…</option></select>
       <div class="prow"><span class="lbl">Pays de la promotion <span class="tag" id="npNb"></span></span><button type="button" id="npTous">Tout cocher</button></div>
@@ -6006,7 +6006,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '164';
+  const VERSION_APP = '165';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
