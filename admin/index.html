@@ -2352,6 +2352,7 @@ function nettoyerHtml(h){
           <div class="bqi"><b>${esc(p.nom)}</b><small>${A.length ? A.length + ' agence' + (A.length > 1 ? 's' : '') + ' reçoi' + (A.length > 1 ? 'vent' : 't') + ' les commandes' : 'Pas d’agence (tu livres toi-même)'}${p.fichier ? ` · <a href="${esc(p.fichier)}" target="_blank" rel="noopener">📄 Fichier des commandes</a>` : ''}</small></div>
           ${A.map(e => { const rp = (p.rappels || []).find(r => r.email.toLowerCase() === e.toLowerCase()); return `<div class="agrow"><span>📧 ${esc(e)}${rp ? `<small class="agrap ${rp.actif ? 'on' : ''}">${rp.actif ? '🔔 Rappels activés' : '🔕 Rappels pas encore activés'}</small>` : ''}</span>${rp ? `<button class="bqdel aglien" data-agl="${esc(rp.lien)}" data-age="${esc(e)}">🔔 Lien</button>` : ''}<button class="bqdel" data-agx="${esc(p.code)}" data-agn="${esc(e)}">Retirer</button></div>`; }).join('')}
           ${p.closeuse ? `<div class="agrow"><span>👩‍💼 Lien de la closeuse<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Commandes du pays + statuts'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cpn="${esc(p.nom)}" data-cpc="${esc(p.code)}">🔗 Lien</button></div>` : ''}
+          <div class="agrow"><span>Frais de retour de l’agence<small class="agrap ${p.fraisRetour ? 'on' : ''}">${p.fraisRetour ? 'Oui : le client envoie 2 000 F par Mobile Money avant le départ du livreur' : 'Non : le client paie tout à la livraison'}</small></span><button class="bqdel aglien" data-frt="${esc(p.code)}" data-frn="${esc(p.nom)}">${p.fraisRetour ? 'Oui' : 'Non'} ▾</button></div>
           <div class="agadd"><input class="field" data-agm="${esc(p.code)}" type="email" placeholder="E-mail Google de l’agence à ajouter"><button data-ags="${esc(p.code)}">➕ Ajouter</button></div></div>`; }).join('')}
         <button class="btn ghost" id="agR" style="margin-top:12px">← Retour</button></div>`;
       ov.querySelector('#agR').onclick = () => retour();
@@ -2371,6 +2372,14 @@ function nettoyerHtml(h){
         if (o === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
         if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('🔗 Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
         if (o === 'ou') window.open(lien, '_blank');
+      });
+      // Agence qui fait payer chaque retour (client injoignable, refus) : acompte de 2 000 F avant le départ du livreur
+      ov.querySelectorAll('[data-frt]').forEach(b => b.onclick = async () => {
+        const o = await menuListe('', 'Frais de retour · ' + b.dataset.frn, [['non', 'Non (par défaut) : le client paie tout à la livraison'], ['oui', 'Oui : acompte de 2 000 F par Mobile Money avant le départ du livreur, déduit du prix']]);
+        if (!o) return;
+        b.disabled = true; b.innerHTML = '<span class="spin spin-s"></span>';
+        try { await appel({action: 'fraisRetour', pays: b.dataset.frt, oui: o === 'oui'}); dess(o === 'oui' ? '✅ ' + esc(b.dataset.frn) + ' : le client envoie un acompte de 2 000 F avant le départ du livreur. Le site, la vidéo et les messages l’expliquent.' : '✅ ' + esc(b.dataset.frn) + ' : pas de frais de retour, le client paie tout à la livraison.'); }
+        catch(e){ alert(e.message); dess(); }
       });
       ov.querySelectorAll('[data-clo]').forEach(b => b.onclick = async () => { const r = await lienCloseuse(code, nom, b.dataset.cpc, b.dataset.cpn, b.dataset.clo); if (r){ L = r; dess('🔗 Nouveau lien créé : l’ancien ne marche plus.'); } });
       ov.querySelectorAll('[data-agx]').forEach(b => b.onclick = async () => {
@@ -6014,7 +6023,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '169';
+  const VERSION_APP = '170';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
