@@ -422,6 +422,9 @@ footer .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;ma
 .exz video{width:100%;border-radius:12px;background:#000;display:block;margin:0 0 8px}
 .exrv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:1px solid #C9D6F2;color:#12308F;font:inherit;font-weight:700;font-size:14px;padding:10px;border-radius:10px;cursor:pointer;margin-bottom:12px}
 .exrv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.exwa{display:flex;align-items:center;gap:12px;width:100%;background:#1FA855;color:#fff;text-decoration:none;border-radius:12px;padding:11px 14px;margin:0 0 8px}
+.exwa svg{width:26px;height:26px;flex:0 0 26px}
+.exwa b{display:block;font-size:14.5px;font-weight:700;line-height:1.25}.exwa small{display:block;font-size:13px;opacity:.92;font-variant-numeric:tabular-nums;margin-top:1px}
 .exm{background:#fff;border:1px solid #E1E7F3;border-radius:12px;padding:6px 14px;margin-bottom:12px}
 .exm div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14.5px;border-top:1px dashed #E1E7F3}
 .exm div:first-child{border-top:0}
@@ -589,6 +592,70 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 .ctc i svg{width:22px;height:22px;fill:#fff}
 .rass{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:14px 0 18px;color:var(--soft);font-size:13px;font-weight:600}
 .rass span{display:flex;align-items:center;gap:6px}.rass svg{width:15px;height:15px;fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Confirmation de commande : vert et blanc, sobre (style grandes marques) ===== */
+.wrap.mv{--main:#0B7A43;--vf:#0B7A43;--vc:#EAF6EF;--vl:#CDE8D7;background:#fff}
+.mv header{box-shadow:none}
+.mv .thanks{padding:28px 18px 26px}
+.mv .ok-hd{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
+.mv .ok-ic{width:64px;height:64px;border-radius:50%;background:var(--vf);display:grid;place-items:center;margin-bottom:16px}
+.mv .ok-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv .ok-ey{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vf);margin-bottom:8px}
+.mv .thanks h1{font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}
+.mv .thanks .lead{font-size:16px;color:#3B4256;margin:0 0 4px;line-height:1.45}
+.mv .thanks .num{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:#3B4256;background:#F5F7F6;border:1px solid #E5EAE7;border-radius:999px;padding:7px 14px}
+.mv .thanks .num span{font-weight:800;color:#121722;font-variant-numeric:tabular-nums}
+.mv .etp{list-style:none;margin:4px 0 22px;padding:16px 16px 4px;border:1px solid #E5EAE7;border-radius:16px;text-align:left}
+.mv .etp li{position:relative;display:flex;gap:14px;padding:0 0 16px}
+.mv .etp li:not(:last-child):after{content:'';position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:#E5EAE7}
+.mv .etp li.f:not(:last-child):after{background:var(--vf)}
+.mv .etp i{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid #CBD3CF;background:#fff;display:grid;place-items:center;position:relative;z-index:1}
+.mv .etp li.f i{background:var(--vf);border-color:var(--vf)}
+.mv .etp li.f i svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mv .etp li.c i{border-color:var(--vf)}
+.mv .etp li.c i:after{content:'';width:8px;height:8px;border-radius:50%;background:var(--vf)}
+.mv .etp b{display:block;font-size:15px;line-height:1.3;color:#121722}
+.mv .etp small{display:block;font-size:13px;color:#6A7180;margin-top:2px;line-height:1.4}
+.mv .etp li:not(.f):not(.c) b{color:#5A6170;font-weight:600}
+.mv .thanks .call{background:var(--vc);border:1px solid var(--vl);color:#123824;font-weight:500;font-size:14.5px;line-height:1.5}
+.mv .thanks .call svg{color:var(--vf)}
+.mv .thanks .plan b{color:#0A5C33}
+.mv .ttl{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6A7180;text-align:left;margin:22px 0 10px}
+.mv .ticket{box-shadow:none;border:1px solid #E5EAE7;border-radius:16px;padding:6px 16px}
+.mv .ticket .row{padding:11px 0;border-top:1px solid #F0F2F1;font-size:14.5px}
+.mv .ticket .row:first-child{border-top:0}
+.mv .ticket .total{border-top:1px solid #E5EAE7;margin-top:0;padding:14px 0}
+.mv .ticket .total span:first-child{color:#121722;font-weight:700}
+.mv .ticket .total span:last-child{color:#121722;font-size:22px}
+.mv .apres h2{font-size:18px;text-align:left;margin:26px 0 12px}
+.mv .apc{box-shadow:none;border-color:#E5EAE7;border-radius:16px}
+.mv .apc .ic,.mv .apc.or .ic,.mv .apc.vert .ic{background:var(--vc)}
+.mv .apc .ic svg,.mv .apc.or .ic svg,.mv .apc.vert .ic svg{stroke:var(--vf)}
+.mv .contacts{background:#F6F8F7;border:1px solid #E5EAE7}
+.mv .ctc{border-color:#E5EAE7}
+.mv .ctc .av{background:var(--vc)}.mv .ctc .av svg{stroke:var(--vf)}
+.mv .ctc .av.r{background:var(--vf)}.mv .ctc .av.r svg{stroke:#fff}
+.mv .ctc .nm{color:#0A5C33}
+.mv .ctc i{box-shadow:none}
+.mv .rass svg{stroke:var(--vf)}
+.mv .exm-b{background:var(--vc);border-color:var(--vl)}
+.mv .exm-b h3{color:#0A5C33}
+.mv .cta{background:#121722;border-radius:12px;font-size:17px;padding:16px}
+.mv .sav{border-color:#E5EAE7;box-shadow:0 8px 26px rgba(16,24,20,.10)}
+.mv .sav .savbar i{background:var(--vf)}
+/* Écran de validation (1,6 s) : blanc, coche verte qui se dessine, aucun confetti */
+.okv{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:opacity .4s ease;cursor:pointer}
+.okv.sort{opacity:0;pointer-events:none}
+.okv .in{text-align:center;padding:0 28px}
+.okv svg{width:84px;height:84px;display:block;margin:0 auto 22px}
+.okv .cr{fill:none;stroke:#0B7A43;stroke-width:2.4;stroke-dasharray:158;stroke-dashoffset:158;transform:rotate(-90deg);transform-origin:center;animation:okTrait .6s cubic-bezier(.65,0,.35,1) forwards}
+.okv .fd{fill:#0B7A43;opacity:0;transform:scale(.85);transform-origin:center;animation:okFond .3s ease-out .55s forwards}
+.okv .ck{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:okTrait .35s cubic-bezier(.65,0,.35,1) .75s forwards}
+.okv h2{font:700 24px/1.2 "Inter",sans-serif;letter-spacing:-.02em;color:#121722;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:okTxt .45s ease .7s forwards}
+.okv p{font-size:15.5px;color:#5A6170;margin:0;opacity:0;transform:translateY(6px);animation:okTxt .45s ease .82s forwards}
+@keyframes okTrait{to{stroke-dashoffset:0}}
+@keyframes okFond{to{opacity:1;transform:none}}
+@keyframes okTxt{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.okv .cr,.okv .ck{stroke-dashoffset:0;animation:none}.okv .fd,.okv h2,.okv p{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
@@ -782,11 +849,14 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     re: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
     wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>',
     lg: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-3 6-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>'};
-  const waExp = () => String(R('WhatsApp affiché dans le NB') || (VID ? R('WhatsApp des commandes') : WA_NB)).replace(/\D/g, '');
+  // Numéro du service client pour l'expédition (le même que celui affiché à la fin de la vidéo)
+  const WA_SERVICE = '2290150420757';
+  const waExp = () => VID ? String(R('WhatsApp des commandes') || '').replace(/\D/g, '') : WA_SERVICE;
   function expHtml(dev){
     return `<section class="exz" id="expZ" hidden aria-label="Livraison par expédition">
       <div class="exh"><span class="ext">Expédition</span><b>Votre ville est en dehors de nos zones de livraison à domicile. Nous vous envoyons le colis par expédition.</b></div>
-      <video id="expV" controls playsinline webkit-playsinline preload="none" poster="sav/expedition.jpg"><source src="sav/expedition.mp4?v=2" type="video/mp4"></video>
+      <video id="expV" controls playsinline webkit-playsinline preload="none" poster="sav/expedition.jpg"><source src="sav/expedition.mp4?v=3" type="video/mp4"></video>
+      <a class="exwa" id="expWa0" href="https://wa.me/${WA_SERVICE}" target="_blank" rel="noopener">${IC_EX.wa}<span><b>Service client WhatsApp</b><small>+229 01 50 42 07 57</small></span></a>
       <button type="button" class="exrv" id="expRe">${IC_EX.re}Revoir la vidéo explicative</button>
       <div class="exm"><div><span>Prix du produit</span><b id="exPrix"></b></div><div><span>Frais d’envoi</span><b>${money(FRAIS_EXP, dev)}</b></div><div class="t"><span>À payer avant l’envoi</span><span id="exTot"></span></div></div>
       <ol class="exs"><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b id="exTot2"></b> : le prix du produit et les frais d’envoi.</li><li>Nous expédions votre colis dès réception du paiement.</li><li>Nous vous donnons toutes les informations pour récupérer votre colis.</li></ol>
@@ -1235,6 +1305,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const s = state(), tot = money(s.total + FRAIS_EXP, dev);
       $('exPrix').textContent = money(s.total, dev); $('exTot').textContent = tot; $('exTot2').textContent = tot; z.querySelectorAll('.exTotB').forEach(b => b.textContent = tot);
       if ($('tExPrix')) { $('tExPrix').textContent = money(s.total, dev); $('tExTot').textContent = tot; }
+      const w0 = $('expWa0'); if (w0) w0.href = 'https://wa.me/' + WA_SERVICE + '?text=' + encodeURIComponent('Bonjour, je suis à ' + (fv('villeAutre').trim() || 'une autre ville') + ' (' + pays.nom + '). J’ai regardé la vidéo sur l’expédition pour « ' + P.nom + ' » et j’ai une question.');
       const w = $('expWa'); if (w) w.href = 'https://wa.me/' + waExp() + '?text=' + encodeURIComponent('Bonjour, je suis à ' + (fv('villeAutre').trim() || 'une autre ville') + ' (' + pays.nom + '). Je voudrais bien comprendre les conditions d’expédition pour « ' + P.nom + ' ».');
       if (on && ouvre){ const v = $('expV'); setTimeout(() => { z.scrollIntoView({behavior: 'smooth', block: 'start'}); if (v) { try { v.play().catch(() => {}); } catch(x){} } }, 150); }
       if (typeof rappel === 'function') rappel();
@@ -1529,38 +1600,17 @@ Heure de la livraison : ${r.livraison}`;
     let pr; try { pr = v.play(); } catch(x){}
     if (pr && pr.catch) pr.catch(() => { v.muted = true; son.classList.remove('hidden'); v.play().catch(() => { jouer.classList.remove('hidden'); }); });
   }
-  /* Célébration (paillettes et confettis) avant la page de remerciement : 2,6 s, ou moins si le client touche l'écran */
+  /* Validation de la commande : écran blanc, coche verte qui se dessine (1,6 s, ou moins si le client touche l'écran) */
   function feter(prenom){
     return new Promise(fin => {
       const reduit = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const f = document.createElement('div'); f.className = 'fete'; f.setAttribute('role', 'status'); f.setAttribute('aria-live', 'polite');
-      f.innerHTML = `<canvas aria-hidden="true"></canvas><div class="fc"><div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg></div>
-        <h2>Félicitations${prenom ? ' ' + esc(prenom) : ''} !</h2><p>Votre commande est confirmée</p><small>Touchez pour continuer</small></div>`;
+      const f = document.createElement('div'); f.className = 'okv'; f.setAttribute('role', 'status'); f.setAttribute('aria-live', 'polite');
+      f.innerHTML = `<div class="in"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="fd" cx="28" cy="28" r="25"/><circle class="cr" cx="28" cy="28" r="25"/><path class="ck" d="M17.5 28.8l7 7 14-14.6"/></svg>
+        <h2>Commande confirmée</h2><p>Merci${prenom ? ' ' + esc(prenom) : ''}, nous nous occupons de tout.</p></div>`;
       document.body.appendChild(f);
-      const cv = f.querySelector('canvas'), cx = cv.getContext && cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
-      let W = 0, H = 0; const taille = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; if (cx) cx.setTransform(dpr, 0, 0, dpr, 0, 0); }; taille();
-      const COUL = ['#FFD45E', '#F2B705', '#FFF1C2', '#FFFFFF', '#6F95FF', '#3D6BFF', '#22C55E'], R = (a, b) => a + Math.random() * (b - a), parts = [];
-      const salve = (x, y, n, ang, ouv, v) => { for (let i = 0; i < n; i++){ const a = ang + R(-ouv, ouv), s = R(v * .55, v);
-        parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: R(3, 7), rot: R(0, 6.3), vr: R(-.25, .25), c: COUL[i % COUL.length], t: Math.random() < .22 ? 'o' : Math.random() < .5 ? 'r' : 's', vie: R(80, 140), age: 0}); } };
-      const pluie = n => { for (let i = 0; i < n; i++) parts.push({x: R(0, W), y: R(-H * .4, 0), vx: R(-.4, .4), vy: R(1.2, 2.6), r: R(1.2, 2.6), rot: 0, vr: 0, c: Math.random() < .7 ? '#FFE08A' : '#fff', t: 'p', vie: R(120, 200), age: 0, ph: R(0, 6.3)}); };
-      if (!reduit && cx){ salve(-10, H * .78, 70, -Math.PI / 3.2, .45, 17); salve(W + 10, H * .78, 70, -Math.PI + Math.PI / 3.2, .45, 17); setTimeout(() => salve(W / 2, H * .42, 60, -Math.PI / 2, Math.PI, 11), 380); pluie(90); }
-      let raf = 0, fini = false;
-      const dessin = () => {
-        if (!cx) return; cx.clearRect(0, 0, W, H);
-        for (const p of parts){
-          p.age++; if (p.t === 'p'){ p.y += p.vy; p.x += p.vx; } else { p.vy += .32; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; }
-          const a = Math.max(0, 1 - p.age / p.vie); if (a <= 0) continue;
-          cx.save(); cx.globalAlpha = p.t === 'p' ? a * (.45 + .55 * Math.abs(Math.sin(p.ph + p.age * .18))) : a; cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c;
-          if (p.t === 'r') cx.fillRect(-p.r, -p.r * .38, p.r * 2, p.r * .76);
-          else if (p.t === 'o'){ cx.beginPath(); cx.arc(0, 0, p.r * .55, 0, 6.3); cx.fill(); }
-          else { const k = p.t === 'p' ? p.r : p.r * .9; cx.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? k * .28 : k; cx.lineTo(Math.cos(i * Math.PI / 4) * rr, Math.sin(i * Math.PI / 4) * rr); } cx.closePath(); cx.fill(); }
-          cx.restore();
-        }
-        if (!fini) raf = requestAnimationFrame(dessin);
-      };
-      dessin();
-      const sortir = () => { if (fini) return; fini = true; cancelAnimationFrame(raf); f.classList.add('sort'); setTimeout(() => f.remove(), 480); fin(); };
-      f.addEventListener('click', sortir); setTimeout(sortir, reduit ? 1400 : 2600);
+      let fini = false;
+      const sortir = () => { if (fini) return; fini = true; f.classList.add('sort'); setTimeout(() => f.remove(), 420); fin(); };
+      f.addEventListener('click', sortir); setTimeout(sortir, reduit ? 1000 : 1700);
     });
   }
   const telAff = n => { n = String(n || '').replace(/\D/g, ''); if (!n) return ''; const m = n.match(/^(22[5-9]|23\d|24\d|2[0-1]\d)(\d+)$/); const i = m ? m[1] : n.slice(0, 3), r = m ? m[2] : n.slice(3);
@@ -1626,13 +1676,21 @@ Heure de la livraison : ${r.livraison}`;
     const photo = P && P.photos && P.photos[0] ? `<img src="${esc(imgM(P.photos[0]))}" alt="">` : svgS('colis');
     const numAff = r.numero ? esc(r.numero) : '…';
     const livTicket = majus(PL.lib) + (PL.k || PL.avant ? ', ' + fen : '');
-    app.innerHTML = `<div class="wrap">${header([])}
-      <div class="thanks"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true" class="bigic"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.4"/></svg></div>
-        <h1>${PL.salut}${prenom ? ' ' + esc(prenom) : ''} !</h1>
-        <p class="lead">Merci pour votre commande de <b>${esc(r.produit)}</b>.</p>
-        <p class="num">Commande n°<span id="numCmd">${numAff}</span></p>
+    const CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const ET = EXD
+      ? [['Commande reçue', 'Votre commande est enregistrée'], ['Paiement par Mobile Money', 'Votre conseillère vous appelle et vous guide'], ['Expédition du colis', 'Dès réception de votre paiement'], ['Récupération', 'Nous vous disons où et quand le récupérer']]
+      : AC
+        ? [['Commande reçue', 'Votre commande est enregistrée'], ['Acompte de ' + money(AC, r.devise), 'Votre conseillère vous appelle et vous guide'], ['Livraison', majus(PL.lib) + ', ' + fen], ['Paiement du reste', 'Après vérification de votre produit']]
+        : [['Commande reçue', 'Votre commande est enregistrée'], [PL.cas === 'auj' ? 'Appel de confirmation' : 'Confirmation sur WhatsApp', PL.cas === 'auj' ? 'Gardez votre téléphone près de vous' : 'Répondez simplement « OK »'], ['Livraison gratuite', majus(PL.lib) + ', ' + fen], ['Paiement à la livraison', 'Après vérification de votre produit']];
+    const etapes = `<ol class="etp" aria-label="Suivi de votre commande">${ET.map((e, i) => `<li class="${i === 0 ? 'f' : i === 1 ? 'c' : ''}"><i>${i === 0 ? CK : ''}</i><div><b>${esc(e[0])}</b><small>${esc(e[1])}</small></div></li>`).join('')}</ol>`;
+    app.innerHTML = `<div class="wrap mv">${header([])}
+      <div class="thanks"><div class="ok-hd"><div class="ok-ic">${CK}</div>
+        <div class="ok-ey">Commande confirmée</div>
+        <h1>Merci${prenom ? ', ' + esc(prenom) : ''} !</h1>
+        <p class="lead">Votre commande de <b>${esc(r.produit)}</b> est bien enregistrée.</p>
+        <p class="num">Commande n°<span id="numCmd">${numAff}</span></p></div>
         ${avecVideo ? `<div class="sav" id="sav" role="region" aria-label="Vidéo : comment va se passer votre livraison">
-          <video id="savV" poster="sav/affiche.jpg" playsinline webkit-playsinline preload="auto"><source src="${src}.mp4?v=2" type='video/mp4; codecs="avc1.64001F, mp4a.40.2"'><source src="${src}.webm?v=2" type='video/webm; codecs="vp9, opus"'></video>
+          <video id="savV" poster="sav/affiche.jpg" playsinline webkit-playsinline preload="auto"><source src="${src}.mp4?v=3" type='video/mp4; codecs="avc1.64001F, mp4a.40.2"'><source src="${src}.webm?v=3" type='video/webm; codecs="vp9, opus"'></video>
           <div class="ov" data-w="sA"><div class="ic">${svgS('coche')}</div><div><div class="k">Bienvenue</div><div class="v">Merci${prenom ? ', ' + esc(prenom) : ''}</div><div class="w">Commande n°<span class="savNum">${numAff}</span></div></div></div>
           <div class="ov" data-w="sB"><div class="ic">${photo}</div><div><div class="k">Votre produit</div><div class="v s">${esc(r.produit)}</div><div class="w">${esc(r.offre)}</div></div></div>
           <div class="ov" data-w="sD" data-d="0.36"><div class="ic">${svgS('cal')}</div><div><div class="k">Votre jour de livraison</div><div class="v">${esc(majus(PL.lib))}</div><div class="w">Entre 9 h et 16 h</div></div></div>
@@ -1640,8 +1698,10 @@ Heure de la livraison : ${r.livraison}`;
           <button type="button" class="savson hidden" id="savSon">${svgS('son')}Touchez pour activer le son</button>
           <button type="button" class="savplay hidden" id="savPlay" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
           <div class="savbar"><i id="savBar"></i></div></div>` : ''}
+        ${etapes}
         ${AC ? acompteHtml(r.total, r.devise, AC) : ''}${EXD ? expMerciHtml(r.total, r.devise) : ''}
         <div class="call plan">${ico(PL.cas === 'auj' ? 'telephone' : 'calendrier')}<span>${EXD ? `Votre conseillère va vous appeler pour le paiement par Mobile Money. Dès qu’il est reçu, nous expédions votre colis. Gardez votre téléphone allumé.` : AC ? `Votre conseillère va vous appeler pour l’acompte. Dès qu’il est reçu, votre commande part en livraison, ${fen}. Gardez votre téléphone allumé.` : msg}</span></div>
+        <div class="ttl">Récapitulatif</div>
         <div class="ticket">
           <div class="row"><span>Produit</span><span>${esc(r.produit)}</span></div>
           <div class="row"><span>Offre</span><span>${esc(r.offre)}</span></div>
