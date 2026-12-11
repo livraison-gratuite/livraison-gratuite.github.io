@@ -413,6 +413,56 @@ footer .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;ma
 .thanks .ticket{text-align:left}
 .thanks .call{background:#EEF2FD;border-radius:14px;padding:14px;font-weight:600;margin:4px 0 18px;display:flex;gap:10px;align-items:flex-start;text-align:left}.thanks .call svg{width:22px;height:22px;flex:0 0 22px;color:var(--main);margin-top:1px}
 .hidden{display:none!important}
+/* Expédition (ville hors zone) : conditions claires, accord obligatoire */
+.exz{border:1.5px solid #C9D6F2;background:#F7F9FE;border-radius:16px;padding:16px;margin:-2px 0 16px}
+.exz[hidden]{display:none}
+.exh{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.ext{flex:0 0 auto;background:#12308F;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 9px;border-radius:7px;margin-top:2px}
+.exh b{font-size:15.5px;line-height:1.35;color:#0B1B3F}
+.exz video{width:100%;border-radius:12px;background:#000;display:block;margin:0 0 8px}
+.exrv{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:1px solid #C9D6F2;color:#12308F;font:inherit;font-weight:700;font-size:14px;padding:10px;border-radius:10px;cursor:pointer;margin-bottom:12px}
+.exrv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.exm{background:#fff;border:1px solid #E1E7F3;border-radius:12px;padding:6px 14px;margin-bottom:12px}
+.exm div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14.5px;border-top:1px dashed #E1E7F3}
+.exm div:first-child{border-top:0}
+.exm .t{font-weight:800;font-size:16px;color:#0B1B3F}
+.exs{list-style:none;margin:0 0 14px;padding:0;counter-reset:x}
+.exs li{position:relative;padding:6px 0 6px 34px;font-size:14px;line-height:1.4;color:#24314F}
+.exs li:before{counter-increment:x;content:counter(x);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:#12308F;color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center}
+.exq{font-weight:800;font-size:15px;color:#0B1B3F;margin:4px 0 8px}
+.exch{display:flex;flex-direction:column;gap:8px}
+.exch button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1.5px solid #D5DEEE;border-radius:12px;padding:12px 14px;font:inherit;font-size:14.5px;font-weight:650;color:#0B1B3F;cursor:pointer}
+.exch button i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid #A9B6CF;display:grid;place-items:center}
+.exch button.on{border-color:#12308F;background:#EEF3FF}
+.exch button.on i{border-color:#12308F}
+.exch button.on i:after{content:'';width:10px;height:10px;border-radius:50%;background:#12308F}
+.exr{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.exr[hidden]{display:none}
+.exr.ok{background:#E9F7EF;color:#14532D;border:1px solid #B7E1C6}
+.exr.no{background:#FDF1F1;color:#7A1F1F;border:1px solid #F1C4C4}
+.exr.aide{background:#fff;border:1px solid #D5DEEE;color:#24314F}
+.exa{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.exa a,.exa button{display:flex;align-items:center;gap:10px;justify-content:center;text-decoration:none;font:inherit;font-weight:700;font-size:14px;padding:11px;border-radius:10px;cursor:pointer;border:1px solid #D5DEEE;background:#fff;color:#12308F}
+.exa a.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.exa svg{width:18px;height:18px}
+.exl{margin-top:10px}
+.exl[hidden]{display:none}
+.exl p{font-weight:700;margin:0 0 8px}
+.exl .lg{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.exl label{display:flex;align-items:center;gap:10px;background:#F7F9FE;border:1px solid #E1E7F3;border-radius:10px;padding:9px 12px;font-weight:600;cursor:pointer}
+.exl input[type=tel]{width:100%;margin-bottom:10px}
+.exl .go{width:100%;background:#12308F;color:#fff;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:800;cursor:pointer}
+.exl .msg{margin-top:8px;font-weight:700;color:#14532D}
+.exl .msg.er{color:#9B1C1C}
+form.exp-bloque #fAdr,form.exp-bloque #fOk,form.exp-bloque .ticket,form.exp-bloque #valider,form.exp-bloque #sendBtn,form.exp-bloque .secu,form.exp-bloque .acp-f{display:none!important}
+form.exp-mode .ticket .row:not(.exp-r):not(:first-child){display:none}
+form.exp-mode .acp-f,form.exp-mode .secu{display:none}
+.ticket .exp-r{display:none}
+form.exp-mode .ticket .exp-r{display:flex}
+.exm-b{background:#F7F9FE;border:1.5px solid #C9D6F2;border-radius:16px;padding:16px;margin:16px 0;text-align:left}
+.exm-b h3{font-size:17px;margin:0 0 8px;color:#12308F}
+.exm-b p{font-size:14px;line-height:1.5;margin:0 0 9px;color:#24314F}
+.exm-b ol{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.55;color:#24314F}
 .loading{padding:60px 20px;text-align:center;color:var(--soft)}
 .spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--main);border-radius:50%;margin:0 auto 14px;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
@@ -723,6 +773,48 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   const sansPays = n => { let s = String(n || '').trim(); const noms = (D && D.pays || []).map(x => x.nom).concat(PAYS_NOMS).filter(Boolean).sort((a, b) => b.length - a.length);
     for (const x of noms){ const t = s.replace(new RegExp('\\s*[-–—|·]?\\s*' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i'), ''); if (t !== s){ s = t; break; } }
     return s.trim() || String(n || '').trim(); };
+  /* Expédition (ville hors des zones de livraison à domicile) — boutiques ABROMARKET uniquement :
+     le client paie le prix + 2 000 F de frais d'envoi par Mobile Money AVANT l'envoi. Sans son accord, il ne peut pas commander. */
+  const FRAIS_EXP = 2000;
+  const EXP_ON = !VID;
+  const LANGUES = {BJ: ['Fon', 'Goun', 'Yoruba', 'Mina', 'Adja', 'Bariba', 'Dendi'], TG: ['Ewe', 'Mina', 'Kabyè', 'Kotokoli'], CI: ['Dioula', 'Baoulé', 'Bété', 'Sénoufo']};
+  const IC_EX = {
+    re: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>',
+    lg: '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-3 6-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>'};
+  const waExp = () => String(R('WhatsApp affiché dans le NB') || (VID ? R('WhatsApp des commandes') : WA_NB)).replace(/\D/g, '');
+  function expHtml(dev){
+    return `<section class="exz" id="expZ" hidden aria-label="Livraison par expédition">
+      <div class="exh"><span class="ext">Expédition</span><b>Votre ville est en dehors de nos zones de livraison à domicile. Nous vous envoyons le colis par expédition.</b></div>
+      <video id="expV" controls playsinline webkit-playsinline preload="none" poster="sav/expedition.jpg"><source src="sav/expedition.mp4?v=1" type="video/mp4"></video>
+      <button type="button" class="exrv" id="expRe">${IC_EX.re}Revoir la vidéo explicative</button>
+      <div class="exm"><div><span>Prix du produit</span><b id="exPrix"></b></div><div><span>Frais d’envoi</span><b>${money(FRAIS_EXP, dev)}</b></div><div class="t"><span>À payer avant l’envoi</span><span id="exTot"></span></div></div>
+      <ol class="exs"><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b id="exTot2"></b> : le prix du produit et les frais d’envoi.</li><li>Nous expédions votre colis dès réception du paiement.</li><li>Nous vous donnons toutes les informations pour récupérer votre colis.</li></ol>
+      <div class="exq">Êtes-vous d’accord avec ces conditions&nbsp;?</div>
+      <div class="exch" role="radiogroup" aria-label="Votre réponse">
+        <button type="button" role="radio" data-ex="oui"><i></i><span>Oui, je paie <b class="exTotB"></b> avant l’envoi</span></button>
+        <button type="button" role="radio" data-ex="non"><i></i><span>Non, je ne suis pas d’accord</span></button>
+        <button type="button" role="radio" data-ex="aide"><i></i><span>Je n’ai pas bien compris</span></button>
+      </div>
+      <div class="exr ok" id="exOui" hidden>Merci. Complétez maintenant le lieu exact et validez votre commande : votre conseillère vous appellera pour le paiement.</div>
+      <div class="exr no" id="exNon" hidden><b>Nous comprenons.</b> Sans ce paiement, nous ne pouvons pas vous envoyer le colis pour le moment. Si vous êtes en réalité dans une ville de la liste, choisissez-la ci-dessus pour être livré(e) à domicile, avec paiement à la livraison.</div>
+      <div class="exr aide" id="exAide" hidden>
+        <b>Pas de souci, on vous explique.</b> Regardez encore la vidéo, ou écrivez-nous : nous répondons à toutes vos questions.
+        <div class="exa">
+          <button type="button" id="expRe2">${IC_EX.re}Revoir la vidéo</button>
+          ${waExp() ? `<a class="wa" id="expWa" href="#" target="_blank" rel="noopener">${IC_EX.wa}Poser ma question sur WhatsApp</a>` : ''}
+          <button type="button" id="expLgB">${IC_EX.lg}Je ne comprends pas bien le français</button>
+        </div>
+        <div class="exl" id="expLg" hidden>
+          <p>Dans quelle langue voulez-vous qu’on vous explique&nbsp;?</p>
+          <div class="lg" id="expLgL"></div>
+          <input class="in" type="tel" id="expTel" placeholder="Votre numéro de téléphone" inputmode="tel" autocomplete="tel">
+          <button type="button" class="go" id="expGo">Être appelé(e) dans ma langue</button>
+          <div class="msg" id="expMsg" role="status"></div>
+        </div>
+      </div>
+    </section>`;
+  }
   // Pays dont l'agence fait payer les retours : acompte par Mobile Money avant le départ du livreur (déduit du prix)
   const ACOMPTE = () => { const p = D && country && (D.pays || []).find(x => x.code === country); return Number(p && p.acompte) || 0; };
   const NOM = () => { const p = D && country && (D.pays || []).find(x => x.code === country); return sansPays((p && p.nomBoutique) || R('Nom de la boutique') || 'Boutique'); };
@@ -834,8 +926,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
         <a class="nbwa" href="https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai une question sur un produit.')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Écrire sur WhatsApp</a></div></div>` : ''}
       <div class="nbi"><span class="nbe">${ico('camion')}</span><div><b>La livraison est gratuite pour tout le monde.</b>
         <div class="nbcas"><b>Vous êtes dans une grande ville&nbsp;?</b><p>Vous payez <b>seulement quand le livreur vous donne le colis</b>. Vous n'envoyez rien avant.</p></div>
-        <div class="nbcas"><b>Vous êtes dans une autre ville du pays&nbsp;?</b><p>Nous vous envoyons le colis par expédition. <b>Avant l'envoi, vous devez payer les frais d'envoi et les frais de paiement.</b> Nous vous disons le montant au téléphone.</p></div>
-        <div class="nbw"><b>Bon à savoir</b><span>L'envoi vers une autre ville se fait uniquement après le règlement des frais d'envoi et de paiement. Si cette option ne vous convient pas, nous ne pourrons malheureusement pas vous livrer pour le moment. Merci de votre compréhension.</span></div>
+        <div class="nbcas"><b>Vous êtes dans une autre ville du pays&nbsp;?</b><p>Nous vous envoyons le colis par expédition. <b>Avant l'envoi, vous payez le prix du produit + 2&nbsp;000&nbsp;F de frais d'envoi par Mobile Money.</b> Votre conseillère vous donne le numéro.</p></div>
+        <div class="nbw"><b>Bon à savoir</b><span>L'envoi vers une autre ville se fait uniquement après le paiement du produit et des frais d'envoi. Si cette option ne vous convient pas, nous ne pourrons malheureusement pas vous livrer pour le moment. Merci de votre compréhension.</span></div>
       </div></div>
     </div></section>`;
   }
@@ -985,9 +1077,10 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           <div class="field"><label for="cSel">Votre pays</label>
             <select class="in" id="cSel" autocomplete="country-name">${avail.map(p => `<option value="${esc(p.code)}" ${p.code===country?'selected':''}>${esc(p.nom)}</option>`).join('')}</select></div>
           <div class="field" id="fVille"><label for="ville">Votre ville</label>
-            <select class="in" id="ville"><option value="">Choisissez votre ville</option>${((D.villes || {})[country] || []).map(v => `<option>${esc(v)}</option>`).join('')}<option value="__autre">Autre ville…</option></select>
+            <select class="in" id="ville"><option value="">Choisissez votre ville</option>${((D.villes || {})[country] || []).map(v => `<option>${esc(v)}</option>`).join('')}<option value="__autre">${EXP_ON ? 'Autre ville (envoi par expédition)…' : 'Autre ville…'}</option></select>
             <div class="field hidden" id="fAutre" style="margin:10px 0 0"><input type="text" id="villeAutre" placeholder="Écrivez le nom de votre ville"></div>
             <div class="error">Choisissez votre ville.</div></div>
+          ${EXP_ON ? expHtml(dev) : ''}
           <div class="field" id="fAdr"><label for="adr">Lieu exact de livraison</label>
             <textarea id="adr" placeholder="Quartier, rue, repère connu (ex : à côté de la pharmacie…)"></textarea>
             <div class="error">Précisez où le livreur doit venir.</div></div>
@@ -995,6 +1088,10 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
             <div class="error">Cochez cette case pour confirmer votre commande.</div></div>
           <div class="ticket" aria-live="polite">
             <div class="row"><span>Offre</span><span id="tOff"></span></div>
+            <div class="row exp-r"><span>Livraison</span><span>Par expédition</span></div>
+            <div class="row exp-r"><span>Prix du produit</span><span id="tExPrix"></span></div>
+            <div class="row exp-r"><span>Frais d’envoi</span><span>${money(FRAIS_EXP, dev)}</span></div>
+            <div class="row total exp-r"><span>À payer avant l’envoi</span><span id="tExTot"></span></div>
             <div class="row"><span>Livraison</span><span id="tDay">${esc(LIVRAISON)}</span></div>
             <div class="row"><span>Frais de livraison</span><span class="gratuit">Gratuit</span></div>
             ${ACOMPTE() ? `<div class="row total"><span>Prix total</span><span id="tTotal"></span></div>
@@ -1114,6 +1211,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       $('tOff').textContent = s.o.label;
       $('tTotal').textContent = money(s.total, dev);
       if ($('tReste')) $('tReste').textContent = money(Math.max(0, s.total - ACOMPTE()), dev);
+      if (typeof expMaj === 'function' && $('expZ')) expMaj(false);
     };
     form.addEventListener('change', update);
     form.addEventListener('change', e => { if (e.target.name === 'offre' && e.target.closest('.gift')) eclat(e.target.closest('.gift').querySelector('.gic')); });
@@ -1122,7 +1220,49 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     const fv = id => { const e = $(id); return e && typeof e.value === 'string' ? e.value : ''; };
     const formVivant = () => form.isConnected && !!$('tel');
     const villeVal = () => { const v = fv('ville'); return v === '__autre' ? fv('villeAutre').trim() : v; };
-    $('ville').addEventListener('change', () => { $('fAutre').classList.toggle('hidden', $('ville').value !== '__autre'); if ($('ville').value === '__autre') $('villeAutre').focus(); });
+    $('ville').addEventListener('change', () => { $('fAutre').classList.toggle('hidden', $('ville').value !== '__autre'); if ($('ville').value === '__autre') $('villeAutre').focus(); expMaj(true); });
+    /* Expédition : panneau de conditions, accord obligatoire, aide (vidéo, WhatsApp, explication dans sa langue) */
+    let expChoix = '';
+    const expActif = () => EXP_ON && !!$('expZ') && fv('ville') === '__autre';
+    const expMaj = (ouvre) => {
+      const z = $('expZ'); if (!z) return;
+      const on = expActif(); z.hidden = !on;
+      if (!on) expChoix = '';
+      form.classList.toggle('exp-bloque', on && expChoix !== 'oui');
+      form.classList.toggle('exp-mode', on && expChoix === 'oui');
+      z.querySelectorAll('[data-ex]').forEach(b => { b.classList.toggle('on', b.dataset.ex === expChoix); b.setAttribute('aria-checked', b.dataset.ex === expChoix ? 'true' : 'false'); });
+      $('exOui').hidden = expChoix !== 'oui'; $('exNon').hidden = expChoix !== 'non'; $('exAide').hidden = expChoix !== 'aide';
+      const s = state(), tot = money(s.total + FRAIS_EXP, dev);
+      $('exPrix').textContent = money(s.total, dev); $('exTot').textContent = tot; $('exTot2').textContent = tot; z.querySelectorAll('.exTotB').forEach(b => b.textContent = tot);
+      if ($('tExPrix')) { $('tExPrix').textContent = money(s.total, dev); $('tExTot').textContent = tot; }
+      const w = $('expWa'); if (w) w.href = 'https://wa.me/' + waExp() + '?text=' + encodeURIComponent('Bonjour, je suis à ' + (fv('villeAutre').trim() || 'une autre ville') + ' (' + pays.nom + '). Je voudrais bien comprendre les conditions d’expédition pour « ' + P.nom + ' ».');
+      if (on && ouvre){ const v = $('expV'); setTimeout(() => { z.scrollIntoView({behavior: 'smooth', block: 'start'}); if (v) { try { v.play().catch(() => {}); } catch(x){} } }, 150); }
+      if (typeof rappel === 'function') rappel();
+    };
+    if ($('expZ')){
+      const revoir = () => { const v = $('expV'); if (!v) return; v.scrollIntoView({behavior: 'smooth', block: 'center'}); try { v.currentTime = 0; v.play().catch(() => {}); } catch(x){} };
+      $('expRe').onclick = revoir; $('expRe2').onclick = revoir;
+      $('expZ').querySelectorAll('[data-ex]').forEach(b => b.onclick = () => {
+        expChoix = b.dataset.ex; expMaj(false);
+        if (expChoix === 'oui') setTimeout(() => { const a = $('fAdr'); if (a) a.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 120);
+        const v = $('expV'); if (v && expChoix !== 'aide') try { v.pause(); } catch(x){}
+      });
+      const L = (LANGUES[pays.code] || []).concat(['Autre langue']);
+      $('expLgL').innerHTML = L.map((l, i) => `<label><input type="radio" name="expLangue" value="${esc(l)}" ${i ? '' : 'checked'}>${esc(l)}</label>`).join('');
+      $('expLgB').onclick = () => { const x = $('expLg'); x.hidden = false; if (!fv('expTel') && fv('tel')) $('expTel').value = fv('tel'); x.scrollIntoView({behavior: 'smooth', block: 'center'}); };
+      $('expGo').onclick = async () => {
+        const m = $('expMsg'), tel = fv('expTel').trim(), lg = (form.querySelector('input[name=expLangue]:checked') || {}).value || 'Autre langue';
+        if (!telValide(tel, pays)){ m.className = 'msg er'; m.textContent = 'Entrez un numéro valide pour qu’on puisse vous appeler.'; return; }
+        const b = $('expGo'); b.disabled = true; b.textContent = 'Envoi…'; m.textContent = '';
+        try {
+          const r = await (await fetch(API, {method: 'POST', body: avecB(JSON.stringify({type: 'explication', nom: fv('nom').trim(), tel, langue: lg, pays: pays.code, ville: fv('villeAutre').trim(), produit: P.nom}))})).json();
+          if (!r || !r.ok) throw new Error((r && r.erreur) || 'Envoi impossible');
+          m.className = 'msg'; m.textContent = 'C’est noté. Une personne va vous appeler pour tout vous expliquer' + (lg !== 'Autre langue' ? ' en ' + lg : ' dans votre langue') + '. Gardez votre téléphone allumé.';
+          b.textContent = 'Demande envoyée';
+        } catch(x){ m.className = 'msg er'; m.textContent = 'La demande n’est pas partie. Vérifiez votre connexion et réessayez.'; b.disabled = false; b.textContent = 'Être appelé(e) dans ma langue'; }
+      };
+      $('villeAutre').addEventListener('input', () => expMaj(false));
+    }
     /* Formulaire abandonné : on garde le numéro si la personne ne valide pas */
     let abTimer = null, abSent = '', ordered = false;
     const abData = () => {
@@ -1155,7 +1295,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     // Progression du formulaire : quand tout est rempli, le rappel passe au vert « Tout est prêt »
     const etapes = () => {
       const vl = $('ville') ? $('ville').value : '', autre = $('villeAutre') ? $('villeAutre').value.trim() : '';
-      return [fv('nom').trim().length >= 2, telValide(fv('tel'), pays), !!vl && (vl !== '__autre' || autre.length >= 2), fv('adr').trim().length >= 3, !!($('ok') && $('ok').checked)];
+      return [fv('nom').trim().length >= 2, telValide(fv('tel'), pays), !!vl && (vl !== '__autre' || (autre.length >= 2 && (!expActif() || expChoix === 'oui'))), fv('adr').trim().length >= 3, !!($('ok') && $('ok').checked)];
     };
     let vIdle = null, vDernier = 0;
     const rappel = () => {
@@ -1226,6 +1366,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const ville = villeVal();
       const telOk = telValide(tel, pays);
       if (!telOk){ const er = document.querySelector('#fTel .error'); if (er) er.textContent = 'Ce numéro n’est pas valide. Vérifiez-le' + (EX_TEL[pays.code] ? ' (ex : ' + EX_TEL[pays.code] + ')' : '') + ' pour qu’on puisse vous appeler.'; }
+      if (expActif() && expChoix !== 'oui'){ const z = $('expZ'); z.scrollIntoView({behavior: 'smooth', block: 'start'}); z.animate && z.animate([{boxShadow: '0 0 0 0 rgba(18,48,143,.5)'}, {boxShadow: '0 0 0 10px rgba(18,48,143,0)'}], {duration: 900, iterations: 2}); return; }
       const b = [bad('fVille', ville.length < 2), bad('fAdr', adr.length < 3), bad('fNom', nom.length < 2), bad('fTel', !telOk), bad('fOk', !$('ok').checked)];
       if (b.some(Boolean)){ document.querySelector('.field.bad').scrollIntoView({behavior:'smooth', block:'center'}); return; }
       const s = state();
@@ -1236,11 +1377,12 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const payload = {hp: ($('site_web') || {}).value || '', dt: Date.now() - T_FORM, produit: P.id, pays: pays.code, offre: s.o.key, nom, tel, ville, adresse: adr,
         jour: '', moment: '', page: location.href.split('#')[0], attrib: attribution(), deja: prev && prev.numero ? prev.numero : '',
         secours: {total: s.total, label: s.o.label, qte: s.o.qte}};
+      const EXPD = expActif() && expChoix === 'oui'; if (EXPD){ payload.expedition = true; payload.accepteExpedition = true; }
       // Affichage immédiat de la confirmation : le client n'attend pas
       const modeMerci = !/whatsapp/i.test(R('Après la commande (MERCI = page de remerciement / WHATSAPP = le client envoie sur WhatsApp)'));
       const garde = saveForm();
       if (modeMerci) merci({numero: '', produit: P.nom, offre: s.o.label, livraison: LIVRAISON,
-        adresse: ville + ' – ' + adr, total: s.total, devise: dev, tel: '+' + pays.indicatif + ' ' + tel, nom}, P, pays);
+        adresse: ville + ' – ' + adr, total: s.total, devise: dev, tel: '+' + pays.indicatif + ' ' + tel, nom, expedition: EXPD}, P, pays);
       const retour = () => { if (modeMerci){ render(); restoreForm(garde); const f = $('form'); if (f) f.__markOrdered && f.__unmarkOrdered && f.__unmarkOrdered(); $('commande').scrollIntoView({block:'start'}); } };
       let r = null;
       // Identifiant unique de cet envoi : si la connexion coupe et qu'on renvoie, le serveur rend la même commande (jamais deux)
@@ -1444,7 +1586,7 @@ Heure de la livraison : ${r.livraison}`;
       <div class="apc vert">${ic('suivi')}<div><b>Un suivi personnalisé pendant 30 jours</b><p>Nous restons à vos côtés pendant 30 jours : conseils d’utilisation et réponses à toutes vos questions, sur WhatsApp.</p></div></div>
       ${contacts ? `<div class="contacts"><h3>Une question ? Nous sommes là pour vous</h3><p>Écrivez-nous à tout moment, en indiquant votre numéro de commande.</p>${contacts}</div>` : ''}
     </section>
-    <div class="rass">${r.acompte ? `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Acompte déduit du prix</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer le reste</span>` : `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement à la livraison</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer</span>`}<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Livraison gratuite</span></div></div>`;
+    <div class="rass">${r.expedition ? `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement par Mobile Money</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Colis expédié dès réception</span>` : r.acompte ? `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Acompte déduit du prix</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer le reste</span>` : `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement à la livraison</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer</span>`}<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Livraison gratuite</span></div></div>`;
   }
   // Acompte (agence qui fait payer les retours) : tout est expliqué au client, en clair, avec la vidéo
   function acompteHtml(total, dev, ac){
@@ -1457,8 +1599,15 @@ Heure de la livraison : ${r.livraison}`;
       <ol><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b>${money(ac, dev)}</b>.</li><li>Le livreur part et vous apporte votre colis.</li><li>Vous vérifiez votre produit, puis vous payez le reste : <b>${money(reste, dev)}</b>.</li></ol>
       <div class="stop">Sans acompte, le livreur ne peut pas partir.</div></section>`;
   }
+  function expMerciHtml(total, dev){
+    const tot = money((Number(total) || 0) + FRAIS_EXP, dev);
+    return `<section class="exm-b" aria-label="Expédition">
+      <h3>Votre commande sera envoyée par expédition</h3>
+      <p>Votre ville est en dehors de nos zones de livraison à domicile. Comme convenu, le paiement se fait <b>avant l’envoi</b> : <b>${tot}</b> (prix du produit + ${money(FRAIS_EXP, dev)} de frais d’envoi), par Mobile Money.</p>
+      <ol><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b>${tot}</b>.</li><li>Nous expédions votre colis dès réception du paiement.</li><li>Nous vous donnons toutes les informations pour le récupérer.</li></ol></section>`;
+  }
   function merci(r, P, pays){
-    const AC = Number(r.acompte) || ACOMPTE(); if (AC) r.acompte = AC;
+    const EXD = !!r.expedition, AC = EXD ? 0 : (Number(r.acompte) || ACOMPTE()); if (AC) r.acompte = AC;
     const st = $('sticky'); if (st) st.remove();
     document.body.classList.remove('has-sticky');
     const prenom = majus(String(r.nom || '').trim().split(/\s+/)[0]);
@@ -1472,7 +1621,7 @@ Heure de la livraison : ${r.livraison}`;
         ? `Il est passé ${hFr(L.limite)} : nos livreurs ont terminé leur tournée du jour. Votre commande part <b>en priorité demain, ${PL.jour}</b>, ${fen}. Le livreur vous appellera avant de passer : gardez votre téléphone allumé.`
         : `Nos livreurs sont en repos le ${repos}. Votre commande part <b>en priorité ${PL.jour}</b>, ${fen}. Le livreur vous appellera avant de passer : gardez votre téléphone allumé.`;
     // La vidéo parle de 9 h, 16 h et du dimanche : elle n'est montrée que si ce sont bien les horaires de la boutique
-    const avecVideo = !AC && L.video && L.debut === 9 && L.limite === 16 && L.off.length === 1 && L.off[0] === 0 && !!SAV_W[PL.cas];
+    const avecVideo = !AC && !EXD && L.video && L.debut === 9 && L.limite === 16 && L.off.length === 1 && L.off[0] === 0 && !!SAV_W[PL.cas];
     const src = `sav/${PL.cas}-${PL.salut === 'Bonjour' ? 'bonjour' : 'bonsoir'}`;
     const photo = P && P.photos && P.photos[0] ? `<img src="${esc(imgM(P.photos[0]))}" alt="">` : svgS('colis');
     const numAff = r.numero ? esc(r.numero) : '…';
@@ -1491,15 +1640,17 @@ Heure de la livraison : ${r.livraison}`;
           <button type="button" class="savson hidden" id="savSon">${svgS('son')}Touchez pour activer le son</button>
           <button type="button" class="savplay hidden" id="savPlay" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
           <div class="savbar"><i id="savBar"></i></div></div>` : ''}
-        ${AC ? acompteHtml(r.total, r.devise, AC) : ''}
-        <div class="call plan">${ico(PL.cas === 'auj' ? 'telephone' : 'calendrier')}<span>${AC ? `Votre conseillère va vous appeler pour l’acompte. Dès qu’il est reçu, votre commande part en livraison, ${fen}. Gardez votre téléphone allumé.` : msg}</span></div>
+        ${AC ? acompteHtml(r.total, r.devise, AC) : ''}${EXD ? expMerciHtml(r.total, r.devise) : ''}
+        <div class="call plan">${ico(PL.cas === 'auj' ? 'telephone' : 'calendrier')}<span>${EXD ? `Votre conseillère va vous appeler pour le paiement par Mobile Money. Dès qu’il est reçu, nous expédions votre colis. Gardez votre téléphone allumé.` : AC ? `Votre conseillère va vous appeler pour l’acompte. Dès qu’il est reçu, votre commande part en livraison, ${fen}. Gardez votre téléphone allumé.` : msg}</span></div>
         <div class="ticket">
           <div class="row"><span>Produit</span><span>${esc(r.produit)}</span></div>
           <div class="row"><span>Offre</span><span>${esc(r.offre)}</span></div>
           <div class="row"><span>Livraison</span><span>${esc(livTicket)}</span></div>
           <div class="row"><span>Adresse</span><span>${esc(r.adresse)}</span></div>
           <div class="row"><span>Téléphone</span><span>${esc(r.tel)}</span></div>
-          ${AC ? `<div class="row"><span>Prix total</span><span>${money(r.total, r.devise)}</span></div>
+          ${EXD ? `<div class="row"><span>Prix du produit</span><span>${money(r.total, r.devise)}</span></div>
+          <div class="row"><span>Frais d’envoi (expédition)</span><span>${money(FRAIS_EXP, r.devise)}</span></div>
+          <div class="row total"><span>À payer avant l’envoi</span><span>${money(r.total + FRAIS_EXP, r.devise)}</span></div>` : AC ? `<div class="row"><span>Prix total</span><span>${money(r.total, r.devise)}</span></div>
           <div class="row"><span>Acompte (Mobile Money, avant le départ du livreur)</span><span>${money(AC, r.devise)}</span></div>
           <div class="row total"><span>Reste à payer à la livraison</span><span>${money(Math.max(0, r.total - AC), r.devise)}</span></div>` : `<div class="row total"><span>À payer à la livraison</span><span>${money(r.total, r.devise)}</span></div>`}
         </div>
