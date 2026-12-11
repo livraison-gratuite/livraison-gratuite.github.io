@@ -786,7 +786,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   function expHtml(dev){
     return `<section class="exz" id="expZ" hidden aria-label="Livraison par expédition">
       <div class="exh"><span class="ext">Expédition</span><b>Votre ville est en dehors de nos zones de livraison à domicile. Nous vous envoyons le colis par expédition.</b></div>
-      <video id="expV" controls playsinline webkit-playsinline preload="none" poster="sav/expedition.jpg"><source src="sav/expedition.mp4?v=1" type="video/mp4"></video>
+      <video id="expV" controls playsinline webkit-playsinline preload="none" poster="sav/expedition.jpg"><source src="sav/expedition.mp4?v=2" type="video/mp4"></video>
       <button type="button" class="exrv" id="expRe">${IC_EX.re}Revoir la vidéo explicative</button>
       <div class="exm"><div><span>Prix du produit</span><b id="exPrix"></b></div><div><span>Frais d’envoi</span><b>${money(FRAIS_EXP, dev)}</b></div><div class="t"><span>À payer avant l’envoi</span><span id="exTot"></span></div></div>
       <ol class="exs"><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b id="exTot2"></b> : le prix du produit et les frais d’envoi.</li><li>Nous expédions votre colis dès réception du paiement.</li><li>Nous vous donnons toutes les informations pour récupérer votre colis.</li></ol>
@@ -1593,7 +1593,7 @@ Heure de la livraison : ${r.livraison}`;
     const reste = Math.max(0, (Number(total) || 0) - ac);
     return `<section class="acp" aria-label="Acompte avant la livraison">
       <h3>Important : acompte de ${money(ac, dev)} avant la livraison</h3>
-      <video controls playsinline webkit-playsinline preload="metadata" poster="sav/acompte.jpg"><source src="sav/acompte.mp4?v=1" type="video/mp4"></video>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="sav/acompte.jpg"><source src="sav/acompte.mp4?v=2" type="video/mp4"></video>
       <p>La livraison est <b>totalement gratuite</b>. Mais certains clients acceptent la livraison, puis ne décrochent plus, ont un numéro qui ne passe plus, ou refusent le colis alors que le livreur est déjà sur place. Le livreur s’est déplacé : il doit être payé, et c’est nous qui le payons.</p>
       <p>Pour que la livraison reste gratuite, nous demandons un <b>acompte de ${money(ac, dev)} par Mobile Money avant que le livreur ne se déplace</b>. Cet acompte est <b>déduit de votre prix</b> : ce n’est pas un frais en plus.</p>
       <ol><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b>${money(ac, dev)}</b>.</li><li>Le livreur part et vous apporte votre colis.</li><li>Vous vérifiez votre produit, puis vous payez le reste : <b>${money(reste, dev)}</b>.</li></ol>
