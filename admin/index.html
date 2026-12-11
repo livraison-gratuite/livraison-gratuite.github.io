@@ -1778,10 +1778,10 @@ function nettoyerHtml(h){
         ${okG ? '<button class="btn ghost" id="iaGTest" style="margin-top:8px">🧪 Tester Groq</button><div id="iaGRes"></div><button class="btn ghost" id="iaGDel" style="margin-top:8px">Retirer la clé Groq</button>' : ''}</div>
       <div style="border-top:1px solid var(--line);margin:18px 0 6px;padding-top:14px"><b>🎙️ Voix off : ElevenLabs</b> ${okE ? '<span style="color:#067647;font-weight:700">✅ branchée</span>' : ''}
         <p class="sub" style="margin:6px 0">Transforme tes scripts en voix off MP3, à écouter et télécharger ici pour monter tes vidéos. Utilise les crédits de ton compte ElevenLabs (offre gratuite : environ 10 000 caractères par mois).</p>
-        <ol class="iasteps"><li>Ouvre <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener"><b>elevenlabs.io</b></a>, ouvre le menu et appuie sur <b>« MCP et API »</b> (tout en bas), puis <b>« Clés API »</b>.</li><li>Appuie sur <b>« Create API Key »</b>, donne un nom (ex : boutique), autorise <b>Text to Speech</b> et <b>Voices</b> (lecture), puis <b>copie la clé</b> (elle commence par <b>sk_</b>).</li><li>Colle-la ci-dessous et enregistre, puis choisis ta voix.</li></ol>
+        <ol class="iasteps"><li>Ouvre <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener"><b>elevenlabs.io</b></a>, ouvre le menu et appuie sur <b>« MCP et API »</b> (tout en bas), puis <b>« Clés API »</b>.</li><li>Appuie sur <b>« Create API Key »</b>, donne un nom (ex : boutique), autorise <b>Text to Speech</b> et <b>Voices</b> (lecture), puis <b>copie la clé</b> (elle commence par <b>sk_</b>).</li><li>Colle-la ci-dessous et enregistre. Tu choisiras la voix (en l’écoutant) au moment de générer chaque voix off.</li></ol>
         <label class="lbl" for="iaE">Clé ElevenLabs</label><input class="field" id="iaE" type="password" autocomplete="off" placeholder="${okE ? 'Déjà enregistrée (colle une autre clé pour la changer)' : 'Colle ta clé sk_… ici'}">
         <button class="btn blue" id="iaEOk" style="margin-top:12px">Enregistrer la clé ElevenLabs</button>
-        ${okE ? '<button class="btn ghost" id="iaEV" style="margin-top:8px">Choisir la voix</button><button class="btn ghost" id="iaET" style="margin-top:8px">🧪 Tester ElevenLabs</button><div id="iaERes"></div><button class="btn ghost" id="iaEDel" style="margin-top:8px">Retirer la clé ElevenLabs</button>' : ''}</div>
+        ${okE ? '<button class="btn ghost" id="iaET" style="margin-top:8px">🧪 Tester ElevenLabs</button><div id="iaERes"></div><button class="btn ghost" id="iaEDel" style="margin-top:8px">Retirer la clé ElevenLabs</button>' : ''}</div>
       <p class="sub" style="margin-top:12px">Les clés restent dans ton Google Sheets. Chaque abonné branche les siennes : tes clés ne servent jamais pour eux.</p>`;
     o.querySelector('[data-x]').onclick = () => o.remove();
     const sauver = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[K]: v}}); o.remove(); if (v) brancherIA(true); else toast('Clé retirée'); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
@@ -1805,10 +1805,9 @@ function nettoyerHtml(h){
     o.querySelector('#iaGOk').onclick = e => { const v = o.querySelector('#iaG').value.trim(); if (/\s/.test(v) || v.length < 30 || !/^gsk_/.test(v)) return alert('Cette clé ne ressemble pas à une clé Groq (elle commence par « gsk_ »). Recopie-la sur console.groq.com/keys.'); sauverG(v, e.currentTarget); };
     const gd = o.querySelector('#iaGDel'); if (gd) gd.onclick = e => sauverG('', e.currentTarget);
     // Clé ElevenLabs
-    const sauverE = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KE]: v}}); o.remove(); toast(v ? '✅ Clé ElevenLabs enregistrée' : 'Clé ElevenLabs retirée'); if (v) { if (await choisirVoixEL()) brancherIA(false); else brancherIA(false); } else brancherIA(false); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
+    const sauverE = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KE]: v}}); o.remove(); toast(v ? '✅ Clé ElevenLabs enregistrée' : 'Clé ElevenLabs retirée'); brancherIA(v ? true : false); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
     o.querySelector('#iaEOk').onclick = e => { const v = o.querySelector('#iaE').value.trim(); if (/\s/.test(v) || v.length < 30 || !/^sk_/.test(v)) return alert('Cette clé ne ressemble pas à une clé ElevenLabs (elle commence par « sk_ »). Recopie-la sur elevenlabs.io → MCP et API → Clés API.'); sauverE(v, e.currentTarget); };
     const ed = o.querySelector('#iaEDel'); if (ed) ed.onclick = e => sauverE('', e.currentTarget);
-    const ev = o.querySelector('#iaEV'); if (ev) ev.onclick = () => choisirVoixEL();
     const et = o.querySelector('#iaET'); if (et) et.onclick = async () => {
       const zone = o.querySelector('#iaERes'); et.disabled = true; zone.innerHTML = '<div class="iaload"><span class="spin"></span> Test d’ElevenLabs…</div>';
       try { const j = await call({type: 'tts', action: 'credits'});
@@ -4098,15 +4097,15 @@ function nettoyerHtml(h){
   const nomFichier = t => String(t || 'voix-off').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 60) || 'voix-off';
   // Choisir la voix : chaque voix s'écoute (extrait gratuit, ou essai en français), puis « Choisir » ; renvoie l'identifiant ou null
   const ESSAI_FR = 'Bonjour. Vous avez mal au dos chaque matin ? Découvrez la solution que des milliers de personnes utilisent déjà. Livraison gratuite partout, paiement à la livraison.';
-  async function choisirVoixEL(){
+  async function choisirVoixEL(libChoix){
     let j; try { toast('Chargement des voix…'); j = await call({type: 'tts', action: 'voix'}); } catch(e){ alert(e.message); return null; }
     if (j.sansCle){ brancherIA(false); return null; }
     if (!j.voix.length){ alert('Aucune voix dans ton compte ElevenLabs. Ajoute une voix dans « Voix » sur elevenlabs.io.'); return null; }
     return new Promise(fin => {
       const ov = document.createElement('div'); ov.className = 'overlay'; ov.style.zIndex = 300;
       const ligne = v => `<div class="elv${v.id === j.choisie ? ' on' : ''}" data-id="${esc(v.id)}">
-          <div class="elvt"><b>${esc(v.nom)}</b>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}${v.id === j.choisie ? '<em>Voix actuelle</em>' : ''}</div>
-          <div class="elvb">${v.ecoute ? `<button type="button" data-p="1" aria-label="Écouter l’extrait">▶ Écouter</button>` : ''}<button type="button" data-fr="1">Essai en français</button><button type="button" class="ch" data-ch="1">Choisir</button></div></div>`;
+          <div class="elvt"><b>${esc(v.nom)}</b>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}${v.id === j.choisie ? '<em>Dernière voix utilisée</em>' : ''}</div>
+          <div class="elvb">${v.ecoute ? `<button type="button" data-p="1" aria-label="Écouter l’extrait">▶ Écouter</button>` : ''}<button type="button" data-fr="1">Essai en français</button><button type="button" class="ch" data-ch="1">${libChoix || 'Choisir'}</button></div></div>`;
       const mes = j.voix.filter(v => v.type !== 'premade'), base = j.voix.filter(v => v.type === 'premade');
       ov.innerHTML = `<div class="detail pmsheet elvs" role="dialog" aria-modal="true"><div class="grab"></div>
         <div class="pmtete"><b>Choisis ta voix</b></div>
@@ -4136,7 +4135,7 @@ function nettoyerHtml(h){
         }
         else if (b.dataset.ch){
           b.disabled = true;
-          try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KEV]: v.id}}); toast('Voix choisie : ' + v.nom); fermer(v.id); }
+          try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KEV]: v.id}}); fermer(v.id); }
           catch(x){ b.disabled = false; alert('Impossible d’enregistrer : ' + x.message); }
         }
       };
@@ -4145,12 +4144,16 @@ function nettoyerHtml(h){
   // Zone sous un script : bouton « Générer la voix off », puis lecteur + téléchargement du MP3
   function zoneVoixEL(Z, texte, titre){
     const n = String(texte || '').length;
-    Z.innerHTML = `<button class="btn blue" data-g="1" style="margin-top:8px">🎙️ Générer la voix off (MP3)</button><small class="elinfo">Voix ElevenLabs · environ ${n} crédits</small>`;
-    Z.querySelector('[data-g]').onclick = async e => {
-      const bt = e.currentTarget; bt.disabled = true;
-      Z.insertAdjacentHTML('beforeend', '<div class="iaload" data-l><span class="spin"></span> <span>ElevenLabs enregistre la voix… (10 à 40 secondes)</span></div>');
-      let j; try { j = await call({type: 'tts', action: 'generer', texte}); }
-      catch(x){ const l = Z.querySelector('[data-l]'); if (l) l.remove(); bt.disabled = false; Z.insertAdjacentHTML('beforeend', `<div class="iaerr">${esc(x.message)}</div>`); return; }
+    Z.innerHTML = `<button class="btn blue" data-g="1" style="margin-top:8px">🎙️ Générer la voix off (MP3)</button><small class="elinfo">Tu écoutes et choisis la voix, puis la voix off est créée · environ ${n} crédits</small>`;
+    Z.querySelector('[data-g]').onclick = () => generer(Z.querySelector('[data-g]'));
+    async function generer(bt){
+      if (bt) bt.disabled = true;
+      const voix = await choisirVoixEL('Générer avec cette voix');
+      if (bt) bt.disabled = false;
+      if (!voix) return;
+      Z.innerHTML = '<div class="iaload"><span class="spin"></span> <span>ElevenLabs enregistre la voix off… (10 à 40 secondes)</span></div>';
+      let j; try { j = await call({type: 'tts', action: 'generer', texte, voix}); }
+      catch(x){ zoneVoixEL(Z, texte, titre); Z.insertAdjacentHTML('beforeend', `<div class="iaerr">${esc(x.message)}</div>`); return; }
       if (j.sansCle){ zoneVoixEL(Z, texte, titre); Z.insertAdjacentHTML('beforeend', '<div class="iaerr">Branche d’abord ta clé ElevenLabs.<button class="btn blue2" data-k style="margin-top:8px">Brancher ElevenLabs</button></div>'); Z.querySelector('[data-k]').onclick = () => brancherIA(false); return; }
       const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const blob = new Blob([u8], {type: 'audio/mpeg'}), url = URL.createObjectURL(blob), fic = nomFichier(titre) + '.mp3';
@@ -4159,9 +4162,9 @@ function nettoyerHtml(h){
         ${navigator.canShare && navigator.canShare({files: [new File([blob], fic, {type: 'audio/mpeg'})]}) ? '<button class="btn blue2" data-s="1" style="margin-top:8px">Envoyer vers CapCut, WhatsApp…</button>' : ''}
         <button class="btn ghost" data-r="1" style="margin-top:8px">Refaire avec une autre voix</button></div>`;
       const sh = Z.querySelector('[data-s]'); if (sh) sh.onclick = () => navigator.share({files: [new File([blob], fic, {type: 'audio/mpeg'})], title: titre}).catch(() => {});
-      Z.querySelector('[data-r]').onclick = async () => { if (await choisirVoixEL()) { zoneVoixEL(Z, texte, titre); Z.querySelector('[data-g]').click(); } };
+      Z.querySelector('[data-r]').onclick = e => generer(e.currentTarget);
       toast('Voix off prête');
-    };
+    }
   }
 
   /* ---------- Voix off enregistrées : classées par page produit ---------- */
@@ -6127,7 +6130,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '173';
+  const VERSION_APP = '174';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
