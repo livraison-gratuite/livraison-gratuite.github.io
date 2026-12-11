@@ -645,7 +645,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 /* Écran de validation (1,6 s) : blanc, coche verte qui se dessine, aucun confetti */
 .okv{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;transition:opacity .4s ease;cursor:pointer}
 .okv.sort{opacity:0;pointer-events:none}
-.okv .in{text-align:center;padding:0 28px}
+.okv canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.okv .in{position:relative;z-index:1;text-align:center;padding:0 28px}
 .okv svg{width:84px;height:84px;display:block;margin:0 auto 22px}
 .okv .cr{fill:none;stroke:#0B7A43;stroke-width:2.4;stroke-dasharray:158;stroke-dashoffset:158;transform:rotate(-90deg);transform-origin:center;animation:okTrait .6s cubic-bezier(.65,0,.35,1) forwards}
 .okv .fd{fill:#0B7A43;opacity:0;transform:scale(.85);transform-origin:center;animation:okFond .3s ease-out .55s forwards}
@@ -1605,12 +1606,36 @@ Heure de la livraison : ${r.livraison}`;
     return new Promise(fin => {
       const reduit = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       const f = document.createElement('div'); f.className = 'okv'; f.setAttribute('role', 'status'); f.setAttribute('aria-live', 'polite');
-      f.innerHTML = `<div class="in"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="fd" cx="28" cy="28" r="25"/><circle class="cr" cx="28" cy="28" r="25"/><path class="ck" d="M17.5 28.8l7 7 14-14.6"/></svg>
+      f.innerHTML = `<canvas aria-hidden="true"></canvas><div class="in"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="fd" cx="28" cy="28" r="25"/><circle class="cr" cx="28" cy="28" r="25"/><path class="ck" d="M17.5 28.8l7 7 14-14.6"/></svg>
         <h2>Commande confirmée</h2><p>Merci${prenom ? ' ' + esc(prenom) : ''}, nous nous occupons de tout.</p></div>`;
       document.body.appendChild(f);
-      let fini = false;
-      const sortir = () => { if (fini) return; fini = true; f.classList.add('sort'); setTimeout(() => f.remove(), 420); fin(); };
-      f.addEventListener('click', sortir); setTimeout(sortir, reduit ? 1000 : 1700);
+      // Pluie de confettis façon « bienvenue » (rubans qui tournoient et retombent), lancée quand la coche apparaît
+      const cv = f.querySelector('canvas'), cx = cv.getContext && cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+      let W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; if (cx) cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const COUL = ['#0B7A43', '#13A35A', '#5FD08F', '#F5B700', '#FFD866', '#0F3D2A', '#8FE3B4', '#FF8A3D'], R = (x, y) => x + Math.random() * (y - x), parts = [];
+      const lance = (x, y, n, ang, ouv, v) => { for (let i = 0; i < n; i++){ const a = ang + R(-ouv, ouv), sp = R(v * .5, v);
+        parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: R(6, 11), h: R(10, 18), c: COUL[(Math.random() * COUL.length) | 0], rot: R(0, 6.3), vr: R(-.2, .2), tilt: R(0, 6.3), vt: R(.08, .22), osc: R(0, 6.3), ruban: Math.random() < .22, age: 0}); } };
+      const pluie = n => { for (let i = 0; i < n; i++) parts.push({x: R(0, W), y: R(-H * .6, -10), vx: R(-.6, .6), vy: R(1.5, 3), w: R(6, 10), h: R(9, 15), c: COUL[i % COUL.length], rot: R(0, 6.3), vr: R(-.1, .1), tilt: R(0, 6.3), vt: R(.08, .2), osc: R(0, 6.3), ruban: Math.random() < .2, age: 0}); };
+      let raf = 0, fini = false;
+      const dessin = () => {
+        if (!cx || fini) return; cx.clearRect(0, 0, W, H);
+        for (const p of parts){
+          p.age++; p.vy += .16; p.vx *= .985; p.vy = Math.min(p.vy * .985, 3.6);
+          p.osc += .07; p.x += p.vx + Math.sin(p.osc) * .9; p.y += p.vy; p.rot += p.vr; p.tilt += p.vt;
+          if (p.y > H + 40) continue;
+          const a = p.age > 150 ? Math.max(0, 1 - (p.age - 150) / 40) : 1; if (a <= 0) continue;
+          cx.save(); cx.globalAlpha = a; cx.translate(p.x, p.y); cx.rotate(p.rot); cx.scale(Math.cos(p.tilt), 1); cx.fillStyle = p.c; cx.strokeStyle = p.c;
+          if (p.ruban){ cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); for (let k = 0; k <= 6; k++) cx.lineTo(Math.sin(k * 1.1 + p.osc) * 4, -p.h + k * p.h / 3); cx.stroke(); }
+          else cx.fillRect(-p.w / 2, -p.h / 4, p.w, p.h / 2);
+          cx.restore();
+        }
+        raf = requestAnimationFrame(dessin);
+      };
+      if (!reduit && cx){ setTimeout(() => { const cy = H / 2 - 60;
+          lance(W / 2, cy, 90, -Math.PI / 2, 1.1, 15); lance(-10, H * .7, 45, -Math.PI / 3.4, .35, 18); lance(W + 10, H * .7, 45, -Math.PI + Math.PI / 3.4, .35, 18);
+          setTimeout(() => pluie(70), 250); dessin(); }, 720); }
+      const sortir = () => { if (fini) return; fini = true; cancelAnimationFrame(raf); f.classList.add('sort'); setTimeout(() => f.remove(), 420); fin(); };
+      f.addEventListener('click', sortir); setTimeout(sortir, reduit ? 1000 : 2900);
     });
   }
   const telAff = n => { n = String(n || '').replace(/\D/g, ''); if (!n) return ''; const m = n.match(/^(22[5-9]|23\d|24\d|2[0-1]\d)(\d+)$/); const i = m ? m[1] : n.slice(0, 3), r = m ? m[2] : n.slice(3);
