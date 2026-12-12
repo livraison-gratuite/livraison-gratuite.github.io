@@ -1414,7 +1414,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       if (!checkoutSent){
         checkoutSent = true;
         const s = state(), cur = pays.codeDevise || undefined;
-        try { if (window.fbq) fbq('track', 'InitiateCheckout', {value: s.total, currency: cur, content_ids: [P.id], content_type: 'product'}); } catch(x){}
+        try { if (window.fbq) fbq('track', 'InitiateCheckout', {value: s.total, currency: cur, content_ids: [P.id], content_type: 'product', pays: String(pays.code || '').toUpperCase()}); } catch(x){}
         try { if (window.ttq) ttq.track('InitiateCheckout', {value: s.total, currency: cur, content_id: P.id, content_type: 'product'}); } catch(x){}
       }
     });
@@ -1425,7 +1425,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     }
     pixels();
     if (!window.__vc){ window.__vc = 1;
-    try { if (window.fbq) fbq('track', 'ViewContent', {value: px.offres[0].prix, currency: pays.codeDevise || undefined, content_ids: [P.id], content_name: P.nom, content_type: 'product'}); } catch(x){}
+    try { if (window.fbq) fbq('track', 'ViewContent', {value: px.offres[0].prix, currency: pays.codeDevise || undefined, content_ids: [P.id], content_name: P.nom, content_type: 'product', pays: String(pays.code || '').toUpperCase()}); } catch(x){}
     try { if (window.ttq) ttq.track('ViewContent', {value: px.offres[0].prix, currency: pays.codeDevise || undefined, content_id: P.id, content_name: P.nom, content_type: 'product'}); } catch(x){}
     }
 
@@ -1501,7 +1501,7 @@ Heure de la livraison : ${r.livraison}`;
         Object.keys(am).forEach(k => { if (!am[k]) delete am[k]; });
         try { localStorage.setItem('fb_am', JSON.stringify(am)); } catch(x){}
         // Chaque pixel actif du pays de la commande reçoit l'achat (même eventID que l'envoi du serveur : pas de doublon)
-        idsPixels().forEach(id => { pxInit[id] = 1; fbq('init', id, am); fbq('trackSingle', id, 'Purchase', {value: r.total, currency: cur, content_ids: [P.id], content_type: 'product', num_items: r.qte}, {eventID: evId}); });
+        idsPixels().forEach(id => { pxInit[id] = 1; fbq('init', id, am); fbq('trackSingle', id, 'Purchase', {value: r.total, currency: cur, content_ids: [P.id], content_type: 'product', num_items: r.qte, pays: String(pays.code || '').toUpperCase()}, {eventID: evId}); });
       } } catch(x){}
       try { if (window.ttq && !r.test){
         sha256('+' + digits).then(h => { try { if (h) ttq.identify({phone_number: h}); } catch(e){}
