@@ -1483,7 +1483,9 @@ window.ICN = (function(){
   const S = { get(k){ try{return localStorage.getItem(cleS(k))}catch(e){return null} }, set(k,v){ try{localStorage.setItem(cleS(k),v)}catch(e){} }, del(k){ try{localStorage.removeItem(cleS(k))}catch(e){} } };
   // Abonné Vendoo : ses sites sont à ?v=<son id>
   const vId = () => VID;
-  const siteDe = (code, qs) => { const p = []; if (vId()) p.push('v=' + vId()); if (code) p.push('b=' + code); if (qs) p.push(qs); return SITE + (p.length ? '?' + p.join('&') : ''); };
+  // Liens de la boutique donnés au propriétaire : son nom de domaine. Les abonnés Vendoo gardent l'adresse commune (jamais abromarket.com)
+  const baseLiens = () => vId() ? SITE : 'https://abromarket.com/boutique/';
+  const siteDe = (code, qs) => { const p = []; if (vId()) p.push('v=' + vId()); if (code) p.push('b=' + code); if (qs) p.push(qs); return baseLiens() + (p.length ? '?' + p.join('&') : ''); };
   const lienSite = qs => siteDe(BQ, qs);
   const fichierData = () => VENDOO ? 'data/v-' + vId() + (BQ ? '-' + BQ : '') + '.json' : (BQ ? 'data/' + BQ + '.json' : 'data.json');
   const lienProduit = id => lienSite('p=' + encodeURIComponent(id));
@@ -5977,7 +5979,7 @@ function nettoyerHtml(h){
       b.textContent = 'Création…'; b.disabled = true;
       try {
         const r = await call({type: 'tiktok', action: 'creer', nom, produit: ov.querySelector('#npProd').value, pays: coches(),
-          budget: ov.querySelector('#npBud').value, duree: ov.querySelector('#npDur').value, devise: ov.querySelector('#npDev').value, site: SITE, rid});
+          budget: ov.querySelector('#npBud').value, duree: ov.querySelector('#npDur').value, devise: ov.querySelector('#npDev').value, site: baseLiens(), rid});
         ov.remove(); try { localStorage.removeItem('adm_ipt'); } catch(e){} monIP();
         sheet(`<h2>Lien prêt ✓</h2><p class="sub">Promotion n°${esc(r.code)} · ${esc(nom)}</p>
           <div class="linkbox">${esc(r.lien)}</div>
@@ -6134,7 +6136,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '176';
+  const VERSION_APP = '177';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
