@@ -195,6 +195,7 @@ button:active,.btn:active,.chip:active,.order:active,.prod:active{transform:scal
 .order .l1 span{font-weight:600;white-space:nowrap}
 .order .l2{color:var(--ink);margin:4px 0 8px}
 .order .l3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acch{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}.acch.ok{background:#E3F5EA;color:#0B6B35}.acch.q{background:#FFF3DC;color:#8A5600}.acch.no{background:#FDE8E8;color:#A11B1B}
 .daysep{background:var(--surface);color:var(--soft);font-weight:600;font-size:14px;padding:8px 12px;margin:10px -16px 0}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#FFF1BF;color:#6B4E00}
 .b-Confirmée{background:#DCE6FF;color:#2350D8}.b-Livrée{background:var(--okbg);color:#0B6B35}
@@ -2028,7 +2029,7 @@ function nettoyerHtml(h){
       iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', cmb: 'WhatsApp – clé CallMeBot (optionnel)', cmbn: 'WhatsApp – numéro qui reçoit les commandes (CallMeBot)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
       waw: 'WhatsApp API – identifiant du compte (WABA ID)', wap: 'WhatsApp API – identifiant du numéro (Phone number ID)', waj: 'WhatsApp API – jeton d’accès permanent',
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
-      livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)', prc: 'Parcours avant commande (OUI/NON)'};
+      livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)'};
     const SECRET = /jeton|clé|cle /i, ph = k => sub && H[k] ? (SECRET.test(k) ? 'Vide = comme la principale (déjà rempli)' : 'Vide = comme la principale (' + H[k] + ')') : '';
     const champ = (k, lib, aide, type) => `<div class="rgc"><label for="rg_${String(k).replace(/\W/g, '')}">${lib}${aide ? `<small>${aide}</small>` : ''}</label><input class="field" id="rg_${String(k).replace(/\W/g, '')}" data-k="${esc(K[k] || k)}" ${type ? `type="${type}"` : ''} value="${esc(V[K[k] || k] || '')}" placeholder="${esc(ph(K[k] || k))}"></div>`;
     const ouiNon = (k, lib, aide) => { const v = String(V[K[k]] || (sub ? '' : '')).toUpperCase(); return `<div class="rgc"><label>${lib}${aide ? `<small>${aide}</small>` : ''}</label><select class="field" data-k="${esc(K[k])}">${sub ? `<option value="" ${!v ? 'selected' : ''}>Comme la principale${H[K[k]] ? ' (' + esc(H[K[k]]) + ')' : ''}</option>` : ''}<option value="OUI" ${v === 'OUI' ? 'selected' : ''}>Oui</option><option value="NON" ${v === 'NON' ? 'selected' : ''}>Non</option></select></div>`; };
@@ -2058,7 +2059,6 @@ function nettoyerHtml(h){
       ${champ('mail', 'E-mail qui reçoit les commandes', '', 'email')}
       ${champ('pre', 'Préfixe des numéros de commande', 'Ex : TG → TG1001')}
       ${ouiNon('reco', 'Nouvelle commande seulement si la précédente est livrée')}
-      ${ouiNon('prc', 'Vidéo et accord avant le formulaire', 'Le client regarde une courte vidéo (acompte, villes livrées, expédition) et donne son accord avant de voir le formulaire. Ceux qui refusent ne peuvent pas commander')}
       ${champ('test', 'Numéros de test', 'Jamais bloqués, séparés par des virgules')}
       <h3 class="rgt">Livraison et suivi après la commande</h3>
       ${champ('livd', 'Heure de début des livraisons', 'Vide = 9 h', 'number')}
@@ -3653,12 +3653,15 @@ function nettoyerHtml(h){
 
   /* ---------- Commandes ---------- */
   const badge = st => `<span class="badge b-${esc(String(st || 'Nouvelle').split(' ')[0].replace(/['’]/g, ''))}">${esc(st || 'Nouvelle')}</span>`;
+  // Réponse du client sur l'avance (donnée sur la page de remerciement, écrite dans le commentaire)
+  const accordChip = o => { const m = /Acompte : (d’accord|a une question|refusé)/.exec(o.commentaire || ''); if (!m) return '';
+    return m[1] === 'd’accord' ? '<span class="acch ok">Avance : d’accord</span>' : m[1] === 'refusé' ? '<span class="acch no">Avance refusée</span>' : '<span class="acch q">Avance : question</span>'; };
   const orderRow = o => `<button class="order" data-num="${esc(o.numero)}">
       <div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div>
       <div class="l2">${esc(o.nom || 'Sans nom')} · ${esc(o.qte)} article${Number(o.qte) > 1 ? 's' : ''} · ${esc(o.heure)}</div>
-      <div class="l3">${badge(o.statut)}<span class="tag">${esc(o.pays)}${o.pub ? ' · ' + esc(o.pub) : ''}</span></div>
+      <div class="l3">${badge(o.statut)}${accordChip(o)}<span class="tag">${esc(o.pays)}${o.pub ? ' · ' + esc(o.pub) : ''}</span></div>
       <span class="oc ocn">#${esc(o.numero)}</span><span class="oc ocd">${esc(dayName(o.date))} · ${esc(o.heure)}</span><span class="oc occ">${esc(o.nom || 'Sans nom')}<small>${esc(telJoli(o.tel))}</small></span>
-      <span class="oc ocp">${esc(o.produit)}<small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></span><span class="oc ocy">${esc(o.pays)}</span><span class="oc ocs">${badge(o.statut)}</span><span class="oc oct">${esc(fmt(o.total, o.devise))}</span></button>`;
+      <span class="oc ocp">${esc(o.produit)}<small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></span><span class="oc ocy">${esc(o.pays)}</span><span class="oc ocs">${badge(o.statut)}${accordChip(o)}</span><span class="oc oct">${esc(fmt(o.total, o.devise))}</span></button>`;
   // Ordre des commandes affichées : sert à passer de l'une à l'autre en glissant (comme Shopify)
   let listeDetail = [];
   function bindOrders(){
@@ -6131,7 +6134,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '175';
+  const VERSION_APP = '176';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;

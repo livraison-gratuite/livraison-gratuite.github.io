@@ -284,15 +284,44 @@ details p{color:var(--soft);margin-top:8px}
 /* Paiement sécurisé : aucun paiement en ligne, 3 étapes claires */
 .acp-f{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#FFF7E6;border:1px solid #F5C66B;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45;color:#5A3B00}
 .acp-f svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#B87400;stroke-width:2;margin-top:1px}
-.acp{background:#FFF7E6;border:1.5px solid #F5C66B;border-radius:16px;padding:16px;margin:16px 0;text-align:left;color:#3D2A00}
-.acp h3{font-size:17px;line-height:1.3;margin:0 0 8px;color:#7A4A00}
-.acp p{font-size:14px;line-height:1.5;margin:0 0 9px}
-.acp ol{margin:6px 0 10px;padding:0;list-style:none;counter-reset:a}
-.acp li{position:relative;padding:7px 0 7px 36px;font-size:14px;line-height:1.4;border-top:1px dashed #EBCB8B}
-.acp li:first-child{border-top:0}
-.acp li:before{counter-increment:a;content:counter(a);position:absolute;left:0;top:6px;width:25px;height:25px;border-radius:50%;background:#B87400;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
-.acp .stop{background:#7A4A00;color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:13.5px}
-.acp video{width:100%;border-radius:12px;margin:4px 0 12px;background:#000;display:block}
+.acc{border:1.5px solid #F5C66B;background:#FFFBF1;border-radius:18px;padding:16px;margin:16px 0;text-align:left;color:var(--ink)}
+.acc-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5600;background:#FFEDC2;border-radius:999px;padding:4px 10px}
+.acc h3{font-size:18px;line-height:1.3;margin:10px 0 6px;color:var(--ink)}
+.acc-p{font-size:14.5px;line-height:1.5;margin:0 0 12px;color:var(--soft)}
+.acc-p b{color:var(--ink)}
+.acc-v{position:relative;border-radius:14px;overflow:hidden;background:#0B1A5C;aspect-ratio:4/5;max-height:62vh;margin:0 auto 12px}
+.acc-v video{width:100%;height:100%;object-fit:cover;display:block}
+.acc-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:14%;background:linear-gradient(180deg,rgba(11,26,92,0) 45%,rgba(11,26,92,.55));border:0;color:#fff;font:700 15px "Inter",sans-serif;cursor:pointer}
+.acc-play span{width:74px;height:74px;border-radius:50%;background:#FFC93C;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.acc-play svg{width:30px;height:30px;fill:#0B1A5C;margin-left:4px}
+.acc-play.hidden{display:none}
+.acc-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}
+.acc-bar i{display:block;height:100%;width:0;background:#FFC93C}
+.acc-t{font-weight:800;font-size:16.5px;margin:4px 0 10px}
+.acc-btns{display:flex;flex-direction:column;gap:9px}
+.acc-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:700 15.5px/1.3 "Inter",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none}
+.acc-b small{display:block;font-weight:500;font-size:13px;color:var(--soft);margin-top:2px}
+.acc-b i{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.acc-b i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.acc-b.oui{background:#128C4A;border-color:#128C4A;color:#fff}.acc-b.oui small{color:rgba(255,255,255,.88)}.acc-b.oui i{background:rgba(255,255,255,.2)}
+.acc-b.accwa i{background:#25D366;color:#fff}.acc-b.accwa i svg{fill:#fff;stroke:none}
+.acc-b.non{border:0;background:none;justify-content:center;color:var(--soft);font-weight:600;font-size:14.5px;padding:8px;text-decoration:underline}
+.acc-b:active{transform:scale(.985)}
+.acc-ok{display:flex;gap:12px;align-items:flex-start;background:#EAF6EF;border-radius:14px;padding:14px}
+.acc-ok.non{background:#F4F4F5}
+.acc-ok[hidden],.acc [hidden]{display:none}
+.acc-ok>i{flex:0 0 34px;height:34px;border-radius:50%;background:#128C4A;display:flex;align-items:center;justify-content:center}
+.acc-ok.non>i{background:#6B6B6B}
+.acc-ok>i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.acc-ok b{display:block;font-size:15.5px;margin-bottom:3px}
+.acc-ok p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}
+.acc-ok .lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--main);font:600 13.5px "Inter",sans-serif;text-decoration:underline;cursor:pointer;display:inline-block}
+.acc-note{font-size:13.5px;color:var(--soft);margin:10px 2px 0}
+.acc-m{position:fixed;inset:0;z-index:95;background:rgba(9,18,60,.55);display:flex;align-items:flex-end;justify-content:center}
+.acc-m>div{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:22px 18px 26px;text-align:center}
+.acc-m h4{font-size:19px;margin:0 0 6px}
+.acc-m p{font-size:14.5px;line-height:1.5;color:var(--soft);margin:0 0 16px}
+.acc-m .acc-btns{text-align:left}
 .secu{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .secu-h{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:#0B6B37}
 .secu-h svg{width:20px;height:20px;flex:0 0 20px}
@@ -657,63 +686,6 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 @keyframes okFond{to{opacity:1;transform:none}}
 @keyframes okTxt{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.okv .cr,.okv .ck{stroke-dashoffset:0;animation:none}.okv .fd,.okv h2,.okv p{opacity:1;transform:none;animation:none}}
-/* ---------- Parcours avant commande (vidéo + accord avant le formulaire) ---------- */
-body.prc-on{overflow:hidden}
-.prc{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#0E1F66 0%,#14297F 46%,#F3F5FB 46.01%);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:prcIn .35s ease both}
-@keyframes prcIn{from{opacity:0}to{opacity:1}}
-.prc-in{max-width:440px;margin:0 auto;padding:14px 16px 28px;min-height:100%;display:flex;flex-direction:column}
-.prc-top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
-.prc-top img{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff}
-.prc-top b{font:700 15px "Inter",sans-serif;display:block;line-height:1.2}
-.prc-top small{opacity:.75;font-size:12.5px}
-.prc-dots{margin-left:auto;display:flex;gap:5px}
-.prc-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
-.prc-dots i.on{background:var(--sun);width:20px;border-radius:4px}
-.prc-card{background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(10,20,70,.28);padding:16px;animation:prcUp .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes prcUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.prc-h{font:800 20px/1.25 "Inter",sans-serif;color:var(--ink);margin:2px 2px 4px}
-.prc-p{color:var(--soft);font-size:15px;margin:0 2px 12px}
-.prc-v{position:relative;border-radius:16px;overflow:hidden;background:#0E1F66;aspect-ratio:4/5}
-.prc-v video{width:100%;height:100%;object-fit:cover;display:block}
-.prc-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16%;gap:12px;border:0;background:linear-gradient(180deg,rgba(9,18,60,0) 40%,rgba(9,18,60,.7));color:#fff;font:700 17px "Inter",sans-serif;cursor:pointer}
-.prc-play span{width:84px;height:84px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,201,60,.7);animation:prcPulse 1.6s infinite}
-.prc-play svg{width:34px;height:34px;fill:#14297F;margin-left:5px}
-@keyframes prcPulse{0%{box-shadow:0 0 0 0 rgba(255,201,60,.65)}70%{box-shadow:0 0 0 22px rgba(255,201,60,0)}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
-.prc-bar{height:5px;background:var(--line);border-radius:3px;margin:12px 2px 6px;overflow:hidden}
-.prc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),#4A6BFF);transition:width .25s linear}
-.prc-wait{font-size:13.5px;color:var(--soft);text-align:center;margin:2px 0 0}
-.prc-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.prc-btns[hidden]{display:none}
-.prc-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:14px;padding:15px 16px;font:700 16px/1.3 "Inter",sans-serif;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);opacity:0;animation:prcUp .4s cubic-bezier(.2,.8,.2,1) forwards}
-.prc-b:nth-child(2){animation-delay:.12s}.prc-b:nth-child(3){animation-delay:.24s}.prc-b:nth-child(4){animation-delay:.36s}
-.prc-b small{display:block;font-weight:500;font-size:13.5px;color:var(--soft);margin-top:3px}
-.prc-b i{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;background:var(--surface)}
-.prc-b.oui{background:var(--ok);border-color:var(--ok);color:#fff}.prc-b.oui small{color:rgba(255,255,255,.88)}.prc-b.oui i{background:rgba(255,255,255,.2)}
-.prc-b.non{color:var(--soft);font-weight:600}
-.prc-b:active{transform:scale(.98)}
-.prc-b.lieu:hover,.prc-b.lieu:focus-visible{border-color:var(--main)}
-.prc-re{display:block;margin:12px auto 0;background:none;border:0;color:var(--main);font:600 14px "Inter",sans-serif;text-decoration:underline;cursor:pointer}
-.prc-sum{background:var(--surface);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
-.prc-sum li{margin:4px 0 4px 18px}
-.prc-modal{position:fixed;inset:0;z-index:95;background:rgba(9,18,60,.6);display:flex;align-items:flex-end;justify-content:center;animation:prcIn .2s ease both}
-.prc-modal .prc-card{width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:22px 18px 26px}
-.prc-modal .prc-ic{width:56px;height:56px;border-radius:50%;background:#FFF4D6;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px}
-.prc-modal .prc-h,.prc-modal .prc-p{text-align:center}
-.prc-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;border-radius:14px;padding:15px;font:700 16px "Inter",sans-serif;text-decoration:none;margin-top:14px}
-.prc-wa svg{width:22px;height:22px}
-.prc-merci{text-align:center;padding:26px 18px}
-.prc-merci .prc-ic{width:72px;height:72px;border-radius:50%;background:#E8F7EE;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:34px}
-.prc-onde{display:flex;justify-content:center;gap:4px;height:24px;align-items:center;margin:8px 0 4px}
-.prc-onde i{width:4px;border-radius:2px;background:var(--main);animation:prcOnde 1s ease-in-out infinite}
-.prc-onde i:nth-child(2){animation-delay:.15s}.prc-onde i:nth-child(3){animation-delay:.3s}.prc-onde i:nth-child(4){animation-delay:.45s}.prc-onde i:nth-child(5){animation-delay:.6s}
-.prc-onde.stop i{animation:none;height:4px}
-@keyframes prcOnde{0%,100%{height:5px}50%{height:22px}}
-.prc-exp #expV,.prc-exp #expRe,.prc-exp .exq,.prc-exp .exch,.prc-exp #exOui{display:none!important}
-.prc-choix{display:flex;align-items:center;gap:10px;background:#EEF2FF;border:1px solid #D5DEFF;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:14px}
-.prc-choix img{width:44px;height:44px;border-radius:8px;object-fit:cover}
-.prc-choix span{flex:1}
-.prc-choix button{background:none;border:0;color:var(--main);font:600 13.5px "Inter",sans-serif;text-decoration:underline;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.prc,.prc-card,.prc-b,.prc-play span,.prc-onde i{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -1287,165 +1259,7 @@ body.prc-on{overflow:hidden}
       sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / (sl.children[0].getBoundingClientRect().width || 1)); [...th.children].forEach((b, k) => b.classList.toggle('on', k === i)); }, {passive: true});
     }
     slider($('revs'), $('rdots'), true);
-    if (px){ bindForm(P, pays, px); stkPeindre(); stkDemarrer(); parcours(P, pays, px); }
-  }
-
-  /* ---------- Parcours avant commande (réglage « Parcours avant commande (OUI/NON) ») ----------
-     Le client regarde une courte vidéo et donne son accord AVANT de voir le formulaire :
-     - pays avec acompte : vidéo de l'acompte → « d'accord » → « vous êtes sûr ? » → où êtes-vous ?
-     - autres pays : vidéo « grandes villes / expédition » → où êtes-vous ?
-     - zone éloignée sans proche en grande ville : vidéo de l'expédition → accord, sinon remerciement.
-     Ensuite il arrive directement sur le formulaire, déjà réglé selon ses réponses. */
-  const PRC_V = 1;
-  const GRANDES_VILLES = {CI: ['Abidjan'], BJ: ['Cotonou', 'Abomey-Calavi'], TG: ['Lomé']};
-  const PRC_VID = {acompte: 'sav/prc-acompte', zones: 'sav/prc-zones', exp: 'sav/prc-expedition'};
-  const prcActif = () => oui(R('Parcours avant commande (OUI/NON)'));
-  const prcCle = () => 'prc' + PRC_V + ':' + K_CMD + ':' + country;
-  function prcLu(){ try { const o = JSON.parse(store.get(prcCle()) || 'null'); return o && Date.now() - o.t < 7 * 864e5 ? o : null; } catch(e){ return null; } }
-  function prcGarder(o){ store.set(prcCle(), JSON.stringify(Object.assign({t: Date.now()}, o))); }
-  function prcVilles(){ const L = GRANDES_VILLES[country] || []; return EXP_ON ? L : []; }
-  const listeVilles = L => L.length <= 1 ? (L[0] || '') : L.slice(0, -1).join(', ') + ' ou ' + L[L.length - 1];
-
-  function parcours(P, pays, px){
-    if (!prcActif() || !px || !$('form')) return;
-    if ($('prc')) return;   // déjà ouvert (nouvelles données reçues pendant la vidéo)
-    const ac = ACOMPTE(), V = prcVilles(), dev = pays.devise;
-    const etapes = (ac ? 1 : 0) + (V.length ? 1 : 0);
-    if (!etapes){ prcAppliquer(P, pays, {lieu: ''}); return; }
-    const deja = prcLu();
-    if (deja){ prcAppliquer(P, pays, deja); return; }
-
-    const logo = R('Logo (lien image, optionnel)') || 'logo.png';
-    const wa = waExp();
-    const ov = document.createElement('div'); ov.className = 'prc'; ov.id = 'prc';
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Avant de commander');
-    document.body.appendChild(ov); document.body.classList.add('prc-on');
-    let pas = 0, audio = null;
-    const fermer = () => { if (audio) try { audio.pause(); } catch(e){} ov.remove(); document.body.classList.remove('prc-on'); };
-    const cadre = (h) => {
-      ov.innerHTML = `<div class="prc-in"><div class="prc-top"><img src="${esc(img(logo))}" alt="" onerror="this.style.display='none'"><div><b>${esc(NOM())}</b><small>Avant votre commande</small></div>
-        <div class="prc-dots" aria-hidden="true">${Array.from({length: etapes + 1}, (_, i) => `<i class="${i === pas ? 'on' : ''}"></i>`).join('')}</div></div>${h}</div>`;
-      ov.scrollTop = 0;
-    };
-    const IC_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
-    // Une vidéo, puis les boutons qui n'apparaissent qu'à la fin
-    function videoPuis(cle, titre, sous, resume, boutons, apres){
-      if (!cle){ cadre(`<div class="prc-card"><h2 class="prc-h">${titre}</h2>${resume ? `<ul class="prc-sum">${resume}</ul>` : ''}<div class="prc-btns">${boutons}</div></div>`); apres(); return; }
-      cadre(`<div class="prc-card"><h2 class="prc-h">${titre}</h2><p class="prc-p">${sous}</p>
-        <div class="prc-v"><video id="prcV" playsinline webkit-playsinline preload="metadata" poster="${PRC_VID[cle]}.jpg"><source src="${PRC_VID[cle]}.mp4?v=${PRC_V}" type="video/mp4"></video>
-          <button type="button" class="prc-play" id="prcPlay"><span>${IC_PLAY}</span>Appuyez pour regarder</button></div>
-        <div class="prc-bar"><i id="prcBar"></i></div><p class="prc-wait" id="prcWait">Vos choix s’affichent à la fin de la vidéo.</p>
-        <div id="prcFin" hidden>${resume ? `<ul class="prc-sum">${resume}</ul>` : ''}<div class="prc-btns">${boutons}</div>
-        <button type="button" class="prc-re" id="prcRe">Revoir la vidéo</button></div></div>`);
-      const v = $('prcV'), pl = $('prcPlay'), bar = $('prcBar'); let fini = false;
-      const montrer = () => { if (fini) return; fini = true; $('prcWait').hidden = true; $('prcFin').hidden = false; bar.style.width = '100%';
-        setTimeout(() => { const f = $('prcFin'); if (f) f.scrollIntoView({behavior: 'smooth', block: 'end'}); }, 150); apres(); };
-      const jouer = () => { pl.hidden = true; try { v.currentTime = fini ? 0 : v.currentTime; const p = v.play(); if (p && p.catch) p.catch(() => { pl.hidden = false; }); } catch(e){ montrer(); } };
-      pl.onclick = jouer; v.onclick = () => { if (v.paused) jouer(); else { v.pause(); pl.hidden = false; } };
-      v.addEventListener('timeupdate', () => { if (v.duration){ bar.style.width = Math.min(100, v.currentTime / v.duration * 100) + '%'; if (v.duration - v.currentTime < 0.6) montrer(); } });
-      v.addEventListener('ended', montrer);
-      v.addEventListener('error', montrer, true);   // vidéo impossible à lire : on ne bloque jamais le client
-      setTimeout(() => { if (!fini && (v.readyState < 1 || v.error)) montrer(); }, 12000);
-      $('prcRe').onclick = () => { v.scrollIntoView({behavior: 'smooth', block: 'center'}); v.currentTime = 0; jouer(); };
-    }
-    const btn = (id, cls, icone, txt, sous) => `<button type="button" class="prc-b ${cls}" id="${id}"><i>${icone}</i><span>${txt}${sous ? `<small>${sous}</small>` : ''}</span></button>`;
-    const waLien = (msg) => wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : '';
-
-    // Refus : remerciement à la voix + WhatsApp, le formulaire reste fermé
-    function merci(raison){
-      pas = etapes; const l = waLien('Bonjour, je regardais « ' + P.nom + ' » sur votre site et j’ai une question avant de commander.');
-      cadre(`<div class="prc-card prc-merci"><div class="prc-ic">✓</div><h2 class="prc-h">Merci de nous avoir écoutés</h2>
-        <div class="prc-onde" id="prcOnde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="prc-p">Nous respectons votre choix. Si vous changez d’avis ou si vous avez une question, écrivez-nous : nous vous répondons avec plaisir.</p>
-        ${l ? `<a class="prc-wa" href="${esc(l)}" target="_blank" rel="noopener">${IC_EX.wa}Discuter avec nous sur WhatsApp</a>` : ''}
-        <button type="button" class="prc-re" id="prcRev">J’ai changé d’avis, je revois les conditions</button></div>`);
-      try { audio = new Audio('sav/prc-merci.mp3?v=' + PRC_V); audio.onended = () => { const o = $('prcOnde'); if (o) o.classList.add('stop'); }; const p = audio.play(); if (p && p.catch) p.catch(() => { const o = $('prcOnde'); if (o) o.classList.add('stop'); }); } catch(e){}
-      $('prcRev').onclick = () => { if (audio) try { audio.pause(); } catch(e){} pas = 0; debut(); };
-    }
-
-    // Confirmation de l'acompte
-    function sur(){
-      const m = document.createElement('div'); m.className = 'prc-modal';
-      m.innerHTML = `<div class="prc-card"><div class="prc-ic">🤝</div><h2 class="prc-h">Vous êtes sûr(e) ?</h2>
-        <p class="prc-p">Quand votre conseillère vous appellera, vous enverrez <b>${money(ac, dev)} d’avance</b> par Mobile Money. Vous paierez le reste au livreur, produit en main.<br>Si vous n’êtes pas prêt(e), vous pouvez encore refuser.</p>
-        <div class="prc-btns">${btn('prcS1', 'oui', '✓', 'Oui, je suis sûr(e)', 'J’enverrai ' + money(ac, dev) + ' d’avance')}${btn('prcS0', 'non', '✕', 'Non, je ne suis pas prêt(e)')}</div></div>`;
-      ov.appendChild(m);
-      $('prcS1').onclick = () => { m.remove(); pas = 1; if (V.length) lieu(); else finir({lieu: ''}); };
-      $('prcS0').onclick = () => { m.remove(); merci('acompte'); };
-      m.onclick = e => { if (e.target === m) m.remove(); };
-    }
-
-    function etapeAcompte(){
-      pas = 0;
-      videoPuis(ac === 2000 ? 'acompte' : '', 'Une règle importante avant de commander', 'Regardez cette courte vidéo (30 secondes).',
-        `<li>Livraison <b>gratuite</b></li><li>Avance de <b>${money(ac, dev)}</b> par Mobile Money, <b>déduite du prix</b></li><li>Le reste, vous le payez au livreur, produit en main</li>`,
-        btn('prcA1', 'oui', '✓', 'Je suis d’accord', 'Je paie ' + money(ac, dev) + ' d’avance et le reste à la livraison') + btn('prcA0', 'non', '✕', 'Je ne suis pas d’accord'),
-        () => { $('prcA1').onclick = sur; $('prcA0').onclick = () => merci('acompte'); });
-    }
-
-    // Où êtes-vous ?
-    function lieu(){
-      const vl = listeVilles(V);
-      const titre = 'Où voulez-vous recevoir votre colis ?';
-      const choix = btn('prcL1', 'lieu', '🏙️', 'J’habite à ' + vl, 'Livraison gratuite chez vous, paiement à la livraison')
-        + btn('prcL2', 'lieu', '👨‍👩‍👧', 'J’habite ailleurs, mais un proche vit à ' + vl, 'Parent, frère, ami… Il reçoit le colis pour vous')
-        + btn('prcL3', 'lieu', '📦', 'J’habite ailleurs et je n’ai personne à ' + vl, 'Envoi par expédition');
-      const brancher = () => {
-        $('prcL1').onclick = () => finir({lieu: 'ville'});
-        $('prcL2').onclick = () => finir({lieu: 'proche'});
-        $('prcL3').onclick = expedition;
-      };
-      if (ac){ // pays avec acompte : la vidéo a déjà été vue, simple question
-        pas = 1; cadre(`<div class="prc-card"><h2 class="prc-h">${titre}</h2><p class="prc-p">Choisissez votre cas.</p><div class="prc-btns">${choix}</div></div>`); brancher();
-      } else {
-        pas = 0; videoPuis('zones', 'Avant votre commande', 'Regardez cette courte vidéo (30 secondes).', '', choix, brancher);
-      }
-    }
-
-    function expedition(){
-      pas = etapes;
-      const s = px.offres[0], tot = money(s.prix + FRAIS_EXP, dev);
-      videoPuis('exp', 'Envoi par expédition', 'Voici comment votre colis arrive jusqu’à vous.',
-        `<li>Votre conseillère vous appelle et vous donne le numéro Mobile Money</li><li>Vous envoyez le prix du produit + environ <b>${money(FRAIS_EXP, dev)}</b> de frais d’envoi (ex. ${tot})</li><li>Nous expédions dès réception, et nous vous disons où récupérer le colis</li>`,
-        btn('prcE1', 'oui', '✓', 'Je suis d’accord', 'Je paie le produit et les frais d’envoi avant l’envoi') + btn('prcE0', 'non', '✕', 'Je ne suis pas d’accord'),
-        () => { $('prcE1').onclick = () => { finir({lieu: 'exp'}); }; $('prcE0').onclick = () => merci('expedition'); });
-    }
-
-    function finir(o){ prcGarder(o); fermer(); prcAppliquer(P, pays, o, true); }
-    function debut(){ if (ac) etapeAcompte(); else lieu(); }
-    debut();
-  }
-
-  // Règle le formulaire selon les réponses, puis amène le client directement dessus
-  function prcAppliquer(P, pays, o, anime){
-    const form = $('form'); if (!form) return;
-    const V = prcVilles(), sel = $('ville');
-    if (sel && (o.lieu === 'ville' || o.lieu === 'proche') && V.length){
-      const garder = new Set(V.concat(['']));
-      V.forEach(v => { if (![...sel.options].some(x => x.value === v)) sel.add(new Option(v, v), sel.options[1] || null); });
-      [...sel.options].forEach(x => { if (!garder.has(x.value)) x.remove(); });
-      if (V.length === 1) sel.value = V[0];
-      sel.dispatchEvent(new Event('change'));
-      if (o.lieu === 'proche'){ const l = document.querySelector('label[for=adr]'), a = $('adr'); if (l) l.textContent = 'Lieu exact chez votre proche'; if (a) a.placeholder = 'Nom de votre proche, quartier, repère connu…'; }
-    }
-    if (sel && o.lieu === 'exp'){
-      [...sel.options].forEach(x => { if (x.value && x.value !== '__autre') x.remove(); });
-      sel.value = '__autre'; sel.dispatchEvent(new Event('change'));
-      const b = document.querySelector('#expZ [data-ex="oui"]'); if (b) b.click(); form.classList.add('prc-exp');
-      const v = $('expV'); if (v) try { v.pause(); } catch(e){}
-    }
-    // Rappel du choix en haut du formulaire (modifiable)
-    const sec = $('commande');
-    if (sec && !$('prcChoix') && (o.lieu || ACOMPTE())){
-      const vl = listeVilles(V), ph = (P.photos || [])[0];
-      const txt = o.lieu === 'exp' ? 'Envoi par expédition, payé avant l’envoi' : o.lieu === 'proche' ? 'Livraison chez votre proche à ' + vl : o.lieu === 'ville' ? 'Livraison gratuite à ' + vl : 'Livraison gratuite';
-      const d = document.createElement('div'); d.className = 'prc-choix'; d.id = 'prcChoix';
-      d.innerHTML = `${ph ? `<img src="${esc(imgM(ph))}" alt="">` : ''}<span><b>${esc(txt)}</b>${ACOMPTE() && o.lieu !== 'exp' ? `<br>Avance de ${money(ACOMPTE(), pays.devise)} acceptée` : ''}</span><button type="button" id="prcMod">Modifier</button>`;
-      const h = sec.querySelector('.sub'); (h || sec.firstChild).after(d);
-      $('prcMod').onclick = () => { try { localStorage.removeItem(prcCle()); } catch(e){} render(); };
-    }
-    // Directement au formulaire : on vient pour commander
-    setTimeout(() => { const s = $('commande'); if (s) s.scrollIntoView({behavior: anime ? 'smooth' : 'auto', block: 'start'}); }, anime ? 120 : 30);
+    if (px){ bindForm(P, pays, px); stkPeindre(); stkDemarrer(); }
   }
 
   // Vraies photos envoyées par des clients après la livraison (boutiques ABROMARKET, pas les abonnés ni les lunettes)
@@ -1879,15 +1693,69 @@ Heure de la livraison : ${r.livraison}`;
     <div class="rass">${r.expedition ? `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement par Mobile Money</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Colis expédié dès réception</span>` : r.acompte ? `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Acompte déduit du prix</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer le reste</span>` : `<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Paiement à la livraison</span><span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Vous vérifiez avant de payer</span>`}<span><svg viewBox="0 0 24 24">${IC_AP.ok}</svg>Livraison gratuite</span></div></div>`;
   }
   // Acompte (agence qui fait payer les retours) : tout est expliqué au client, en clair, avec la vidéo
+  /* Acompte : APRÈS la commande (elle est déjà enregistrée, rien ne bloque le client).
+     Courte vidéo (13 s, seulement si l'avance est de 2 000) puis une réponse en un geste :
+     d'accord / une question (WhatsApp) / plus d'accord (avec « vous êtes sûr ? »).
+     La réponse s'écrit dans le commentaire de la commande, visible par la closeuse. */
+  const ACC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const ACC_CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function acompteHtml(total, dev, ac){
-    const reste = Math.max(0, (Number(total) || 0) - ac);
-    return `<section class="acp" aria-label="Acompte avant la livraison">
-      <h3>Important : acompte de ${money(ac, dev)} avant la livraison</h3>
-      <video controls playsinline webkit-playsinline preload="metadata" poster="sav/acompte.jpg"><source src="sav/acompte.mp4?v=2" type="video/mp4"></video>
-      <p>La livraison est <b>totalement gratuite</b>. Mais certains clients acceptent la livraison, puis ne décrochent plus, ont un numéro qui ne passe plus, ou refusent le colis alors que le livreur est déjà sur place. Le livreur s’est déplacé : il doit être payé, et c’est nous qui le payons.</p>
-      <p>Pour que la livraison reste gratuite, nous demandons un <b>acompte de ${money(ac, dev)} par Mobile Money avant que le livreur ne se déplace</b>. Cet acompte est <b>déduit de votre prix</b> : ce n’est pas un frais en plus.</p>
-      <ol><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b>${money(ac, dev)}</b>.</li><li>Le livreur part et vous apporte votre colis.</li><li>Vous vérifiez votre produit, puis vous payez le reste : <b>${money(reste, dev)}</b>.</li></ol>
-      <div class="stop">Sans acompte, le livreur ne peut pas partir.</div></section>`;
+    const reste = Math.max(0, (Number(total) || 0) - ac), vid = ac === 2000;
+    return `<section class="acc" id="acc" aria-label="Avance avant la livraison">
+      <span class="acc-k">Dernière étape</span>
+      <h3>Une avance de ${money(ac, dev)} avant le départ du livreur</h3>
+      <p class="acc-p">Elle est <b>déduite de votre prix</b>. Le reste, <b>${money(reste, dev)}</b>, se paie au livreur, produit en main.</p>
+      ${vid ? `<div class="acc-v"><video id="accV" playsinline webkit-playsinline preload="metadata" poster="sav/apres-acompte.jpg"><source src="sav/apres-acompte.mp4?v=1" type="video/mp4"></video>
+        <button type="button" class="acc-play" id="accPlay" aria-label="Regarder la vidéo (13 secondes)"><span>${ACC_PLAY}</span>Regarder · 13 s</button>
+        <div class="acc-bar"><i id="accBar"></i></div></div>` : ''}
+      <div id="accQ"><p class="acc-t">Êtes-vous d’accord ?</p>
+        <div class="acc-btns">
+          <button type="button" class="acc-b oui" data-acc="oui"><i>${ACC_CK}</i><span>Oui, je suis d’accord<small>J’enverrai ${money(ac, dev)} quand ma conseillère m’appellera</small></span></button>
+          <a class="acc-b accwa" id="accWa" href="#" target="_blank" rel="noopener"><i>${IC_EX.wa}</i><span>J’ai une question<small>Écrire sur WhatsApp</small></span></a>
+          <button type="button" class="acc-b non" data-acc="non">Je ne suis plus d’accord</button>
+        </div><p class="acc-note" id="accNote" hidden>Nous vous répondons sur WhatsApp. Vous pouvez aussi répondre ici dès que c’est clair pour vous.</p></div>
+      <div class="acc-ok" id="accOk" hidden></div></section>`;
+  }
+  function accordBind(r, ac){
+    const z = $('acc'); if (!z) return;
+    const dev = r.devise, wa = waExp(), num = () => { const t = String(($('numCmd') || {}).textContent || '').trim(); return /\d/.test(t) ? t : ''; };
+    const poster = o => { try { if (SAV.b || r.b) o.b = SAV.b || r.b; const bd = avecB(JSON.stringify(o));
+      if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([bd], {type: 'text/plain'})); else fetch(API, {method: 'POST', body: bd, keepalive: true}).catch(() => {}); } catch(x){} };
+    // Le numéro arrive quelques instants après l'affichage : on attend qu'il soit là (au plus 40 s)
+    const quand = (f, k) => { const n = num(); if (n) return f(n); if ((k || 0) < 40) setTimeout(() => quand(f, (k || 0) + 1), 1000); };
+    const envoyer = choix => quand(n => poster({type: 'accord', numero: n, choix, tel: r.tel}));
+    const lienWa = () => 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Bonjour, j’ai passé la commande n°' + (num() || '…') + ' (' + r.produit + '). J’ai une question sur l’avance de ' + money(ac, dev) + '.');
+    const w = $('accWa');
+    if (w){ if (!wa) w.remove(); else { w.href = lienWa(); w.onpointerdown = () => { w.href = lienWa(); };
+      w.onclick = () => { w.href = lienWa(); envoyer('question'); const nt = $('accNote'); if (nt) nt.hidden = false; }; } }
+    const fin = (choix) => {
+      const q = $('accQ'), ok = $('accOk'); if (!q || !ok) return;
+      q.hidden = true; ok.hidden = false; ok.className = 'acc-ok' + (choix === 'non' ? ' non' : '');
+      ok.innerHTML = choix === 'non'
+        ? `<i>${ACC_CK}</i><div><b>C’est noté.</b><p>Sans l’avance, le livreur ne peut pas se déplacer : votre commande ne sera pas livrée. Si vous changez d’avis, écrivez-nous sur WhatsApp.</p><button type="button" class="lnk" id="accRev">J’ai changé d’avis, je suis d’accord</button></div>`
+        : `<i>${ACC_CK}</i><div><b>Merci, c’est noté !</b><p>Votre conseillère vous appelle bientôt pour l’avance de ${money(ac, dev)}. Gardez votre téléphone près de vous.</p><button type="button" class="lnk" id="accRev">Changer ma réponse</button></div>`;
+      $('accRev').onclick = () => { if (choix === 'non'){ envoyer('oui'); fin('oui'); } else { ok.hidden = true; q.hidden = false; } };
+    };
+    z.querySelector('[data-acc="oui"]').onclick = () => { envoyer('oui'); fin('oui'); };
+    z.querySelector('[data-acc="non"]').onclick = () => {
+      const m = document.createElement('div'); m.className = 'acc-m'; m.setAttribute('role', 'dialog');
+      m.innerHTML = `<div><h4>Vous êtes sûr(e) ?</h4><p>Sans l’avance de ${money(ac, dev)}, le livreur ne peut pas se déplacer et votre commande ne sera pas livrée.</p>
+        <div class="acc-btns"><button type="button" class="acc-b oui" id="accG"><i>${ACC_CK}</i><span>Je garde ma commande<small>J’enverrai ${money(ac, dev)} d’avance</small></span></button>
+        <button type="button" class="acc-b non" id="accN">Oui, je ne suis plus d’accord</button></div></div>`;
+      document.body.appendChild(m);
+      m.onclick = e => { if (e.target === m) m.remove(); };
+      $('accG').onclick = () => { m.remove(); envoyer('oui'); fin('oui'); };
+      $('accN').onclick = () => { m.remove(); envoyer('non'); fin('non'); };
+    };
+    // Vidéo : lecture au toucher (avec le son), progression envoyée comme la vidéo de suivi
+    const v = $('accV'), pl = $('accPlay'), bar = $('accBar'); if (!v || !pl) return;
+    let vu = 0;
+    pl.onclick = () => { pl.classList.add('hidden'); v.currentTime = v.ended ? 0 : v.currentTime; const p = v.play(); if (p && p.catch) p.catch(() => pl.classList.remove('hidden')); };
+    v.onclick = () => { if (!v.paused){ v.pause(); pl.classList.remove('hidden'); } };
+    v.ontimeupdate = () => { const d = v.duration || 13, pc = Math.min(100, Math.round(v.currentTime / d * 100)); if (bar) bar.style.width = pc + '%';
+      const pal = pc >= 95 ? 100 : pc >= 50 ? 50 : pc >= 10 ? 10 : 0; if (pal > vu){ vu = pal; quand(n => poster({type: 'vu', numero: n, pct: pal, cas: 'acompte'})); } };
+    v.onended = () => { pl.classList.remove('hidden'); pl.lastChild.nodeValue = 'Revoir'; if (bar) bar.style.width = '100%';
+      const q = $('accQ'); if (q && !q.hidden) q.scrollIntoView({behavior: 'smooth', block: 'center'}); };
   }
   function expMerciHtml(total, dev){
     const tot = money((Number(total) || 0) + FRAIS_EXP, dev);
@@ -1938,8 +1806,9 @@ Heure de la livraison : ${r.livraison}`;
           <button type="button" class="savson hidden" id="savSon">${svgS('son')}Touchez pour activer le son</button>
           <button type="button" class="savplay hidden" id="savPlay" aria-label="Lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
           <div class="savbar"><i id="savBar"></i></div></div>` : ''}
+        ${AC ? acompteHtml(r.total, r.devise, AC) : ''}
         ${etapes}
-        ${AC ? acompteHtml(r.total, r.devise, AC) : ''}${EXD ? expMerciHtml(r.total, r.devise) : ''}
+        ${EXD ? expMerciHtml(r.total, r.devise) : ''}
         <div class="call plan">${ico(PL.cas === 'auj' ? 'telephone' : 'calendrier')}<span>${EXD ? `Votre conseillère va vous appeler pour le paiement par Mobile Money. Dès qu’il est reçu, nous expédions votre colis. Gardez votre téléphone allumé.` : AC ? `Votre conseillère va vous appeler pour l’acompte. Dès qu’il est reçu, votre commande part en livraison, ${fen}. Gardez votre téléphone allumé.` : msg}</span></div>
         <div class="ttl">Récapitulatif</div>
         <div class="ticket">
@@ -1960,6 +1829,7 @@ Heure de la livraison : ${r.livraison}`;
       ${trust()}
       <footer>${LEGAL()}© ${new Date().getFullYear()} ${esc(NOM())}</footer></div>`;
     scrollTo({top: 0});
+    if (AC) accordBind(r, AC);
     feter(prenom).then(() => { if (avecVideo) lancerSav(PL.cas); });
   }
 
@@ -2169,6 +2039,7 @@ Heure de la livraison : ${r.livraison}`;
     el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
     const montrer = () => {
       if (tient) return;
+      if (document.querySelector('.thanks')){ cacher(); return; }   // jamais après la commande : le client a autre chose à lire
       const l = L();
       const ae = document.activeElement;
       if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;   // jamais pendant que le client remplit le formulaire
