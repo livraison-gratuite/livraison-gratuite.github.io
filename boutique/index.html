@@ -187,6 +187,8 @@ body.has-sticky:has(.sticky.brou){padding-bottom:116px}
 .nbi p b{display:inline;font-size:inherit}
 .nbi .nbnum{color:var(--main)!important;white-space:nowrap}
 .nbwa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--main);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;text-decoration:none}
+.paysl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-radius:12px;padding:11px 13px;font-size:14.5px}
+.paysl .lnk{background:none;border:0;color:var(--main);font:600 13.5px "Inter",sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 .nbcas{margin-top:10px;background:var(--surface);border-radius:10px;padding:11px 13px}
 .nbcas b{font-size:15px!important}
 .nbcas p{margin-top:3px!important}
@@ -228,6 +230,9 @@ section h2{font-size:23px;font-weight:800;margin-bottom:14px}
 .autsig b{display:block;font-size:15px}.autsig span{display:block;font-size:13.5px;color:var(--soft)}
 @media (min-width:700px){.autc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:18px;gap:24px}.autq{font-size:18px}}
 .pru{margin:18px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5;color:var(--soft)}
+.pru summary{list-style:none;cursor:pointer}.pru summary::-webkit-details-marker{display:none}
+.pru summary h3:after{content:'+';margin-left:auto;font-size:18px;color:var(--main)}.pru[open] summary h3:after{content:'–'}
+.pru:not([open]) h3{margin:0}
 .pru h3{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);margin:0 0 6px}
 .pru h3 i{flex:0 0 20px;height:20px;border-radius:50%;border:1.6px solid var(--soft);display:grid;place-items:center;font:700 12px/1 Georgia,serif;font-style:italic;color:var(--soft)}
 .pru p{margin:0}.pru ul{margin:4px 0 4px 0;padding-left:18px}.pru li{margin:2px 0}
@@ -795,7 +800,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   try { IMG = JSON.parse(localStorage.getItem('imgs') || '{}') || {}; IMGM = JSON.parse(localStorage.getItem('imgsM') || '{}') || {}; } catch(e){}
   // Version téléphone (1080 px, plus légère) quand elle existe
   const imgM = u => IMGM[String(u || '').trim()] || img(u);
-  const srcset = u => { const a = IMGM[String(u || '').trim()], b = img(u); return a ? `src="${esc(a)}" srcset="${esc(a)} 1080w, ${esc(b)} 1600w" sizes="(min-width:1000px) 50vw, 390px"` : `src="${esc(b)}"`; };
+  const srcset = u => { const a = IMGM[String(u || '').trim()], b = img(u); return a ? `src="${esc(a)}" srcset="${esc(a)} 1080w, ${esc(b)} 1600w" sizes="(min-width:1000px) 50vw, 340px"` : `src="${esc(b)}"`; };
   function img(u){
     u = String(u || '').trim();
     if (IMG[u]) return IMG[u];
@@ -857,7 +862,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     t = decoder(t);
     if (/<(p|img|h[1-6]|br|ul|ol|li|div|table|b|strong|em|i|u|a|span|blockquote|figure)\b[^>]*>/i.test(String(t || ''))) return richHtml(t);
     return String(t || '').split(/\r?\n|\s*\|\s*/).map(l => l.trim()).filter(Boolean).map(l => {
-      if (isUrl(l)) return `<img src="${esc(img(l))}" alt="" decoding="async">`;
+      if (isUrl(l)) return `<img ${srcset(l)} alt="" decoding="async" loading="lazy">`;
       if (/^##\s*/.test(l)) return `<h3>${esc(l.replace(/^##\s*/, ''))}</h3>`;
       return `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`;
     }).join('');
@@ -865,7 +870,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   const R = k => (D && D.reglages && D.reglages[k]) || '';
   // Nom affiché : celui de la boutique du pays du client (pub multi-pays sur la boutique principale)
   let T_FORM = Date.now();   // anti-robot : un humain met plus de 3 secondes à remplir le formulaire
-  const LEGAL = () => { const q = PV + 'n=' + encodeURIComponent(NOM()); return `<div class="fbadges"><span>${ico('camion')}Livraison gratuite</span><span>${ico('billet')}Paiement à la livraison</span><span>${ico('cadenas')}Aucun paiement en ligne</span></div><nav class="legal"><a href="conditions.html?${q}">Conditions de vente</a><a href="confidentialite.html?${q}">Confidentialité et cookies</a></nav>`; };
+  const LEGAL = () => { const q = PV + 'n=' + encodeURIComponent(NOM()); return `<div class="fbadges"><span>${ico('camion')}Livraison gratuite</span><span>${ico('billet')}${ACOMPTE() ? 'Reste payé à la livraison' : 'Paiement à la livraison'}</span><span>${ico('cadenas')}Aucun paiement en ligne</span></div><nav class="legal"><a href="conditions.html?${q}">Conditions de vente</a><a href="confidentialite.html?${q}">Confidentialité et cookies</a></nav>`; };
   // Nom affiché sans le pays (« ABROMARKET Bénin » → « ABROMARKET »)
   const PAYS_NOMS = ["Bénin", "Benin", "Togo", "Côte d'Ivoire", "Cote d'Ivoire", "Côte d’Ivoire", "Sénégal", "Senegal", "Burkina Faso", "Burkina", "Mali", "Niger", "Guinée", "Guinee", "Cameroun", "Gabon", "Congo", "RDC", "Nigeria", "Ghana", "Tchad", "Centrafrique", "Mauritanie", "Madagascar"];
   const sansPays = n => { let s = String(n || '').trim(); const noms = (D && D.pays || []).map(x => x.nom).concat(PAYS_NOMS).filter(Boolean).sort((a, b) => b.length - a.length);
@@ -970,7 +975,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     const name = NOM();
     // Bandeau fixe et sobre ; logo : l'image choisie dans les Réglages, sinon un monogramme (initiale) + le nom
     const mono = `<i class="mono" aria-hidden="true">${esc((name.match(/[A-Za-zÀ-ÿ0-9]/) || ['B'])[0].toUpperCase())}</i>`;
-    return `<div class="topbar">Livraison gratuite<span class="pt">·</span>Paiement à la livraison</div>
+    return `<div class="topbar">Livraison gratuite<span class="pt">·</span>${ACOMPTE() ? 'Avance déduite, le reste à la livraison' : 'Paiement à la livraison'}</div>
       <header><a class="brand" href="${ACCUEIL}" aria-label="${esc(name)} – accueil">${logo ? `<img src="${esc(img(logo))}" alt="">` : mono}<span>${esc(name)}</span></a></header>`;
   }
   // Icônes au trait (plus sérieuses que les emojis)
@@ -1009,7 +1014,9 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     for (let i = 1; i <= 4; i++){
       const t = R(`Garantie ${i} – titre`); if (!t) continue;
       const n = icoGarantie(t) || 'bouclier';
-      h += `<div>${n ? `<div class="e ic">${ico(n)}</div>` : `<div class="e">${esc(R(`Garantie ${i} – emoji`))}</div>`}<b>${esc(t)}</b><small>${esc(R(`Garantie ${i} – texte`))}</small></div>`;
+      // Pays avec avance : la garantie « paiement à la livraison » dit la vérité sur l'avance
+      const tx = ACOMPTE() && /paiement|payer|payez/i.test(t) ? 'Une avance de ' + money(ACOMPTE(), (((D && D.pays) || []).find(x => x.code === country) || {}).devise || 'FCFA') + ', déduite de votre prix, puis le reste au livreur, produit en main.' : R(`Garantie ${i} – texte`);
+      h += `<div>${n ? `<div class="e ic">${ico(n)}</div>` : `<div class="e">${esc(R(`Garantie ${i} – emoji`))}</div>`}<b>${esc(t)}</b><small>${esc(tx)}</small></div>`;
     }
     return (h ? `<section><h2>Nos garanties</h2><div class="trust">${h}</div></section>` : '') + nb();
   }
@@ -1026,13 +1033,21 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       ${wa ? `<div class="nbi"><span class="nbe">${ico('bulle')}</span><div><b>Vous avez une question&nbsp;?</b><p>Écrivez-nous sur WhatsApp au <b class="nbnum">${esc(waAff)}</b>. Laissez-nous un message, nous allons vous répondre.</p>
         <a class="nbwa" href="https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai une question sur un produit.')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Écrire sur WhatsApp</a></div></div>` : ''}
       <div class="nbi"><span class="nbe">${ico('camion')}</span><div><b>La livraison est gratuite pour tout le monde.</b>
-        <div class="nbcas"><b>Vous êtes dans une grande ville&nbsp;?</b><p>Vous payez <b>seulement quand le livreur vous donne le colis</b>. Vous n'envoyez rien avant.</p></div>
+        <div class="nbcas"><b>Vous êtes dans une grande ville&nbsp;?</b><p>${ACOMPTE() ? `Avant le départ du livreur, vous envoyez une <b>avance de ${money(ACOMPTE(), (((D && D.pays) || []).find(x => x.code === country) || {}).devise || 'FCFA')}</b>, déduite de votre prix. Vous payez <b>le reste quand le livreur vous donne le colis</b>.` : `Vous payez <b>seulement quand le livreur vous donne le colis</b>. Vous n'envoyez rien avant.`}</p></div>
         <div class="nbcas"><b>Vous êtes dans une autre ville du pays&nbsp;?</b><p>Nous vous envoyons le colis par expédition. <b>Avant l'envoi, vous payez le prix du produit + 2&nbsp;000&nbsp;F de frais d'envoi par Mobile Money.</b> Votre conseillère vous donne le numéro.</p></div>
         <div class="nbw"><b>Bon à savoir</b><span>L'envoi vers une autre ville se fait uniquement après le paiement du produit et des frais d'envoi. Si cette option ne vous convient pas, nous ne pourrons malheureusement pas vous livrer pour le moment. Merci de votre compréhension.</span></div>
       </div></div>
     </div></section>`;
   }
-  function bindCountry(){ const s = $('cSel'); if (s) s.onchange = () => { touched = true; setCountry(s.value); }; }
+  function bindCountry(){ const s = $('cSel'); if (s) s.onchange = () => { touched = true; setCountry(s.value); };
+    const c = $('paysC'); if (c && s) c.onclick = () => { const l = $('paysL'); if (l) l.remove(); s.classList.remove('hidden'); s.focus(); }; }
+  // Photos 3 et suivantes : chargées seulement quand le client fait glisser la galerie (ou après 6 s), pour une page légère sur la 3G
+  function galerieDiff(){
+    const z = $('slides'); if (!z) return;
+    const charger = () => { z.querySelectorAll('img[data-src]').forEach(im => { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute('data-src'); im.removeAttribute('data-srcset'); }); };
+    z.addEventListener('scroll', charger, {once: true, passive: true}); z.addEventListener('pointerdown', charger, {once: true, passive: true});
+    setTimeout(charger, 6000);
+  }
 
   /* ---------- Accueil ---------- */
   function renderHome(){
@@ -1175,8 +1190,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           <div class="field" id="fTel"><label for="tel">Votre numéro de téléphone (WhatsApp de préférence)</label>
             <div class="phone"><span>+${esc(pays.indicatif)}</span><input type="tel" id="tel" inputmode="tel" autocomplete="tel" placeholder="Votre numéro"></div>
             <div class="error">Entrez un numéro valide pour qu'on puisse vous appeler.</div></div>
-          <div class="field"><label for="cSel">Votre pays</label>
-            <select class="in" id="cSel" autocomplete="country-name">${avail.map(p => `<option value="${esc(p.code)}" ${p.code===country?'selected':''}>${esc(p.nom)}</option>`).join('')}</select></div>
+          <div class="field paysf">${avail.length > 1 ? `<div class="paysl" id="paysL"><span>Pays de livraison : <b>${esc(pays.nom)}</b></span><button type="button" class="lnk" id="paysC">Changer de pays</button></div>` : ''}<label for="cSel" class="hidden">Votre pays</label>
+            <select class="in${avail.length > 1 ? ' hidden' : ''}" id="cSel" autocomplete="country-name">${avail.map(p => `<option value="${esc(p.code)}" ${p.code===country?'selected':''}>${esc(p.nom)}</option>`).join('')}</select></div>
           <div class="field" id="fVille"><label for="ville">Votre ville</label>
             <select class="in" id="ville"><option value="">Choisissez votre ville</option>${((D.villes || {})[country] || []).map(v => `<option>${esc(v)}</option>`).join('')}<option value="__autre">${EXP_ON ? 'Autre ville (envoi par expédition)…' : 'Autre ville…'}</option></select>
             <div class="field hidden" id="fAutre" style="margin:10px 0 0"><input type="text" id="villeAutre" placeholder="Écrivez le nom de votre ville"></div>
@@ -1205,7 +1220,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
             <div class="vfl" aria-hidden="true"><svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg><svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg><svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg></div>
           </div>
           <button type="submit" class="cta attn" id="sendBtn">Je commande maintenant</button>
-          <div class="secu"><div class="secu-h">${ico('cadenas')}Aucun paiement maintenant</div>
+          <div class="secu"><div class="secu-h">${ico('cadenas')}${ACOMPTE() ? 'Rien à payer sur ce site' : 'Aucun paiement maintenant'}</div>
             <ol>${ACOMPTE() ? `<li><i>1</i>Vous validez ce formulaire (moins d'une minute)</li><li><i>2</i>Votre conseillère vous appelle : vous envoyez l’acompte de ${money(ACOMPTE(), dev)} par Mobile Money</li><li><i>3</i>Le livreur part : vous payez le reste en recevant votre produit</li>` : `<li><i>1</i>Vous validez ce formulaire (moins d'une minute)</li><li><i>2</i>Nous vous appelons pour confirmer votre commande</li><li><i>3</i>Vous payez au livreur en recevant votre produit</li>`}</ol></div>
           <div class="senderr" id="sendErr"></div>
         </form></section>`;
@@ -1220,7 +1235,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const L = String(P.prudence).split(/\n/).map(l => l.trim()).filter(Boolean); let h = '', ul = [];
       const vider = () => { if (ul.length){ h += `<ul>${ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; ul = []; } };
       L.forEach(l => { if (/^[•\-–*]\s*/.test(l)) ul.push(l.replace(/^[•\-–*]\s*/, '')); else { vider(); h += `<p>${esc(l)}</p>`; } }); vider();
-      return `<aside class="pru" aria-label="Conseil d'utilisation"><h3><i>i</i>Conseil d'utilisation</h3>${h}</aside>`; })() : '';
+      return `<details class="pru" aria-label="Conseil d'utilisation"><summary><h3><i>i</i>Conseil d'utilisation</h3></summary>${h}</details>`; })() : '';
     const A = P.type === 'sante' && P.autorite && P.autorite.photo && P.autorite.texte ? P.autorite : null;
     const autorite = A ? `<section class="auto"><h2>${A.qualite ? 'L’avis d’un professionnel de santé' : 'Le conseil de notre équipe'}</h2>
       <div class="autc"><img ${srcset(A.photo)} alt="${esc(A.qualite || 'Notre équipe')} avec le produit" width="600" height="600" loading="lazy" decoding="async">
@@ -1229,7 +1244,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           <div><b>${esc(A.qualite ? (A.titre || A.qualite) : 'L’équipe ' + NOM())}</b>${A.qualite && A.titre ? `<span>${esc(A.qualite)}</span>` : (A.qualite ? '' : '<span>Service client</span>')}</div></div></div></div></section>` : '';
     app.innerHTML = `<div class="wrap">${header(avail)}
       <div class="ptop"><div class="pgal">
-      <div class="gallery"><div class="slides" id="slides" tabindex="0" aria-label="Photos du produit">${photos.map((s,i)=>`<img ${srcset(s)} alt="${esc(P.nom)} photo ${i+1}" width="600" height="600" ${i?'decoding="async" loading="lazy"':'fetchpriority="high"'}>`).join('')}</div></div>
+      <div class="gallery"><div class="slides" id="slides" tabindex="0" aria-label="Photos du produit">${photos.map((s,i)=>`<img ${i > 1 ? srcset(s).replace(/(^|\s)(src|srcset)=/g, '$1data-$2=') : srcset(s)} alt="${esc(P.nom)} photo ${i+1}" width="600" height="600" ${i?'decoding="async" loading="lazy"':'fetchpriority="high"'}>`).join('')}</div></div>
       ${photos.length > 1 ? `<div class="dots" id="dots">${photos.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div>
         <div class="thumbs" id="thumbs">${photos.map((s,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}" aria-label="Photo ${i+1}"><img src="${esc(imgM(s))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div><div class="pinfo">
@@ -1238,7 +1253,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           return `<a class="stars" href="#revs" aria-label="Note moyenne ${m.toFixed(1).replace('.', ',')} sur 5, ${nAvis} avis">${'★'.repeat(e)}${'☆'.repeat(5 - e)}<small>${m.toFixed(1).replace('.', ',')}/5 · ${nAvis} avis client${nAvis > 1 ? 's' : ''} vérifié${nAvis > 1 ? 's' : ''}</small></a>`; })() : ''}
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
-      ${prudence}${form}
+      ${form}${prudence}
       </div></div><div class="pbelow">
       ${autorite}
       ${desc ? `<section><h2>Description</h2><div class="rich">${rich(P.description)}</div>
@@ -1246,7 +1261,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       ${nAvis ? `<section><h2>Ils l'ont déjà reçu</h2><div class="reviews" id="revs" tabindex="0" aria-label="Avis des clients">${P.avis.map(a=>`<div class="review"><div class="rhead">${a.avatar?`<img class="rav" src="${esc(img(a.avatar))}" alt="" loading="lazy">`:`<span class="rav rini">${esc((a.nom||'C').trim().charAt(0).toUpperCase())}</span>`}<div><div class="who">${esc(a.nom)}${a.age?`<span class="rage">, ${esc(/an/i.test(a.age)?a.age:a.age+' ans')}</span>`:''}</div><div class="rs">${'★'.repeat(a.note)}${'☆'.repeat(5-a.note)}${a.verifie?' <span class="rok">' + ico('coche') + 'Achat vérifié</span>':''}</div></div></div>${(a.lieu||a.date)?`<div class="rlieu">${esc([a.lieu, a.date && 'commandé le ' + a.date].filter(Boolean).join(' · '))}</div>`:''}${a.texte?`<p>${esc(a.texte)}</p>`:''}${String(a.audio||'').split(/\s+/).filter(Boolean).map(audioAvis).join('')}${String(a.photo||'').split(/\s+/).filter(Boolean).length>1?`<div class="rphotos">${String(a.photo).split(/\s+/).filter(Boolean).map(u=>`<img src="${esc(img(u))}" alt="" loading="lazy">`).join('')}</div>`:a.photo?`<img src="${esc(img(a.photo))}" alt="" loading="lazy">`:''}${String(a.video||'').split(/\s+/).filter(Boolean).map(video).join('')}</div>`).join('')}</div>
         ${nAvis > 1 ? `<div class="rdots" id="rdots">${P.avis.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div>` : ''}</section>` : ''}
       ${photosClients(P)}
-      ${P.faq.length ? `<section><h2>Questions fréquentes</h2>${P.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.r)}</p></details>`).join('')}</section>` : ''}
+      ${P.faq.length ? `<section><h2>Questions fréquentes</h2>${P.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(ACOMPTE() && /pa(ie|y)\w*\b.*avant/i.test(f.q) ? 'Seulement une avance de ' + money(ACOMPTE(), pays.devise) + ' par Mobile Money, avant le départ du livreur. Elle est déduite de votre prix : le reste se paie au livreur, quand il vous remet le produit.' : f.r)}</p></details>`).join('')}</section>` : ''}
       ${trust()}
       </div>
       <footer><a href="${ACCUEIL}">← Voir tous nos produits</a><br>${LEGAL()}© ${new Date().getFullYear()} ${esc(NOM())}</footer></div>
@@ -1261,6 +1276,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     }
     slider($('revs'), $('rdots'), true);
     if (px){ bindForm(P, pays, px); stkPeindre(); stkDemarrer(); }
+    galerieDiff();
   }
 
   // Vraies photos envoyées par des clients après la livraison (boutiques ABROMARKET, pas les abonnés ni les lunettes)

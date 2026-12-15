@@ -3035,7 +3035,7 @@ function nettoyerHtml(h){
       if (!precharge){ precharge = true; setTimeout(() => { traiterFile(); loadPub(); loadPR(); loadTT(); }, 400); }
     } catch(e){
       if (e.message === 'VENDOO_BLOQUE'){ /* écran de coupure déjà affiché */ }
-      else if (/mot de passe/i.test(e.message)){ logout('Mot de passe incorrect.'); }
+      else if (/mot de passe/i.test(e.message)){ logout(/trop d.essais/i.test(e.message) ? e.message : 'Mot de passe incorrect.'); }
       else if (!silent && !D){ app.innerHTML = `<div class="login"><h1>Connexion impossible</h1><p>Vérifie ta connexion internet, puis réessaie.</p><button class="btn" id="retry">Réessayer</button></div>`; document.getElementById('retry').onclick = () => refresh(); }
     } finally { busy = false; setBusy(false); }
   }
@@ -3137,7 +3137,7 @@ function nettoyerHtml(h){
       key = document.getElementById('pw').value.trim();
       const b = e.target.querySelector('.btn'); b.textContent = 'Connexion…';
       try { const j = await call(dashBody()); S.set('adm_key', key); D = j; try { S.set('adm_dash_' + periode, JSON.stringify(j)); } catch(x){} initPush(); lastNum = j.dernier ? j.dernier.numero : ''; S.set('adm_last', lastNum); start(); }
-      catch(err){ if (err.message === 'VENDOO_BLOQUE') return; b.textContent = 'Ouvrir mon tableau de bord'; document.getElementById('lerr').textContent = /mot de passe/i.test(err.message) ? 'Mot de passe incorrect.' : 'Connexion impossible. Vérifie ta connexion internet.'; }
+      catch(err){ if (err.message === 'VENDOO_BLOQUE') return; b.textContent = 'Ouvrir mon tableau de bord'; document.getElementById('lerr').textContent = /trop d.essais/i.test(err.message) ? err.message : /mot de passe/i.test(err.message) ? 'Mot de passe incorrect.' : 'Connexion impossible. Vérifie ta connexion internet.'; }
     };
   }
   function logout(msg){ key = ''; S.del('adm_key'); appliquerVue(); clearTimeout(timer); login(msg); }
@@ -6136,7 +6136,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '177';
+  const VERSION_APP = '178';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
