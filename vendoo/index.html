@@ -468,6 +468,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       ${c.statut === 'attente' && c.essaiAActiver ? `<div class="card" style="border:1.5px solid var(--main)"><h3>Active ton essai gratuit de 7 jours</h3>
         <p class="soft" style="margin:0 0 12px">Tout Vendoo, gratuitement, pendant 7 jours. Un seul essai par personne.</p>
         <button class="btn" id="essaiGo">Activer mon essai gratuit</button><div id="me"></div></div>` : ''}
+      ${paye ? installation(c) : ''}
       <div class="card" id="payer"><h3>${c.statut === 'essai' || c.essaiFini ? 'M’abonner' : paye ? 'Renouveler mon abonnement' : 'Payer mon abonnement'}</h3>
         ${c.statut === 'essai' ? '<p class="soft">Les jours d’essai qui restent sont gardés : ton abonnement commence après.</p>' : ''}
         ${enAttente ? `<div class="msg ok">⏳ Paiement de ${F(enAttente.montant)} envoyé le ${esc(enAttente.date)} : capture en cours de vérification.</div>` : `
