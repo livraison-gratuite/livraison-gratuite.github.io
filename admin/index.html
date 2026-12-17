@@ -6069,7 +6069,13 @@ function nettoyerHtml(h){
       <div class="block" style="margin-top:6px"><h3>Commandes (${p.liste.length})</h3>
         ${p.liste.length ? p.liste.map(o => `<button class="order" data-onum="${esc(o.numero)}"><div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div><div class="l2">${esc(o.nom || 'Sans nom')} · ${esc(dayName(o.date))} ${esc(o.heure)}</div><div class="l3">${badge(o.statut)}<span class="tag">${esc(o.pays)}</span></div></button>`).join('') : '<div class="empty">Aucune commande sur cette période.</div>'}
       </div>
-      ${autre ? '' : `<button class="btn ghost" id="pdStat">${p.statut === 'Active' ? 'Marquer comme terminée' : p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>
+      ${autre ? '' : `<div class="card" style="margin:6px 0 12px"><h3>⏱ Prolonger la promotion</h3>
+        <p class="tag">Elle marche bien ? Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Prolonger</b>. Mets ici les mêmes chiffres, pour que tes calculs restent justes.</p>
+        ${p.fin ? `<p class="tag" style="margin-top:6px">Fin prévue : <b>${esc(new Date(p.fin).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))}</b>${p.fin < Date.now() ? ' (passée)' : ''}</p>` : ''}
+        <label class="lbl" for="pxJ">Jours en plus</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="1">
+        <label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')}, facultatif)</label><input class="field" id="pxB" type="number" inputmode="decimal" step="0.01" placeholder="Ex : 5">
+        <button class="btn blue" id="pxOk" style="margin-top:10px">Prolonger la promotion</button></div>
+      <button class="btn ghost" id="pdStat">${p.statut === 'Active' ? 'Marquer comme terminée' : p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>
         <button class="btn red" id="pdDel" style="margin-top:10px">🗑 Supprimer cette promotion</button>`}
       <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
     ov.querySelectorAll('[data-onum]').forEach(b => b.onclick = () => { if (D && D.commandes.some(o => o.numero === b.dataset.onum)){ ov.remove(); detail(b.dataset.onum); } });
@@ -6084,6 +6090,16 @@ function nettoyerHtml(h){
       bo.textContent = 'Enregistrement…'; bo.disabled = true;
       try { await call({type: 'tiktok', action: 'budget', code: p.code, budget: ov.querySelector('#pdBud').value, duree: ov.querySelector('#pdDur').value, devise: ov.querySelector('#pdBudDev').value}); bo.textContent = 'Budget enregistré ✓'; await loadTT(true); setTimeout(() => { ov.remove(); drawTT(); }, 600); }
       catch(e){ bo.disabled = false; bo.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
+    };
+    const px = ov.querySelector('#pxOk');
+    if (px) px.onclick = async () => {
+      const j = +ov.querySelector('#pxJ').value || 0, bu = ov.querySelector('#pxB').value;
+      if (!(j > 0) && !(+bu > 0)){ toast('Indique les jours en plus'); return; }
+      px.innerHTML = '<span class="spin spin-s"></span>'; px.disabled = true;
+      try { const r = await call({type: 'tiktok', action: 'prolonger', code: p.code, jours: j, budget: bu || 0, devise: p.devise || ''});
+        await loadTT(true); ov.remove(); drawTT();
+        toast('⏱ Prolongée' + (j ? ' de ' + j + (j > 1 ? ' jours' : ' jour') : '') + (r && r.fin ? ' · fin ' + new Date(r.fin).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : '')); }
+      catch(e){ px.disabled = false; px.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
     const st = ov.querySelector('#pdStat');
     if (st) st.onclick = async () => {
@@ -6176,7 +6192,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '181';
+  const VERSION_APP = '182';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
