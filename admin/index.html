@@ -1277,6 +1277,7 @@ html.ordi .fmvid{max-width:360px}
 .btn.prwa{margin-top:12px;background:#128C4A;color:#fff;border-color:#128C4A}
 .prok{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:600;color:#0B6B35}.prok svg{width:16px;height:16px}.prok .lnk{margin:0 0 0 auto;background:none;border:0;cursor:pointer}
 .tutob{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:8px;padding:4px 10px;border:0;border-radius:999px;background:#e8eefc;color:#1d4ed8;font:700 12px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tusec{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 2px 8px}
 .tulist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .turow{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface,#fff);border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .turow:last-child{border-bottom:0}.tunum{flex:0 0 28px;height:28px;border-radius:50%;background:#0b1433;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
@@ -1660,7 +1661,7 @@ function nettoyerHtml(h){
       const presse = pressePapier();
       const l = (BQS && BQS.boutiques) || [], max = (BQS && BQS.max) || 30, n = l.filter(b => !b.principale).length;
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Mes boutiques"><div class="grab"></div>
-        <h2>Mes boutiques</h2><p class="sub">Boutique principale + ${n} / ${max} boutiques · Une boutique = une agence (ses commandes ne se mélangent pas). Une pub sur plusieurs pays peut utiliser la principale : chaque commande part toute seule dans la boutique de son pays.</p>
+        <h2>Mes boutiques ${tutoB('25')}</h2><p class="sub">Boutique principale + ${n} / ${max} boutiques · Une boutique = une agence (ses commandes ne se mélangent pas). Une pub sur plusieurs pays peut utiliser la principale : chaque commande part toute seule dans la boutique de son pays.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
         ${presse ? `<div class="bqclip">📋 ${presse.ids.length} produit${presse.ids.length > 1 ? 's' : ''} copié${presse.ids.length > 1 ? 's' : ''} de « ${esc(presse.nom)} » · ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».</div>` : ''}
         ${!BQS ? '<div class="charge"><span class="spin"></span></div>' : l.map(b => `<div class="bqrow ${(b.code || '') === BQ ? 'on' : ''}">
@@ -1730,7 +1731,7 @@ function nettoyerHtml(h){
       const som = k => L.reduce((t, p) => t + (p[k] || 0), 0);
       const camp = {}; L.forEach(p => { const c = camp[p.campagne || '—'] = camp[p.campagne || '—'] || {}; (c[p.ensemble || '—'] = c[p.ensemble || '—'] || []).push(p); });
       ov.innerHTML = `<div class="detail bqsheet ptwide" role="dialog" aria-modal="true"><div class="grab"></div>
-        <h2>📣 Analyse publicitaire</h2><p class="sub">${R && R.boutiques > 1 ? 'Toutes tes boutiques (' + R.boutiques + ')' : 'Ta boutique'} · ${esc(libP())}</p>
+        <h2>📣 Analyse publicitaire ${tutoB('19')}</h2><p class="sub">${R && R.boutiques > 1 ? 'Toutes tes boutiques (' + R.boutiques + ')' : 'Ta boutique'} · ${esc(libP())}</p>
         <div class="periods" style="margin:8px 0"><button class="chip on" id="apPer">${CAL} ${esc(libP())} ▾</button><button class="chip" id="apGuide" style="background:var(--surface);color:var(--ink);border-color:var(--line)">❓ Comment ça marche</button></div>
         ${per === 'perso' && (!du || !au || guide === 'perso') ? '' : ''}
         <div id="apPerso" class="${per === 'perso' && (!du || !au) ? '' : 'hidden'} apperso"><div class="g2"><label class="lbl">Du<input class="field" type="datetime-local" id="apDu" value="${esc(du || loc(debJ(1)))}"></label><label class="lbl">Au<input class="field" type="datetime-local" id="apAu" value="${esc(au || loc(new Date()))}"></label></div><button class="btn blue" id="apOk" style="margin-top:8px">Analyser cette période</button></div>
@@ -1766,7 +1767,7 @@ function nettoyerHtml(h){
   // Assistant IA : la clé Gemini gratuite de CE compte (toi ou ton abonné), gardée dans son Google Sheets
   async function brancherIA(testerTout){
     const K = 'IA – clé Gemini (gratuite sur aistudio.google.com)';
-    const o = feuille(`<h2>🤖 Assistant IA ${tutoB('10')}</h2><div id="iaB"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>🤖 Assistant IA ${tutoB('22')}</h2><div id="iaB"><div class="charge"><span class="spin"></span></div></div>`);
     let R; try { R = await bqAppel({action: 'reglages', code: ''}); } catch(e){ o.remove(); return alert('Impossible de charger : ' + e.message); }
     if (!o.isConnected) return;
     const ok = !!(R.valeurs || {})[K], KG = 'IA – clé Groq (gratuite sur console.groq.com)', okG = !!(R.valeurs || {})[KG];
@@ -1888,17 +1889,28 @@ function nettoyerHtml(h){
     else { const sc = document.createElement('script'); sc.src = BASE + 'cours.js?v=1'; sc.onload = go; sc.onerror = () => { d.innerHTML = '<h2>Formation publicité</h2><p class="sub">Impossible de charger la formation. Vérifiez votre connexion.</p>'; }; document.head.appendChild(sc); }
   }
   /* ---------- Tutoriels vidéo : une vidéo par fonction (liste de haut en bas, lecture dans la feuille) ---------- */
-  const TUTOS = [['01', 'Ouvrir ta boutique', 'Activer l’essai et installer ta boutique'], ['02', 'Découvrir ton application', 'L’accueil, les onglets et le menu'],
-    ['03', 'Ajouter un produit', 'Titre, photos, prix et mise en ligne'], ['04', 'Gérer tes commandes', 'Appeler, confirmer, changer le statut'],
-    ['05', 'Relancer les paniers abandonnés', 'Récupérer les clients qui n’ont pas validé'], ['06', 'Pays de vente et livraison', 'Pays, agences et closeuses'],
-    ['07', 'Ajouter ton pixel Meta', 'Pour que tes pubs Facebook trouvent des acheteurs'], ['08', 'Suivre tes promotions TikTok', 'Ce que chaque promotion te rapporte'],
-    ['09', 'Personnaliser ta boutique', 'Nom, WhatsApp, couleur, logo, garanties'], ['10', 'Activer la rédaction automatique', 'Les clés gratuites Groq et Gemini']];
+  const TUTOS = [
+    ['01', 'Ouvrir ta boutique', 'Activer l’essai et installer ta boutique', 'Bien démarrer'], ['02', 'Découvrir ton application', 'L’accueil, les onglets et le menu'],
+    ['03', 'Notifications et installation', 'Être prévenu de chaque commande'], ['04', 'Personnaliser ta boutique', 'Nom, WhatsApp, couleur, logo, garanties'],
+    ['05', 'Pays de vente et livraison', 'Pays et agences de livraison'],
+    ['06', 'Ajouter un produit', 'Titre, photos, prix et mise en ligne', 'Tes produits'], ['07', 'Prix, offres et cadeau', '1, 2 ou 3 pièces et offres cadeau'],
+    ['08', 'Avis, questions et stock', 'Ce qui rassure tes clients'], ['09', 'Les outils de la fiche produit', 'Note sur 10, photos, lien, dupliquer'],
+    ['10', 'Ce que voit ton client', 'Le site, la commande, la page merci'],
+    ['11', 'Gérer tes commandes', 'Appeler, confirmer, changer le statut', 'Tes commandes'], ['12', 'Clients à préparer', 'Les commandes du soir'],
+    ['13', 'Relancer les paniers abandonnés', 'Récupérer les clients qui n’ont pas validé'], ['14', 'Les avis de tes clients', 'Relire et publier les avis reçus'],
+    ['15', 'Corbeille et commandes de test', 'Restaurer, tester sans fausser tes chiffres'],
+    ['16', 'Ajouter ton pixel Meta', 'Pour que tes pubs Facebook trouvent des acheteurs', 'Ta publicité'], ['17', 'Pixel TikTok et WhatsApp automatique', 'Réglages pub TikTok et messages auto'],
+    ['18', 'Suivre tes promotions TikTok', 'Ce que chaque promotion te rapporte'], ['19', 'L’analyse publicitaire', 'Quelle pub garder, laquelle couper'],
+    ['20', 'La vue en direct', 'Ton site en ce moment'], ['21', 'Le point du jour et ton bénéfice', 'Ce que tu gagnes vraiment'],
+    ['22', 'Activer la rédaction automatique', 'Les clés gratuites Groq et Gemini', 'Aller plus loin'], ['23', 'L’assistant et les voix off', 'Poser une question, retrouver tes voix'],
+    ['24', 'Conseillères et closeuses', 'Travailler en équipe'], ['25', 'Plusieurs boutiques', 'Une boutique par pays ou par produit'],
+    ['26', 'Ton abonnement Vendoo', 'Payer et renouveler']];
   const TUTO_BASE = '../vendoo/tutos/';
   const tutoB = n => `<button type="button" class="tutob" data-tuto="${n}" aria-label="Voir le tutoriel vidéo">▶ Tutoriel</button>`;
   function tutoriels(n){
     const ov = feuille('<div id="tuB"></div>'), z = ov.querySelector('#tuB');
-    const liste = () => { z.innerHTML = `<h2>Tutoriels vidéo</h2><p class="sub">Chaque fonction de l’application expliquée pas à pas, en 1 minute.</p>
-      <div class="tulist">${TUTOS.map(([k, t, d]) => `<button class="turow" data-tv="${k}"><span class="tunum">${+k}</span><span class="tutx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="tupl">▶</span></button>`).join('')}</div>
+    const liste = () => { z.innerHTML = `<h2>Tutoriels vidéo</h2><p class="sub">Toute l’application expliquée pas à pas, en 26 vidéos d’une minute. Commence par le haut : c’est l’ordre conseillé.</p>
+      ${TUTOS.map(([k, t, d, sec]) => (sec ? `${k === '01' ? '' : '</div>'}<h3 class="tusec">${esc(sec)}</h3><div class="tulist">` : '') + `<button class="turow" data-tv="${k}"><span class="tunum">${+k}</span><span class="tutx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="tupl">▶</span></button>`).join('')}</div>
       <button class="btn ghost" id="tuX" style="margin-top:12px">Fermer</button>`;
       z.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => voir(b.dataset.tv)); z.querySelector('#tuX').onclick = () => ov.remove(); };
     const voir = k => { const t = TUTOS.find(x => x[0] === k) || TUTOS[0];
@@ -1996,7 +2008,7 @@ function nettoyerHtml(h){
   // Pays de vente d'une boutique existante : agrandir ou réduire
   async function paysBq(b, retour){
     const code = b.code || '';
-    const att = feuille('<h2>Pays de vente ' + tutoB('06') + '</h2><div class="charge"><span class="spin"></span></div>');
+    const att = feuille('<h2>Pays de vente ' + tutoB('05') + '</h2><div class="charge"><span class="spin"></span></div>');
     let j; try { j = await bqAppel({action: 'pays', code}); } catch(e){ att.remove(); return alert('Impossible de charger les pays : ' + e.message); }
     att.remove();
     const c = await choisirPays(j.pays.map(p => ({nom: p.nom, code: p.code})), j.pays.filter(p => p.actif).map(p => p.code));
@@ -2049,7 +2061,7 @@ function nettoyerHtml(h){
   // Réglages d'une boutique depuis l'application (le Google Sheets reste à jour)
   async function reglagesBq(b){
     const code = b.code || '';
-    const o = feuille(`<h2>⚙️ Réglages ${tutoB('09')}</h2><p class="sub">« ${esc(b.nom)} » · aussi modifiables dans son Google Sheets, onglet Réglages.</p><div id="rgB"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>⚙️ Réglages ${tutoB('04')}</h2><p class="sub">« ${esc(b.nom)} » · aussi modifiables dans son Google Sheets, onglet Réglages.</p><div id="rgB"><div class="charge"><span class="spin"></span></div></div>`);
     let R, PX = null; try { R = await bqAppel({action: 'reglages', code}); } catch(e){ o.remove(); return alert('Impossible de charger les réglages : ' + e.message); }
     if (!o.isConnected) return;
     const V = Object.assign({}, R.valeurs), H = R.herite || {}, sub = !R.principale;
@@ -2192,7 +2204,7 @@ function nettoyerHtml(h){
   const PX_ETAT = {'Actif': ['on', 'Actif', 'Reçoit les visites et les achats'], 'En pause': ['pause', 'En pause', 'Ne reçoit plus rien pour le moment, tu peux le réactiver'], 'Désactivé': ['off', 'Désactivé', 'Coupé (pixel abandonné ou compte publicitaire fermé)']};
   async function pixelsMeta(b){
     const code = b ? (b.code || '') : (BQ || ''), nomB = b ? b.nom : ((D && D.boutique) || 'Ma boutique');
-    const o = feuille(`<h2>Pixels Meta ${tutoB('07')}</h2><p class="sub">« ${esc(nomB)} »</p><div id="pxB"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>Pixels Meta ${tutoB('16')}</h2><p class="sub">« ${esc(nomB)} »</p><div id="pxB"><div class="charge"><span class="spin"></span></div></div>`);
     let R = null;
     const appel = async x => { R = await call(Object.assign({type: 'pixels', b: code}, x)); return R; };
     const nomPays = l => { const L = (BQS && BQS.paysListe) || []; return l.map(c => (L.find(p => p.code === c) || {nom: c}).nom).join(', '); };
@@ -2406,7 +2418,7 @@ function nettoyerHtml(h){
     const appel = async o => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'boutiques', key, v: VID, code}, o))}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur'); L = j.pays; return j; };
     const dess = msg => {
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Agences"><div class="grab"></div>
-        <h2>🚚 Agences – ${esc(nom)} ${tutoB('06')}</h2><p class="sub">Facultatif. Tu peux mettre <b>une ou plusieurs agences par pays</b> (ex. l’agence et son collaborateur) : elles reçoivent toutes les commandes de ce pays dans le même fichier. Une agence retirée perd l’accès à toutes les commandes.</p><p class="sub">🔔 <b>Rien à installer pour elles :</b> chaque agence reçoit un e-mail pour <b>chaque nouvelle commande</b> et <b>chaque client à relancer</b> (notification de l’appli Gmail, même téléphone verrouillé, iPhone compris). Les relances sont aussi dans l’onglet « Abandons » de leur fichier, juste après « Commandes ». Elles n’ont accès qu’à ce fichier, jamais à ton Google Sheets.</p>
+        <h2>🚚 Agences – ${esc(nom)} ${tutoB('05')}</h2><p class="sub">Facultatif. Tu peux mettre <b>une ou plusieurs agences par pays</b> (ex. l’agence et son collaborateur) : elles reçoivent toutes les commandes de ce pays dans le même fichier. Une agence retirée perd l’accès à toutes les commandes.</p><p class="sub">🔔 <b>Rien à installer pour elles :</b> chaque agence reçoit un e-mail pour <b>chaque nouvelle commande</b> et <b>chaque client à relancer</b> (notification de l’appli Gmail, même téléphone verrouillé, iPhone compris). Les relances sont aussi dans l’onglet « Abandons » de leur fichier, juste après « Commandes ». Elles n’ont accès qu’à ce fichier, jamais à ton Google Sheets.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
         ${!L ? '<div class="charge"><span class="spin"></span></div>' : !L.length ? '<div class="empty">Aucun pays actif dans cette boutique.</div>' : L.map(p => { const A = p.agences || (p.agence ? p.agence.split(/\s*,\s*/) : []); return `<div class="bqrow agbloc" style="grid-template-columns:1fr">
           <div class="bqi"><b>${esc(p.nom)}</b><small>${A.length ? A.length + ' agence' + (A.length > 1 ? 's' : '') + ' reçoi' + (A.length > 1 ? 'vent' : 't') + ' les commandes' : 'Pas d’agence (tu livres toi-même)'}${p.fichier ? ` · <a href="${esc(p.fichier)}" target="_blank" rel="noopener">📄 Fichier des commandes</a>` : ''}</small></div>
@@ -2483,7 +2495,7 @@ function nettoyerHtml(h){
     const vus = ['225', '229', '228'].concat(Object.keys(par).filter(k => ['225', '229', '228'].indexOf(k) < 0));
     const dess = (msg, err) => {
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Conseillères dédiées"><div class="grab"></div>
-        <h2>Conseillères dédiées</h2>
+        <h2>Conseillères dédiées ${tutoB('24')}</h2>
         <p class="sub">La conseillère de chaque pays <b>reçoit les commandes</b> de son pays sur WhatsApp, et son numéro est <b>montré au client</b> comme « Votre conseillère dédiée » (page de remerciement et message de suivi). Change-le ici dès que tu changes de conseillère : tout suit aussitôt, dans toutes tes boutiques.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${err ? `<div class="iaerr">${esc(err)}</div>` : ''}
         <div class="waal" id="cnL">${vus.map(k => { const [, nom] = info(k); return `<div class="waar"><span>${esc(nom)}<small>+${k}</small></span><input class="field" data-ind="${k}" inputmode="tel" autocomplete="off" placeholder="Numéro sans l’indicatif" value="${esc((par[k] || []).join(', '))}"></div>`; }).join('')}</div>
@@ -2520,7 +2532,7 @@ function nettoyerHtml(h){
     let R = null, err = '', msg = '';
     const dess = () => {
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Liens des closeuses"><div class="grab"></div>
-        <h2>Liens des closeuses</h2><p class="sub">Un lien par pays et par boutique. La closeuse l’ouvre sur son téléphone : elle voit <b>les commandes de ce pays</b>, appelle le client et <b>met le statut</b> avec ce qu’il a dit. Tout arrive dans ton application. Elle ne voit jamais les autres pays ni tes chiffres.</p>
+        <h2>Liens des closeuses ${tutoB('24')}</h2><p class="sub">Un lien par pays et par boutique. La closeuse l’ouvre sur son téléphone : elle voit <b>les commandes de ce pays</b>, appelle le client et <b>met le statut</b> avec ce qu’il a dit. Tout arrive dans ton application. Elle ne voit jamais les autres pays ni tes chiffres.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${err ? `<div class="iaerr">${esc(err)}</div>` : ''}
         ${!R ? '<div class="charge"><span class="spin"></span></div>' : R.map(b => `<div class="bqrow agbloc" style="grid-template-columns:1fr"><div class="bqi"><b>${esc(b.nom)}</b><small>${b.err ? esc(b.err) : b.pays.length + ' pays actif' + (b.pays.length > 1 ? 's' : '')}</small></div>
           ${(b.pays || []).filter(p => p.closeuse).map(p => `<div class="agrow"><span>${esc(p.nom)}<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Pas encore ouvert avec les rappels'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cb="${esc(b.code)}" data-cbn="${esc(b.nom)}" data-cpc="${esc(p.code)}" data-cpn="${esc(p.nom)}">🔗 Lien</button></div>`).join('')}</div>`).join('')}
@@ -3487,7 +3499,7 @@ function nettoyerHtml(h){
   function direct(){
     if (!document.getElementById('dvRoot')){
       app.innerHTML = `<div class="dv" id="dvRoot">
-        <div class="dvbar"><button class="dvback" id="dvBack" aria-label="Retour">←</button><h1>Vue en direct</h1></div>
+        <div class="dvbar"><button class="dvback" id="dvBack" aria-label="Retour">←</button><h1>Vue en direct ${tutoB('20')}</h1></div>
         <div class="dvglobe" id="dvGlobe">
           <canvas id="glA" aria-hidden="true"></canvas><canvas id="glB" aria-label="Carte des visiteurs et des commandes"></canvas>
           <div class="dvchips"><button class="dvchip on" data-couche="cmd"><i class="pc"></i>Commandes</button><button class="dvchip on" data-couche="vis"><i class="pv"></i>Visiteurs en ce moment</button></div>
@@ -3725,7 +3737,7 @@ function nettoyerHtml(h){
     (window.requestIdleCallback || setTimeout)(suite);
   }
   function orders(){
-    app.innerHTML = `<div class="page pcmd"><div class="phd"><h1>Commandes ${tutoB('04')}</h1></div>
+    app.innerHTML = `<div class="page pcmd"><div class="phd"><h1>Commandes ${tutoB('11')}</h1></div>
       <div class="otable"><div class="otools"><input class="search" id="q" type="search" placeholder="Rechercher un nom, un numéro, un téléphone…" value="${esc(q)}" aria-label="Rechercher">
       <div class="filters">${['Toutes','Nouvelle','À rappeler','Confirmée','En livraison','Livrée','Annulée','Injoignable'].map(f => `<button class="${f===filtre?'on':''}" data-f="${f}">${f === 'Nouvelle' ? 'À traiter' : f}</button>`).join('')}</div></div>
       <div class="ohead" aria-hidden="true"><span>Commande</span><span>Date</span><span>Client</span><span>Produit</span><span>Pays</span><span>Statut</span><span>Total</span></div>
@@ -3896,7 +3908,7 @@ function nettoyerHtml(h){
   const dureeRestante = ms => { if (ms <= 0) return 'suppression en cours…'; const s = Math.floor(ms / 1000), j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (j ? j + ' j ' : '') + String(h).padStart(2, '0') + ' h ' + String(m).padStart(2, '0') + ' min ' + String(x).padStart(2, '0') + ' s'; };
   async function corbeille(){
-    const o = feuille(`<div class="cbhd"><h2>Corbeille</h2><button class="lnk" id="cbVid" hidden>Vider la corbeille</button></div>
+    const o = feuille(`<div class="cbhd"><h2>Corbeille ${tutoB('15')}</h2><button class="lnk" id="cbVid" hidden>Vider la corbeille</button></div>
       <p class="sub">Chaque commande reste 30 jours ici, avec son numéro. « Restaurer » la remet à sa place (application, Google Sheets, fichier de l’agence). Au bout de 30 jours, elle est supprimée pour de bon.</p>
       <div id="cbL"><div class="charge"><span class="spin"></span></div></div>
       <div class="cbbar" id="cbBar" hidden><span id="cbN"></span><button class="cbres" id="cbRes">Restaurer</button><button class="cbdel" id="cbDel">Supprimer définitivement</button></div>
@@ -4014,7 +4026,7 @@ function nettoyerHtml(h){
   }
   // Avis clients reçus sur WhatsApp : tu relis, tu corriges si besoin, tu publies sur la page du produit
   async function avisUI(){
-    const o = feuille(`<h2>Avis clients</h2><p class="sub">Les avis envoyés par tes clients après leur livraison (le délai dépend du produit). Relis-les : seuls ceux que tu publies apparaissent sur la page du produit, avec la mention « Achat vérifié ».</p>
+    const o = feuille(`<h2>Avis clients ${tutoB('14')}</h2><p class="sub">Les avis envoyés par tes clients après leur livraison (le délai dépend du produit). Relis-les : seuls ceux que tu publies apparaissent sur la page du produit, avec la mention « Achat vérifié ».</p>
       <div class="prtabs" role="tablist"><button data-f="r" class="on">À relire <span id="avNr"></span></button><button data-f="p">Publiés</button><button data-f="x">Refusés</button></div>
       <div id="avL"><div class="charge"><span class="spin"></span></div></div>
       <button class="btn ghost" id="avX" style="margin-top:14px">Fermer</button>`);
@@ -4065,7 +4077,7 @@ function nettoyerHtml(h){
     catch(e){ const z = o.querySelector('#avL'); if (z) z.innerHTML = `<p class="sub">${esc(e.message)}</p>`; }
   }
   async function aPreparerUI(filtre0){
-    const o = feuille(`<h2>Clients à préparer</h2><p class="sub">Commandes passées en dehors des heures de livraison. Envoie le message : le client sait quand il sera livré et ce qu’il doit préparer, et il décroche quand le livreur l’appelle.</p>
+    const o = feuille(`<h2>Clients à préparer ${tutoB('12')}</h2><p class="sub">Commandes passées en dehors des heures de livraison. Envoie le message : le client sait quand il sera livré et ce qu’il doit préparer, et il décroche quand le livreur l’appelle.</p>
       <div class="prtabs" role="tablist"><button data-f="a" class="on">À envoyer <span id="prNa"></span></button><button data-f="m">Rappel du matin <span id="prNm"></span></button><button data-f="e">Envoyés <span id="prNe"></span></button><button data-f="t">Toutes</button></div>
       <div id="prL"><div class="charge"><span class="spin"></span></div></div>
       <button class="btn ghost" id="prX" style="margin-top:14px">Fermer</button>`);
@@ -4108,7 +4120,7 @@ function nettoyerHtml(h){
 
   /* ---------- Commandes de test : tes numéros, des commandes TEST1, TEST2… jamais comptées ---------- */
   async function commandesTest(){
-    const o = feuille(`<h2>Commandes de test</h2><p class="sub">Quand tu commandes avec un de ces numéros, la commande s’appelle TEST1, TEST2… Tu reçois une notification, mais elle n’entre <b>jamais</b> dans tes commandes ni tes chiffres, ne part pas chez l’agence et n’est pas envoyée aux pixels. Valable pour toutes tes boutiques.</p>
+    const o = feuille(`<h2>Commandes de test ${tutoB('15')}</h2><p class="sub">Quand tu commandes avec un de ces numéros, la commande s’appelle TEST1, TEST2… Tu reçois une notification, mais elle n’entre <b>jamais</b> dans tes commandes ni tes chiffres, ne part pas chez l’agence et n’est pas envoyée aux pixels. Valable pour toutes tes boutiques.</p>
       <div class="rgc"><label for="tsN">Mes numéros de test<small>Avec l’indicatif, séparés par des virgules. Ex : +229 01 60 00 00 00, +225 07 00 00 00 00</small></label><textarea class="field" id="tsN" rows="2" placeholder="+229 01 …"></textarea></div>
       <button class="btn blue" id="tsOk">Enregistrer les numéros</button>
       <div class="cbhd" style="margin-top:20px"><h3 class="rgt" style="margin:0">Dernières commandes de test</h3><button class="lnk" id="tsVid" hidden>Tout effacer</button></div><div id="tsL"><div class="charge"><span class="spin"></span></div></div>
@@ -4203,7 +4215,7 @@ function nettoyerHtml(h){
 
   /* ---------- Voix off enregistrées : classées par page produit ---------- */
   async function voixStock(){
-    const o = feuille(`<h2>Voix off enregistrées</h2><p class="sub">Classées par page produit. Pour en ajouter : Produits → ⋮ → Générer des voix off → « Enregistrer ».</p>
+    const o = feuille(`<h2>Voix off enregistrées ${tutoB('23')}</h2><p class="sub">Classées par page produit. Pour en ajouter : Produits → ⋮ → Générer des voix off → « Enregistrer ».</p>
       <div class="pgsrch" style="margin:10px 0 4px">${ic('loupe')}<input id="vsQ" type="search" placeholder="Rechercher un produit ou un mot" aria-label="Rechercher"></div>
       <div id="vsL"><div class="charge"><span class="spin"></span></div></div><button class="btn ghost" id="vsX" style="margin-top:14px">Fermer</button>`);
     o.querySelector('.detail').classList.add('cbsheet');
@@ -4364,7 +4376,7 @@ function nettoyerHtml(h){
           aRelancer(a) ? (a.lien ? `<a class="a-wa" href="${esc(a.lien)}" target="_blank" rel="noopener" data-rel="${i}" data-wa="1">📲 Relancer</a>` : `<button class="a-wa" data-rel="${i}">✓ Fait</button>`)
                        : `<button data-annule="${i}">↩ Annuler</button>`}</div></div>`;
     const tous = D.abandons.map((a, i) => [a, i]).filter(([a]) => a.suivi !== 'Numéro invalide'), afaire = tous.filter(([a]) => aRelancer(a)), faits = tous.filter(([a]) => !aRelancer(a));
-    app.innerHTML = `<div class="page"><h1>Abandons ${tutoB('05')}</h1>
+    app.innerHTML = `<div class="page"><h1>Abandons ${tutoB('13')}</h1>
       <p class="tag" style="margin:-6px 0 8px">Appelez ou écrivez au client, puis touchez « Fait » : il passe dans « Déjà relancés ».</p>
       <h3 class="absec">À relancer <span>${afaire.length}</span></h3>
       ${afaire.length ? afaire.map(([a, i]) => carte(a, i)).join('') : `<div class="empty">Tout le monde a été relancé. Bravo !</div>`}
@@ -4514,7 +4526,7 @@ function nettoyerHtml(h){
       const taux = x.livrees + x.annulees ? Math.round(100 * x.livrees / (x.livrees + x.annulees)) : null;
       return `<span class="pca"><span class="pcl">Encaissé <b>${esc(fmt(x.caLivre, x.dev))}</b></span><span>Commandé <b>${esc(fmt(x.ca, x.dev))}</b></span><span>${x.livrees} livrée${x.livrees > 1 ? 's' : ''} / ${x.cmd} commande${x.cmd > 1 ? 's' : ''}${taux != null ? ' · ' + taux + ' % livrées' : ''}</span></span>`; };
     const sel = prSel, pp = pressePapier();
-    app.innerHTML = `<div class="page"><div class="prhead"><h1>Produits ${tutoB('03')}</h1>${sel ? '' : `<span style="display:flex;gap:8px">${liste && liste.length ? '<button class="btn ghost small" id="prSel">Sélectionner</button>' : ''}<button class="btn blue small" id="prNew">+ Ajouter</button></span>`}</div>
+    app.innerHTML = `<div class="page"><div class="prhead"><h1>Produits ${tutoB('06')}</h1>${sel ? '' : `<span style="display:flex;gap:8px">${liste && liste.length ? '<button class="btn ghost small" id="prSel">Sélectionner</button>' : ''}<button class="btn blue small" id="prNew">+ Ajouter</button></span>`}</div>
       ${sel ? `<div class="selbar"><button id="selX" aria-label="Annuler la sélection">✕</button><b>${sel.size} sélectionné${sel.size > 1 ? 's' : ''}</b><button id="selAll">${vis.length && vis.every(p => sel.has(p.id)) ? 'Tout désélectionner' : 'Tout sélectionner'}</button></div>` : ''}
       ${!sel && pp && pp.ids && pp.ids.length && (pp.source || '') !== (BQ || '') ? `<div class="ppban"><span>📋 ${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} copié${pp.ids.length > 1 ? 's' : ''} de « ${esc(pp.nom)} »</span><button id="ppCol">📥 Coller ici</button></div>` : ''}
       <div class="filters">${[['tous', 'Tous'], ['top', 'Meilleures ventes'], ['ligne', 'En ligne'], ['brouillon', 'Brouillons' + (nbB ? ' (' + nbB + ')' : '')]].map(([k, l]) => `<button class="${k === prFiltre ? 'on' : ''}" data-pf="${k}">${l}</button>`).join('')}</div>
@@ -5855,7 +5867,7 @@ function nettoyerHtml(h){
     const liv = all.reduce((s, p) => s + p.livrees, 0), caL = all.reduce((s, p) => s + p.caLivre, 0), vis = all.reduce((s, p) => s + p.visites, 0);
     const live = all.reduce((s, p) => s + p.live, 0);
     return `<div class="tt-top">
-      <h1><span class="tt-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg></span>Promotions TikTok ${tutoB('08')}</h1>
+      <h1><span class="tt-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg></span>Promotions TikTok ${tutoB('18')}</h1>
       <p class="sub">Combien chaque promotion t'a rapporté de commandes.</p>
       <div class="periods"><button class="chip on" id="ttPd">${CAL} ${esc(libelle(ttPer))} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
       <div class="ttsum">
@@ -6164,7 +6176,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '179';
+  const VERSION_APP = '180';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
