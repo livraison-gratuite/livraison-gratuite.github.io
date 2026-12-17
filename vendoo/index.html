@@ -514,17 +514,17 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     const qui = CFG ? CFG.partage : '…';
     return `<div class="card"><h3>Installer ma boutique (3 minutes, une seule fois)</h3>
       <p class="soft" style="margin:0 0 8px">Regarde d’abord la vidéo (1 minute) : elle montre chaque geste.</p>
-      <video src="guide.mp4" poster="guide.jpg" controls playsinline preload="none" style="width:100%;max-width:360px;display:block;margin:0 auto 14px;border-radius:14px;background:#0b1433"></video>
+      <video src="tutos/01.mp4" poster="tutos/01.jpg" controls playsinline preload="none" style="width:100%;max-width:360px;display:block;margin:0 auto 14px;border-radius:14px;background:#0b1433"></video>
       <ol class="etapes">
-        <li><b>Crée un Google Sheets vide</b><span class="soft">Connecté à ton compte Google. Donne-lui un nom (ex : « Ma boutique »).</span>
+        <li><b>Crée un Google Sheets vide</b><span class="soft">Connecté à ton compte Google. Donne-lui le nom de ta boutique.</span>
           <a class="btn sec" href="https://sheets.new" target="_blank" rel="noopener" style="margin-top:8px">Créer mon Google Sheets</a></li>
         <li><b>Partage-le avec Vendoo</b><span class="soft">En haut à droite : <code>Partager</code> → ajoute</span>
           <div class="copie" style="margin:6px 0"><span style="flex:1">${esc(qui)}</span><button class="lnk" data-copie="${esc(qui)}">Copier</button></div>
           <span class="soft">Choisis <b>Éditeur</b>, puis <code>Envoyer</code>. Le fichier reste à toi : tes données restent dans ton Google.</span></li>
-        <li><b>Colle le lien du Google Sheets ici</b>${formLier()}</li>
+        <li><b>Colle le lien du Google Sheets ici</b><input class="field" id="api" placeholder="https://docs.google.com/spreadsheets/d/…" style="margin-top:8px" autocomplete="off"></li>
+        <li><b>Écris le nom de ta boutique</b><span class="soft">C’est le nom que tes clients verront (tu pourras le changer plus tard dans l’application).</span><input class="field" id="nomB" maxlength="60" placeholder="Ex : Aïcha Beauté" style="margin-top:8px" autocomplete="off" value="${esc(S.get('vendoo_nomB') || '')}"><div id="ml"></div><button class="btn" id="lier" style="margin-top:10px">Installer ma boutique</button></li>
       </ol></div>`;
   }
-  const formLier = () => `<input class="field" id="api" placeholder="https://docs.google.com/spreadsheets/d/…" style="margin-top:8px" autocomplete="off"><div id="ml"></div><button class="btn" id="lier" style="margin-top:10px">Installer ma boutique</button>`;
   // Capture d'écran : réduite (1600 px, JPEG) avant l'envoi
   const reduire = f => new Promise((ok, ko) => { const r = new FileReader(); r.onerror = () => ko(new Error('Image illisible, choisis une autre capture.')); r.onload = () => { const im = new Image(); im.onerror = () => ko(new Error('Image illisible, choisis une autre capture.')); im.onload = () => {
     const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
@@ -567,11 +567,13 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     };
     const lb = document.getElementById('lier');
     if (lb) lb.onclick = async () => {
-      const ml = document.getElementById('ml'); lb.dataset.t = lb.innerHTML; lb.disabled = true; message(ml, '');
+      const ml = document.getElementById('ml'), nomB = (document.getElementById('nomB') || {}).value || '';
+      if (nomB.trim().length < 2){ message(ml, 'Écris le nom de ta boutique (au moins 2 lettres).'); const n = document.getElementById('nomB'); if (n) n.focus(); return; }
+      S.set('vendoo_nomB', nomB.trim()); lb.dataset.t = lb.innerHTML; lb.disabled = true; message(ml, '');
       lb.innerHTML = '<span class="spin"></span> Installation (environ 1 minute)…';
       message(ml, 'Installation en cours : ne ferme pas cette page.', 'ok');
       const fini = j => { compte = j.compte; S.set('vendoo_compte', JSON.stringify(compte)); dessinerCompte(); scrollTo(0, 0); };
-      try { fini(await call({action: 'lier', jeton, fichier: document.getElementById('api').value})); }
+      try { fini(await call({action: 'lier', jeton, fichier: document.getElementById('api').value, nom: nomB.trim()})); }
       catch(err){
         // Connexion coupée pendant l'installation : le serveur continue, on attend qu'il ait fini
         if (!/Connexion au serveur|trop de temps|pas répondu correctement|très sollicité/i.test(err.message)){ message(ml, esc(err.message)); occupe(lb, false); return; }
