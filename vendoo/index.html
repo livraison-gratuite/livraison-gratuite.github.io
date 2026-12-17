@@ -568,6 +568,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     const lb = document.getElementById('lier');
     if (lb) lb.onclick = async () => {
       const ml = document.getElementById('ml'), nomB = (document.getElementById('nomB') || {}).value || '';
+      const lien = ((document.getElementById('api') || {}).value || '').trim();
+      if (!/\/spreadsheets\/d\/[\w-]{20,}/.test(lien) && !/^[\w-]{30,}$/.test(lien)){ message(ml, 'Ce n’est pas le lien de ton Google Sheets. Dans ton Google Sheets : les 3 points ⋮ → « Partager et exporter » → « Copier le lien », puis colle-le dans la case 3.'); const a = document.getElementById('api'); if (a) a.focus(); return; }
       if (nomB.trim().length < 2){ message(ml, 'Écris le nom de ta boutique (au moins 2 lettres).'); const n = document.getElementById('nomB'); if (n) n.focus(); return; }
       S.set('vendoo_nomB', nomB.trim()); lb.dataset.t = lb.innerHTML; lb.disabled = true; message(ml, '');
       lb.innerHTML = '<span class="spin"></span> Installation (environ 1 minute)…';
