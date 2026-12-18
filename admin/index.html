@@ -1643,7 +1643,8 @@ function nettoyerHtml(h){
       t.onclick = () => { t.remove(); if (a.lien) open(lienRelance(a.lien), '_blank'); else go('abandons'); };
       document.body.appendChild(t); setTimeout(() => t.remove(), 9000);
       try {
-        if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible')
+        // Téléphone du propriétaire : seules les commandes passent en notification (le son « commande » leur est réservé)
+        if (VENDOO && 'Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible')
           navigator.serviceWorker?.getRegistration().then(reg => reg && reg.showNotification('À relancer : ' + (a.nom || 'Sans nom'),
             { body: a.produit + ' · ' + a.prix + ' · ' + a.pays, icon: 'icon-relance-v2.png', badge: 'badge-v3-96.png', tag: 'ab-' + k, vibrate: [60, 120, 60] }));
       } catch(e){}
@@ -6189,7 +6190,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '183';
+  const VERSION_APP = '184';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
