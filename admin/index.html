@@ -296,10 +296,17 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .promo .h b{font-weight:700;font-size:17px;line-height:1.3}
 .promo .meta{color:var(--soft);font-size:13px;margin-top:2px}
-.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;margin-top:12px}
+/* Chiffres des pubs, à la manière du Gestionnaire de publicités Meta : le chiffre en grand, son nom dessous, 5 colonnes séparées sur une ligne */
+.pm{display:grid;grid-template-columns:max-content repeat(4,minmax(0,1fr));margin-top:14px;text-align:left}
+.pm>div{display:flex;flex-direction:column;min-width:0;padding:0 6px 0 9px;border-left:1px solid var(--line,#E3E5EA)}
+.pm>div:first-child{padding-left:0;border-left:0}
+.pm b{order:-1;font:800 clamp(14px,4.1vw,18px)/1.15 "Bricolage Grotesque",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .pm b.warn{color:#B42318}
-.pm small{display:block;color:var(--soft);font-size:12px;font-weight:600;line-height:1.2}
-.pm b{font:800 16px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.pm b i{font-style:normal;font-weight:600;font-size:.72em;color:var(--soft);margin-right:1px}
+.pm small{display:block;margin-top:3px;color:var(--soft);font-size:clamp(10.5px,2.9vw,12px);font-weight:500;line-height:1.25}
+html.ordi .pm{grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px}
+html.ordi .pm b{font-size:20px}
+html.ordi .pm small{font-size:12.5px}
 .vd{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .v-ok{background:var(--okbg);color:#0B6B35}.v-bad{background:var(--errbg);color:#9B1C1C}.v-mid{background:#FFE6D1;color:#8A3D00}.v-wait{background:#ECEDF2;color:#4A5068}
 .st-on{color:#0B6B35;font-weight:700;font-size:13px}.ttfil{display:flex;gap:8px;margin:2px 0 14px;overflow-x:auto}.ttfil .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}.ttfil .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ttfil .chip span{opacity:.6;font-weight:600;margin-left:2px}.st-wait{color:#B45309;font-weight:700;font-size:13px}
@@ -5829,8 +5836,8 @@ function nettoyerHtml(h){
       <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? etatHtml(diffusion(p)) + (diffusion(p).k === 'off' ? '' : finTT(p)) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
       <div class="pm">
         <div><small>Commandes</small><b>${p.commandes}</b></div>
-        <div><small>Coût par achat</small><b class="${!autre && TT && TT.cible && p.commandes && p.depense / p.commandes > TT.cible ? 'warn' : ''}">${!autre && p.commandes && p.depense ? (p.estimee ? '≈ ' : '') + FD(p.depense / p.commandes) : '–'}</b></div>
-        <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
+        <div><small>Coût par achat</small><b class="${!autre && TT && TT.cible && p.commandes && p.depense / p.commandes > TT.cible ? 'warn' : ''}">${!autre && p.commandes && p.depense ? (p.estimee ? '<i>≈</i>' : '') + FD(p.depense / p.commandes) : '–'}</b></div>
+        <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '<i>≈</i>' : '') + FD(p.depense)}</b></div>
         <div><small>Visiteurs</small><b>${autre ? '–' : p.visites}</b></div>
         <div><small>Taux</small><b>${autre ? '–' : tauxTxt(p.commandes, p.visites)}</b></div>
       </div>${!autre && p.statut === 'Active' ? (diffusion(p).k === 'off' ? `<p class="decl mid">⏸ ${esc(ARRET_TXT)}</p>` : '') + (d => `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`)(ttDec(p)) : ''}</button>`;
@@ -6371,7 +6378,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '192';
+  const VERSION_APP = '193';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
