@@ -757,8 +757,10 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   }
 
   /* ---------- Visiteur venu d'une pub : page courte (photo, prix, 4 phrases, offres, formulaire) ---------- */
-  const LP_PUB = ['tt', 'utm_source', 'fbclid', 'ttclid'].some(k => params.get(k));
-  try { if (LP_PUB){ sessionStorage.setItem('lp', '1'); sessionStorage.removeItem('lpx'); } } catch(e){}
+  // Aperçu demandé depuis l'application : ?apercu=court (page des pubs) ou ?apercu=complet (page entière)
+  const MODE_AP = params.get('apercu');
+  const LP_PUB = MODE_AP === 'court' || (MODE_AP !== 'complet' && ['tt', 'utm_source', 'fbclid', 'ttclid'].some(k => params.get(k)));
+  try { if (LP_PUB){ sessionStorage.setItem('lp', '1'); sessionStorage.removeItem('lpx'); } else if (MODE_AP === 'complet') sessionStorage.removeItem('lp'); } catch(e){}
   const pageCourte = () => { try { return sessionStorage.getItem('lp') === '1' && sessionStorage.getItem('lpx') !== '1'; } catch(e){ return LP_PUB; } };
 
   /* ---------- Origine du client (quelle pub) ---------- */
@@ -1890,7 +1892,7 @@ Heure de la livraison : ${r.livraison}`;
     $('commande').scrollIntoView({behavior:'smooth', block:'start'});
   }
 
-  const APERCU = params.get('apercu') === '1';
+  const APERCU = ['1', 'court', 'complet'].includes(params.get('apercu'));   // aperçu du propriétaire : rien n'est compté
   function pixels(){
     if (APERCU) return;
     if (pixelsOn) return;

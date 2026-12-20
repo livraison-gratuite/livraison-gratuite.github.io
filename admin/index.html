@@ -1302,7 +1302,7 @@ html.ordi .fmvid{max-width:360px}
   <button data-v="home" aria-label="Accueil" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nl">Accueil</span></button>
   <button data-v="orders" aria-label="Commandes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg><span class="nl">Commandes</span><span class="dot hidden" id="dotNew"></span></button>
   <button data-v="abandons" aria-label="Abandons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nl">Abandons</span><span class="dot hidden" id="dotAb"></span></button>
-  <button data-v="tiktok" aria-label="Publicités TikTok et Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg><span class="nl">Publicités</span></button>
+  <button data-v="tiktok" aria-label="Publicités TikTok et Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2l9 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M6 15l1.4 4.3a1 1 0 0 0 1 .7H10"/><path d="M18.5 9a3.5 3.5 0 0 1 0 6"/></svg><span class="nl">Publicités</span></button>
   <button data-v="products" aria-label="Produits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="nl">Produits</span></button>
   <button data-v="apercu" aria-label="Aperçu du site" class="ordi-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">Aperçu du site</span></button>
   <button data-v="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nl">Réglages</span></button>
@@ -1502,6 +1502,15 @@ window.ICN = (function(){
   const lienSite = qs => siteDe(BQ, qs);
   const fichierData = () => VENDOO ? 'data/v-' + vId() + (BQ ? '-' + BQ : '') + '.json' : (BQ ? 'data/' + BQ + '.json' : 'data.json');
   const lienProduit = id => lienSite('p=' + encodeURIComponent(id));
+  // « Voir sur le site » d'un produit : la page courte (ce que voient les clients venus des pubs) ou la page complète
+  document.addEventListener('click', async e => {
+    const a = e.target.closest && e.target.closest('a[data-voir]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    const o = await menuListe('', 'Quelle page veux-tu voir ?', [['court', '📣 Page courte : ce que voient les clients venus de tes pubs'], ['complet', '📄 Page complète du produit']]);
+    if (!o) return;
+    const ov = a.closest('.overlay'); if (ov && ov.querySelector('.pmsheet')) ov.remove();
+    window.open(a.href + (a.href.includes('?') ? '&' : '?') + 'apercu=' + o, '_blank', 'noopener');
+  }, true);
 const BAL_HTML = /<(p|img|h[1-6]|br|ul|ol|li|div|table|b|strong|em|i|u|a|span|blockquote|figure)\b[^>]*>/i;
 // Description dont le HTML a été transformé en texte (&lt;p&gt;…) : on retrouve les vraies balises
 function decoderHtml(t){
@@ -4556,7 +4565,7 @@ function nettoyerHtml(h){
       <button data-o="dup">⧉ Dupliquer</button>
       <button data-o="voix">🎙️ Générer des voix off</button>
       <button data-o="lien">🔗 Copier le lien</button>
-      <a href="${esc(url)}" target="_blank" rel="noopener">👁 Voir sur le site</a>
+      <a href="${esc(url)}" data-voir target="_blank" rel="noopener">👁 Voir sur le site</a>
       ${PR ? `<button data-o="etat">◐ État : ${ETATS_P[etatP(id)][0]}</button>` : ''}
       ${PR ? `<button data-o="agences">🚚 Agences : ${esc(libAgences(id))}</button>` : ''}
       ${PR && etatP(id) !== 'off' ? `<button data-o="statut">${p.enLigne ? '⏸ Passer en brouillon' : '● Mettre en ligne'}</button>` : ''}
@@ -5265,7 +5274,7 @@ function nettoyerHtml(h){
           <div class="addrow"><button id="aAdd">+ Ajouter un avis</button></div></div>
 
         <div class="card"><h3>Lien du produit</h3><label class="lbl" for="eId">Fin du lien (sans espace ni accent)</label><input class="field" id="eId" value="${esc(P.id)}" placeholder="automatique d'après le titre">
-          ${P.id ? `<div class="linkbox">${esc(lienProduit(P.id))}</div><div class="addrow"><button data-copy="${esc(lienProduit(P.id))}">🔗 Copier le lien</button><a href="${esc(lienProduit(P.id))}" target="_blank" rel="noopener">Voir sur le site</a></div>` : ''}</div>
+          ${P.id ? `<div class="linkbox">${esc(lienProduit(P.id))}</div><div class="addrow"><button data-copy="${esc(lienProduit(P.id))}">🔗 Copier le lien</button><a href="${esc(lienProduit(P.id))}" data-voir target="_blank" rel="noopener">Voir sur le site</a></div>` : ''}</div>
 
         ${neuf ? '' : `<div class="card"><div class="addrow"><button id="eDup">⧉ Dupliquer ce produit</button><button id="eDel" class="danger">🗑 Supprimer</button></div></div>`}
         <div class="edacts edbas${base != null && base !== sigCourante ? '' : ' off'}"><button class="btn ghost" data-ann="1">Annuler les modifications</button><button class="btn blue" id="edSave2">Enregistrer</button></div>
@@ -6294,7 +6303,7 @@ function nettoyerHtml(h){
     produits: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     direct: '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
     tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
-    pubs: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+    pubs: '<path d="M3 10v4a1 1 0 0 0 1 1h2l9 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M6 15l1.4 4.3a1 1 0 0 0 1 .7H10"/><path d="M18.5 9a3.5 3.5 0 0 1 0 6"/>',
     point: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     site: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-4h4v4"/>',
     apercu: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -6326,7 +6335,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '185';
+  const VERSION_APP = '186';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
