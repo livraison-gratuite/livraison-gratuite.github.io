@@ -1476,7 +1476,7 @@ window.ICN = (function(){
   const app = document.getElementById('app'), nav = document.getElementById('nav');
   // Boutique en cours (Vendoo) : '' = boutique principale ; chaque boutique garde ses propres données sur le téléphone
   // Abonné Vendoo : tout ce qui est gardé sur le téléphone est séparé de celui du propriétaire
-  const K_B = VID ? 'adm_b_v' + VID : 'adm_b', K_BQS = VID ? 'adm_bqs_v' + VID : 'adm_bqs';
+  const K_B = VID ? 'adm_b_v' + VID : 'adm_b', K_BQS = VID ? 'adm_bqs_v' + VID : 'adm_bqs', K_R = VID ? 'adm_reprise_v' + VID : 'adm_reprise';
   // Boutique ouverte : l'adresse d'abord, puis celle de CETTE fenêtre (sessionStorage), puis la dernière choisie.
   // L'adresse garde toujours ?b= : si le téléphone recharge l'application (retour de TikTok, mémoire libérée,
   // mise à jour), on revient dans la même boutique, même si une autre fenêtre ou une notification en a ouvert une autre.
@@ -1484,6 +1484,9 @@ window.ICN = (function(){
     const u = new URLSearchParams(location.search); let b = u.get('b');
     if (b === null && u.get('cmd')) b = '';
     if (b === null) { try { const s = sessionStorage.getItem(K_B); if (s !== null) b = s; } catch(e){} }
+    // Téléphone qui a fermé l'application pendant que tu étais ailleurs (TikTok, WhatsApp…) : elle se rouvre sans adresse ni
+    // mémoire de fenêtre. On reprend alors la boutique affichée au moment où tu l'as quittée (moins de 12 h).
+    if (b === null) { try { const r = JSON.parse(localStorage.getItem(K_R) || 'null'); if (r && typeof r.b === 'string' && Date.now() - r.t < 12 * 36e5){ b = r.b; window.__reprise = r; } } catch(e){} }
     // La « dernière boutique » n'est changée que par ton choix (menu des boutiques) : une notification ou un lien qui ouvre
     // une autre boutique ne la remplace pas, sinon l'application repartait sur la principale au retour de TikTok
     try { if (b === null) b = localStorage.getItem(K_B) || ''; else if (localStorage.getItem(K_B) === null) localStorage.setItem(K_B, b); } catch(e){ b = b || ''; }
@@ -1576,8 +1579,11 @@ function nettoyerHtml(h){
   const ICO_BOUTIQUE = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M4 9.8 5.8 5.2C6.2 4.4 6.9 4 7.7 4h8.6c.8 0 1.5.4 1.9 1.2L20 9.8a2.67 2.3 0 0 1-5.33 0 2.67 2.3 0 0 1-5.34 0A2.67 2.3 0 0 1 4 9.8z"/><path d="M5.6 11h12.8v7.5c0 .8-.7 1.5-1.5 1.5H7.1c-.8 0-1.5-.7-1.5-1.5zM13 18.4v-3.1c0-.6.5-1.1 1.1-1.1h.7c.6 0 1.1.5 1.1 1.1v3.1z"/><path d="M4 10.9a2.67 2.3 0 0 0 5.33 0 2.67 2.3 0 0 0 5.34 0 2.67 2.3 0 0 0 5.33 0" fill="none" stroke="#22E728" stroke-width="1.25"/></svg>';
   const ICO_OEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const ICO_OEIL_BARRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.5-.6 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
-  let key = S.get('adm_key') || '', D = null, view = VUES.includes(vueDemandee) ? vueDemandee : (VUES.includes(SS.get('adm_view')) ? SS.get('adm_view') : 'home'), metric = 'ventes', periode = (Date.now() - Number(SS.get('adm_ts') || 0) < 30 * 60000 && SS.get('adm_periode')) || 'jour', filtre = SS.get('adm_filtre') || 'Toutes', q = '';
+  let key = S.get('adm_key') || '', D = null, view = VUES.includes(vueDemandee) ? vueDemandee : (VUES.includes(SS.get('adm_view')) ? SS.get('adm_view') : (window.__reprise && VUES.includes(window.__reprise.v) ? window.__reprise.v : 'home')), metric = 'ventes', periode = (Date.now() - Number(SS.get('adm_ts') || 0) < 30 * 60000 && SS.get('adm_periode')) || 'jour', filtre = SS.get('adm_filtre') || 'Toutes', q = '';
   let scrollAReprendre = Number(SS.get('adm_scroll')) || 0;
+  const noterReprise = () => { try { localStorage.setItem(K_R, JSON.stringify({b: BQ, v: view, t: Date.now()})); } catch(e){} };
+  addEventListener('pagehide', noterReprise);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') noterReprise(); });
   addEventListener('pagehide', () => { SS.set('adm_view', view); SS.set('adm_scroll', String(Math.round(scrollY))); SS.set('adm_filtre', filtre); SS.set('adm_periode', periode); SS.set('adm_ts', String(Date.now())); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden'){ SS.set('adm_view', view); SS.set('adm_scroll', String(Math.round(scrollY))); } });
   let precharge = false, sound = S.get('adm_sound') !== '0', lastNum = S.get('adm_last') || '', pubData = null, timer = null, busy = false;
@@ -3091,14 +3097,18 @@ function nettoyerHtml(h){
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && key){ setBusy(true); refresh(true); schedule(); monIP(); } });
   /* Adresse IP du propriétaire (au plus toutes les 10 min) : ses visites de vérification d'un lien de promo, même depuis
      le navigateur de TikTok, ne sont pas comptées et n'activent pas la promotion */
-  async function monIP(){
+  async function monIP(code){
     if (!key) return;
-    try { const t = Number(localStorage.getItem('adm_ipt') || 0); if (Date.now() - t < 10 * 6e4) return; localStorage.setItem('adm_ipt', String(Date.now())); } catch(e){}
-    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
-      const j = await (await fetch('https://api64.ipify.org?format=json', {signal: ac.signal, cache: 'no-store'})).json();
-      if (j && j.ip) await call({type: 'tiktok', action: 'monip', ip: j.ip});
-    } catch(e){ try { localStorage.removeItem('adm_ipt'); } catch(x){} }
+    if (!code) try { const t = Number(localStorage.getItem('adm_ipt') || 0); if (Date.now() - t < 10 * 6e4) return; localStorage.setItem('adm_ipt', String(Date.now())); } catch(e){}
+    const lire = u => { const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
+      return fetch(u, {signal: ac.signal, cache: 'no-store'}).then(r => r.json()).then(j => j && /^[0-9a-f:.]{7,45}$/i.test(j.ip || '') ? j.ip : '').catch(() => ''); };
+    const [ip, ip4] = await Promise.all([lire('https://api64.ipify.org?format=json'), lire('https://api.ipify.org?format=json')]);
+    if (!ip && !ip4 && !code){ try { localStorage.removeItem('adm_ipt'); } catch(x){} return; }
+    try { await call(Object.assign({type: 'tiktok', action: 'monip', ip, ip4}, code ? {code} : {})); } catch(e){ try { localStorage.removeItem('adm_ipt'); } catch(x){} }
   }
+  // Tu copies le lien d'une promotion : tu vas le coller dans TikTok et cliquer « Aperçu ». Pendant 20 min, tant qu'elle est
+  // « En attente », ces visites de vérification ne comptent pas et ne la mettent pas en diffusion.
+  function verifLienPromo(t){ const m = String(t || '').match(/[?&]tt=(\d{1,6})/); if (m) monIP(m[1]); }
   setTimeout(monIP, 4000);
 
   /* ---------- Connexion ---------- */
@@ -6112,6 +6122,7 @@ function nettoyerHtml(h){
     ov.querySelectorAll('[data-close]').forEach(b => b.onclick = close);
     ov.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
       const t = b.dataset.copy, l = b.textContent;
+      verifLienPromo(t);
       try { await navigator.clipboard.writeText(t); } catch(e){ prompt('Copie ce lien :', t); }
       b.textContent = '✓ Lien copié'; setTimeout(() => b.textContent = l, 1500);
     });
@@ -6173,7 +6184,7 @@ function nettoyerHtml(h){
         sheet(`<h2>Lien prêt ✓</h2><p class="sub">Promotion n°${esc(r.code)} · ${esc(nom)}</p>
           <div class="linkbox">${esc(r.lien)}</div>
           <button class="btn tt" data-copy="${esc(r.lien)}">📋 Copier le lien</button>
-          <ol class="steps" style="margin-top:14px"><li>Ouvre TikTok → ta vidéo → <b>Promouvoir</b>.</li><li>Objectif : <b>Plus de visites sur le site web</b>.</li><li>Colle ce lien, choisis ton budget et lance.</li><li>Reviens ici : la promotion est « En attente » et passe en « Active » dès que TikTok l’a approuvée et envoie les premiers visiteurs.</li></ol>
+          <ol class="steps" style="margin-top:14px"><li>Ouvre TikTok → ta vidéo → <b>Promouvoir</b>.</li><li>Objectif : <b>Plus de visites sur le site web</b>.</li><li>Colle ce lien, choisis ton budget et lance.</li><li>Reviens ici : la promotion reste « En attente » et passe en « Active » seulement quand TikTok l’a approuvée et envoie son premier vrai visiteur. Tes clics sur « Aperçu » ne comptent jamais.</li></ol>
           <button class="btn ghost" data-close style="margin-top:12px">Terminé</button>`);
         loadTT(true);
       } catch(err){ b.disabled = false; b.textContent = 'Connexion lente : réessayer (sans doublon)'; }
@@ -6225,7 +6236,7 @@ function nettoyerHtml(h){
         <label class="lbl" for="pxJ">Jours en plus</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="1">
         <label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')}, facultatif)</label><input class="field" id="pxB" type="number" inputmode="decimal" step="0.01" placeholder="Ex : 5">
         <button class="btn blue" id="pxOk" style="margin-top:10px">Prolonger la promotion</button></div>
-      ${p.statut === 'Active' ? '<button class="btn red" id="pdCut">✂️ Couper la promotion</button><p class="tag" style="margin:6px 0 4px">Dans TikTok, arrête d’abord la promotion, puis coupe-la ici : on te demande ce qu’elle a dépensé.</p>'
+      ${p.statut === 'Active' ? '<button class="btn red" id="pdCut">✂️ Couper la promotion</button><p class="tag" style="margin:6px 0 4px">Dans TikTok, arrête d’abord la promotion, puis coupe-la ici : on te demande ce qu’elle a dépensé.</p><button class="btn ghost" id="pdAtt" style="margin-top:8px">↩️ Remettre en attente (TikTok ne l’a pas encore lancée)</button>'
         : `<button class="btn ghost" id="pdStat">${p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>`}
         <button class="btn red" id="pdDel" style="margin-top:10px">🗑 Supprimer cette promotion</button>`}
       <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
@@ -6257,6 +6268,13 @@ function nettoyerHtml(h){
       st.innerHTML = '<span class="spin spin-s"></span>';
       try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: 'Active'}); await loadTT(true); ov.remove(); drawTT(); }
       catch(e){ st.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
+    };
+    const att = ov.querySelector('#pdAtt');
+    if (att) att.onclick = async () => {
+      if (!(await confirmer({titre: 'Remettre en attente ?', texte: `« ${esc(p.nom)} » repasse <b>En attente</b> et ses visites sont effacées (c’étaient des vérifications, pas des clients). Elle passera en « Active » toute seule au premier vrai visiteur envoyé par TikTok.`, ok: 'Oui, remettre en attente'}))) return;
+      att.disabled = true; att.innerHTML = '<span class="spin spin-s"></span>';
+      try { await call({type: 'tiktok', action: 'attente', code: p.code}); toast('↩️ Promotion remise en attente'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ att.disabled = false; att.textContent = '↩️ Remettre en attente'; alert('Raison : ' + e.message); }
     };
     const cut = ov.querySelector('#pdCut');
     if (cut) cut.onclick = async () => {
@@ -6351,7 +6369,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '188';
+  const VERSION_APP = '189';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;

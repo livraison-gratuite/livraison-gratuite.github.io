@@ -797,11 +797,12 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   }
   // Adresse IP du visiteur (demandée en arrière-plan, sans jamais ralentir la page) :
   // Meta en a besoin, avec le navigateur, pour relier l'achat envoyé par le serveur à la bonne personne.
-  let ipClient = '', ipPret = Promise.resolve();
+  let ipClient = '', ip4Client = '', ipPret = Promise.resolve();
   try {
-    const ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(() => ac.abort(), 4000);
-    ipPret = fetch('https://api64.ipify.org?format=json', ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'})
-      .then(r => r.json()).then(j => { if (j && /^[0-9a-f:.]{7,45}$/i.test(j.ip || '')) ipClient = j.ip; }).catch(() => {});
+    const lireIp = (u, f) => { const ac = window.AbortController ? new AbortController() : null; if (ac) setTimeout(() => ac.abort(), 4000);
+      return fetch(u, ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'}).then(r => r.json()).then(j => { if (j && /^[0-9a-f:.]{7,45}$/i.test(j.ip || '')) f(j.ip); }).catch(() => {}); };
+    // IPv6 et IPv4 : le téléphone du propriétaire est reconnu même quand TikTok ouvre la page avec une autre adresse
+    ipPret = Promise.all([lireIp('https://api64.ipify.org?format=json', ip => { ipClient = ip; }), lireIp('https://api.ipify.org?format=json', ip => { ip4Client = ip; })]);
   } catch(e){}
   // Téléphone du propriétaire (l'application de gestion est ouverte sur ce navigateur) : ses visites de vérification ne comptent pas
   const PROPRIO = (() => { try { for (let i = 0; i < localStorage.length; i++) if (/(^|_)adm_key$/.test(localStorage.key(i) || '') && localStorage.getItem(localStorage.key(i))) return true; } catch(e){} return false; })();
@@ -1974,7 +1975,7 @@ Heure de la livraison : ${r.livraison}`;
     let ttCode = ttUrl;
     if (!ttCode){ try { const a = attribGardee(); if (a.tt && a.t && Date.now() - a.t < 7*864e5) ttCode = a.tt; } catch(e){} }
     const o = {type, sid, produit: pid, pays: country || '', tt: ttCode.slice(0, 20), ttNew: type === 'visite' && ttUrl ? 1 : 0, et: etape || (pid ? 'produit' : '')};
-    if (o.ttNew){ if (PROPRIO) o.moi = 1; if (ipClient) o.ip = ipClient; if (params.get('ttclid')) o.ttc = 1; }
+    if (o.ttNew){ if (PROPRIO) o.moi = 1; if (ipClient) o.ip = ipClient; if (ip4Client) o.ip4 = ip4Client; o.ua = navigator.userAgent.slice(0, 200); if (params.get('ttclid')) o.ttc = 1; }
     // Analyse publicitaire : la visite qui arrive d'une pub dit de quelle campagne / quel ensemble / quelle publicité elle vient
     if (type === 'visite'){ const c = params.get('utm_campaign') || '', e = params.get('utm_term') || '', a = params.get('utm_content') || '';
       if (c || e || a) o.pub = {s: (params.get('utm_source') || '').slice(0, 40), c: c.slice(0, 120), e: e.slice(0, 120), a: a.slice(0, 120)}; }
