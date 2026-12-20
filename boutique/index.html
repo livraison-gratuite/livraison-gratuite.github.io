@@ -1539,8 +1539,10 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       let r = null;
       // Identifiant unique de cet envoi : si la connexion coupe et qu'on renvoie, le serveur rend la même commande (jamais deux)
       payload.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      const tClic = Date.now();
       for (let tries = 0; tries < 3 && !(r && (r.ok || r.doublon || r.bloque)); tries++){
         if (tries) await new Promise(ok => setTimeout(ok, 1500 * tries));
+        payload.essai = tries + 1; payload.cli = Date.now() - tClic;   // mesure du délai commande → notification
         const ctl = window.AbortController ? new AbortController() : null, minuteur = ctl ? setTimeout(() => ctl.abort(), 35000) : 0;
         try {
           const res = await fetch(API, {method:'POST', body: avecB(JSON.stringify(payload)), signal: ctl ? ctl.signal : undefined});
