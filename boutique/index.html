@@ -388,6 +388,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--main);outline:none}
 @keyframes gFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14px)) rotate(var(--r)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.gic .glid,.choice.gift label::after,.giftban::after{animation:none}}
 .choice input:focus-visible+label,.cta:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* Visiteur venu d'une pub : la photo principale, le prix, 4 phrases, les offres et le formulaire. Le reste derrière « En savoir plus ». */
+body.lp .slides img:not(:first-child),body.lp .dots,body.lp .thumbs,body.lp .stars,body.lp .intro>p:not(.psub),body.lp .stk,body.lp .assur,body.lp .pbelow{display:none!important}
+body.lp .perks.top li:nth-child(n+5){display:none}
+.lpmore{display:none}
+body.lp .lpmore{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 6px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dispo{margin:4px 0 18px;padding:14px 16px;border-radius:14px;background:#FFF1F1;border:1.5px solid #F3B7B7;color:#C1121F;text-align:center;font:800 16.5px/1.35 "Inter",system-ui,sans-serif;letter-spacing:.035em;text-transform:uppercase;text-wrap:balance}
+.dispo::before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:currentColor;margin:0 auto 10px;opacity:.85}
+#fOk .confirm b{display:block;font-size:17px}#fOk .confirm small{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-top:2px}
+#fOk.bad .confirm{border-color:#C1121F;background:#FFF6F6}
 .confirm,.field .confirm{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:700}
 .confirm input{width:24px;height:24px;accent-color:var(--main);flex:0 0 24px;margin:0}
 .confirm span{flex:1;line-height:1.35}
@@ -746,6 +755,11 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     if (f) return f.test(ch) || (/^0/.test(ch) && f.test(ch.slice(1)));
     return ch.length >= 7 && ch.length <= 12;
   }
+
+  /* ---------- Visiteur venu d'une pub : page courte (photo, prix, 4 phrases, offres, formulaire) ---------- */
+  const LP_PUB = ['tt', 'utm_source', 'fbclid', 'ttclid'].some(k => params.get(k));
+  try { if (LP_PUB){ sessionStorage.setItem('lp', '1'); sessionStorage.removeItem('lpx'); } } catch(e){}
+  const pageCourte = () => { try { return sessionStorage.getItem('lp') === '1' && sessionStorage.getItem('lpx') !== '1'; } catch(e){ return LP_PUB; } };
 
   /* ---------- Origine du client (quelle pub) ---------- */
   const ATT_KEYS = ['utm_source','utm_campaign','utm_term','utm_content','fbclid','ttclid','tt'];
@@ -1151,7 +1165,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 
   /* ---------- Page produit ---------- */
   function renderProduct(P){
-    document.body.className = 'prod has-sticky';
+    document.body.className = 'prod has-sticky' + (pageCourte() ? ' lp' : '');
     const avail = D.pays.filter(p => P.prix[p.code]);
     if (!country || !avail.some(p => p.code === country)) country = pickCountry(avail);
     const pays = D.pays.find(p => p.code === country);
@@ -1171,6 +1185,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       priceBlock += engagements();
       const promo = Number(px.promoJour) || 0;
       form = `<section id="commande"><h2>Passer ma commande</h2><p class="sub">Remplissez ce formulaire, ça prend moins d'une minute.</p>
+        <p class="dispo" role="note">Remplissez le formulaire seulement si vous êtes disponible à recevoir le produit</p>
         <form id="form" novalidate>
           <div class="hpf" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
           <div class="field"><span class="legend">Choisissez votre offre</span><div class="choices">
@@ -1200,8 +1215,6 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           <div class="field" id="fAdr"><label for="adr">Lieu exact de livraison</label>
             <textarea id="adr" placeholder="Quartier, rue, repère connu (ex : à côté de la pharmacie…)"></textarea>
             <div class="error">Précisez où le livreur doit venir.</div></div>
-          <div class="field" id="fOk"><label class="confirm"><input type="checkbox" id="ok"><span>Je veux vraiment ce produit et je serai disponible à la livraison</span></label>
-            <div class="error">Cochez cette case pour confirmer votre commande.</div></div>
           <div class="ticket" aria-live="polite">
             <div class="row"><span>Offre</span><span id="tOff"></span></div>
             <div class="row exp-r"><span>Livraison</span><span>Par expédition</span></div>
@@ -1214,6 +1227,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
             <div class="row"><span>Acompte avant le départ du livreur</span><span>${money(ACOMPTE(), dev)}</span></div>
             <div class="row"><span>Reste à payer à la livraison</span><span id="tReste"></span></div></div>
             <div class="acp-f">${ico('billet')}<span><b>Livraison gratuite, avec un acompte de ${money(ACOMPTE(), dev)}.</b> Avant que le livreur ne se déplace, vous envoyez ${money(ACOMPTE(), dev)} par Mobile Money. Ce montant est <b>déduit de votre prix</b> : ce n’est pas un frais en plus.</span></div>` : `<div class="row total"><span>À payer à la livraison</span><span id="tTotal"></span></div></div>`}
+          <div class="field" id="fOk"><label class="confirm"><input type="checkbox" id="ok"><span><b>Je suis disponible</b><small>pour recevoir le produit à la livraison</small></span></label>
+            <div class="error">Cochez d’abord « Je suis disponible » : ensuite votre commande pourra partir.</div></div>
           <div class="valider" id="valider" hidden role="status" aria-live="polite">
             <div class="vtop"><span class="vdot" aria-hidden="true"></span><span class="vlab" id="vLab">Dernière étape</span><span class="vprog" aria-hidden="true"><i></i></span></div>
             <p class="vtxt" id="vTxt"><b>Votre commande n'est pas encore envoyée.</b> Appuyez sur «&nbsp;Je commande maintenant&nbsp;» ci&#8209;dessous pour la valider.</p>
@@ -1254,6 +1269,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
       ${form}${prudence}
+      <button type="button" class="lpmore" id="lpMore">En savoir plus sur ce produit</button>
       </div></div><div class="pbelow">
       ${autorite}
       ${desc ? `<section><h2>Description</h2><div class="rich">${rich(P.description)}</div>
@@ -1268,6 +1284,8 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       ${px ? `<div class="sticky" id="sticky"><div class="nv" id="nv">N'oubliez pas de valider votre commande</div><div class="sp">${money(o1.prix, dev)}</div><a href="#commande" class="cta attn" id="stCta">Je commande</a></div>` : ''}`;
 
     bindCountry();
+    const lm = $('lpMore'); if (lm) lm.onclick = () => { try { sessionStorage.setItem('lpx', '1'); } catch(e){} document.body.classList.remove('lp');
+      const pb = document.querySelector('.pbelow'); if (pb) requestAnimationFrame(() => pb.scrollIntoView({behavior: 'smooth', block: 'start'})); };
     slider($('slides'), $('dots'), false);
     const th = $('thumbs'), sl = $('slides');
     if (th && sl){

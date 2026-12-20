@@ -472,14 +472,21 @@ html.ordi .overlay.plein{padding:0}
 .iaerr{margin-top:14px;background:var(--surface);border-left:4px solid var(--main);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.45}
 .iaerr a{color:var(--main);font-weight:700}
 .iat{margin:14px 0 6px;font-weight:700}
-.apsec{margin-top:16px}.apsec>h3,.apsec summary h3{font-size:17px;margin-bottom:6px}
-.apc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;background:#fff;border-left:5px solid var(--line)}
-.apc.reproduire{border-left-color:#12A150}.apc.arreter{border-left-color:var(--err)}.apc.surveiller{border-left-color:var(--sun)}
-.apc>b{display:block;font-size:15.5px}.apc>small{display:block;color:var(--soft);font-size:13px;margin-top:2px}.apc p{font-size:14px;margin-top:6px}.apc .apv{font-weight:700}
-.apcamp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.apcamp summary{display:flex;flex-direction:column;cursor:pointer}.apcamp summary span{color:var(--soft);font-size:13px}
-.apens{margin-top:10px}.apens>b{font-size:14px}.apl{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.apl em{font-style:normal;color:var(--soft);white-space:nowrap}
+.pubtabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin:0 0 16px;width:max-content}
+.pubtabs button{border-radius:999px;padding:8px 18px;font-weight:800;font-size:14.5px;color:rgba(255,255,255,.7)}
+.pubtabs button.on{background:#fff;color:#0B0B10}
+.fbtop{background:#0A1A3F}.fbtop .chip.on{background:#1877F2;border-color:#1877F2;color:#fff}.fb-logo{background:#1877F2!important}
+.dec{border-radius:16px;padding:12px 14px;margin:10px 0 4px;border:1px solid var(--line);border-left:5px solid #9AA0B4;background:var(--surface)}
+.dec b{display:block;font-size:16px}.dec span{display:block;font-size:14.5px;margin-top:4px;line-height:1.45}.dec small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.dec.bad{border-left-color:#D92D20;background:#FEF3F2}.dec.mid{border-left-color:#E8890C;background:#FFF6EB}.dec.ok{border-left-color:#12A150;background:#EFFAF3}.dec.top{border-left-color:#0B6B35;background:#E3F6EA}
+.decl{font-size:13.5px;line-height:1.4;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--ink)}
+.decl.bad{color:#9B1C1C}.decl.mid{color:#8A3D00}.decl.ok,.decl.top{color:#0B6B35}.decl.wait{color:var(--soft)}
+.fbch h3{font-size:18px;margin:2px 0 4px}.fbk{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1877F2}
+.fbens{margin-top:12px;padding-left:12px;border-left:2px solid #D6E4FF}.fbeh{margin-bottom:8px}.fbeh b{font-size:15.5px}
+.promo.coupee{opacity:.62}
+html.ordi .fbtop{background:#0A1A3F}
+.ptpubaide{margin:-2px 0 10px;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ptpubaide button{font-weight:800;color:var(--main);font-size:13.5px}
 .apguide{background:var(--surface);border-radius:14px;padding:12px 14px;margin-top:10px}.apguide ol{margin:8px 0 6px 18px;font-size:14.5px;line-height:1.5}.apguide li{margin-bottom:8px}
-.apperso{margin-bottom:10px}
 .iasteps{margin:10px 0 4px 20px;line-height:1.5;font-size:15px}.iasteps li{margin-bottom:6px}.iasteps a{color:var(--main)}
 .iarow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
 .iarow b{color:var(--main);font-size:13.5px;white-space:nowrap}
@@ -1295,7 +1302,7 @@ html.ordi .fmvid{max-width:360px}
   <button data-v="home" aria-label="Accueil" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nl">Accueil</span></button>
   <button data-v="orders" aria-label="Commandes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg><span class="nl">Commandes</span><span class="dot hidden" id="dotNew"></span></button>
   <button data-v="abandons" aria-label="Abandons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nl">Abandons</span><span class="dot hidden" id="dotAb"></span></button>
-  <button data-v="tiktok" aria-label="Promotions TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg><span class="nl">Promotions TikTok</span></button>
+  <button data-v="tiktok" aria-label="Publicités TikTok et Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg><span class="nl">Publicités</span></button>
   <button data-v="products" aria-label="Produits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="nl">Produits</span></button>
   <button data-v="apercu" aria-label="Aperçu du site" class="ordi-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">Aperçu du site</span></button>
   <button data-v="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nl">Réglages</span></button>
@@ -1686,84 +1693,6 @@ function nettoyerHtml(h){
   const nomsPaysBq = codes => { const L = (BQS && BQS.paysListe) || []; return String(codes || '').split(/[^A-Za-z]+/).filter(Boolean).map(c => (L.find(p => p.code === c.toUpperCase()) || {nom: c}).nom).join(', '); };
   const bqAppel = async o => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'boutiques', key, v: VID}, o))}); const j = await r.json(); if (!j.ok) throw new Error(/inconnu|introuvable/i.test(j.erreur || '') && !/boutique|produit|pays|onglet/i.test(j.erreur || '') ? 'Mets à jour le code Apps Script (Code.gs).' : frErr(j.erreur)); return j; };
   // ---------- 📣 Analyse publicitaire : quelles pubs apportent des commandes (toutes les boutiques) ----------
-  async function analysePubUI(){
-    const UTM = 'utm_source=facebook&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}';
-    const pad = n => String(n).padStart(2, '0'), loc = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()) + 'T' + pad(x.getHours()) + ':' + pad(x.getMinutes());
-    const debJ = k => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - k); return x; };
-    const PER = {auj: ['Aujourd’hui', () => [debJ(0), new Date()]], hier: ['Hier', () => [debJ(1), debJ(0)]], j2: ['Les 2 derniers jours', () => [debJ(1), new Date()]],
-      j7: ['Les 7 derniers jours', () => [debJ(6), new Date()]], j30: ['Les 30 derniers jours', () => [debJ(29), new Date()]]};
-    let per = S.get('adm_apper') || 'j2', du = null, au = null, R = null, err = '', guide = false, ia = '';
-    const plage = () => { if (per === 'perso' && du && au) return [du, au]; const p = PER[per] || PER.j2; const [a, b] = p[1](); return [loc(a), loc(b)]; };
-    const libP = () => { if (per === 'perso' && du && au){ const f = v => { const [d, h] = v.split('T'); const [y, m, j] = d.split('-'); return j + '/' + m + (h && h !== '00:00' ? ' ' + h : ''); }; return 'Du ' + f(du) + ' au ' + f(au); } return (PER[per] || PER.j2)[0]; };
-    const ov = document.createElement('div'); ov.className = 'overlay';
-    document.body.appendChild(ov); ov.onclick = e => { if (e.target === ov) ov.remove(); };
-    const dv = () => (R && R.devise) || 'FCFA';
-    const nomPub = p => `<b>« ${esc(p.pub || 'Pub sans nom')} »</b><small>Ensemble « ${esc(p.ensemble || '—')} » · Campagne « ${esc(p.campagne || '—')} »${R && R.boutiques > 1 && p.boutiques.length ? ' · ' + esc(p.boutiques.join(', ')) : ''}</small>`;
-    const chiffres = p => `${p.commandes} commande${p.commandes > 1 ? 's' : ''} · ${p.livrees} livrée${p.livrees > 1 ? 's' : ''}${p.perdues ? ' · ' + p.perdues + ' perdue' + (p.perdues > 1 ? 's' : '') : ''}${p.visites ? ' · ' + p.visites + ' visite' + (p.visites > 1 ? 's' : '') + (p.taux != null ? ' (' + String(p.taux).replace('.', ',') + ' % commandent)' : '') : ''}${p.caLivre ? ' · ' + fmt(p.caLivre, dv()) + ' encaissés' : ''}`;
-    const carte = (p, k) => `<div class="apc ${k}">${nomPub(p)}<p>${esc(chiffres(p))}</p><p class="apv">${k === 'reproduire' ? '👉 Tu peux refaire cette vidéo (ou en faire une proche) et lui remettre du budget.' : k === 'arreter' ? (p.commandes ? '👉 Ne la reprends plus : ses commandes ne sont presque jamais livrées.' : '👉 Ne la reprends plus : ' + p.visites + ' visites et aucune commande.') : '👉 Pas encore assez de commandes pour décider : laisse-la tourner encore un peu.'}</p></div>`;
-    const guideHtml = () => `<div class="apguide"><h3>Comment ça marche</h3>
-      <ol><li><b>Dans Meta (Gestionnaire de publicités)</b>, ouvre chaque <b>publicité</b>, descends jusqu’à <b>« Paramètres de l’URL »</b> et colle ceci :<div class="utmbox"><code>${esc(UTM)}</code><button type="button" id="apCopy">📋 Copier</button></div></li>
-      <li><b>Donne des noms clairs</b> : campagne (ex : « Montre – octobre »), ensemble (ex : « Femmes 35-55 »), publicité (ex : « Vidéo 3 – témoignage »). Ce sont ces noms que l’analyse affichera.</li>
-      <li>Chaque visite et chaque commande venant d’une pub est alors comptée toute seule, avec sa campagne, son ensemble et sa publicité.</li>
-      <li>Tous les 2 jours, une notification te rappelle de venir voir <b>les pubs à refaire</b> et <b>celles à ne plus reprendre</b>.</li></ol>
-      <p class="sub">Une pub sans ces paramètres d’URL ne peut pas être suivie. Les commandes déjà passées avant ne sont pas rattachées à une pub.</p></div>`;
-    const lier = () => {
-      const c = ov.querySelector('#apCopy'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(UTM); c.textContent = '✓ Copié'; } catch(e){ prompt('Copie ce texte :', UTM); } };
-      ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => ov.remove());
-    };
-    const charger = async () => {
-      R = R && R.active === false ? R : null; err = ''; ia = ''; dess();
-      const [a, b] = plage();
-      try { R = await call({type: 'analysePub', du: a, au: b}); } catch(e){ err = /inconnu|introuvable/i.test(e.message) ? 'Mets à jour le code Apps Script (Code.gs).' : e.message; }
-      if (ov.isConnected) dess();
-    };
-    const dess = () => {
-      if (R && R.active === false){
-        ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true"><div class="grab"></div><h2>📣 Analyse publicitaire</h2>
-          <p class="sub">Elle te dit, pour chaque campagne, chaque ensemble et chaque publicité (vidéo), combien de commandes elle t’a apporté. Tu sais alors <b>quelles vidéos refaire</b> et <b>lesquelles ne plus reprendre</b>.</p>
-          ${guideHtml()}
-          <button class="btn blue" id="apOn" style="margin-top:12px">Activer l’analyse publicitaire</button><button class="btn ghost" data-x style="margin-top:8px">Plus tard</button></div>`;
-        lier();
-        ov.querySelector('#apOn').onclick = async e => { e.currentTarget.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); guide = true; R = null; toast('✅ Analyse publicitaire activée'); charger(); } catch(x){ e.currentTarget.disabled = false; alert(x.message); } };
-        return;
-      }
-      const L = R && R.pubs || [], rep = L.filter(p => p.verdict === 'reproduire'), arr = L.filter(p => p.verdict === 'arreter'), sur = L.filter(p => p.verdict === 'surveiller');
-      const som = k => L.reduce((t, p) => t + (p[k] || 0), 0);
-      const camp = {}; L.forEach(p => { const c = camp[p.campagne || '—'] = camp[p.campagne || '—'] || {}; (c[p.ensemble || '—'] = c[p.ensemble || '—'] || []).push(p); });
-      ov.innerHTML = `<div class="detail bqsheet ptwide" role="dialog" aria-modal="true"><div class="grab"></div>
-        <h2>📣 Analyse publicitaire</h2><p class="sub">${R && R.boutiques > 1 ? 'Toutes tes boutiques (' + R.boutiques + ')' : 'Ta boutique'} · ${esc(libP())}</p>
-        <div class="periods" style="margin:8px 0"><button class="chip on" id="apPer">${CAL} ${esc(libP())} ▾</button><button class="chip" id="apGuide" style="background:var(--surface);color:var(--ink);border-color:var(--line)">❓ Comment ça marche</button></div>
-        ${per === 'perso' && (!du || !au || guide === 'perso') ? '' : ''}
-        <div id="apPerso" class="${per === 'perso' && (!du || !au) ? '' : 'hidden'} apperso"><div class="g2"><label class="lbl">Du<input class="field" type="datetime-local" id="apDu" value="${esc(du || loc(debJ(1)))}"></label><label class="lbl">Au<input class="field" type="datetime-local" id="apAu" value="${esc(au || loc(new Date()))}"></label></div><button class="btn blue" id="apOk" style="margin-top:8px">Analyser cette période</button></div>
-        ${guide ? guideHtml() : ''}
-        ${err ? `<div class="pterr">${esc(err)}</div>` : !R ? '<div class="empty">Analyse en cours…</div>' : !L.length ? `<div class="empty">Aucune visite ni commande venue d’une publicité sur cette période.<br>Vérifie que tes pubs ont bien les <b>paramètres de l’URL</b> (❓ Comment ça marche).</div>` : `
-        <div class="ptk"><div><small>Commandes venues des pubs</small><b>${som('commandes')}</b></div><div><small>Livrées</small><b>${som('livrees')}</b><small>${esc(fmt(som('caLivre'), dv()))}</small></div><div><small>Visites venues des pubs</small><b>${som('visites')}</b></div></div>
-        <div class="apsec"><h3>✅ À refaire (${rep.length})</h3>${rep.length ? rep.map(p => carte(p, 'reproduire')).join('') : '<p class="sub">Aucune publicité n’a encore assez de commandes (au moins ' + R.seuil + ') sur cette période.</p>'}</div>
-        <div class="apsec"><h3>❌ À ne plus reprendre (${arr.length})</h3>${arr.length ? arr.map(p => carte(p, 'arreter')).join('') : '<p class="sub">Aucune pour l’instant 👍</p>'}</div>
-        ${sur.length ? `<details class="apsec"><summary><h3 style="display:inline">👀 À surveiller (${sur.length})</h3></summary>${sur.map(p => carte(p, 'surveiller')).join('')}</details>` : ''}
-        <div class="apsec"><h3>📂 Détail par campagne</h3>${Object.keys(camp).map(c => { const E = camp[c], n = Object.values(E).flat().reduce((t, p) => t + p.commandes, 0);
-          return `<details class="apcamp"><summary><b>${esc(c)}</b><span>${n} commande${n > 1 ? 's' : ''} · ${Object.keys(E).length} ensemble${Object.keys(E).length > 1 ? 's' : ''}</span></summary>${Object.keys(E).map(e => `<div class="apens"><b>Ensemble « ${esc(e)} »</b>${E[e].map(p => `<div class="apl"><span>${{reproduire: '✅', arreter: '❌', surveiller: '👀'}[p.verdict]} ${esc(p.pub || 'Pub sans nom')}</span><em>${p.commandes} cmd · ${p.livrees} livr.${p.visites ? ' · ' + p.visites + ' vis.' : ''}</em></div>`).join('')}</div>`).join('')}</details>`; }).join('')}</div>
-        <div class="apsec"><button class="btn blue2" id="apIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="apIARes">${ia}</div></div>`}
-        <button class="btn ghost" data-x style="margin-top:12px">Fermer</button></div>`;
-      lier();
-      ov.querySelector('#apGuide').onclick = () => { guide = !guide; dess(); };
-      ov.querySelector('#apPer').onclick = async () => {
-        const o = await menuListe('', 'Période à analyser', Object.keys(PER).map(k => [k, PER[k][0]]).concat([['perso', '📅 Choisir les dates et les heures (du … au …)']]));
-        if (!o) return; if (o === 'perso'){ per = 'perso'; du = null; au = null; dess(); return; }
-        per = o; S.set('adm_apper', o); charger(); };
-      const ok = ov.querySelector('#apOk'); if (ok) ok.onclick = () => { const a = ov.querySelector('#apDu').value, b = ov.querySelector('#apAu').value; if (!a || !b || b <= a) return alert('Choisis une date « Au » après la date « Du ».'); du = a; au = b; charger(); };
-      const bia = ov.querySelector('#apIA'); if (bia) bia.onclick = async () => {
-        const z = ov.querySelector('#apIARes'); bia.disabled = true; z.innerHTML = '<div class="iaload"><span class="spin"></span> <span id="apIAt">L’IA analyse tes publicités…</span></div>';
-        const lent = setTimeout(() => { const t = ov.querySelector('#apIAt'); if (t) t.textContent = 'L’IA réfléchit encore… (ça peut prendre jusqu’à 1 minute)'; }, 15000);
-        const lignes = L.slice(0, 60).map(p => '- Campagne « ' + p.campagne + ' » / Ensemble « ' + p.ensemble + ' » / Pub « ' + p.pub + ' » : ' + chiffres(p)).join('\n');
-        try { const j = await callIA({type: 'ia', action: 'ia', consigne: 'Tu es expert en publicité Facebook/Instagram pour une boutique en paiement à la livraison. Voici les résultats de mes publicités (' + libP() + '). Dis-moi simplement : 1) les 3 publicités à refaire en priorité et pourquoi ; 2) celles à arrêter ; 3) ce que les meilleures ont en commun (d’après leurs noms) et 2 idées de nouvelles vidéos à tester. Réponds en français très simple, avec des tirets, sans parler de pays ni de ville.', contexte: lignes});
-          ia = j.sansCle ? '<div class="iaerr">Branche d’abord ton assistant IA gratuit : Réglages → 🤖 Assistant IA.</div>' : `<div class="iaprev iabilan">${esc(j.texte || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>`; }
-        catch(e){ ia = `<div class="iaerr">${esc(e.message)}</div>`; }
-        clearTimeout(lent); if (ov.isConnected){ z.innerHTML = ia; bia.disabled = false; }
-      };
-    };
-    dess(); charger();
-  }
   // Assistant IA : la clé Gemini gratuite de CE compte (toi ou ton abonné), gardée dans son Google Sheets
   async function brancherIA(testerTout){
     const K = 'IA – clé Gemini (gratuite sur aistudio.google.com)';
@@ -2625,7 +2554,7 @@ function nettoyerHtml(h){
         ${pt.date ? '<div class="ptaide" style="margin-top:10px">✏️ Ce point est déjà enregistré. Change les montants puis « Enregistrer les modifications ».</div>' : ''}
         ${stJ.length ? `<div class="ptstk"><b>📦 Produits livrés par stock</b><small>Mets combien de produits de chaque stock ont été livrés : le nombre livré et le coût d’achat se calculent tout seuls.</small>
           ${stJ.map(x => `<div class="ptin"><label for="pk_${x.id}">${esc(x.produit)}${x.pays ? ' · ' + esc(x.pays) : ''}<small>Reste ${x.reste != null ? x.reste + ((pt.stocks || {})[x.id] || 0) : '?'} · ${esc(fmt(x.cout, dev))} par produit</small></label><input class="field" id="pk_${x.id}" data-sk="${x.id}" inputmode="numeric" placeholder="0" value="${(pt.stocks || {})[x.id] || ''}"></div>`).join('')}</div>` : ''}
-        ${champsP.map(([k, l, a]) => `<div class="ptin"><label for="pj_${k}">${l}<small>${a}</small></label><input class="field" id="pj_${k}" inputmode="numeric" placeholder="0" value="${pt[k] ? esc(String(pt[k])) : ''}"></div>`).join('')}
+        ${champsP.map(([k, l, a]) => `<div class="ptin"><label for="pj_${k}">${l}<small>${a}</small></label><input class="field" id="pj_${k}" inputmode="numeric" placeholder="0" value="${pt[k] ? esc(String(pt[k])) : ''}"></div>${k === 'pub' ? '<div class="ptpubaide" id="pjPubAide"></div>' : ''}`).join('')}
         <input class="field" id="pj_note" placeholder="Note (facultatif)" value="${esc(pt.note || '')}" style="margin-top:10px">
         <div class="ptres" id="pjRes"><small>Bénéfice net ${per ? 'de la période' : 'du jour'}</small><b id="pjBen">0</b></div>
         <button class="btn blue" id="pjSave">${pt.date ? 'Enregistrer les modifications' : per ? 'Enregistrer le point de la période' : 'Enregistrer le point du jour'}</button>
@@ -2640,6 +2569,11 @@ function nettoyerHtml(h){
       ov.querySelectorAll('[data-sk]').forEach(i => i.addEventListener('input', () => { majStocks(); calc(); }));
       const calc = () => { const b = nb('ca') - nb('achat') - nb('pub') - aboTot(); ov.querySelector('#pjBen').textContent = fmt(b, dev); ov.querySelector('#pjRes').classList.toggle('neg', b < 0); const t = ov.querySelector('#pjAboT'); if (t) t.textContent = fmt(aboTot(), dev); };
       ov.querySelectorAll('.ptin input:not([data-sk])').forEach(i => i.oninput = calc); majStocks(); calc();
+      // Ce que tes promotions TikTok et tes pubs Facebook ont dépensé d'après l'application (ajouts enregistrés ces jours-là)
+      if (/FCFA|XOF/i.test(dev)){ const pa = ov.querySelector('#pjPubAide'), du = jsel, au = per ? jfin : jsel;
+        call({type: 'analysePub', action: 'depJour', du, au}).then(r => { if (!pa.isConnected || !r || !(r.tiktok + r.facebook > 0)) return; const tot = r.tiktok + r.facebook;
+          pa.innerHTML = `<span>📣 Dépenses pub enregistrées dans l’application : <b>${esc(fmt(tot, dev))}</b> (TikTok ${esc(fmt(r.tiktok, dev))} · Facebook ${esc(fmt(r.facebook, dev))})</span><button type="button" id="pjPubOk">Mettre ce montant</button>`;
+          pa.querySelector('#pjPubOk').onclick = () => { ov.querySelector('#pj_pub').value = tot; calc(); }; }).catch(() => {}); }
       ov.querySelector('#ptX').onclick = () => ov.remove();
       ov.querySelector('#ptDash').onclick = () => { vue = 'dash'; msg = ''; dess(); };
       // Garder ce qui est déjà tapé quand on change de date ou de type de point
@@ -3065,7 +2999,7 @@ function nettoyerHtml(h){
       openFromLink();
       if (vueDemandee === 'vendoo' && j.vendoo && j.vendoo.statut === 'proprietaire' && !window.__vAdm){ window.__vAdm = 1; vendooAdmin(); }
       // Notification « point du jour à faire » / « résumé de la semaine » : ouvre directement le point
-      if (vueDemandee === 'analyse' && !window.__vAp){ window.__vAp = 1; analysePubUI(); }
+      if (vueDemandee === 'analyse' && !window.__vAp){ window.__vAp = 1; ouvrirFacebook(); }
       // Notification « client à préparer » : ouvre directement la liste
       if (vueDemandee === 'prep' && !window.__vPr){ window.__vPr = 1; aPreparerUI(new URLSearchParams(location.search).get('f')); }
       if (vueDemandee === 'avis' && !window.__vAv){ window.__vAv = 1; avisUI(); }
@@ -3111,14 +3045,14 @@ function nettoyerHtml(h){
     }, {passive: true});
     addEventListener('touchend', () => {
       if (y0 === null) return; y0 = null; el.style.opacity = '';
-      if (d > 120){ el.classList.remove('tire'); el.style.transform = ''; el.classList.add('vu', 'tourne'); busy = false; refresh().finally(() => setBusy(false)); if (view === 'tiktok') loadTT(); }
+      if (d > 120){ el.classList.remove('tire'); el.style.transform = ''; el.classList.add('vu', 'tourne'); busy = false; refresh().finally(() => setBusy(false)); if (view === 'tiktok') rafraichirPubs(true); }
       else { el.classList.remove('tire', 'vu'); el.style.transform = ''; }
     }, {passive: true});
   })();
   // Bouton ↻ (ordinateur) et touche F5 : même chose que tirer vers le bas sur téléphone
   function actualiser(){
     const el = document.getElementById('ptr'); if (el) el.classList.add('vu', 'tourne');
-    verifierMaj(); busy = false; refresh().finally(() => setBusy(false)); if (view === 'tiktok') loadTT();
+    verifierMaj(); busy = false; refresh().finally(() => setBusy(false)); if (view === 'tiktok') rafraichirPubs(true);
   }
   addEventListener('keydown', e => { if ((e.key === 'F5' || ((e.ctrlKey || e.metaKey) && /^r$/i.test(e.key))) && key && !e.shiftKey){ e.preventDefault(); actualiser(); } });
   // Nouvelle version de l'application : on la charge toute seule (ordinateur comme téléphone)
@@ -3142,7 +3076,7 @@ function nettoyerHtml(h){
   }
   function schedule(){
     clearTimeout(timer);
-    timer = setTimeout(async () => { if (view === 'tiktok') loadTT(); await refresh(true); schedule(); }, document.visibilityState === 'visible' ? 15000 : 60000);
+    timer = setTimeout(async () => { if (view === 'tiktok') rafraichirPubs(); await refresh(true); schedule(); }, document.visibilityState === 'visible' ? 15000 : 60000);
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && key){ setBusy(true); refresh(true); schedule(); monIP(); } });
   /* Adresse IP du propriétaire (au plus toutes les 10 min) : ses visites de vérification d'un lien de promo, même depuis
@@ -5849,22 +5783,13 @@ function nettoyerHtml(h){
     return (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + ' $'; };
   const ratio = (a, b) => b ? a / b : 0;
   const nomsPays = p => { const l = p.pays || []; if (!l.length) return ''; const n = l.map(c => { const x = pubData && pubData.pays.find(q => q.code === c); return x ? x.nom : c; }); return ' · ' + esc(n.length > 3 ? n.slice(0, 3).join(', ') + ' +' + (n.length - 3) : n.join(', ')); };
-  function verdict(p){
-    if (p.statut && p.statut !== 'Active' && p.statut !== 'En attente') return '';
-    if (p.statut === 'En attente') return '<span class="vd v-wait">En cours</span>';
-    if (!p.depense && !p.commandes) return '<span class="vd v-wait">Démarrage</span>';
-    if (p.depense && !p.commandes) return '<span class="vd v-bad">Aucune commande</span>';
-    if (!p.depense) return `<span class="vd v-wait">${p.budget ? 'Pas encore diffusée' : 'Budget à saisir'}</span>`;
-    const cpa = p.depense / p.commandes, c = TT.cible;
-    if (!c) return `<span class="vd v-ok">${p.commandes} vente${p.commandes > 1 ? 's' : ''}</span>`;
-    return cpa <= c ? '<span class="vd v-ok">Rentable ✓</span>' : cpa <= c * 1.3 ? '<span class="vd v-mid">À surveiller</span>' : '<span class="vd v-bad">Trop chère</span>';
-  }
+  const ttDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, TT && TT.cible, FD);
   function ttTop(){
     const all = TT ? TT.promos.concat(TT.autres) : [];
     const dep = all.reduce((s, p) => s + p.depense, 0), cmd = all.reduce((s, p) => s + p.commandes, 0);
     const liv = all.reduce((s, p) => s + p.livrees, 0), caL = all.reduce((s, p) => s + p.caLivre, 0), vis = all.reduce((s, p) => s + p.visites, 0);
     const live = all.reduce((s, p) => s + p.live, 0);
-    return `<div class="tt-top">
+    return `<div class="tt-top">${pubTabs()}
       <h1><span class="tt-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg></span>Promotions TikTok</h1>
       <p class="sub">Combien chaque promotion t'a rapporté de commandes.</p>
       <div class="periods"><button class="chip on" id="ttPd">${CAL} ${esc(libelle(ttPer))} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
@@ -5881,16 +5806,17 @@ function nettoyerHtml(h){
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' + finTT(p) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre ? '' : verdict(p)}</div>
+      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' + finTT(p) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
       <div class="pm">
-        <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
+        <div><small>Visiteurs</small><b>${autre ? '–' : p.visites}</b></div>
         <div><small>Commandes</small><b>${p.commandes}</b></div>
-        <div><small>Coût/cmd</small><b>${!autre && p.commandes && p.depense ? FD(p.depense / p.commandes) : '–'}</b></div>
-        <div><small>Livrées</small><b>${p.livrees}</b></div>
-      </div></button>`;
+        <div><small>Taux</small><b>${autre ? '–' : tauxTxt(p.commandes, p.visites)}</b></div>
+        <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
+      </div>${!autre && p.statut === 'Active' ? (d => `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`)(ttDec(p)) : ''}</button>`;
   let ttFiltre = SS.get('adm_ttfil') || 'tous';
   function drawTT(){
     if (view !== 'tiktok') return;
+    if (pubTab === 'facebook') return drawFB();
     if (!TT){ app.innerHTML = ttTop() + `<div class="sheet"><div class="charge"><span class="spin"></span></div></div>`; bindTT(); return; }
     const actives = TT.promos.filter(p => p.statut === 'Active'), attente = TT.promos.filter(p => p.statut === 'En attente'), finies = TT.promos.filter(p => p.statut !== 'Active' && p.statut !== 'En attente');
     const fT = ttFiltre === 'cours' || ttFiltre === 'actif' ? ttFiltre : 'tous', voir = k => fT === 'tous' || fT === k;
@@ -5918,6 +5844,7 @@ function nettoyerHtml(h){
     bindTT();
   }
   function bindTT(){
+    lierTabs();
     document.querySelectorAll('[data-ttf]').forEach(b => b.onclick = () => { ttFiltre = b.dataset.ttf; SS.set('adm_ttfil', ttFiltre); drawTT(); });
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
       const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
@@ -5944,13 +5871,212 @@ function nettoyerHtml(h){
       TT = j; S.set('adm_tt_' + per, JSON.stringify(j));
       // Lien d'une notification « va relever le coût » : on ouvre directement la promotion
       const pq = new URLSearchParams(location.search).get('promo');
-      if (pq && !window.__ttp && view === 'tiktok'){ window.__ttp = 1; const pr = TT.promos.find(x => String(x.code) === pq); if (pr){ drawTT(); setTimeout(() => promoDetail(pr), 50); return; } }
-      if (!pareil && view === 'tiktok' && !document.querySelector('.overlay') && !(document.activeElement && /^tt/.test(document.activeElement.id))) drawTT();
+      if (pq && !window.__ttp && view === 'tiktok' && pubTab === 'tiktok'){ window.__ttp = 1; const pr = TT.promos.find(x => String(x.code) === pq); if (pr){ drawTT(); setTimeout(() => promoDetail(pr), 50); return; } }
+      if (!pareil && view === 'tiktok' && pubTab === 'tiktok' && !document.querySelector('.overlay') && !(document.activeElement && /^tt/.test(document.activeElement.id))) drawTT();
     } catch(e){
-      if (!TT && view === 'tiktok') app.innerHTML = ttTop() + `<div class="sheet"><div class="empty">${/mot de passe/i.test(e.message) ? 'Mot de passe incorrect.' : /inconnu|Produit introuvable|tiktok/i.test(e.message) ? 'Mets à jour le code Apps Script (Code.gs) puis crée une nouvelle version.' : 'Connexion impossible. Réessaie.'}</div></div>`;
+      if (!TT && view === 'tiktok' && pubTab === 'tiktok') app.innerHTML = ttTop() + `<div class="sheet"><div class="empty">${/mot de passe/i.test(e.message) ? 'Mot de passe incorrect.' : /inconnu|Produit introuvable|tiktok/i.test(e.message) ? 'Mets à jour le code Apps Script (Code.gs) puis crée une nouvelle version.' : 'Connexion impossible. Réessaie.'}</div></div>`;
     } finally { ttBusy = false; }
   }
-  function tiktok(){ if (!TT) TT = ttCache(); drawTT(); loadTT(); loadPub().then(() => { if (view === 'tiktok' && !document.querySelector('.overlay')) drawTT(); }); }
+  function rafraichirPubs(force){ if (pubTab === 'facebook'){ if (force || Date.now() - fbT > 60000) loadFB(force); } else loadTT(); }
+  function tiktok(){ if (pubTab === 'facebook'){ drawFB(); loadFB(); if (!TT) loadTT(); return; } if (!TT) TT = ttCache(); drawTT(); loadTT(); loadPub().then(() => { if (view === 'tiktok' && !document.querySelector('.overlay')) drawTT(); }); }
+
+  /* ---------- Décision sur une pub (promotion TikTok ou publicité Facebook) ---------- */
+  // Sans commande : on juge à partir de 100 visiteurs, on coupe à 150.
+  // Avec des commandes : on juge à partir de 300 visiteurs (moins de 1 % mauvaise, 1 à 2 % moyenne, 2 à 3 % bonne, 3 % et plus gagnante).
+  // Une commande qui coûte plus que le coût maximum accepté fait baisser la note (au-delà de 1,5 fois : à couper).
+  const tauxTxt = (c, v) => v ? (Math.round(c / v * 1000) / 10).toString().replace('.', ',') + ' %' : '–';
+  function jugerPub(v, c, depF, cibleF, argent){
+    v = +v || 0; c = +c || 0;
+    const t = v ? c / v * 100 : 0, tx = tauxTxt(c, v), cpa = c && depF ? depF / c : 0, s = n => n > 1 ? 's' : '';
+    const R = (k, titre, action) => ({k, titre, action});
+    if (!c){
+      if (!v) return R('wait', 'Pas encore de visiteur', 'Attends que la pub envoie ses premiers visiteurs.');
+      if (v < 100) return R('wait', 'Trop tôt pour juger', `${v} visiteur${s(v)}, pas encore de commande. Attends au moins 100 visiteurs avant de décider.`);
+      if (v < 150) return R('mid', 'À surveiller', `${v} visiteurs et aucune commande. Si elle arrive à 150 visiteurs sans commande, coupe-la.`);
+      return R('bad', 'Mauvaise : coupe-la', `${v} visiteurs et aucune commande. Coupe-la et ne réutilise plus cette vidéo.`);
+    }
+    if (!v) return R('wait', 'Visiteurs non comptés', `${c} commande${s(c)} mais aucun visiteur compté : vérifie le lien de cette pub.`);
+    let r;
+    if (v < 300) r = R('wait', 'Trop tôt pour juger', `${c} commande${s(c)} pour ${v} visiteurs (${tx}). Attends 300 visiteurs pour décider.`);
+    else if (t < 1) r = R('bad', 'Mauvaise : coupe-la', `${tx} des visiteurs commandent (moins de 1 %). Coupe-la et ne réutilise plus cette vidéo.`);
+    else if (t < 2) r = R('mid', 'Moyenne', `${tx} des visiteurs commandent. Garde-la en secours, sans augmenter son budget.`);
+    else if (t < 3) r = R('ok', 'Bonne', `${tx} des visiteurs commandent. Réutilise cette vidéo pour tes prochaines pubs.`);
+    else r = R('top', 'Gagnante', `${tx} des visiteurs commandent. Augmente son budget petit à petit et fais-en des variantes.`);
+    if (cpa && cibleF && cpa > cibleF){
+      const m = argent(cpa), mx = argent(cibleF);
+      if (r.k === 'bad') r.action += ` Une commande te coûte ${m} (ton maximum : ${mx}).`;
+      else if (cpa > cibleF * 1.5) r = R('bad', 'Trop chère : coupe-la', `Une commande te coûte ${m}, bien plus que ton maximum (${mx}). Coupe-la.`);
+      else r = R('mid', 'Trop chère', `Elle vend (${tx}), mais une commande te coûte ${m} (ton maximum : ${mx}). Baisse son budget.`);
+    }
+    if (!depF) r.action += ' Mets sa dépense pour connaître ton coût par commande.';
+    return r;
+  }
+  const DEC_IC = {bad: '✂️', mid: '⚠️', ok: '✅', top: '🏆', wait: '⏳'}, DEC_VD = {bad: 'v-bad', mid: 'v-mid', ok: 'v-ok', top: 'v-ok', wait: 'v-wait'};
+  const decBadge = d => `<span class="vd ${DEC_VD[d.k]}">${esc(d.titre)}</span>`;
+  const decHtml = (d, pied) => `<div class="dec ${d.k}"><b>${DEC_IC[d.k]} ${esc(d.titre)}</b><span>${esc(d.action)}</span>${pied ? `<small>${pied}</small>` : ''}</div>`;
+  // Couper une pub : le montant dépensé est obligatoire (sinon le point du jour et la rentabilité seraient faux)
+  function demanderDepense({titre, texte, dernier, devise}){
+    return new Promise(res => {
+      const o = feuille(`<h2>${titre}</h2><p class="sub">${texte}</p>
+        <label class="lbl" for="ddM">Montant total dépensé par cette pub</label>
+        <div class="frow"><input class="field" id="ddM" type="number" inputmode="decimal" step="0.01" min="0" value="" placeholder="Montant à jour"><select class="field" id="ddD" aria-label="Devise">${['USD', 'EUR', 'FCFA'].map(d => `<option ${d === (devise || 'USD') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+        ${dernier ? `<p class="tag" style="margin-top:6px">Dernier montant noté : ${esc(dernier)}. Remets le montant à jour, même s’il n’a pas changé.</p>` : ''}
+        <p class="pterr" id="ddE" hidden>Mets d’abord le montant dépensé : sans lui, tu ne peux pas couper cette pub.</p>
+        <button class="btn red" id="ddOk" style="margin-top:14px">✂️ Enregistrer la dépense et couper</button>
+        <button class="btn ghost" id="ddX" style="margin-top:8px">Annuler</button>`);
+      const fin = v => { o.remove(); res(v); };
+      o.onclick = e => { if (e.target === o) fin(null); };
+      o.querySelector('#ddX').onclick = () => fin(null);
+      o.querySelector('#ddOk').onclick = () => {
+        const n = Number(String(o.querySelector('#ddM').value).replace(',', '.'));
+        if (!(n > 0)){ o.querySelector('#ddE').hidden = false; o.querySelector('#ddM').focus(); return; }
+        fin({total: n, devise: o.querySelector('#ddD').value});
+      };
+      setTimeout(() => { const i = o.querySelector('#ddM'); if (i) i.focus(); }, 60);
+    });
+  }
+
+  /* ---------- Publicités : onglets TikTok / Facebook ---------- */
+  let pubTab = S.get('adm_pubtab') === 'facebook' ? 'facebook' : 'tiktok';
+  const pubTabs = () => `<div class="pubtabs" role="tablist" aria-label="Plateforme"><button role="tab" aria-selected="${pubTab === 'tiktok'}" class="${pubTab === 'tiktok' ? 'on' : ''}" data-ptab="tiktok">TikTok</button><button role="tab" aria-selected="${pubTab === 'facebook'}" class="${pubTab === 'facebook' ? 'on' : ''}" data-ptab="facebook">Facebook</button></div>`;
+  function lierTabs(){ document.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { if (b.dataset.ptab === pubTab) return; pubTab = b.dataset.ptab; S.set('adm_pubtab', pubTab); scrollTo({top: 0}); tiktok(); }); }
+  function ouvrirFacebook(){ pubTab = 'facebook'; S.set('adm_pubtab', 'facebook'); if (view === 'tiktok') tiktok(); else go('tiktok'); }
+
+  /* ---------- Campagnes Facebook (paramètres d'URL des pubs : campagne, ensemble, publicité) ---------- */
+  const FB_UTM = 'utm_source=facebook&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}';
+  const FB_PER = {jour: 'Aujourd’hui', hier: 'Hier', j7: 'Les 7 derniers jours', j30: 'Les 30 derniers jours', tout: 'Depuis le début'};
+  let fbPer = FB_PER[S.get('adm_fbper')] ? S.get('adm_fbper') : 'j7', FB = null, fbBusy = false, fbErr = '', fbGuide = false, fbIA = '', fbT = 0;
+  try { FB = JSON.parse(S.get('adm_fb_' + fbPer) || 'null'); } catch(e){}
+  const fbUsd = () => (FB && FB.usd) || (TT && TT.usd) || 600;
+  // Montants Facebook : en dollars (comme dans Meta), sauf si l'affichage est en euros ou en FCFA
+  const FBM = n => { n = Number(n) || 0; if (ttDev === 'FCFA') return fmt(Math.round(n), 'FCFA');
+    const v = ttDev === 'EUR' ? n / 655.957 : n / fbUsd();
+    return (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + (ttDev === 'EUR' ? ' €' : ' $'); };
+  const fbPlage = () => { const pad = n => String(n).padStart(2, '0'), loc = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()) + 'T' + pad(x.getHours()) + ':' + pad(x.getMinutes());
+    const j = k => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - k); return x; };
+    const [a, b] = {jour: [j(0), new Date()], hier: [j(1), j(0)], j7: [j(6), new Date()], j30: [j(29), new Date()], tout: [new Date(2020, 0, 1), new Date()]}[fbPer];
+    return [loc(a), loc(fbPer === 'hier' ? new Date(b.getTime() - 6e4) : b)]; };
+  const fbDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, FB && FB.cible, FBM);
+  async function loadFB(force){
+    if (fbBusy && !force) return; fbBusy = true; fbT = Date.now();
+    const per = fbPer, [du, au] = fbPlage();
+    try {
+      const j = await call({type: 'analysePub', du, au});
+      if (per !== fbPer) return;
+      const pareil = FB && JSON.stringify(FB) === JSON.stringify(j);
+      FB = j; fbErr = ''; S.set('adm_fb_' + per, JSON.stringify(j));
+      if (!pareil && view === 'tiktok' && pubTab === 'facebook' && !document.querySelector('.overlay')) drawFB();
+    } catch(e){ fbErr = /inconnu|introuvable/i.test(e.message) ? 'Mets à jour le code Apps Script (Code.gs).' : /mot de passe/i.test(e.message) ? 'Mot de passe incorrect.' : 'Connexion impossible. Réessaie.';
+      if (view === 'tiktok' && pubTab === 'facebook' && !document.querySelector('.overlay')) drawFB(); }
+    finally { fbBusy = false; }
+  }
+  const fbGuideHtml = () => `<div class="apguide"><h3>Comment suivre tes publicités Facebook</h3>
+    <ol><li>Dans <b>Meta (Gestionnaire de publicités)</b>, ouvre chaque <b>publicité</b>, descends jusqu’à <b>« Paramètres de l’URL »</b> et colle ceci :<div class="utmbox"><code>${esc(FB_UTM)}</code><button type="button" id="fbCopy">📋 Copier</button></div></li>
+    <li><b>Donne des noms clairs</b> à la campagne, à l’ensemble et à la publicité (ex : « Vidéo 3 – témoignage »). Ce sont ces noms qui s’affichent ici.</li>
+    <li>Chaque visiteur et chaque commande venant d’une pub est compté tout seul. Toi, tu mets seulement <b>ce que chaque pub a dépensé</b> (dans Meta : colonne « Montant dépensé »).</li></ol>
+    <p class="sub">Une pub sans ces paramètres d’URL ne peut pas être suivie. Tes propres visites de vérification ne sont pas comptées.</p></div>`;
+  function fbTop(){
+    const L = (FB && FB.pubs) || [], som = k => L.reduce((t, p) => t + (p[k] || 0), 0);
+    const dep = som('depense'), cmd = som('commandes'), vis = som('visites');
+    return `<div class="tt-top fbtop">${pubTabs()}
+      <h1><span class="tt-logo fb-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V21H14v-9.3h2.7l.4-3.2z"/></svg></span>Campagnes Facebook</h1>
+      <p class="sub">Chaque publicité : ses visiteurs, ses commandes, ce qu’elle t’a coûté, et ce que tu dois faire.</p>
+      <div class="periods"><button class="chip on" id="fbPd">${CAL} ${esc(FB_PER[fbPer])} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
+      <div class="ttsum">
+        <div><small>Dépensé</small><b>${FBM(dep)}</b></div>
+        <div><small>Commandes</small><b>${cmd}</b></div>
+        <div><small>Coût par commande</small><b>${cmd && dep ? FBM(dep / cmd) : '–'}</b></div>
+        <div><small>Taux de commande</small><b>${tauxTxt(cmd, vis)}</b></div>
+        <div><small>Livrées</small><b>${som('livrees')}</b></div>
+        <div><small>Encaissé (livré)</small><b>${FB ? esc(fmt(som('caLivre'), FB.devise || 'FCFA')) : '–'}</b></div>
+        <div class="big"><span><small>Visiteurs venus des pubs Facebook</small><b>${vis}</b></span><span style="text-align:right"><small>Rentabilité</small><b>${dep ? 'x' + ratio(som('caLivre'), dep).toFixed(1).replace('.', ',') : '–'}</b></span></div>
+      </div></div>`;
+  }
+  const fbCarte = (p, i) => { const d = fbDec(p), coupee = p.statut === 'Coupée';
+    return `<button class="promo fbpub${coupee ? ' coupee' : ''}" data-fb="${i}">
+      <div class="h"><div><b>${esc(p.pub || 'Pub sans nom')}</b><div class="meta">${coupee ? '<span class="st-off">✂️ Coupée' + (p.coupeLe ? ' le ' + esc(p.coupeLe) : '') + '</span>' : '<span class="st-on">● Active</span>'}${FB && FB.boutiques > 1 && p.boutiques.length ? ' · ' + esc(p.boutiques.join(', ')) : ''}</div></div>${coupee ? '' : decBadge(d)}</div>
+      <div class="pm">
+        <div><small>Visiteurs</small><b>${p.visites}</b></div>
+        <div><small>Commandes</small><b>${p.commandes}</b></div>
+        <div><small>Taux</small><b>${tauxTxt(p.commandes, p.visites)}</b></div>
+        <div><small>Dépensé</small><b>${p.depense ? FBM(p.depense) : '–'}</b></div>
+      </div>${coupee ? '' : `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`}</button>`; };
+  function drawFB(){
+    if (view !== 'tiktok' || pubTab !== 'facebook') return;
+    const L = (FB && FB.pubs) || [];
+    let corps;
+    if (FB && FB.active === false) corps = `<div class="block"><h3>Activer le suivi de tes pubs Facebook</h3>${fbGuideHtml()}<button class="btn blue" id="fbOn" style="margin-top:12px">Activer le suivi</button></div>`;
+    else if (!FB) corps = fbErr ? `<div class="empty">${esc(fbErr)}</div>` : '<div class="charge"><span class="spin"></span></div>';
+    else if (!L.length) corps = `<div class="empty">Aucun visiteur ni commande venu d’une publicité Facebook sur cette période.<br>Vérifie que tes pubs ont bien les <b>paramètres de l’URL</b>.</div>${fbGuideHtml()}`;
+    else {
+      const camp = {}; L.forEach((p, i) => { const c = camp[p.campagne || 'Sans nom'] = camp[p.campagne || 'Sans nom'] || {}; (c[p.ensemble || 'Sans nom'] = c[p.ensemble || 'Sans nom'] || []).push(i); });
+      corps = Object.keys(camp).map(c => { const E = camp[c], ids = Object.values(E).flat(), sc = k => ids.reduce((t, i) => t + (L[i][k] || 0), 0);
+        return `<div class="block fbcamp"><div class="fbch"><span class="fbk">Campagne</span><h3>${esc(c)}</h3>
+          <p class="tag">${sc('visites')} visiteurs · ${sc('commandes')} commande${sc('commandes') > 1 ? 's' : ''} · ${tauxTxt(sc('commandes'), sc('visites'))} · ${sc('depense') ? FBM(sc('depense')) + ' dépensés' : 'dépense à saisir'}</p></div>
+          ${Object.keys(E).map(e => `<div class="fbens"><div class="fbeh"><span class="fbk">Ensemble de publicités</span><b>${esc(e)}</b></div>${E[e].map(i => fbCarte(L[i], i)).join('')}</div>`).join('')}</div>`; }).join('')
+        + `<div class="block"><button class="btn blue2" id="fbIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
+    }
+    app.innerHTML = fbTop() + `<div class="sheet">${fbErr && FB ? `<p class="pterr">${esc(fbErr)}</p>` : ''}${corps}
+      ${FB && FB.active !== false && L.length ? `<div class="block"><button class="btn ghost" id="fbGuide">❓ Comment suivre mes pubs Facebook</button>${fbGuide ? fbGuideHtml() : ''}</div>` : ''}</div>`;
+    lierTabs(); lierFB();
+  }
+  function lierFB(){
+    const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
+      const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
+      if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawFB(); };
+    const pd = document.getElementById('fbPd'); if (pd) pd.onclick = async () => {
+      const o = await menuListe('', 'Période', Object.keys(FB_PER).map(k => [k, FB_PER[k]]));
+      if (!o || o === fbPer) return; fbPer = o; S.set('adm_fbper', o); try { FB = JSON.parse(S.get('adm_fb_' + o) || 'null'); } catch(e){ FB = null; } drawFB(); loadFB(true); };
+    const cp = document.getElementById('fbCopy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(FB_UTM); cp.textContent = '✓ Copié'; } catch(e){ prompt('Copie ce texte :', FB_UTM); } };
+    const gd = document.getElementById('fbGuide'); if (gd) gd.onclick = () => { fbGuide = !fbGuide; drawFB(); };
+    const on = document.getElementById('fbOn'); if (on) on.onclick = async () => { on.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); toast('✅ Suivi des pubs Facebook activé'); FB = null; drawFB(); loadFB(true); } catch(x){ on.disabled = false; alert(x.message); } };
+    app.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => fbDetail(FB.pubs[+b.dataset.fb]));
+    const bia = document.getElementById('fbIA'); if (bia) bia.onclick = async () => {
+      const z = document.getElementById('fbIARes'), L = FB.pubs; bia.disabled = true; z.innerHTML = '<div class="iaload"><span class="spin"></span> <span id="fbIAt">L’IA analyse tes publicités…</span></div>';
+      const lent = setTimeout(() => { const t = document.getElementById('fbIAt'); if (t) t.textContent = 'L’IA réfléchit encore… (ça peut prendre jusqu’à 1 minute)'; }, 15000);
+      const lignes = L.slice(0, 60).map(p => { const d = fbDec(p); return '- Campagne « ' + p.campagne + ' » / Ensemble « ' + p.ensemble + ' » / Pub « ' + p.pub + ' » : ' + p.visites + ' visiteurs, ' + p.commandes + ' commandes (' + tauxTxt(p.commandes, p.visites) + '), ' + p.livrees + ' livrées, dépensé ' + (p.depense ? FBM(p.depense) : 'non saisi') + (p.statut === 'Coupée' ? ', coupée' : ', décision : ' + d.titre); }).join('\n');
+      try { const j = await callIA({type: 'ia', action: 'ia', consigne: 'Tu es expert en publicité Facebook/Instagram pour une boutique en paiement à la livraison. Voici les résultats de mes publicités (' + FB_PER[fbPer] + '). Dis-moi simplement : 1) les publicités à refaire en priorité et pourquoi ; 2) celles à couper ; 3) ce que les meilleures ont en commun (d’après leurs noms) et 2 idées de nouvelles vidéos à tester. Réponds en français très simple, avec des tirets, sans parler de pays ni de ville.', contexte: lignes});
+        fbIA = j.sansCle ? '<div class="iaerr">Branche d’abord ton assistant IA gratuit : Réglages → 🤖 Assistant IA.</div>' : `<div class="iaprev iabilan">${esc(j.texte || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>`; }
+      catch(e){ fbIA = `<div class="iaerr">${esc(e.message)}</div>`; }
+      clearTimeout(lent); if (z.isConnected){ z.innerHTML = fbIA; bia.disabled = false; }
+    };
+  }
+  function fbDetail(p){
+    if (!p) return;
+    const d = fbDec(p), coupee = p.statut === 'Coupée', vT = p.visTot != null ? p.visTot : p.visites, cT = p.cmdTot != null ? p.cmdTot : p.commandes;
+    const t = (l, v, cls) => `<div class="tile ${cls || ''}"><small>${l}</small><b>${v}</b></div>`;
+    const ov = feuille(`<h2>${esc(p.pub || 'Pub sans nom')}</h2>
+      <p class="sub">Ensemble « ${esc(p.ensemble || 'Sans nom')} » · Campagne « ${esc(p.campagne || 'Sans nom')} »</p>
+      ${coupee ? `<div class="dec wait"><b>✂️ Pub coupée${p.coupeLe ? ' le ' + esc(p.coupeLe) : ''}</b><span>Elle a dépensé ${esc(FBM(p.depenseTotalF || 0))} au total.</span></div>`
+        : decHtml(d, `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + esc(FBM(p.depenseTotalF)) + ' dépensés' : ''}`)}
+      <div class="mgrid">
+        ${t('Visiteurs', p.visites)}${t('Commandes', p.commandes)}${t('Taux de commande', tauxTxt(p.commandes, p.visites))}
+        ${t('Dépensé', p.depense ? FBM(p.depense) : '–')}${t('Coût par commande', p.commandes && p.depense ? FBM(p.depense / p.commandes) : '–', FB.cible && p.commandes && p.depense / p.commandes > FB.cible ? 'warn' : '')}${t('Coût par livraison', p.livrees && p.depense ? FBM(p.depense / p.livrees) : '–')}
+        ${t('Livrées', p.livrees, 'yes')}${t('En cours', p.enCours)}${t('Annulées / injoignables', p.perdues, p.perdues ? 'warn' : '')}
+        ${t('Encaissé (livré)', fmt(p.caLivre, FB.devise || 'FCFA'), 'yes')}${t('Rentabilité', p.depense ? 'x' + ratio(p.caLivre, p.depense).toFixed(1).replace('.', ',') : '–')}${t('Coût par visiteur', p.visites && p.depense ? FBM(p.depense / p.visites) : '–')}
+      </div>
+      <p class="tag" style="margin-top:8px">Chiffres de la période « ${esc(FB_PER[fbPer])} ». La décision se base sur tous les résultats depuis le début de la pub.</p>
+      <div class="card" style="margin-top:12px"><h3>Dépense de cette pub</h3>
+        <p class="tag">Dans Meta : <b>Gestionnaire de publicités → Publicités</b> → cette pub → colonne <b>« Montant dépensé »</b> (choisis « Depuis le début »). Recopie le total ici.</p>
+        <div class="frow" style="margin-top:10px"><input class="field" id="fdM" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.depenseTotal || '')}" placeholder="Ex : 3,20" aria-label="Montant dépensé"><select class="field" id="fdD" aria-label="Devise">${['USD', 'EUR', 'FCFA'].map(x => `<option ${x === (p.deviseDep || 'USD') ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+        <button class="btn blue" id="fdSave" style="margin-top:10px">Enregistrer la dépense</button></div>
+      ${coupee ? '<button class="btn ghost" id="fdRep" style="margin-top:10px">Elle tourne de nouveau : la réactiver ici</button>'
+        : '<button class="btn red" id="fdCut" style="margin-top:10px">✂️ Couper cette pub</button><p class="tag" style="margin-top:6px">Dans Meta, mets d’abord la pub sur « Désactivée », puis coupe-la ici : on te demande ce qu’elle a dépensé.</p>'}
+      <button class="btn ghost" id="fdX" style="margin-top:10px">Fermer</button>`);
+    const cle = {campagne: p.campagne, ensemble: p.ensemble, pub: p.pub}, fermer = () => { ov.remove(); drawFB(); };
+    ov.querySelector('#fdX').onclick = fermer;
+    ov.querySelector('#fdSave').onclick = async e => { const b = e.currentTarget, n = Number(String(ov.querySelector('#fdM').value).replace(',', '.')) || 0; b.disabled = true; b.textContent = 'Enregistrement…';
+      try { await call(Object.assign({type: 'analysePub', action: 'depense', total: n, devise: ov.querySelector('#fdD').value}, cle)); b.textContent = 'Dépense enregistrée ✓'; await loadFB(true); setTimeout(fermer, 500); }
+      catch(x){ b.disabled = false; b.textContent = 'Échec : réessayer'; alert('Raison : ' + x.message); } };
+    const cut = ov.querySelector('#fdCut'); if (cut) cut.onclick = async () => {
+      const r = await demanderDepense({titre: '✂️ Couper « ' + esc(p.pub || 'cette pub') + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (Meta → colonne « Montant dépensé », depuis le début). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.', dernier: p.depenseTotal ? FBM(p.depenseTotalF) : '', devise: p.deviseDep || 'USD'});
+      if (!r) return; cut.disabled = true; cut.innerHTML = '<span class="spin spin-s"></span>';
+      try { await call(Object.assign({type: 'analysePub', action: 'couper', total: r.total, devise: r.devise}, cle)); toast('✂️ Pub coupée · dépense enregistrée'); await loadFB(true); fermer(); }
+      catch(x){ cut.disabled = false; cut.textContent = '✂️ Couper cette pub'; alert('Raison : ' + x.message); } };
+    const rep = ov.querySelector('#fdRep'); if (rep) rep.onclick = async () => { rep.disabled = true;
+      try { await call(Object.assign({type: 'analysePub', action: 'reprendre', total: p.depenseTotal || 0, devise: p.deviseDep || 'USD'}, cle)); await loadFB(true); fermer(); }
+      catch(x){ rep.disabled = false; alert('Raison : ' + x.message); } };
+  }
 
   function sheet(html){
     const ov = document.createElement('div'); ov.className = 'overlay';
@@ -6035,7 +6161,8 @@ function nettoyerHtml(h){
     const t = (l, v, cls) => `<div class="tile ${cls || ''}"><small>${l}</small><b>${v}</b></div>`;
     const {ov} = sheet(`<h2>${esc(p.nom)}</h2>
       <p class="sub">${autre ? 'Commandes venues de TikTok sans lien de promotion' : `n°${esc(p.code)} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · créée le ${esc(p.cree)} · ${esc(libelle(ttPer))}`}</p>
-      ${autre ? '' : verdict(p)}
+      ${autre || p.statut === 'En attente' ? '' : (() => { const vT = p.visTot != null ? p.visTot : p.visites, cT = p.cmdTot != null ? p.cmdTot : p.commandes;
+        return decHtml(ttDec(p), `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + (p.estimee ? '≈ ' : '') + esc(FD(p.depenseTotalF)) + ' dépensés' : ''}`); })()}
       <div class="mgrid">
         ${autre ? '' : t(p.estimee ? 'Dépensé (calculé)' : 'Dépensé', (p.estimee ? '≈ ' : '') + FD(p.depense))}
         ${autre ? '' : t('Visites', p.visites)}
@@ -6073,7 +6200,8 @@ function nettoyerHtml(h){
         <label class="lbl" for="pxJ">Jours en plus</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="1">
         <label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')}, facultatif)</label><input class="field" id="pxB" type="number" inputmode="decimal" step="0.01" placeholder="Ex : 5">
         <button class="btn blue" id="pxOk" style="margin-top:10px">Prolonger la promotion</button></div>
-      <button class="btn ghost" id="pdStat">${p.statut === 'Active' ? 'Marquer comme terminée' : p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>
+      ${p.statut === 'Active' ? '<button class="btn red" id="pdCut">✂️ Couper la promotion</button><p class="tag" style="margin:6px 0 4px">Dans TikTok, arrête d’abord la promotion, puis coupe-la ici : on te demande ce qu’elle a dépensé.</p>'
+        : `<button class="btn ghost" id="pdStat">${p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>`}
         <button class="btn red" id="pdDel" style="margin-top:10px">🗑 Supprimer cette promotion</button>`}
       <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
     ov.querySelectorAll('[data-onum]').forEach(b => b.onclick = () => { if (D && D.commandes.some(o => o.numero === b.dataset.onum)){ ov.remove(); detail(b.dataset.onum); } });
@@ -6102,8 +6230,16 @@ function nettoyerHtml(h){
     const st = ov.querySelector('#pdStat');
     if (st) st.onclick = async () => {
       st.innerHTML = '<span class="spin spin-s"></span>';
-      try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: p.statut === 'Active' ? 'Terminée' : 'Active'}); await loadTT(true); ov.remove(); drawTT(); }
+      try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: 'Active'}); await loadTT(true); ov.remove(); drawTT(); }
       catch(e){ st.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
+    };
+    const cut = ov.querySelector('#pdCut');
+    if (cut) cut.onclick = async () => {
+      const r = await demanderDepense({titre: '✂️ Couper « ' + esc(p.nom) + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (TikTok → Promouvoir → Tableau de bord → cette promotion → <b>Coût des annonces</b>). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.',
+        dernier: p.estimee || !p.depenseTotal ? '' : FD(p.depenseTotalF), devise: p.estimee || !p.depenseTotal ? 'USD' : p.devise});
+      if (!r) return; cut.disabled = true; cut.innerHTML = '<span class="spin spin-s"></span>';
+      try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: 'Terminée', depense: r.total, devise: r.devise}); toast('✂️ Promotion coupée · dépense enregistrée'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ cut.disabled = false; cut.textContent = '✂️ Couper la promotion'; alert('Raison : ' + e.message); }
     };
     const del = ov.querySelector('#pdDel');
     if (del) del.onclick = async () => {
@@ -6190,13 +6326,13 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '184';
+  const VERSION_APP = '185';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
     app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
-      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Analyse publicitaire')}${m('point', 'point', 'Point du jour et de la semaine')}
+      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}
       <h3 class="mhd">Canaux de vente</h3>
       <a class="mrow" href="${esc(lienSite(''))}" target="_blank" rel="noopener">${ic('site')}<span>Boutique en ligne</span></a>
       ${m('apercu', 'apercu', 'Aperçu du site')}${m('lien', 'lien', 'Copier le lien du site')}
@@ -6211,8 +6347,9 @@ function nettoyerHtml(h){
     </div>`;
     app.querySelectorAll('[data-mn]').forEach(b => b.onclick = async () => {
       const k = b.dataset.mn;
+      if (k === 'tiktok'){ pubTab = 'tiktok'; S.set('adm_pubtab', 'tiktok'); }
       if (['home', 'orders', 'abandons', 'products', 'direct', 'tiktok', 'apercu'].includes(k)) return go(k);
-      if (k === 'pubs') return analysePubUI();
+      if (k === 'pubs') return ouvrirFacebook();
       if (k === 'prep') return aPreparerUI();
       if (k === 'avis') return avisUI();
       if (k === 'point') return pointHebdo();
