@@ -483,7 +483,7 @@ html.ordi .overlay.plein{padding:0}
 .decl.bad{color:#9B1C1C}.decl.mid{color:#8A3D00}.decl.ok,.decl.top{color:#0B6B35}.decl.wait{color:var(--soft)}
 .fbch h3{font-size:18px;margin:2px 0 4px}.fbk{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1877F2}
 .fbens{margin-top:12px;padding-left:12px;border-left:2px solid #D6E4FF}.fbeh{margin-bottom:8px}.fbeh b{font-size:15.5px}
-.promo.coupee{opacity:.62}
+.promo.coupee{opacity:.62}.st-arret{color:#B45309;font-weight:700;font-size:13px}
 html.ordi .fbtop{background:#0A1A3F}
 .ptpubaide{margin:-2px 0 10px;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ptpubaide button{font-weight:800;color:var(--main);font-size:13.5px}
 .apguide{background:var(--surface);border-radius:14px;padding:12px 14px;margin-top:10px}.apguide ol{margin:8px 0 6px 18px;font-size:14.5px;line-height:1.5}.apguide li{margin-bottom:8px}
@@ -5816,13 +5816,13 @@ function nettoyerHtml(h){
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? '<span class="st-on">● Active</span>' + finTT(p) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
+      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? 'Commandes TikTok sans lien de promo' : `${p.statut === 'Active' ? etatHtml(diffusion(p)) + (diffusion(p).k === 'off' ? '' : finTT(p)) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · n°${esc(p.code)}`}${p.live ? ` · <b style="color:#0B6B35">${p.live} en direct</b>` : ''}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
       <div class="pm">
         <div><small>Visiteurs</small><b>${autre ? '–' : p.visites}</b></div>
         <div><small>Commandes</small><b>${p.commandes}</b></div>
         <div><small>Taux</small><b>${autre ? '–' : tauxTxt(p.commandes, p.visites)}</b></div>
         <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '≈ ' : '') + FD(p.depense)}</b></div>
-      </div>${!autre && p.statut === 'Active' ? (d => `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`)(ttDec(p)) : ''}</button>`;
+      </div>${!autre && p.statut === 'Active' ? (diffusion(p).k === 'off' ? `<p class="decl mid">⏸ ${esc(ARRET_TXT)}</p>` : '') + (d => `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`)(ttDec(p)) : ''}</button>`;
   let ttFiltre = SS.get('adm_ttfil') || 'tous';
   function drawTT(){
     if (view !== 'tiktok') return;
@@ -5840,7 +5840,9 @@ function nettoyerHtml(h){
         <li>Dans TikTok : <b>Promouvoir</b> → objectif <b>Plus de visites sur le site web</b> → colle ce lien.</li>
         <li>Chaque visite et chaque commande venant de cette promotion est comptée ici. Mets à jour le montant dépensé pour voir le coût par commande.</li></ol></div>` : ''}
       ${voir('cours') && attente.length ? `<div class="block"><h3>En cours</h3><p class="tag" style="margin:-4px 0 10px">TikTok examine la promotion. Elle passe toute seule en « Active », et le décompte commence, à la première visite d’un vrai client par son lien. Tes propres visites de vérification ne comptent pas.</p>${attente.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
-      ${voir('actif') && actives.length ? `<div class="block"><h3>Promotions actives</h3>${actives.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+      ${voir('actif') && actives.length ? (() => { const on = actives.filter(p => diffusion(p).k !== 'off'), off = actives.filter(p => diffusion(p).k === 'off');
+        return (on.length ? `<div class="block"><h3>En diffusion</h3>${on.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : '')
+          + (off.length ? `<div class="block"><h3>À l’arrêt (plus de visiteurs)</h3><p class="tag" style="margin:-4px 0 10px">Ces promotions ne reçoivent plus de visiteurs depuis plus de 6 h : elles sont sûrement arrêtées dans TikTok. Coupe-les ici en mettant leur dépense, pour que tes chiffres restent justes.</p>${off.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''); })() : ''}
       ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3>Autres commandes venues de TikTok</h3>${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div>` : ''}
       ${fT === 'tous' && finies.length ? `<div class="block"><h3>Promotions terminées</h3>${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
       <div class="block"><h3>Réglages TikTok</h3>
@@ -5894,6 +5896,18 @@ function nettoyerHtml(h){
   // Sans commande : on juge à partir de 100 visiteurs, on coupe à 150.
   // Avec des commandes : on juge à partir de 300 visiteurs (moins de 1 % mauvaise, 1 à 2 % moyenne, 2 à 3 % bonne, 3 % et plus gagnante).
   // Une commande qui coûte plus que le coût maximum accepté fait baisser la note (au-delà de 1,5 fois : à couper).
+  // « En diffusion » seulement si un vrai visiteur est arrivé il y a moins de 6 h ; sinon elle est sûrement arrêtée
+  const ARRET_MS = 6 * 36e5;
+  const ilYa = ms => { const m = Math.round(ms / 6e4), h = Math.floor(m / 60), j = Math.floor(h / 24); return j >= 1 ? j + ' jour' + (j > 1 ? 's' : '') : h >= 1 ? h + ' h' : Math.max(1, m) + ' min'; };
+  function diffusion(p){
+    const auj = new Date(), jj = String(auj.getDate()).padStart(2, '0') + '/' + String(auj.getMonth() + 1).padStart(2, '0') + '/' + auj.getFullYear();
+    if (p.vu){ const a = Date.now() - p.vu; return a < ARRET_MS ? {k: 'on', txt: 'En diffusion · dernier visiteur il y a ' + ilYa(a)} : {k: 'off', txt: 'À l’arrêt · aucun visiteur depuis ' + ilYa(a)}; }
+    if (p.vuJour === jj) return {k: 'doute', txt: 'Dernier visiteur aujourd’hui'};
+    if (p.vuJour) return {k: 'off', txt: 'À l’arrêt · aucun visiteur depuis le ' + p.vuJour.slice(0, 5)};
+    return {k: 'off', txt: 'À l’arrêt · aucun visiteur pour l’instant'};
+  }
+  const etatHtml = d => `<span class="st-${d.k === 'on' ? 'on' : d.k === 'off' ? 'arret' : 'wait'}">${d.k === 'on' ? '●' : d.k === 'off' ? '⏸' : '●'} ${esc(d.txt)}</span>`;
+  const ARRET_TXT = 'Elle ne reçoit plus aucun visiteur : si tu l’as arrêtée, coupe-la ici en mettant sa dépense.';
   const tauxTxt = (c, v) => v ? (Math.round(c / v * 1000) / 10).toString().replace('.', ',') + ' %' : '–';
   function jugerPub(v, c, depF, cibleF, argent){
     v = +v || 0; c = +c || 0;
@@ -6004,13 +6018,13 @@ function nettoyerHtml(h){
   }
   const fbCarte = (p, i) => { const d = fbDec(p), coupee = p.statut === 'Coupée';
     return `<button class="promo fbpub${coupee ? ' coupee' : ''}" data-fb="${i}">
-      <div class="h"><div><b>${esc(p.pub || 'Pub sans nom')}</b><div class="meta">${coupee ? '<span class="st-off">✂️ Coupée' + (p.coupeLe ? ' le ' + esc(p.coupeLe) : '') + '</span>' : '<span class="st-on">● Active</span>'}${FB && FB.boutiques > 1 && p.boutiques.length ? ' · ' + esc(p.boutiques.join(', ')) : ''}</div></div>${coupee ? '' : decBadge(d)}</div>
+      <div class="h"><div><b>${esc(p.pub || 'Pub sans nom')}</b><div class="meta">${coupee ? '<span class="st-off">✂️ Coupée' + (p.coupeLe ? ' le ' + esc(p.coupeLe) : '') + '</span>' : etatHtml(diffusion(p))}${FB && FB.boutiques > 1 && p.boutiques.length ? ' · ' + esc(p.boutiques.join(', ')) : ''}</div></div>${coupee ? '' : decBadge(d)}</div>
       <div class="pm">
         <div><small>Visiteurs</small><b>${p.visites}</b></div>
         <div><small>Commandes</small><b>${p.commandes}</b></div>
         <div><small>Taux</small><b>${tauxTxt(p.commandes, p.visites)}</b></div>
         <div><small>Dépensé</small><b>${p.depense ? FBM(p.depense) : '–'}</b></div>
-      </div>${coupee ? '' : `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`}</button>`; };
+      </div>${coupee ? '' : (diffusion(p).k === 'off' ? `<p class="decl mid">⏸ ${esc(ARRET_TXT)}</p>` : '') + `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`}</button>`; };
   function drawFB(){
     if (view !== 'tiktok' || pubTab !== 'facebook') return;
     const L = (FB && FB.pubs) || [];
@@ -6022,7 +6036,7 @@ function nettoyerHtml(h){
       const camp = {}; L.forEach((p, i) => { const c = camp[p.campagne || 'Sans nom'] = camp[p.campagne || 'Sans nom'] || {}; (c[p.ensemble || 'Sans nom'] = c[p.ensemble || 'Sans nom'] || []).push(i); });
       corps = Object.keys(camp).map(c => { const E = camp[c], ids = Object.values(E).flat(), sc = k => ids.reduce((t, i) => t + (L[i][k] || 0), 0);
         return `<div class="block fbcamp"><div class="fbch"><span class="fbk">Campagne</span><h3>${esc(c)}</h3>
-          <p class="tag">${sc('visites')} visiteurs · ${sc('commandes')} commande${sc('commandes') > 1 ? 's' : ''} · ${tauxTxt(sc('commandes'), sc('visites'))} · ${sc('depense') ? FBM(sc('depense')) + ' dépensés' : 'dépense à saisir'}</p></div>
+          <p class="tag">${ids.some(i => L[i].statut !== 'Coupée' && diffusion(L[i]).k !== 'off') ? '<span class="st-on">● En diffusion</span>' : '<span class="st-arret">⏸ À l’arrêt</span>'} · ${sc('visites')} visiteurs · ${sc('commandes')} commande${sc('commandes') > 1 ? 's' : ''} · ${tauxTxt(sc('commandes'), sc('visites'))} · ${sc('depense') ? FBM(sc('depense')) + ' dépensés' : 'dépense à saisir'}</p></div>
           ${Object.keys(E).map(e => `<div class="fbens"><div class="fbeh"><span class="fbk">Ensemble de publicités</span><b>${esc(e)}</b></div>${E[e].map(i => fbCarte(L[i], i)).join('')}</div>`).join('')}</div>`; }).join('')
         + `<div class="block"><button class="btn blue2" id="fbIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
     }
@@ -6057,6 +6071,7 @@ function nettoyerHtml(h){
     const t = (l, v, cls) => `<div class="tile ${cls || ''}"><small>${l}</small><b>${v}</b></div>`;
     const ov = feuille(`<h2>${esc(p.pub || 'Pub sans nom')}</h2>
       <p class="sub">Ensemble « ${esc(p.ensemble || 'Sans nom')} » · Campagne « ${esc(p.campagne || 'Sans nom')} »</p>
+      ${coupee ? '' : `<p class="tag" style="margin:6px 0 0">${etatHtml(diffusion(p))}</p>` + (diffusion(p).k === 'off' ? `<div class="dec mid"><b>⏸ À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : '')}
       ${coupee ? `<div class="dec wait"><b>✂️ Pub coupée${p.coupeLe ? ' le ' + esc(p.coupeLe) : ''}</b><span>Elle a dépensé ${esc(FBM(p.depenseTotalF || 0))} au total.</span></div>`
         : decHtml(d, `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + esc(FBM(p.depenseTotalF)) + ' dépensés' : ''}`)}
       <div class="mgrid">
@@ -6172,7 +6187,7 @@ function nettoyerHtml(h){
     const {ov} = sheet(`<h2>${esc(p.nom)}</h2>
       <p class="sub">${autre ? 'Commandes venues de TikTok sans lien de promotion' : `n°${esc(p.code)} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · créée le ${esc(p.cree)} · ${esc(libelle(ttPer))}`}</p>
       ${autre || p.statut === 'En attente' ? '' : (() => { const vT = p.visTot != null ? p.visTot : p.visites, cT = p.cmdTot != null ? p.cmdTot : p.commandes;
-        return decHtml(ttDec(p), `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + (p.estimee ? '≈ ' : '') + esc(FD(p.depenseTotalF)) + ' dépensés' : ''}`); })()}
+        return (p.statut === 'Active' ? `<p class="tag" style="margin:6px 0 0">${etatHtml(diffusion(p))}</p>` + (diffusion(p).k === 'off' ? `<div class="dec mid"><b>⏸ À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : '') : '') + decHtml(ttDec(p), `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + (p.estimee ? '≈ ' : '') + esc(FD(p.depenseTotalF)) + ' dépensés' : ''}`); })()}
       <div class="mgrid">
         ${autre ? '' : t(p.estimee ? 'Dépensé (calculé)' : 'Dépensé', (p.estimee ? '≈ ' : '') + FD(p.depense))}
         ${autre ? '' : t('Visites', p.visites)}
@@ -6336,7 +6351,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '187';
+  const VERSION_APP = '188';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
