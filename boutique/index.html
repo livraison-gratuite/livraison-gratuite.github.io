@@ -441,6 +441,19 @@ footer .legal{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;ma
 .overlay.show{display:flex}
 .modal{background:#fff;border-radius:18px;padding:24px 20px;max-width:400px;width:100%;text-align:center}
 .modal .big{font-size:44px;color:var(--ok)}
+/* « Vous n'avez pas oublié votre commande ? » quand le client veut quitter la page produit sans commander */
+.oubli{position:fixed;inset:0;background:rgba(20,26,46,.62);display:flex;align-items:flex-end;justify-content:center;z-index:60;opacity:0;transition:opacity .2s}
+.oubli.on{opacity:1}
+.oubli .bx{background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:480px;text-align:center;transform:translateY(40px);transition:transform .25s ease}
+.oubli.on .bx{transform:none}
+@media (min-width:600px){.oubli{align-items:center}.oubli .bx{border-radius:22px}}
+.oubli img{width:96px;height:96px;object-fit:cover;border-radius:16px;display:block;margin:0 auto 10px}
+.oubli h3{font-size:21px;margin:0 0 6px;color:#111}
+.oubli p{color:var(--soft);margin:0 0 14px;font-size:15.5px;line-height:1.45}
+.oubli .ecoute{display:inline-flex;align-items:center;gap:8px;border:1px solid #d7dbe6;background:#f6f7fb;color:#111;border-radius:999px;padding:8px 16px;font:600 14px inherit;margin-bottom:14px;cursor:pointer}
+.oubli .ecoute.joue{border-color:var(--main);color:var(--main)}
+.oubli .go{display:block;width:100%;border:0;background:var(--main);color:#fff;border-radius:14px;padding:16px;font:700 17px inherit;cursor:pointer}
+.oubli .non{display:block;width:100%;border:0;background:none;color:var(--soft);padding:12px;margin-top:4px;font:500 14px inherit;cursor:pointer}
 .modal h3{font-size:22px;margin:8px 0}
 .modal p{color:var(--soft);margin-bottom:16px}
 .wa{display:block;background:#25D366;color:#fff;text-decoration:none;border-radius:12px;padding:16px;font-weight:700;font-size:17px}
@@ -1512,7 +1525,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const btn = $('sendBtn'), err = $('sendErr');
       let prev = null; try { prev = (JSON.parse(store.get(K_CMD) || '{}') || {})[P.id] || null; } catch(x){}
       form.__markOrdered();
-      sending = true; btn.disabled = true; btn.textContent = 'Envoi en cours…'; err.style.display = 'none';
+      sending = true; window.__envoiCmd = 1; btn.disabled = true; btn.textContent = 'Envoi en cours…'; err.style.display = 'none';
       const payload = {hp: ($('site_web') || {}).value || '', dt: Date.now() - T_FORM, produit: P.id, pays: pays.code, offre: s.o.key, nom, tel, ville, adresse: adr,
         jour: '', moment: '', page: location.href.split('#')[0], attrib: attribution(), deja: prev && prev.numero ? prev.numero : '',
         secours: {total: s.total, label: s.o.label, qte: s.o.qte}};
@@ -2099,7 +2112,52 @@ Heure de la livraison : ${r.livraison}`;
     };
     setTimeout(() => { montrer(); setInterval(montrer, pid && !L().length ? 15000 : 8000); }, 5000);
   }
-  load().then(() => { if (D && !APERCU){ startTracking(); preuvesVentes(); } });
+  /* Le client veut quitter la page produit (bouton retour, ou souris vers le haut sur ordinateur) sans avoir commandé :
+     une seule fois par produit et par visite, on lui demande s'il n'a pas oublié sa commande (texte + courte voix).
+     Jamais s'il a déjà commandé ce produit, ni après la commande, ni dans un aperçu. */
+  function oubliCommande(){
+    if (!pid || window.__oubli) return; window.__oubli = 1;
+    const K = 'oubli_' + (VID || '') + '_' + (BQ || '') + '_' + pid;
+    let vu = false; try { vu = sessionStorage.getItem(K) === '1'; } catch(e){}
+    const P = () => D && (D.produits || []).find(x => x.id === pid);
+    const commande = () => !!(document.querySelector('.thanks') || document.querySelector('.done') || (P() && dejaPour(P().id)) || window.__envoiCmd);
+    const AUDIO = VID ? '' : 'oubli.mp3';
+    let piege = false, ouvert = false, audio = null;
+    // Le navigateur n'accepte une étape « retour » qu'après un geste du client : on la pose à son premier toucher
+    const poser = () => { if (piege || vu || commande()) return; try { history.pushState({oubli: 1}, '', location.href); piege = true; } catch(e){} };
+    ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, poser, {once: true, capture: true, passive: true}));
+    if (AUDIO){ audio = new Audio(AUDIO); audio.preload = 'auto'; }
+    const montrer = () => {
+      if (ouvert || vu || commande()) return false;
+      ouvert = vu = true; try { sessionStorage.setItem(K, '1'); } catch(e){}
+      const pr = P(), ph = pr && pr.photos && pr.photos[0] ? `<img src="${esc(imgM(pr.photos[0]))}" alt="">` : '';
+      const o = document.createElement('div'); o.className = 'oubli'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'oubliT');
+      o.innerHTML = `<div class="bx">${ph}<h3 id="oubliT">Attendez ! Vous n'avez pas oublié votre commande ?</h3>
+        <p>${VID ? 'Remplissez juste le formulaire : ça prend moins d’une minute.' : '<b>Livraison gratuite</b> et vous payez seulement <b>à la réception</b> de votre colis. Remplissez juste le formulaire : ça prend moins d’une minute.'}</p>
+        ${AUDIO ? '<button type="button" class="ecoute" id="oubliE">🔊 Écouter le message</button>' : ''}
+        <button type="button" class="go" id="oubliOui">Oui, je passe ma commande</button>
+        <button type="button" class="non" id="oubliNon">Non merci, je quitte la page</button></div>`;
+      document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
+      const stop = () => { if (audio){ try { audio.pause(); audio.currentTime = 0; } catch(e){} } };
+      const fermer = () => { stop(); o.classList.remove('on'); setTimeout(() => o.remove(), 200); ouvert = false; };
+      const ec = o.querySelector('#oubliE');
+      const jouer = () => { if (!audio) return; try { audio.currentTime = 0; const pp = audio.play(); ec && ec.classList.add('joue'); if (pp && pp.catch) pp.catch(() => ec && ec.classList.remove('joue')); } catch(e){} };
+      if (audio) audio.onended = () => ec && ec.classList.remove('joue');
+      if (ec) ec.onclick = jouer;
+      jouer();   // se lance tout seul si le téléphone le permet, sinon le client appuie sur « Écouter »
+      o.querySelector('#oubliOui').onclick = () => { fermer(); try { history.pushState({oubli: 2}, '', location.href); } catch(e){}
+        const c = $('commande') || $('form'); if (c) c.scrollIntoView({behavior: 'smooth', block: 'start'});
+        setTimeout(() => { const f = $('form'); const v = f && [...f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea')].find(x => !x.value); if (v) try { v.focus({preventScroll: true}); } catch(e){} }, 500); };
+      o.querySelector('#oubliNon').onclick = () => { fermer(); history.back(); };
+      o.onclick = e => { if (e.target === o){ fermer(); try { history.pushState({oubli: 2}, '', location.href); } catch(x){} } };
+      return true;
+    };
+    addEventListener('popstate', () => { if (!piege) return; piege = false; if (!montrer()) history.back(); });
+    // Ordinateur : la souris part vers le haut (onglets, bouton retour) après au moins 8 s sur la page
+    const t0 = Date.now();
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 8000 && matchMedia('(hover:hover)').matches) montrer(); });
+  }
+  load().then(() => { if (D && !APERCU){ startTracking(); preuvesVentes(); oubliCommande(); } });
 })();
 </script>
 </body>

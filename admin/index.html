@@ -1637,8 +1637,9 @@ function nettoyerHtml(h){
       if ('Notification' in window && Notification.permission === 'granted'){
         const reg = await navigator.serviceWorker?.getRegistration();
         if (document.visibilityState !== 'visible'){
-          const opts = { body: `${fmt(o.total, o.devise)} · ${o.produit} · ${o.pays}`, icon: 'icon-commande-v2.png', badge: 'badge-v3-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
-          if (reg) reg.showNotification('Nouvelle commande n°' + o.numero, opts); else new Notification('Nouvelle commande n°' + o.numero, opts);
+          const nA = Math.max(1, parseInt(o.qte, 10) || parseInt(String(o.offre || ''), 10) || 1);
+          const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: VID ? '../vendoo/icon-192.png' : 'icon-commande-v5.png', badge: 'badge-v3-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
+          if (reg) reg.showNotification('Commande #' + o.numero, opts); else new Notification('Commande #' + o.numero, opts);
         }
       }
     } catch(e){}
@@ -6369,7 +6370,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '189';
+  const VERSION_APP = '190';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -6451,7 +6452,7 @@ function nettoyerHtml(h){
       if (id === 'sons') return `<div class="set"><div><b>Son des nouvelles commandes</b><p>Un « ding » à chaque commande, quand l’application est ouverte.</p></div><button class="switch ${sound ? 'on' : ''}" id="sw" role="switch" aria-checked="${sound}" aria-label="Son des nouvelles commandes"></button></div>
         <div class="set"><div><b>Tester le son des commandes</b><p>Vérifie que le volume de ton téléphone est assez fort.</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" id="test">Écouter</button></div>
         <div class="set"><div><b>Tester le son des relances</b><p>Un « ding-dong » différent, 5 minutes après chaque abandon.</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" id="testRel">Écouter</button></div>
-        <div class="set"><div><b>Sons pour les notifications</b><p>Télécharge-les, puis choisis-les comme sons de notification dans les réglages Android.</p></div><span style="display:flex;gap:6px"><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="commande.mp3" download="ABROMARKET-commande.mp3">Commande</a><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="relance.mp3" download="ABROMARKET-relance.mp3">Relance</a></span></div>`;
+        <div class="set"><div><b>Sons pour les notifications</b><p>Télécharge-les, puis choisis-les comme sons de notification dans les réglages Android.</p></div><span style="display:flex;gap:6px"><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="commande.mp3?v=2" download="Vendoo-commande-caisse.mp3">Commande</a><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="relance.mp3" download="ABROMARKET-relance.mp3">Relance</a></span></div>`;
       if (id === 'installer') return `<div class="help"><b>Android (Chrome)</b><br>Menu ⋮ → « Ajouter à l’écran d’accueil » ou « Installer l’application ».<br><br><b>iPhone (Safari)</b><br>Bouton Partager → « Sur l’écran d’accueil » (obligatoire sur iPhone pour les notifications).<br><br><b>Ordinateur (Chrome ou Edge)</b><br>Dans la barre d’adresse, clique sur l’icône « Installer » (un écran avec une flèche). Sinon : menu ⋮ → « Caster, enregistrer et partager » → « Installer la page en tant qu’application ». Sur Edge : menu → « Applications » → « Installer ce site en tant qu’application ».<br><br><button class="lnk" type="button" onclick="window.__tuto && window.__tuto('27')">▶ Voir le tutoriel vidéo</button></div>`;
       if (id === 'general'){ const b = bqCourante();
         return `<div class="set"><div><b>Nom de la boutique</b><p>${esc((b && b.nom) || D.boutique || 'Ma boutique')}</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" data-a="renommer">Changer le nom</button></div>
