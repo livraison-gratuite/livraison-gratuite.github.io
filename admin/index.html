@@ -2012,7 +2012,7 @@ function nettoyerHtml(h){
     const K = {wa: 'WhatsApp des commandes', apres: 'Après la commande (MERCI = page de remerciement / WHATSAPP = le client envoie sur WhatsApp)', mail: 'Email qui reçoit les commandes (vide = ton Gmail)',
       pre: 'Préfixe n° commande (optionnel)', reco: 'Nouvelle commande permise si la précédente est livrée (OUI/NON)', test: 'Numéros de test (jamais bloqués, séparés par des virgules)', preuves: 'Notifications de ventes sur le site (OUI/NON)',
       coul: 'Couleur principale', logo: 'Logo (lien image, optionnel)', band: 'Bandeau du haut', fb: 'Pixel Facebook (ID)', fbj: 'Jeton API Conversions Meta (optionnel)', fbt: 'Code test événements Meta (optionnel)',
-      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', cmb: 'WhatsApp – clé CallMeBot (optionnel)', cmbn: 'WhatsApp – numéro qui reçoit les commandes (CallMeBot)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
+      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
       waw: 'WhatsApp API – identifiant du compte (WABA ID)', wap: 'WhatsApp API – identifiant du numéro (Phone number ID)', waj: 'WhatsApp API – jeton d’accès permanent',
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
       livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)'};
@@ -2065,9 +2065,7 @@ function nettoyerHtml(h){
       <p class="rgaide">Appuie d’abord sur « Enregistrer » en bas, rouvre les Réglages, puis utilise le bouton ci-dessous.</p>
       <div class="rgwa"><button class="btn ghost" type="button" id="waMod">Créer et vérifier les modèles de message</button><div id="waEtat"></div>
         <div class="rgwat"><input class="field" id="waTel" inputmode="tel" placeholder="Ton numéro avec l’indicatif"><button class="btn ghost" type="button" id="waTest">Envoyer un essai</button></div></div>`}
-      <h3 class="rgt">💬 WhatsApp automatique (CallMeBot)</h3>
-      ${champ('cmb', 'Clé CallMeBot', '', 'password')}
-      ${champ('cmbn', 'Numéro qui reçoit les alertes', 'Avec l’indicatif')}
+      <h3 class="rgt">⏰ Relance des abandons</h3>
       ${champ('rel', 'Alerte de relance des abandons après (minutes)', '0 = jamais')}
       <h3 class="rgt">🎨 Apparence du site</h3>
       ${champ('band', 'Bandeau défilant du haut')}
@@ -6370,7 +6368,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '190';
+  const VERSION_APP = '191';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -6447,7 +6445,7 @@ function nettoyerHtml(h){
     }
     function sousPage(id){
       if (id === 'notifs') return `<div class="set"><div><b>Notifications (même application fermée)</b><p>${!D.onesignal ? 'À configurer : ajoute l’App ID OneSignal dans ton Google Sheets.' : pushOn ? 'Activées sur ce téléphone.' : ('Notification' in window && Notification.permission === 'denied') ? 'Bloquées : autorise les notifications pour ce site dans les réglages de Chrome.' : 'Reçois chaque commande même téléphone verrouillé.'}</p></div>${D.onesignal && !pushOn && !('Notification' in window && Notification.permission === 'denied') ? '<button class="chip" style="background:var(--main);border-color:var(--main)" id="notifOS">Activer</button>' : ''}</div>
-        <div class="set"><div><b>Tester les notifications</b><p>Envoie une notification à l’application et un message WhatsApp de test. Verrouille ton téléphone juste après avoir appuyé.</p></div><button class="chip" style="background:var(--main);border-color:var(--main)" id="testPush">Tester</button></div>
+        <div class="set"><div><b>Tester les notifications</b><p>Envoie une notification de test à l’application. Verrouille ton téléphone juste après avoir appuyé.</p></div><button class="chip" style="background:var(--main);border-color:var(--main)" id="testPush">Tester</button></div>
         <div class="help" id="diag" style="margin-top:6px;font-size:13px;word-break:break-word">Diagnostic : appuie sur « Tester ».</div>`;
       if (id === 'sons') return `<div class="set"><div><b>Son des nouvelles commandes</b><p>Un « ding » à chaque commande, quand l’application est ouverte.</p></div><button class="switch ${sound ? 'on' : ''}" id="sw" role="switch" aria-checked="${sound}" aria-label="Son des nouvelles commandes"></button></div>
         <div class="set"><div><b>Tester le son des commandes</b><p>Vérifie que le volume de ton téléphone est assez fort.</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" id="test">Écouter</button></div>
@@ -6517,7 +6515,7 @@ function nettoyerHtml(h){
             'Module OneSignal : ' + (window.OneSignal && OneSignal.User ? 'chargé' : 'NON chargé') + (osErr ? ' – erreur : ' + osErr : ''),
             'Abonné : ' + (os ? (os.optedIn ? 'oui' : 'non') + (os.id ? ' (id ' + os.id.slice(0, 8) + '…)' : ' (aucun id)') : '?'),
             'Services : ' + (regs.join(', ') || 'aucun')];
-          try { const r = await call({type: 'testpush'}); lignes.push('Envoi : ' + (r.resultat || r.code)); if (r.whatsapp) lignes.push('WhatsApp (test) : ' + r.whatsapp); if (r.dernierWhatsapp) lignes.push('WhatsApp (dernière commande) : ' + r.dernierWhatsapp); if (r.dernierPush) lignes.push('Notification (dernière commande) : ' + r.dernierPush); if (r.green) lignes.push('WhatsApp perso (test) : ' + r.green); if (r.dernierGreen) lignes.push('WhatsApp perso (dernier envoi) : ' + r.dernierGreen); }
+          try { const r = await call({type: 'testpush'}); lignes.push('Envoi : ' + (r.resultat || r.code)); if (r.dernierPush) lignes.push('Notification (dernière commande) : ' + r.dernierPush); }
           catch(err){ lignes.push('Envoi : erreur ' + err.message); }
           dg.innerHTML = lignes.map(esc).join('<br>'); bt.textContent = 'Tester';
         };
