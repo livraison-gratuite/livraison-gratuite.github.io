@@ -1842,11 +1842,12 @@ function nettoyerHtml(h){
     ['20', 'La vue en direct', 'Ton site en ce moment'], ['21', 'Le point du jour et ton bénéfice', 'Ce que tu gagnes vraiment'],
     ['22', 'Activer la rédaction automatique', 'Les clés gratuites Groq et Gemini', 'Aller plus loin'], ['23', 'L’assistant et les voix off', 'Poser une question, retrouver tes voix'],
     ['24', 'Conseillères et closeuses', 'Travailler en équipe'], ['25', 'Plusieurs boutiques', 'Une boutique par pays ou par produit'],
-    ['26', 'Ton abonnement Vendoo', 'Payer et renouveler']];
+    ['26', 'Ton abonnement Vendoo', 'Payer et renouveler'], ['27', 'Installer l’application sur ordinateur', 'Chrome ou Edge, sur ton PC', 'Sur ordinateur']];
   const TUTO_BASE = '../vendoo/tutos/';
+  window.__tuto = n => tutoriels(n);
   function tutoriels(n){
     const ov = feuille('<div id="tuB"></div>'), z = ov.querySelector('#tuB');
-    const liste = () => { z.innerHTML = `<h2>Tutoriels vidéo</h2><p class="sub">Toute l’application expliquée pas à pas, en 26 vidéos d’une minute. Commence par le haut : c’est l’ordre conseillé.</p>
+    const liste = () => { z.innerHTML = `<h2>Tutoriels vidéo</h2><p class="sub">Toute l’application expliquée pas à pas, en 27 vidéos d’une minute. Commence par le haut : c’est l’ordre conseillé.</p>
       ${TUTOS.map(([k, t, d, sec]) => (sec ? `${k === '01' ? '' : '</div>'}<h3 class="tusec">${esc(sec)}</h3><div class="tulist">` : '') + `<button class="turow" data-tv="${k}"><span class="tunum">${+k}</span><span class="tutx"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="tupl">▶</span></button>`).join('')}</div>
       <button class="btn ghost" id="tuX" style="margin-top:12px">Fermer</button>`;
       z.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => voir(b.dataset.tv)); z.querySelector('#tuX').onclick = () => ov.remove(); };
@@ -6335,7 +6336,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '186';
+  const VERSION_APP = '187';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -6418,7 +6419,7 @@ function nettoyerHtml(h){
         <div class="set"><div><b>Tester le son des commandes</b><p>Vérifie que le volume de ton téléphone est assez fort.</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" id="test">Écouter</button></div>
         <div class="set"><div><b>Tester le son des relances</b><p>Un « ding-dong » différent, 5 minutes après chaque abandon.</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" id="testRel">Écouter</button></div>
         <div class="set"><div><b>Sons pour les notifications</b><p>Télécharge-les, puis choisis-les comme sons de notification dans les réglages Android.</p></div><span style="display:flex;gap:6px"><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="commande.mp3" download="ABROMARKET-commande.mp3">Commande</a><a class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" href="relance.mp3" download="ABROMARKET-relance.mp3">Relance</a></span></div>`;
-      if (id === 'installer') return `<div class="help"><b>Android (Chrome)</b><br>Menu ⋮ → « Ajouter à l’écran d’accueil » ou « Installer l’application ».<br><br><b>iPhone (Safari)</b><br>Bouton Partager → « Sur l’écran d’accueil » (obligatoire sur iPhone pour les notifications).</div>`;
+      if (id === 'installer') return `<div class="help"><b>Android (Chrome)</b><br>Menu ⋮ → « Ajouter à l’écran d’accueil » ou « Installer l’application ».<br><br><b>iPhone (Safari)</b><br>Bouton Partager → « Sur l’écran d’accueil » (obligatoire sur iPhone pour les notifications).<br><br><b>Ordinateur (Chrome ou Edge)</b><br>Dans la barre d’adresse, clique sur l’icône « Installer » (un écran avec une flèche). Sinon : menu ⋮ → « Caster, enregistrer et partager » → « Installer la page en tant qu’application ». Sur Edge : menu → « Applications » → « Installer ce site en tant qu’application ».<br><br><button class="lnk" type="button" onclick="window.__tuto && window.__tuto('27')">▶ Voir le tutoriel vidéo</button></div>`;
       if (id === 'general'){ const b = bqCourante();
         return `<div class="set"><div><b>Nom de la boutique</b><p>${esc((b && b.nom) || D.boutique || 'Ma boutique')}</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" data-a="renommer">Changer le nom</button></div>
         <div class="set"><div><b>Lien du site</b><p style="word-break:break-all">${esc(lienSite(''))}</p></div><button class="chip" style="background:var(--surface);color:var(--ink);border-color:var(--line)" data-a="lien">Copier</button></div>
