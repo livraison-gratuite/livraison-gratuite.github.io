@@ -1265,6 +1265,23 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmmod{font-size:15.5px;line-height:1.6}.fmmod h3{font-size:16.5px;margin:20px 0 6px}.fmmod p{margin:0 0 10px}.fmmod ul,.fmmod ol{margin:0 0 10px;padding-left:20px}.fmmod li{margin-bottom:5px}
 .fmmod table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px;display:block;overflow-x:auto}.fmmod th{background:#0f1b3d;color:#fff;text-align:left;padding:7px 8px;font-weight:600}.fmmod td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 .fmmod .ex{background:#fbfaf6;border:1px solid #ece7d8;border-radius:10px;padding:10px 12px;margin:6px 0 12px;font-size:14.5px}
+.fmp{background:#fff;color:#13203A;border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin-top:10px;font-size:15px;line-height:1.55}
+.fmp h3{font-size:16.5px;margin:18px 0 6px;color:#13203A}.fmp h3:first-child{margin-top:4px}.fmp h4{font-size:15px;margin:12px 0 4px}
+.fmp p{margin:0 0 10px}.fmp b,.fmp strong{color:#13203A}
+.fmp .fig{margin:10px 0 14px;text-align:center}.fmp .fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.fmp .fig .leg{font-size:12.5px;color:#5B6475;margin-top:4px}
+.fmp table{font-size:13.5px}.fmp td{color:#13203A}
+.fmp .box{border-radius:10px;padding:10px 12px;margin:10px 0}.fmp .box .t{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.fmp .retenir{background:#E7F5EE;border-left:4px solid #0E7A4D}.fmp .retenir .t{color:#0E7A4D}
+.fmp .exo{background:#EAF0FE;border-left:4px solid #1D4ED8}.fmp .exo .t{color:#1D4ED8}
+.fmp .piege{background:#FDECEA;border-left:4px solid #B42318}.fmp .piege .t{color:#B42318}
+.fmp .astuce{background:#FDF4E3;border-left:4px solid #B7791F}.fmp .astuce .t{color:#B7791F}
+.fmp .calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F6F9;border-radius:8px;padding:10px 12px;margin:8px 0 12px;white-space:pre-wrap;overflow-x:auto}
+.fmp .prompt{border:1.5px dashed #0E7A4D;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:#fff;user-select:text}.fmp .prompt .t{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0E7A4D;margin-bottom:5px}
+.fmp .etapes{list-style:none;padding:0;counter-reset:e}.fmp .etapes>li{counter-increment:e;position:relative;padding-left:32px;margin:8px 0}
+.fmp .etapes>li:before{content:counter(e);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#13203A;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fmp .deux{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 10px}@media(min-width:560px){.fmp .deux{grid-template-columns:1fr 1fr}}
+.fmp .carte{border:1px solid #E2E6EC;border-radius:10px;padding:10px 12px}.fmp .carte b.t{display:block;margin-bottom:4px}
+.fmp .ok{color:#0E7A4D;font-weight:700}.fmp .non{color:#B42318;font-weight:700}
 .fmmod code{font-size:12px;background:#f1f3f8;padding:1px 4px;border-radius:4px;word-break:break-all}
 .fmbut{background:#f2f5fc;border-left:3px solid #1736A6;padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:6px}
 .fmret{border:1.5px solid #1736A6;border-radius:12px;padding:12px 14px;margin:18px 0 6px}.fmret b{color:#1736A6;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.fmret ul{margin:6px 0 0}
@@ -1792,23 +1809,38 @@ function nettoyerHtml(h){
   }
   // Feuille par-dessus (sans fermer la liste des boutiques)
   /* ---------- Formation « Publicité rentable » : chapitres, vidéo, PDF et QCM noté (pour tous les utilisateurs) ---------- */
-  function ouvrirFormation(){
-    const K = 'adm_formation', BASE = 'formation/';
+  /* ---------- Formations : la liste, puis chaque formation (modules, PDF, vidéo, QCM) ---------- */
+  const FORMATIONS = [
+    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '15 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=1', pdf: 'produit-gagnant.pdf', pages: 22, total: 15, prefixe: 'Épisode'},
+    {id: 'pub', nom: 'Publicité rentable', desc: 'Facebook et Instagram · vendre sans gaspiller son budget', cle: 'adm_formation', base: 'formation/', glob: 'FORMATION', script: 'cours.js?v=1', pdf: 'formation-publicite.pdf', pages: 24, video: 'formation-publicite.mp4?v=2', affiche: 'affiche.jpg', prefixe: 'Module'}];
+  function formations(){
+    const ov = feuille('<div id="fmL"></div>'), z = ov.querySelector('#fmL');
+    const etat = f => { let st = {}; try { st = JSON.parse(S.get(f.cle) || '{}') || {}; } catch(e){} const lus = (st.lus || []).length;
+      return st.note >= 16 ? '✓ Formation validée' : lus ? lus + ' partie' + (lus > 1 ? 's' : '') + ' lue' + (lus > 1 ? 's' : '') : 'Pas encore commencée'; };
+    z.innerHTML = `<h2>Formations</h2><p class="sub">Apprends le métier pas à pas. Chaque formation se lit ici, se télécharge en PDF et se termine par un QCM.</p>
+      <div class="fmliste">${FORMATIONS.map(f => `<button class="fmrow" data-f="${f.id}"><span class="fmn">${f.id === 'produit' ? '🔎' : '📣'}</span><span class="fmt"><b>${esc(f.nom)}</b><small>${esc(f.desc)}</small><small>${esc(etat(f))}</small></span><span class="fmch">›</span></button>`).join('')}</div>
+      <button class="btn ghost" id="fmX" style="margin-top:12px">Fermer</button>`;
+    z.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { ov.remove(); ouvrirFormation(b.dataset.f); });
+    z.querySelector('#fmX').onclick = () => ov.remove();
+  }
+  function ouvrirFormation(id){
+    const CF = FORMATIONS.find(f => f.id === id) || FORMATIONS[1];
+    const K = CF.cle, BASE = CF.base;
     let st; try { st = JSON.parse(S.get(K) || '{}'); } catch(e){ st = {}; }
     st.lus = st.lus || []; const garder = () => { try { S.set(K, JSON.stringify(st)); } catch(e){} };
-    const ov = feuille('<h2>Formation publicité</h2><div class="charge"><span class="spin"></span></div>');
+    const ov = feuille('<h2>' + esc(CF.nom) + '</h2><div class="charge"><span class="spin"></span></div>');
     const d = ov.querySelector('.detail'); d.classList.add('fmdet');
     let vue = 'accueil', mi = 0, rep = {}, fini = false, ordre = null;
-    const go = () => { const F = window.FORMATION; if (!F) return;
+    const go = () => { const F = window[CF.glob]; if (!F) return;
       const N = F.modules.length, lus = st.lus.filter(i => i < N).length;
       if (vue === 'accueil'){
-        d.innerHTML = `<h2>Formation publicité</h2>
+        d.innerHTML = `<h2>${esc(CF.nom)}</h2>
           <div class="fmhero"><b>${esc(F.titre)}</b><span>${esc(F.sousTitre)}</span>
             <div class="fmprog"><i style="width:${Math.round(lus / N * 100)}%"></i></div>
-            <small>${lus} module${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} sur ${N}${st.note != null ? ' · meilleure note au QCM : ' + st.note + '/20' + (st.note >= 16 ? ' · formation validée' : '') : ''}</small></div>
-          <div class="fmvid"><video controls playsinline preload="none" poster="${BASE}affiche.jpg" src="${BASE}formation-publicite.mp4?v=2"></video></div>
-          <a class="btn ghost fmpdf" href="${BASE}formation-publicite.pdf" target="_blank" rel="noopener" download>Télécharger le PDF (24 pages)</a>
-          <h3 class="fmh">Les modules</h3>
+            <small>${lus} ${CF.prefixe === 'Épisode' ? 'épisode' : 'module'}${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} sur ${N}${st.note != null ? ' · meilleure note au QCM : ' + st.note + '/20' + (st.note >= 16 ? ' · formation validée' : '') : ''}</small></div>
+          ${CF.video ? `<div class="fmvid"><video controls playsinline preload="none" poster="${BASE}${CF.affiche}" src="${BASE}${CF.video}"></video></div>` : ''}
+          <a class="btn ghost fmpdf" href="${BASE}${CF.pdf}" target="_blank" rel="noopener" download>Télécharger le PDF (${CF.pages} pages)</a>
+          <h3 class="fmh">${CF.prefixe === 'Épisode' ? 'Les épisodes' : 'Les modules'}</h3>
           <div class="fmliste">${F.modules.map((m, i) => `<button class="fmrow" data-m="${i}"><span class="fmn ${st.lus.includes(i) ? 'ok' : ''}">${st.lus.includes(i) ? '✓' : i + 1}</span><span class="fmt"><b>${esc(m.titre)}</b><small>${esc(m.but)}</small></span><span class="fmch">›</span></button>`).join('')}
             <button class="fmrow fmqcm" id="fmQ"><span class="fmn ${st.note >= 16 ? 'ok' : ''}">${st.note >= 16 ? '✓' : 'Q'}</span><span class="fmt"><b>QCM final</b><small>20 questions · objectif 16/20${st.note != null ? ' · votre note : ' + st.note + '/20' : ''}</small></span><span class="fmch">›</span></button></div>`;
         d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mi = +b.dataset.m; vue = 'module'; go(); d.scrollTop = 0; });
@@ -1816,12 +1848,18 @@ function nettoyerHtml(h){
       } else if (vue === 'module'){
         const m = F.modules[mi];
         if (!st.lus.includes(mi)){ st.lus.push(mi); garder(); }
-        d.innerHTML = `<h2>Module ${mi + 1} · ${esc(m.titre)}</h2>
-          <div class="fmmod"><div class="fmbut"><b>Objectif :</b> ${esc(m.but)}</div>
-          ${m.sections.map(x => `<h3>${esc(x.h)}</h3>${x.html}`).join('')}
-          <div class="fmret"><b>À retenir</b><ul>${m.retenir.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div></div>
-          <div class="fmnav">${mi > 0 ? '<button class="btn ghost" id="fmP">‹ Précédent</button>' : '<span></span>'}${mi < N - 1 ? '<button class="btn blue" id="fmS">Module suivant ›</button>' : '<button class="btn blue" id="fmQ2">Passer le QCM</button>'}</div>
-          <button class="btn ghost" id="fmA" style="margin-top:8px">Tous les modules</button>`;
+        const ep = CF.prefixe === 'Épisode';
+        d.innerHTML = `<h2>${CF.prefixe} ${mi + 1} · ${esc(m.titre)}</h2>
+          <div class="fmmod"><div class="fmbut"><b>${ep ? 'En bref' : 'Objectif'} :</b> ${esc(m.but)}</div>
+          ${m.html ? `<div class="fmp">${m.html}</div>` : m.sections.map(x => `<h3>${esc(x.h)}</h3>${x.html}`).join('')}
+          ${m.retenir && m.retenir.length ? `<div class="fmret"><b>À retenir</b><ul>${m.retenir.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}</div>
+          <div class="fmnav">${mi > 0 ? '<button class="btn ghost" id="fmP">‹ Précédent</button>' : '<span></span>'}${mi < N - 1 ? `<button class="btn blue" id="fmS">${ep ? 'Épisode' : 'Module'} suivant ›</button>` : '<button class="btn blue" id="fmQ2">Passer le QCM</button>'}</div>
+          <button class="btn ghost" id="fmA" style="margin-top:8px">${ep ? 'Tous les épisodes' : 'Tous les modules'}</button>`;
+        // Messages pour l'IA : un bouton pour les copier
+        d.querySelectorAll('.fmp .prompt').forEach(pr => { const t = pr.querySelector('.t'), txt = pr.textContent.replace(t ? t.textContent : '', '').trim();
+          const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ghost'; bt.style.cssText = 'margin-top:8px;width:100%'; bt.textContent = 'Copier le message';
+          bt.onclick = async () => { try { await navigator.clipboard.writeText(txt); bt.textContent = '✓ Message copié'; } catch(e){ prompt('Copie ce message :', txt); } setTimeout(() => bt.textContent = 'Copier le message', 1600); };
+          pr.appendChild(bt); });
         const b1 = d.querySelector('#fmP'), b2 = d.querySelector('#fmS'), b3 = d.querySelector('#fmQ2');
         if (b1) b1.onclick = () => { mi--; go(); d.scrollTop = 0; };
         if (b2) b2.onclick = () => { mi++; go(); d.scrollTop = 0; };
@@ -1844,8 +1882,8 @@ function nettoyerHtml(h){
         d.querySelector('#fmA').onclick = () => { vue = 'accueil'; go(); d.scrollTop = 0; };
       }
     };
-    if (window.FORMATION) go();
-    else { const sc = document.createElement('script'); sc.src = BASE + 'cours.js?v=1'; sc.onload = go; sc.onerror = () => { d.innerHTML = '<h2>Formation publicité</h2><p class="sub">Impossible de charger la formation. Vérifiez votre connexion.</p>'; }; document.head.appendChild(sc); }
+    if (window[CF.glob]) go();
+    else { const sc = document.createElement('script'); sc.src = BASE + CF.script; sc.onload = go; sc.onerror = () => { d.innerHTML = '<h2>' + esc(CF.nom) + '</h2><p class="sub">Impossible de charger la formation. Vérifiez votre connexion.</p>'; }; document.head.appendChild(sc); }
   }
   /* ---------- Tutoriels vidéo : une vidéo par fonction (liste de haut en bas, lecture dans la feuille) ---------- */
   const TUTOS = [
@@ -6384,7 +6422,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '194';
+  const VERSION_APP = '195';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -6400,7 +6438,7 @@ function nettoyerHtml(h){
       ${abonne ? `<a class="mrow" href="${PAYER}" target="_blank" rel="noopener">${ic('carte')}<span>Mon abonnement Vendoo</span></a>` : ''}
       <h3 class="mhd">Application</h3>
       <button class="mrow" id="mTuto">${ic('formation')}<span>Tutoriels vidéo</span></button>
-      <button class="mrow" id="mForm">${ic('formation')}<span>Formation publicité</span></button>
+      <button class="mrow" id="mForm">${ic('formation')}<span>Formations</span></button>
       <button class="mrow" id="mGear">${ic('reglages')}<span>Paramètres</span></button>
     </div>`;
     app.querySelectorAll('[data-mn]').forEach(b => b.onclick = async () => {
@@ -6416,7 +6454,7 @@ function nettoyerHtml(h){
       if (k === 'lien'){ const u = lienSite(''); try { await navigator.clipboard.writeText(u); toast('Lien du site copié'); } catch(x){ prompt('Lien du site :', u); } }
     });
     document.getElementById('mGear').onclick = () => parametres();
-    document.getElementById('mForm').onclick = () => ouvrirFormation();
+    document.getElementById('mForm').onclick = () => formations();
     document.getElementById('mTuto').onclick = () => tutoriels();
     if (!BQS) fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID})}).then(r => r.json()).then(j => { if (j.ok){ BQS = j; try { localStorage.setItem(K_BQS, JSON.stringify(j)); } catch(e){} } }).catch(() => {});
   }
