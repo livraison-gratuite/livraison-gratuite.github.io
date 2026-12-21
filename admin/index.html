@@ -302,6 +302,11 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .meta .ml1{display:block;font-size:13.5px}
 .promo .meta .ml2{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .promo .meta .live{color:#0B6B35;font-weight:700}
+.pcal{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13.5px}.pcal th{text-align:left;color:var(--soft);font-weight:600;padding:5px 4px;border-bottom:1px solid var(--line)}
+.pcal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}.pcal tr.cours td{background:#f2f9f5}.pcal tr.avenir td{color:var(--soft)}
+.pcsai{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.pcl{display:flex;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.pcl:last-child{border-bottom:0}.pcl span{flex:1;color:var(--soft)}
+.pcx{border:0;background:none;color:#B42318;font:600 13px inherit;cursor:pointer;padding:4px}
 .promo .meta .jr{margin-top:3px;color:var(--ink,#13203A)}.promo .meta .jr b{font-weight:700}
 /* Chiffres des pubs, à la manière du Gestionnaire de publicités Meta : le chiffre en grand, son nom dessous, 5 colonnes séparées sur une ligne */
 .pm{display:grid;grid-template-columns:repeat(5,auto);margin-top:14px;text-align:left}
@@ -6278,6 +6283,18 @@ function nettoyerHtml(h){
           <div class="frow" style="margin-top:10px"><input class="field" id="pdBud" type="number" inputmode="decimal" value="${esc(p.budget || '')}" placeholder="Budget total" aria-label="Budget total"><select class="field" id="pdBudDev">${['USD','EUR','FCFA'].map(d => `<option ${d === p.devise ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
           <input class="field" id="pdDur" type="number" inputmode="numeric" value="${esc(p.duree || '')}" placeholder="Durée (jours)" aria-label="Durée en jours" style="margin-top:8px">
           <button class="btn ghost" id="pdBudOk" style="margin-top:8px">Enregistrer le budget</button></details></div>
+        ${p.calc ? (() => { const C = p.calc, dv = p.devise || 'USD';
+          const M = x => dv === 'FCFA' ? Math.round(x).toLocaleString('fr-FR') + ' FCFA' : (Math.round(x * 100) / 100).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (dv === 'EUR' ? ' €' : ' $');
+          const H = t => new Date(t).toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+          const iso = t => { const x = new Date(t - new Date(t).getTimezoneOffset() * 6e4); return x.toISOString().slice(0, 16); };
+          return `<div class="card" style="margin-top:12px"><h3>Comment la dépense est calculée</h3>
+          <p class="tag">Chaque journée TikTok dure 24 h à partir du début de la promo et dépense son budget. Tes totaux TikTok saisis corrigent le calcul.</p>
+          <label class="lbl" for="pcDeb">Début de la promo (TikTok : « Heure de la commande »)</label>
+          <input class="field" id="pcDeb" type="datetime-local" value="${C.debut ? iso(C.debut) : ''}"><button class="btn ghost" id="pcDebOk" style="margin-top:8px">Enregistrer l’heure de début</button>
+          ${C.journees.length ? `<table class="pcal"><tr><th>Journée</th><th>De → à</th><th>Dépensé</th></tr>${C.journees.map(j => `<tr class="${j.etat}"><td>${j.n}</td><td>${esc(H(j.s))} → ${esc(H(j.e))}</td><td><b>${esc(M(j.dep))}</b> / ${esc(M(j.b))}${j.etat === 'cours' ? ' · en cours' : j.etat === 'avenir' ? ' · à venir' : ''}</td></tr>`).join('')}</table>` : ''}
+          <label class="lbl">Totaux TikTok saisis (« Coût des annonces »)</label>
+          ${C.saisies.length ? `<div class="pcsai">${C.saisies.map(x => `<div class="pcl"><span>${esc(x.heure ? H(x.t) : new Date(x.t).toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'}) + ' (heure non notée)')}</span><b>${esc(M(x.total))}</b>${x.ligne ? `<button class="pcx" data-dl="${x.ligne}" aria-label="Supprimer ce total">Supprimer</button>` : ''}</div>`).join('')}</div>` : '<p class="tag">Aucun pour l’instant : la dépense suit le budget.</p>'}
+          </div>`; })() : ''}
         <label class="lbl">Lien de la promotion</label>
         <div class="linkbox">${esc(p.lien)}</div>
         <button class="copy" data-copy="${esc(p.lien)}">📋 Copier le lien</button>`}
@@ -6301,6 +6318,16 @@ function nettoyerHtml(h){
       try { await call({type: 'tiktok', action: 'depense', code: p.code, total: ov.querySelector('#pdDep').value || 0, devise: ov.querySelector('#pdDev').value}); sv.textContent = 'Dépense enregistrée ✓'; await loadTT(true); setTimeout(() => { ov.remove(); drawTT(); }, 600); }
       catch(e){ sv.disabled = false; sv.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
+    const pd = ov.querySelector('#pcDebOk');
+    if (pd) pd.onclick = async () => { const v = ov.querySelector('#pcDeb').value; if (!v) return alert('Choisis la date et l’heure de début.');
+      pd.disabled = true; pd.textContent = '…';
+      try { await call({type: 'tiktok', action: 'debut', code: p.code, t: new Date(v).getTime()}); toast('Heure de début enregistrée'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ pd.disabled = false; pd.textContent = 'Enregistrer l’heure de début'; alert('Raison : ' + e.message); } };
+    ov.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => {
+      if (!(await confirmer({titre: 'Supprimer ce total ?', texte: 'Ce total TikTok ne sera plus utilisé dans le calcul. Fais-le seulement s’il a été saisi par erreur.', ok: 'Supprimer'}))) return;
+      b.disabled = true;
+      try { await call({type: 'tiktok', action: 'supprDep', code: p.code, ligne: b.dataset.dl}); toast('Total supprimé'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ b.disabled = false; alert('Raison : ' + e.message); } });
     const bo = ov.querySelector('#pdBudOk');
     if (bo) bo.onclick = async () => {
       bo.textContent = 'Enregistrement…'; bo.disabled = true;
@@ -6423,7 +6450,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '196';
+  const VERSION_APP = '197';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
