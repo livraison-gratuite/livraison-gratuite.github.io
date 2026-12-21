@@ -302,6 +302,7 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .meta .ml1{display:block;font-size:13.5px}
 .promo .meta .ml2{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .promo .meta .live{color:#0B6B35;font-weight:700}
+.promo .meta .jr{margin-top:3px;color:var(--ink,#13203A)}.promo .meta .jr b{font-weight:700}
 /* Chiffres des pubs, à la manière du Gestionnaire de publicités Meta : le chiffre en grand, son nom dessous, 5 colonnes séparées sur une ligne */
 .pm{display:grid;grid-template-columns:repeat(5,auto);margin-top:14px;text-align:left}
 .pm>div{display:flex;flex-direction:column;padding:0 6px 0 9px;border-left:1px solid var(--line,#E3E5EA)}
@@ -5877,7 +5878,7 @@ function nettoyerHtml(h){
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? '<span class="ml1">Commandes TikTok sans lien de promo</span>' : `<span class="ml1">${p.statut === 'Active' ? etatHtml(diffusion(p)) + (diffusion(p).k === 'off' ? '' : finTT(p)) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'}${p.live ? ` · <span class="live">${p.live} en direct</span>` : ''}</span><span class="ml2">n°${esc(p.code)}${nomsPays(p)} · ${esc(p.produit || 'Boutique')}</span>`}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
+      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? '<span class="ml1">Commandes TikTok sans lien de promo</span>' : `<span class="ml1">${p.statut === 'Active' ? etatHtml(diffusion(p)) + (diffusion(p).k === 'off' ? '' : finTT(p)) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'}${p.live ? ` · <span class="live">${p.live} en direct</span>` : ''}</span>${p.journee ? `<span class="ml1 jr">Journée ${p.journee.n}${p.journee.sur > 1 ? ' sur ' + p.journee.sur : ''} : <b>${p.journee.estimee ? '≈ ' : ''}${FD(p.journee.depenseF)}</b> dépensés sur ${FD(p.journee.budgetF)}</span>` : ''}<span class="ml2">n°${esc(p.code)}${nomsPays(p)} · ${esc(p.produit || 'Boutique')}</span>`}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
       <div class="pm">
         <div><small>Commandes</small><b>${p.commandes}</b></div>
         <div><small>Coût par achat</small><b class="${!autre && TT && TT.cible && p.commandes && p.depense / p.commandes > TT.cible ? 'warn' : ''}">${!autre && p.commandes && p.depense ? (p.estimee ? '<i>≈</i>' : '') + FD(p.depense / p.commandes) : '–'}</b></div>
@@ -6422,7 +6423,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '195';
+  const VERSION_APP = '196';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
