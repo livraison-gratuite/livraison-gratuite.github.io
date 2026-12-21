@@ -1675,7 +1675,7 @@ function nettoyerHtml(h){
         const reg = await navigator.serviceWorker?.getRegistration();
         if (document.visibilityState !== 'visible'){
           const nA = Math.max(1, parseInt(o.qte, 10) || parseInt(String(o.offre || ''), 10) || 1);
-          const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: VID ? '../vendoo/icon-192.png' : 'icon-commande-v5.png', badge: 'badge-v3-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
+          const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: VID ? '../vendoo/icon-192.png' : 'icon-commande-v5.png', badge: 'badge-commande-v2-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
           if (reg) reg.showNotification('Commande #' + o.numero, opts); else new Notification('Commande #' + o.numero, opts);
         }
       }
@@ -1706,7 +1706,7 @@ function nettoyerHtml(h){
         // Téléphone du propriétaire : seules les commandes passent en notification (le son « commande » leur est réservé)
         if (VENDOO && 'Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible')
           navigator.serviceWorker?.getRegistration().then(reg => reg && reg.showNotification('À relancer : ' + (a.nom || 'Sans nom'),
-            { body: a.produit + ' · ' + a.prix + ' · ' + a.pays, icon: 'icon-relance-v2.png', badge: 'badge-v3-96.png', tag: 'ab-' + k, vibrate: [60, 120, 60] }));
+            { body: a.produit + ' · ' + a.prix + ' · ' + a.pays, icon: 'icon-relance-v2.png', badge: 'badge-relance-96.png', tag: 'ab-' + k, vibrate: [60, 120, 60] }));
       } catch(e){}
     });
     if (change) try { S.set('adm_relvus', JSON.stringify(relVus)); } catch(e){}
@@ -6450,7 +6450,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '198';
+  const VERSION_APP = '199';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
