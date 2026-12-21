@@ -1719,15 +1719,15 @@ function nettoyerHtml(h){
     const ov = document.createElement('div'); ov.className = 'overlay';
     const dessiner = msg => {
       const presse = pressePapier();
-      const l = (BQS && BQS.boutiques) || [], max = (BQS && BQS.max) || 30, n = l.filter(b => !b.principale).length;
+      const l = (BQS && BQS.boutiques) || [], max = (BQS && BQS.max) || 0, n = l.filter(b => !b.principale).length;
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Mes boutiques"><div class="grab"></div>
-        <h2>Mes boutiques</h2><p class="sub">Boutique principale + ${n} / ${max} boutiques · Une boutique = une agence (ses commandes ne se mélangent pas). Une pub sur plusieurs pays peut utiliser la principale : chaque commande part toute seule dans la boutique de son pays.</p>
+        <h2>Mes boutiques</h2><p class="sub">Boutique principale + ${max ? n + ' / ' + max + ' boutiques' : n + ' boutique' + (n > 1 ? 's' : '') + ' · nombre illimité'} · Une boutique = une agence (ses commandes ne se mélangent pas). Une pub sur plusieurs pays peut utiliser la principale : chaque commande part toute seule dans la boutique de son pays.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
         ${presse ? `<div class="bqclip">📋 ${presse.ids.length} produit${presse.ids.length > 1 ? 's' : ''} copié${presse.ids.length > 1 ? 's' : ''} de « ${esc(presse.nom)} » · ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».</div>` : ''}
         ${!BQS ? '<div class="charge"><span class="spin"></span></div>' : l.map(b => `<div class="bqrow ${(b.code || '') === BQ ? 'on' : ''}">
           <div class="bqi"><b>${esc(b.nom)}</b><small>${b.principale ? 'Boutique principale' + (b.pays ? ' · ' + esc(nomsPaysBq(b.pays)) : '') + ' · pubs multi-pays' : esc(nomsPaysBq(b.pays))}${b.agence ? ' · agence : ' + esc(b.agence) : ''}${!b.active ? ' · <span style="color:var(--err)">désactivée</span>' : ''}${(b.code || '') === BQ ? ' · <span class="bqcur">Ouverte</span>' : ''}</small></div>
           <span class="bqgo" data-bm="${esc(b.code || '')}" aria-hidden="true">›</span></div>`).join('')}
-        ${BQS && n < max ? '<button class="btn blue" id="bqNew" style="margin-top:14px">＋ Créer une nouvelle boutique</button>' : ''}
+        ${BQS && (!max || n < max) ? '<button class="btn blue" id="bqNew" style="margin-top:14px">＋ Créer une nouvelle boutique</button>' : ''}
         <button class="btn ghost" id="bqX" style="margin-top:10px">Fermer</button></div>`;
       ov.querySelector('#bqX').onclick = () => ov.remove();
       const nb = ov.querySelector('#bqNew'); if (nb) nb.onclick = () => nouvelleBoutique(ov, dessiner);
@@ -6450,7 +6450,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '197';
+  const VERSION_APP = '198';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
