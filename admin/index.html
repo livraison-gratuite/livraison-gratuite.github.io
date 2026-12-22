@@ -302,6 +302,7 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .meta .ml1{display:block;font-size:13.5px}
 .promo .meta .ml2{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .promo .meta .live{color:#0B6B35;font-weight:700}
+.metab .metal{display:flex;gap:12px;align-items:flex-start}.metaok{flex:0 0 28px;height:28px;border-radius:50%;background:#E3F6EA;color:#0B7A3B;display:grid;place-items:center;font-weight:800}.metatx{display:flex;flex-direction:column;gap:3px}.metatx small{color:var(--soft);font-size:13px;line-height:1.4}.metaact{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}.metaerr{color:#B42318}
 .oblig{font-size:11.5px;font-weight:700;color:#B42318;background:#FEE4E2;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pdmode{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.pdmode .pdopt{border-bottom:1px solid var(--line);padding:13px 12px;font-size:15.5px}.pdmode .pdopt:last-child{border-bottom:0}
 .pcal{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13.5px}.pcal th{text-align:left;color:var(--soft);font-weight:600;padding:5px 4px;border-bottom:1px solid var(--line)}
@@ -6119,11 +6120,41 @@ function nettoyerHtml(h){
           ${Object.keys(E).map(e => `<div class="fbens"><div class="fbeh"><span class="fbk">Ensemble de publicités</span><b>${esc(e)}</b></div>${E[e].map(i => fbCarte(L[i], i)).join('')}</div>`).join('')}</div>`; }).join('')
         + `<div class="block"><button class="btn blue2" id="fbIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
     }
-    app.innerHTML = fbTop() + `<div class="sheet">${fbErr && FB ? `<p class="pterr">${esc(fbErr)}</p>` : ''}${corps}
+    app.innerHTML = fbTop() + `<div class="sheet">${fbErr && FB ? `<p class="pterr">${esc(fbErr)}</p>` : ''}${FB && FB.active !== false ? metaHtml() : ''}${corps}
       ${FB && FB.active !== false && L.length ? `<div class="block"><button class="btn ghost" id="fbGuide">❓ Comment suivre mes pubs Facebook</button>${fbGuide ? fbGuideHtml() : ''}</div>` : ''}</div>`;
     lierTabs(); lierFB();
   }
+  // Dépenses lues automatiquement chez Meta (jeton de lecture du compte publicitaire)
+  function metaHtml(){
+    const m = FB && FB.meta;
+    if (m && m.connecte){
+      const il = t => { const mn = Math.round((Date.now() - t) / 6e4); return mn < 1 ? 'à l’instant' : mn < 60 ? 'il y a ' + mn + ' min' : 'il y a ' + Math.round(mn / 60) + ' h'; };
+      const info = m.erreur ? '<span class="metaerr">Dernière lecture impossible : ' + esc(m.erreur) + '</span>' : (m.t ? 'Mises à jour ' + il(m.t) + ' · toutes les heures' : 'Première lecture en cours…') + (m.comptes && m.comptes.length ? ' · ' + esc(m.comptes.join(', ')) : '');
+      return `<div class="block metab"><div class="metal"><span class="metaok" aria-hidden="true">✓</span><span class="metatx"><b>Dépenses lues automatiquement chez Meta</b><small>${info}</small></span></div>
+        <div class="metaact"><button class="btn ghost small" id="metaMaj">Mettre à jour maintenant</button><button class="lnk" id="metaOff">Déconnecter</button></div></div>`;
+    }
+    return `<div class="block metab"><h3>Dépenses automatiques depuis Meta</h3><p class="tag">Plus rien à saisir : l’application lit elle-même ce que chaque pub a dépensé, toutes les heures, et calcule le coût par achat. Le pixel envoie tes achats à Meta, mais pour lire tes dépenses il faut, une seule fois, un <b>jeton de lecture</b> de ton compte publicitaire (gratuit, il n’expire pas).</p><button class="btn blue" id="metaCo" style="margin-top:10px">Connecter mon compte publicitaire</button></div>`;
+  }
+  function metaConnecter(){
+    const ov = feuille(`<h2>Connecter Meta</h2><p class="sub">Colle ici le jeton de l’utilisateur système (Business Manager → Utilisateurs système → Générer un jeton, avec l’autorisation <b>ads_read</b>). Il reste privé : jamais affiché sur ta boutique.</p>
+      <label class="lbl" for="metaJ">Jeton de lecture des publicités</label><input class="field" id="metaJ" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EAA…">
+      <button class="btn blue" id="metaOk" style="margin-top:12px">Vérifier et connecter</button><p class="tag" id="metaMsg" style="margin-top:8px"></p>
+      <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
+    ov.querySelector('[data-close]').onclick = () => ov.remove();
+    const ok = ov.querySelector('#metaOk'), msg = ov.querySelector('#metaMsg');
+    ok.onclick = async () => { const j = ov.querySelector('#metaJ').value.trim(); if (!j) return;
+      ok.disabled = true; ok.textContent = 'Vérification chez Meta…'; msg.textContent = '';
+      try { const r = await call({type: 'analysePub', action: 'metaJeton', jeton: j}); ov.remove(); toast('✅ Meta connecté : dépenses lues automatiquement'); if (FB) FB.meta = r.meta; drawFB(); loadFB(true); }
+      catch(e){ ok.disabled = false; ok.textContent = 'Vérifier et connecter'; msg.innerHTML = '<span class="metaerr">' + esc(e.message) + '</span>'; } };
+  }
   function lierFB(){
+    const mco = document.getElementById('metaCo'); if (mco) mco.onclick = metaConnecter;
+    const mmj = document.getElementById('metaMaj'); if (mmj) mmj.onclick = async () => { mmj.disabled = true; mmj.textContent = 'Lecture chez Meta…';
+      try { const r = await call({type: 'analysePub', action: 'metaSync'}); if (FB) FB.meta = r.meta; toast('✅ Dépenses mises à jour'); loadFB(true); }
+      catch(e){ alert('Raison : ' + e.message); } finally { if (mmj.isConnected){ mmj.disabled = false; mmj.textContent = 'Mettre à jour maintenant'; } } };
+    const mof = document.getElementById('metaOff'); if (mof) mof.onclick = async () => {
+      if (!(await confirmer({titre: 'Déconnecter Meta ?', texte: 'Les dépenses ne seront plus lues automatiquement : il faudra les saisir à la main.', ok: 'Déconnecter'}))) return;
+      try { await call({type: 'analysePub', action: 'metaJeton', jeton: ''}); toast('Meta déconnecté'); loadFB(true); } catch(e){ alert('Raison : ' + e.message); } };
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
       const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
       if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawFB(); };
@@ -6464,7 +6495,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '200';
+  const VERSION_APP = '201';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
