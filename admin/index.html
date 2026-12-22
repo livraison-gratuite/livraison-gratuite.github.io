@@ -1821,7 +1821,7 @@ function nettoyerHtml(h){
   /* ---------- Formation « Publicité rentable » : chapitres, vidéo, PDF et QCM noté (pour tous les utilisateurs) ---------- */
   /* ---------- Formations : la liste, puis chaque formation (modules, PDF, vidéo, QCM) ---------- */
   const FORMATIONS = [
-    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '15 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=1', pdf: 'produit-gagnant.pdf', pages: 22, total: 15, prefixe: 'Épisode'},
+    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '15 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=2', pdf: 'produit-gagnant.pdf?v=2', pages: 24, total: 15, prefixe: 'Épisode'},
     {id: 'pub', nom: 'Publicité rentable', desc: 'Facebook et Instagram · vendre sans gaspiller son budget', cle: 'adm_formation', base: 'formation/', glob: 'FORMATION', script: 'cours.js?v=1', pdf: 'formation-publicite.pdf', pages: 24, video: 'formation-publicite.mp4?v=2', affiche: 'affiche.jpg', prefixe: 'Module'}];
   function formations(){
     const ov = feuille('<div id="fmL"></div>'), z = ov.querySelector('#fmL');
@@ -6489,7 +6489,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '203';
+  const VERSION_APP = '204';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
