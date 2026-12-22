@@ -6314,6 +6314,8 @@ function nettoyerHtml(h){
           <p class="tag">Chaque journée TikTok dure 24 h à partir du début de la promo et dépense son budget. Tes totaux TikTok saisis corrigent le calcul.</p>
           <label class="lbl" for="pcDeb">Début de la promo (TikTok : « Heure de la commande »)</label>
           <input class="field" id="pcDeb" type="datetime-local" value="${C.debut ? iso(C.debut) : ''}"><button class="btn ghost" id="pcDebOk" style="margin-top:8px">Enregistrer l’heure de début</button>
+          ${C.prolong ? `<label class="lbl" for="pcPro">Départ de la dernière prolongation (${esc(M(C.prolong.b))})</label><p class="tag">Si tu as relancé une nouvelle commande dans TikTok, mets son « Heure de la commande » : la commande d’avant s’arrête à cette heure.</p>
+          <input class="field" id="pcPro" type="datetime-local" value="${iso(C.prolong.s)}"><button class="btn ghost" id="pcProOk" style="margin-top:8px">Corriger l’heure de la prolongation</button>` : ''}
           ${C.journees.length ? `<table class="pcal"><tr><th>Journée</th><th>De → à</th><th>Dépensé</th></tr>${C.journees.map(j => `<tr class="${j.etat}"><td>${j.n}</td><td>${esc(H(j.s))} → ${esc(H(j.e))}</td><td><b>${esc(M(j.dep))}</b> / ${esc(M(j.b))}${j.etat === 'cours' ? ' · en cours' : j.etat === 'avenir' ? ' · à venir' : ''}</td></tr>`).join('')}</table>` : ''}
           <label class="lbl">Totaux TikTok saisis (« Coût des annonces »)</label>
           ${C.saisies.length ? `<div class="pcsai">${C.saisies.map(x => `<div class="pcl"><span>${esc(x.heure ? H(x.t) : new Date(x.t).toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'}) + ' (heure non notée)')}</span><b>${esc(M(x.total))}</b>${x.ligne ? `<button class="pcx" data-dl="${x.ligne}" aria-label="Supprimer ce total">Supprimer</button>` : ''}</div>`).join('')}</div>` : '<p class="tag">Aucun pour l’instant : la dépense suit le budget.</p>'}
@@ -6327,6 +6329,10 @@ function nettoyerHtml(h){
       ${autre ? '' : `<div class="card" style="margin:6px 0 12px"><h3>⏱ Prolonger la promotion</h3>
         <p class="tag">Elle marche bien ? Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Prolonger</b>. Mets ici les mêmes chiffres, pour que tes calculs restent justes.</p>
         ${p.fin ? `<p class="tag" style="margin-top:6px">Fin prévue : <b>${esc(new Date(p.fin).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))}</b>${p.fin < Date.now() ? ' (passée)' : ''}</p>` : ''}
+        <div class="pdmode" role="radiogroup" aria-label="Dans TikTok">
+          <label class="pdopt"><input type="radio" name="pxMode" value="meme" checked><span>J’ai prolongé la même commande</span></label>
+          <label class="pdopt"><input type="radio" name="pxMode" value="nouv"><span>J’ai relancé une nouvelle commande (l’ancienne s’était arrêtée)</span></label></div>
+        <div id="pxNouv" hidden><label class="lbl" for="pxD">Heure de la nouvelle commande (TikTok : « Heure de la commande »)</label><input class="field" id="pxD" type="datetime-local"></div>
         <label class="lbl" for="pxJ">Jours en plus</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="1">
         <label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')}, facultatif)</label><input class="field" id="pxB" type="number" inputmode="decimal" step="0.01" placeholder="Ex : 5">
         <button class="btn blue" id="pxOk" style="margin-top:10px">Prolonger la promotion</button></div>
@@ -6343,6 +6349,11 @@ function nettoyerHtml(h){
         sv.textContent = rj && rj.total != null ? 'Enregistré ✓ Total TikTok : ' + Number(rj.total).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (rj.devise === 'USD' ? ' $' : rj.devise === 'EUR' ? ' €' : ' FCFA') : 'Dépense enregistrée ✓'; await loadTT(true); setTimeout(() => { ov.remove(); drawTT(); }, 600); }
       catch(e){ sv.disabled = false; sv.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
+    const pp = ov.querySelector('#pcProOk');
+    if (pp) pp.onclick = async () => { const v = ov.querySelector('#pcPro').value; if (!v) return;
+      pp.disabled = true; pp.textContent = '…';
+      try { await call({type: 'tiktok', action: 'debutProlong', code: p.code, t: new Date(v).getTime()}); toast('Heure de la prolongation corrigée'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ pp.disabled = false; pp.textContent = 'Corriger l’heure de la prolongation'; alert('Raison : ' + e.message); } };
     const pd = ov.querySelector('#pcDebOk');
     if (pd) pd.onclick = async () => { const v = ov.querySelector('#pcDeb').value; if (!v) return alert('Choisis la date et l’heure de début.');
       pd.disabled = true; pd.textContent = '…';
@@ -6360,11 +6371,14 @@ function nettoyerHtml(h){
       catch(e){ bo.disabled = false; bo.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
     const px = ov.querySelector('#pxOk');
+    ov.querySelectorAll('input[name=pxMode]').forEach(x => x.onchange = () => { const n = ov.querySelector('input[name=pxMode]:checked').value === 'nouv'; ov.querySelector('#pxNouv').hidden = !n;
+      if (n && !ov.querySelector('#pxD').value){ const t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4); ov.querySelector('#pxD').value = t.toISOString().slice(0, 16); } });
     if (px) px.onclick = async () => {
-      const j = +ov.querySelector('#pxJ').value || 0, bu = ov.querySelector('#pxB').value;
+      const j = +ov.querySelector('#pxJ').value || 0, bu = ov.querySelector('#pxB').value, nouv = ov.querySelector('input[name=pxMode]:checked').value === 'nouv', dv = ov.querySelector('#pxD').value;
       if (!(j > 0) && !(+bu > 0)){ toast('Indique les jours en plus'); return; }
+      if (nouv && (!dv || !(j > 0) || !(+bu > 0))){ alert('Pour une nouvelle commande TikTok, mets son heure, ses jours et son budget.'); return; }
       px.innerHTML = '<span class="spin spin-s"></span>'; px.disabled = true;
-      try { const r = await call({type: 'tiktok', action: 'prolonger', code: p.code, jours: j, budget: bu || 0, devise: p.devise || ''});
+      try { const r = await call(Object.assign({type: 'tiktok', action: 'prolonger', code: p.code, jours: j, budget: bu || 0, devise: p.devise || ''}, nouv ? {debut: new Date(dv).getTime()} : {}));
         await loadTT(true); ov.remove(); drawTT();
         toast('⏱ Prolongée' + (j ? ' de ' + j + (j > 1 ? ' jours' : ' jour') : '') + (r && r.fin ? ' · fin ' + new Date(r.fin).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : '')); }
       catch(e){ px.disabled = false; px.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
@@ -6475,7 +6489,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '202';
+  const VERSION_APP = '203';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
