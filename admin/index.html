@@ -302,6 +302,8 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .meta .ml1{display:block;font-size:13.5px}
 .promo .meta .ml2{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .promo .meta .live{color:#0B6B35;font-weight:700}
+.oblig{font-size:11.5px;font-weight:700;color:#B42318;background:#FEE4E2;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.pdmode{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.pdmode .pdopt{border-bottom:1px solid var(--line);padding:13px 12px;font-size:15.5px}.pdmode .pdopt:last-child{border-bottom:0}
 .pcal{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13.5px}.pcal th{text-align:left;color:var(--soft);font-weight:600;padding:5px 4px;border-bottom:1px solid var(--line)}
 .pcal td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}.pcal tr.cours td{background:#f2f9f5}.pcal tr.avenir td{color:var(--soft)}
 .pcsai{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
@@ -5307,6 +5309,8 @@ function nettoyerHtml(h){
             <label>Réduction si livré aujourd'hui<input class="field" inputmode="numeric" data-px="${k}|jour" value="${esc(x.jour || '')}"></label><label>Offre : achetés<input class="field" inputmode="numeric" data-px="${k}|oa" value="${esc(x.oa || '')}" placeholder="ex : 2"></label>
             <label>Offre : offerts<input class="field" inputmode="numeric" data-px="${k}|oo" value="${esc(x.oo || '')}" placeholder="ex : 1"></label><label>Offre : prix<input class="field" inputmode="numeric" data-px="${k}|op" value="${esc(x.op || '')}" placeholder="auto"></label></div>
             <button class="lnk" data-cp="${k}">Copier ces prix dans tous les pays ${esc(p.devise)}</button></details>`; }).join('')}</div>`}
+        <div class="card"><h3>Coût d’achat <span class="oblig">obligatoire</span></h3><p class="tag">Combien te coûte <b>une pièce</b> de ce produit (achat + transport), en FCFA. Jamais affiché sur le site : il sert au point automatique de chaque dimanche.</p>
+          <input class="field" id="eCout" inputmode="numeric" value="${esc(P.cout || '')}" placeholder="ex : 3500" aria-label="Coût d’achat d’une pièce en FCFA" style="margin-top:8px"></div>
         <div class="card"><div class="iah"><h3>Avantages</h3><button class="iab" data-ia="avantages">Rédiger</button></div><textarea class="field" id="eAv" rows="4" placeholder="Un avantage par ligne">${esc(P.avantages)}</textarea>
           <div class="iah"><label class="lbl" for="eBo">Dans la boîte</label><button class="iab" data-ia="boite">Rédiger</button></div><textarea class="field" id="eBo" rows="2" placeholder="Un élément par ligne">${esc(P.boite)}</textarea>
           <label class="lbl" for="eSt">Compteur « Plus que 3 → 2 → 1 en stock »</label><select class="field" id="eSt">${/^(non|0|cach)/i.test(String(P.stock || '').trim()) ? '<option value="">Afficher sur ce produit</option><option value="NON" selected>Cacher sur ce produit</option>' : `<option value="${esc(P.stock || '')}" selected>Afficher sur ce produit</option><option value="NON">Cacher sur ce produit</option>`}</select></div>
@@ -5357,7 +5361,7 @@ function nettoyerHtml(h){
     }
     function lire(){
       const v = id => { const e = ed.querySelector('#' + id); return e ? e.value : ''; };
-      P.nom = v('eNom'); P.accroche = v('eAcc'); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
+      P.nom = v('eNom'); P.accroche = v('eAcc'); if (ed.querySelector('#eCout')) P.cout = String(v('eCout')).replace(/[^\d]/g, ''); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
       if (ed.querySelector('#eType')) P.options.type = v('eType');
       if (ed.querySelector('#auT')){ P.options.autorite.texte = v('auT'); P.options.autorite.qualite = v('auQ'); P.options.autorite.titre = v('auN'); }
       if (ed.querySelector('#ePru')) P.options.prudence = v('ePru');
@@ -5765,6 +5769,7 @@ function nettoyerHtml(h){
     function enregistrer(){
       lire();
       if (!P.nom.trim()){ alert('Donne un titre au produit.'); ed.querySelector('#eNom').focus(); return; }
+      if (!(Number(P.cout) > 0)){ alert('Mets le coût d’achat d’une pièce (en FCFA) : il sert au point automatique de chaque semaine.'); const c = ed.querySelector('#eCout'); if (c){ c.scrollIntoView({block: 'center'}); c.focus(); } return; }
       const ancien = neuf ? '' : src.id;
       const fait = Object.assign({}, P, {
         id: idLibreLocal(P.id || P.nom, ancien),
@@ -6036,8 +6041,10 @@ function nettoyerHtml(h){
 
   /* ---------- Campagnes Facebook (paramètres d'URL des pubs : campagne, ensemble, publicité) ---------- */
   const FB_UTM = 'utm_source=facebook&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}';
-  const FB_PER = {jour: 'Aujourd’hui', hier: 'Hier', j7: 'Les 7 derniers jours', j30: 'Les 30 derniers jours', tout: 'Depuis le début'};
-  let fbPer = FB_PER[S.get('adm_fbper')] ? S.get('adm_fbper') : 'j7', FB = null, fbBusy = false, fbErr = '', fbGuide = false, fbIA = '', fbT = 0;
+  // Périodes Facebook = les mêmes que TikTok (Dates fixes, 30 dernières minutes… Année à ce jour, Depuis le début)
+  const fbPerOk = k => k === 'tout' || /^f:\d{4}-\d\d-\d\d:\d{4}-\d\d-\d\d$/.test(k) || PERIODES.some(x => x[0] === k);
+  const fbPerLu = ({j7: '7j', j30: '30j'})[S.get('adm_fbper')] || S.get('adm_fbper');
+  let fbPer = fbPerOk(fbPerLu) ? fbPerLu : '7j', FB = null, fbBusy = false, fbErr = '', fbGuide = false, fbIA = '', fbT = 0;
   try { FB = JSON.parse(S.get('adm_fb_' + fbPer) || 'null'); } catch(e){}
   const fbUsd = () => (FB && FB.usd) || (TT && TT.usd) || 600;
   // Montants Facebook : en dollars (comme dans Meta), sauf si l'affichage est en euros ou en FCFA
@@ -6045,9 +6052,12 @@ function nettoyerHtml(h){
     const v = ttDev === 'EUR' ? n / 655.957 : n / fbUsd();
     return (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + (ttDev === 'EUR' ? ' €' : ' $'); };
   const fbPlage = () => { const pad = n => String(n).padStart(2, '0'), loc = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()) + 'T' + pad(x.getHours()) + ':' + pad(x.getMinutes());
-    const j = k => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - k); return x; };
-    const [a, b] = {jour: [j(0), new Date()], hier: [j(1), j(0)], j7: [j(6), new Date()], j30: [j(29), new Date()], tout: [new Date(2020, 0, 1), new Date()]}[fbPer];
-    return [loc(a), loc(fbPer === 'hier' ? new Date(b.getTime() - 6e4) : b)]; };
+    const P = plage(fbPer), maint = new Date();
+    if (P.periode === 'tout') return [loc(new Date(2020, 0, 1)), loc(maint)];
+    if (P.minutes) return [loc(new Date(maint.getTime() - P.minutes * 6e4)), loc(maint)];
+    const [ya, ma, da] = P.debut.split('-').map(Number), [yb, mb, db] = P.fin.split('-').map(Number);
+    const fin = new Date(yb, mb - 1, db, 23, 59);
+    return [loc(new Date(ya, ma - 1, da, 0, 0)), loc(fin > maint ? maint : fin)]; };
   const fbDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, FB && FB.cible, FBM);
   async function loadFB(force){
     if (fbBusy && !force) return; fbBusy = true; fbT = Date.now();
@@ -6073,7 +6083,7 @@ function nettoyerHtml(h){
     return `<div class="tt-top fbtop">${pubTabs()}
       <h1><span class="tt-logo fb-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V21H14v-9.3h2.7l.4-3.2z"/></svg></span>Campagnes Facebook</h1>
       <p class="sub">Chaque publicité : ses visiteurs, ses commandes, ce qu’elle t’a coûté, et ce que tu dois faire.</p>
-      <div class="periods"><button class="chip on" id="fbPd">${CAL} ${esc(FB_PER[fbPer])} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
+      <div class="periods"><button class="chip on" id="fbPd">${CAL} ${esc(libelle(fbPer))} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
       <div class="ttsum">
         <div><small>Dépensé</small><b>${FBM(dep)}</b></div>
         <div><small>Commandes</small><b>${cmd}</b></div>
@@ -6117,9 +6127,8 @@ function nettoyerHtml(h){
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
       const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
       if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawFB(); };
-    const pd = document.getElementById('fbPd'); if (pd) pd.onclick = async () => {
-      const o = await menuListe('', 'Période', Object.keys(FB_PER).map(k => [k, FB_PER[k]]));
-      if (!o || o === fbPer) return; fbPer = o; S.set('adm_fbper', o); try { FB = JSON.parse(S.get('adm_fb_' + o) || 'null'); } catch(e){ FB = null; } drawFB(); loadFB(true); };
+    const pd = document.getElementById('fbPd'); if (pd) pd.onclick = () => choisirPeriode(fbPer, true, o => {
+      if (!o || o === fbPer) return; fbPer = o; S.set('adm_fbper', o); try { FB = JSON.parse(S.get('adm_fb_' + o) || 'null'); } catch(e){ FB = null; } drawFB(); loadFB(true); });
     const cp = document.getElementById('fbCopy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(FB_UTM); cp.textContent = '✓ Copié'; } catch(e){ prompt('Copie ce texte :', FB_UTM); } };
     const gd = document.getElementById('fbGuide'); if (gd) gd.onclick = () => { fbGuide = !fbGuide; drawFB(); };
     const on = document.getElementById('fbOn'); if (on) on.onclick = async () => { on.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); toast('✅ Suivi des pubs Facebook activé'); FB = null; drawFB(); loadFB(true); } catch(x){ on.disabled = false; alert(x.message); } };
@@ -6128,7 +6137,7 @@ function nettoyerHtml(h){
       const z = document.getElementById('fbIARes'), L = FB.pubs; bia.disabled = true; z.innerHTML = '<div class="iaload"><span class="spin"></span> <span id="fbIAt">L’IA analyse tes publicités…</span></div>';
       const lent = setTimeout(() => { const t = document.getElementById('fbIAt'); if (t) t.textContent = 'L’IA réfléchit encore… (ça peut prendre jusqu’à 1 minute)'; }, 15000);
       const lignes = L.slice(0, 60).map(p => { const d = fbDec(p); return '- Campagne « ' + p.campagne + ' » / Ensemble « ' + p.ensemble + ' » / Pub « ' + p.pub + ' » : ' + p.visites + ' visiteurs, ' + p.commandes + ' commandes (' + tauxTxt(p.commandes, p.visites) + '), ' + p.livrees + ' livrées, dépensé ' + (p.depense ? FBM(p.depense) : 'non saisi') + (p.statut === 'Coupée' ? ', coupée' : ', décision : ' + d.titre); }).join('\n');
-      try { const j = await callIA({type: 'ia', action: 'ia', consigne: 'Tu es expert en publicité Facebook/Instagram pour une boutique en paiement à la livraison. Voici les résultats de mes publicités (' + FB_PER[fbPer] + '). Dis-moi simplement : 1) les publicités à refaire en priorité et pourquoi ; 2) celles à couper ; 3) ce que les meilleures ont en commun (d’après leurs noms) et 2 idées de nouvelles vidéos à tester. Réponds en français très simple, avec des tirets, sans parler de pays ni de ville.', contexte: lignes});
+      try { const j = await callIA({type: 'ia', action: 'ia', consigne: 'Tu es expert en publicité Facebook/Instagram pour une boutique en paiement à la livraison. Voici les résultats de mes publicités (' + libelle(fbPer) + '). Dis-moi simplement : 1) les publicités à refaire en priorité et pourquoi ; 2) celles à couper ; 3) ce que les meilleures ont en commun (d’après leurs noms) et 2 idées de nouvelles vidéos à tester. Réponds en français très simple, avec des tirets, sans parler de pays ni de ville.', contexte: lignes});
         fbIA = j.sansCle ? '<div class="iaerr">Branche d’abord ton assistant IA gratuit : Réglages → 🤖 Assistant IA.</div>' : `<div class="iaprev iabilan">${esc(j.texte || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>`; }
       catch(e){ fbIA = `<div class="iaerr">${esc(e.message)}</div>`; }
       clearTimeout(lent); if (z.isConnected){ z.innerHTML = fbIA; bia.disabled = false; }
@@ -6149,7 +6158,7 @@ function nettoyerHtml(h){
         ${t('Livrées', p.livrees, 'yes')}${t('En cours', p.enCours)}${t('Annulées / injoignables', p.perdues, p.perdues ? 'warn' : '')}
         ${t('Encaissé (livré)', fmt(p.caLivre, FB.devise || 'FCFA'), 'yes')}${t('Rentabilité', p.depense ? 'x' + ratio(p.caLivre, p.depense).toFixed(1).replace('.', ',') : '–')}${t('Coût par visiteur', p.visites && p.depense ? FBM(p.depense / p.visites) : '–')}
       </div>
-      <p class="tag" style="margin-top:8px">Chiffres de la période « ${esc(FB_PER[fbPer])} ». La décision se base sur tous les résultats depuis le début de la pub.</p>
+      <p class="tag" style="margin-top:8px">Chiffres de la période « ${esc(libelle(fbPer))} ». La décision se base sur tous les résultats depuis le début de la pub.</p>
       <div class="card" style="margin-top:12px"><h3>Dépense de cette pub</h3>
         <p class="tag">Dans Meta : <b>Gestionnaire de publicités → Publicités</b> → cette pub → colonne <b>« Montant dépensé »</b> (choisis « Depuis le début »). Recopie le total ici.</p>
         <div class="frow" style="margin-top:10px"><input class="field" id="fdM" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.depenseTotal || '')}" placeholder="Ex : 3,20" aria-label="Montant dépensé"><select class="field" id="fdD" aria-label="Devise">${['USD', 'EUR', 'FCFA'].map(x => `<option ${x === (p.deviseDep || 'USD') ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -6275,10 +6284,13 @@ function nettoyerHtml(h){
         ${autre ? '' : t('Coût par visite', p.visites && p.depense ? F(p.depense / p.visites) : '–')}
       </div>
       ${autre ? '' : `<div class="card" style="margin-top:12px"><h3>Dépense exacte (coût TikTok)</h3>
-        <p class="tag">Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Coût des annonces</b>. Recopie ce montant ici : tous les calculs seront exacts.</p>
+        <p class="tag">Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Coût des annonces</b>. Recopie ce montant ici : tous les calculs seront exacts. Ensuite, l’application continue d’estimer jusqu’à ta prochaine saisie.</p>
+        ${p.journee ? `<div class="pdmode" role="radiogroup" aria-label="Ce montant est">
+          <label class="pdopt"><input type="radio" name="pdMode" value="total" checked><span>Total depuis le début de la promo</span></label>
+          <label class="pdopt"><input type="radio" name="pdMode" value="journee"><span>Dépensé dans la journée ${p.journee.n} en cours (depuis ${esc(new Date(p.journee.fin - 864e5).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}))})</span></label></div>` : ''}
         <div class="frow" style="margin-top:10px"><input class="field" id="pdDep" type="number" inputmode="decimal" step="0.01" value="${esc(p.estimee ? '' : (p.depenseTotal || ''))}" placeholder="Ex : 1,09" aria-label="Coût des annonces"><select class="field" id="pdDev">${['USD','EUR','FCFA'].map(d => `<option ${d === (p.estimee || !p.depenseTotal ? 'USD' : p.devise) ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         <button class="btn blue" id="pdSave" style="margin-top:10px">Enregistrer le coût TikTok</button>
-        ${p.estimee ? `<p class="tag" style="margin-top:8px">Pour l'instant : estimation ≈ ${esc(fmt(Math.round(p.depenseTotal), p.devise))} (budget réparti heure par heure). Elle est remplacée dès que tu mets le coût TikTok.</p>` : ''}
+        ${p.estimee ? `<p class="tag" style="margin-top:8px">Pour l'instant : estimation ≈ ${esc(fmt(Math.round(p.depenseTotal), p.devise))} (budget de chaque journée de 24 h, réparti heure par heure). Ta saisie la corrige, puis l’estimation repart de là.</p>` : ''}
         <details class="pays1" style="margin-top:12px"><summary><b>Estimation automatique (budget et durée)</b><span class="tag">si tu n'as pas le temps</span></summary>
           <div class="frow" style="margin-top:10px"><input class="field" id="pdBud" type="number" inputmode="decimal" value="${esc(p.budget || '')}" placeholder="Budget total" aria-label="Budget total"><select class="field" id="pdBudDev">${['USD','EUR','FCFA'].map(d => `<option ${d === p.devise ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
           <input class="field" id="pdDur" type="number" inputmode="numeric" value="${esc(p.duree || '')}" placeholder="Durée (jours)" aria-label="Durée en jours" style="margin-top:8px">
@@ -6315,7 +6327,9 @@ function nettoyerHtml(h){
     const sv = ov.querySelector('#pdSave');
     if (sv) sv.onclick = async () => {
       sv.textContent = 'Enregistrement…'; sv.disabled = true;
-      try { await call({type: 'tiktok', action: 'depense', code: p.code, total: ov.querySelector('#pdDep').value || 0, devise: ov.querySelector('#pdDev').value}); sv.textContent = 'Dépense enregistrée ✓'; await loadTT(true); setTimeout(() => { ov.remove(); drawTT(); }, 600); }
+      const md = ov.querySelector('input[name=pdMode]:checked');
+      try { const rj = await call({type: 'tiktok', action: 'depense', code: p.code, mode: md ? md.value : 'total', total: ov.querySelector('#pdDep').value || 0, devise: ov.querySelector('#pdDev').value});
+        sv.textContent = rj && rj.total != null ? 'Enregistré ✓ Total TikTok : ' + Number(rj.total).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (rj.devise === 'USD' ? ' $' : rj.devise === 'EUR' ? ' €' : ' FCFA') : 'Dépense enregistrée ✓'; await loadTT(true); setTimeout(() => { ov.remove(); drawTT(); }, 600); }
       catch(e){ sv.disabled = false; sv.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
     const pd = ov.querySelector('#pcDebOk');
@@ -6450,7 +6464,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '199';
+  const VERSION_APP = '200';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
