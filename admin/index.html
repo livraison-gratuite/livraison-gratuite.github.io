@@ -1278,6 +1278,14 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmp{background:#fff;color:#13203A;border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin-top:10px;font-size:15px;line-height:1.55}
 .fmp h3{font-size:16.5px;margin:18px 0 6px;color:#13203A}.fmp h3:first-child{margin-top:4px}.fmp h4{font-size:15px;margin:12px 0 4px}
 .fmp p{margin:0 0 10px}.fmp b,.fmp strong{color:#13203A}
+.detail.fmdet,.detail.fmdet *{touch-action:pan-x pan-y pinch-zoom}
+.fmp .fig{cursor:zoom-in}
+.fmzoom{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
+.fmzoom .fmzh{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid #E2E6EC;font-size:13px;color:#5B6475}
+.fmzoom .fmzh button{border:0;background:#F1F3F6;color:#13203A;border-radius:10px;height:36px;padding:0 14px;font:600 14px Inter,sans-serif}
+.fmzoom .fmzb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:16px}
+.fmzoom .fmzb svg{display:block;width:var(--zl,200%);max-width:none;height:auto}
+.fmzoom .fmzb .leg{font-size:14px;color:#5B6475;margin-top:10px;max-width:90vw}
 .fmp .fig{margin:10px 0 14px;text-align:center}.fmp .fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.fmp .fig .leg{font-size:12.5px;color:#5B6475;margin-top:4px}
 .fmp table{font-size:13.5px}.fmp td{color:#13203A}
 .fmp .box{border-radius:10px;padding:10px 12px;margin:10px 0}.fmp .box .t{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
@@ -1865,6 +1873,12 @@ function nettoyerHtml(h){
           ${m.retenir && m.retenir.length ? `<div class="fmret"><b>À retenir</b><ul>${m.retenir.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}</div>
           <div class="fmnav">${mi > 0 ? '<button class="btn ghost" id="fmP">‹ Précédent</button>' : '<span></span>'}${mi < N - 1 ? `<button class="btn blue" id="fmS">${ep ? 'Épisode' : 'Module'} suivant ›</button>` : '<button class="btn blue" id="fmQ2">Passer le QCM</button>'}</div>
           <button class="btn ghost" id="fmA" style="margin-top:8px">${ep ? 'Tous les épisodes' : 'Tous les modules'}</button>`;
+        // Figures : un appui les ouvre en grand (on peut aussi zoomer avec deux doigts partout dans l'épisode)
+        d.querySelectorAll('.fmp .fig').forEach(fg => fg.onclick = () => {
+          const z = document.createElement('div'); z.className = 'fmzoom';
+          z.innerHTML = '<div class="fmzh"><span>Faites glisser pour voir toute la figure · deux doigts pour zoomer</span><button type="button">Fermer</button></div><div class="fmzb"></div>';
+          const c = fg.cloneNode(true); c.onclick = null; z.querySelector('.fmzb').appendChild(c);
+          z.querySelector('button').onclick = () => z.remove(); document.body.appendChild(z); });
         // Messages pour l'IA : un bouton pour les copier
         d.querySelectorAll('.fmp .prompt').forEach(pr => { const t = pr.querySelector('.t'), txt = pr.textContent.replace(t ? t.textContent : '', '').trim();
           const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ghost'; bt.style.cssText = 'margin-top:8px;width:100%'; bt.textContent = 'Copier le message';
@@ -6489,7 +6503,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '204';
+  const VERSION_APP = '205';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
