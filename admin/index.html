@@ -302,6 +302,7 @@ select.st{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line
 .promo .meta .ml1{display:block;font-size:13.5px}
 .promo .meta .ml2{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .promo .meta .live{color:#0B6B35;font-weight:700}
+.metaln{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:2px 0 12px}.metaln .metaok{flex:0 0 20px;height:20px;font-size:12px}.pgh3{font-size:14px;color:var(--soft);font-weight:700;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.03em}
 .metab .metal{display:flex;gap:12px;align-items:flex-start}.metaok{flex:0 0 28px;height:28px;border-radius:50%;background:#E3F6EA;color:#0B7A3B;display:grid;place-items:center;font-weight:800}.metatx{display:flex;flex-direction:column;gap:3px}.metatx small{color:var(--soft);font-size:13px;line-height:1.4}.metaact{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}.metaerr{color:#B42318}
 .oblig{font-size:11.5px;font-weight:700;color:#B42318;background:#FEE4E2;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pdmode{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}.pdmode .pdopt{border-bottom:1px solid var(--line);padding:13px 12px;font-size:15.5px}.pdmode .pdopt:last-child{border-bottom:0}
@@ -5919,14 +5920,7 @@ function nettoyerHtml(h){
           + (off.length ? `<div class="block"><h3>À l’arrêt (plus de visiteurs)</h3><p class="tag" style="margin:-4px 0 10px">Ces promotions ne reçoivent plus de visiteurs depuis plus de 6 h : elles sont sûrement arrêtées dans TikTok. Coupe-les ici en mettant leur dépense, pour que tes chiffres restent justes.</p>${off.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''); })() : ''}
       ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3>Autres commandes venues de TikTok</h3>${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div>` : ''}
       ${fT === 'tous' && finies.length ? `<div class="block"><h3>Promotions terminées</h3>${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
-      <div class="block"><h3>Réglages TikTok</h3>
-        <div class="usdbox"><span>${ICN.change}</span><div><b>1 $ = ${esc(String(TT.usd).replace('.', ','))} FCFA · 1 € = 655,957 FCFA</b><small>${TT.usdAuto ? 'Taux du jour, mis à jour automatiquement' + (TT.usdHeure ? ' · ' + esc(TT.usdHeure) : '') : 'Taux automatique indisponible pour le moment, nouvel essai dans 1 heure'}</small></div></div>
-        <label class="lbl" for="ttCible">Coût maximum accepté par commande</label>
-        <div class="frow"><input class="field" id="ttCible" type="number" inputmode="decimal" placeholder="Ex : 2500" value="${TT.cibleBrut || TT.cible ? esc(TT.cibleBrut || TT.cible) : ''}"><select class="field" id="ttCibleDev" aria-label="Devise">${['USD','EUR','FCFA'].map(d => `<option ${d === (TT.cibleDevise || 'USD') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
-        ${TT.cible && TT.cibleDevise && TT.cibleDevise !== 'FCFA' ? `<p class="tag" style="margin-top:6px">Soit environ ${esc(F(TT.cible))} au taux du jour.</p>` : ''}
-        <p class="tag" style="margin-top:6px">Au-dessus de ce coût, la promotion est marquée « Trop chère ».</p>
-        <button class="btn blue" id="ttSave" style="margin-top:12px">Enregistrer</button>
-      </div></div>`;
+      <div class="block"><button class="lnk" id="ttParam">Coût maximum par commande et taux du dollar : Paramètres → Publicités</button></div></div>`;
     bindTT();
   }
   function bindTT(){
@@ -5938,12 +5932,7 @@ function nettoyerHtml(h){
     const tpd = document.getElementById('ttPd'); if (tpd) tpd.onclick = () => choisirPeriode(ttPer, true, k => { ttPer = k; S.set('adm_ttper', ttPer); TT = ttCache(); drawTT(); loadTT(true); });
     const n = document.getElementById('ttNew'); if (n) n.onclick = newPromo;
     app.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => promoDetail(b.dataset.autre ? TT.autres[b.dataset.tt] : TT.promos[b.dataset.tt], !!b.dataset.autre));
-    const sv = document.getElementById('ttSave');
-    if (sv) sv.onclick = async () => {
-      sv.textContent = 'Enregistrement…';
-      try { await call({type: 'tiktok', action: 'reglages', cible: document.getElementById('ttCible').value, cibleDevise: document.getElementById('ttCibleDev').value}); sv.textContent = 'Enregistré ✓'; loadTT(true); }
-      catch(e){ sv.textContent = 'Échec : réessayer'; }
-    };
+    const tpa = document.getElementById('ttParam'); if (tpa) tpa.onclick = () => parametres('publicites');
   }
   function ttCache(){ try { return JSON.parse(S.get('adm_tt_' + ttPer) || 'null'); } catch(e){ return null; } }
   async function loadTT(force){
@@ -6045,7 +6034,7 @@ function nettoyerHtml(h){
   // Périodes Facebook = les mêmes que TikTok (Dates fixes, 30 dernières minutes… Année à ce jour, Depuis le début)
   const fbPerOk = k => k === 'tout' || /^f:\d{4}-\d\d-\d\d:\d{4}-\d\d-\d\d$/.test(k) || PERIODES.some(x => x[0] === k);
   const fbPerLu = ({j7: '7j', j30: '30j'})[S.get('adm_fbper')] || S.get('adm_fbper');
-  let fbPer = fbPerOk(fbPerLu) ? fbPerLu : '7j', FB = null, fbBusy = false, fbErr = '', fbGuide = false, fbIA = '', fbT = 0;
+  let fbPer = fbPerOk(fbPerLu) ? fbPerLu : '7j', FB = null, fbBusy = false, fbErr = '', fbIA = '', fbT = 0;
   try { FB = JSON.parse(S.get('adm_fb_' + fbPer) || 'null'); } catch(e){}
   const fbUsd = () => (FB && FB.usd) || (TT && TT.usd) || 600;
   // Montants Facebook : en dollars (comme dans Meta), sauf si l'affichage est en euros ou en FCFA
@@ -6121,21 +6110,19 @@ function nettoyerHtml(h){
         + `<div class="block"><button class="btn blue2" id="fbIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
     }
     app.innerHTML = fbTop() + `<div class="sheet">${fbErr && FB ? `<p class="pterr">${esc(fbErr)}</p>` : ''}${FB && FB.active !== false ? metaHtml() : ''}${corps}
-      ${FB && FB.active !== false && L.length ? `<div class="block"><button class="btn ghost" id="fbGuide">❓ Comment suivre mes pubs Facebook</button>${fbGuide ? fbGuideHtml() : ''}</div>` : ''}</div>`;
+</div>`;
     lierTabs(); lierFB();
   }
   // Dépenses lues automatiquement chez Meta (jeton de lecture du compte publicitaire)
   function metaHtml(){
     const m = FB && FB.meta;
     if (m && m.connecte){
-      const il = t => { const mn = Math.round((Date.now() - t) / 6e4); return mn < 1 ? 'à l’instant' : mn < 60 ? 'il y a ' + mn + ' min' : 'il y a ' + Math.round(mn / 60) + ' h'; };
-      const info = m.erreur ? '<span class="metaerr">Dernière lecture impossible : ' + esc(m.erreur) + '</span>' : (m.t ? 'Mises à jour ' + il(m.t) + ' · toutes les heures' : 'Première lecture en cours…') + (m.comptes && m.comptes.length ? ' · ' + esc(m.comptes.join(', ')) : '');
-      return `<div class="block metab"><div class="metal"><span class="metaok" aria-hidden="true">✓</span><span class="metatx"><b>Dépenses lues automatiquement chez Meta</b><small>${info}</small></span></div>
-        <div class="metaact"><button class="btn ghost small" id="metaMaj">Mettre à jour maintenant</button><button class="lnk" id="metaOff">Déconnecter</button></div></div>`;
+      const mn = m.t ? Math.round((Date.now() - m.t) / 6e4) : -1, quand = mn < 0 ? 'première lecture en cours' : mn < 1 ? 'à l’instant' : mn < 60 ? 'il y a ' + mn + ' min' : 'il y a ' + Math.round(mn / 60) + ' h';
+      return `<p class="metaln">${m.erreur ? '<span class="metaerr">Dépenses Meta : dernière lecture impossible.</span>' : '<span class="metaok" aria-hidden="true">✓</span> Dépenses lues automatiquement chez Meta · ' + esc(quand)} · <button class="lnk" id="metaParam">Paramètres</button></p>`;
     }
-    return `<div class="block metab"><h3>Dépenses automatiques depuis Meta</h3><p class="tag">Plus rien à saisir : l’application lit elle-même ce que chaque pub a dépensé, toutes les heures, et calcule le coût par achat. Le pixel envoie tes achats à Meta, mais pour lire tes dépenses il faut, une seule fois, un <b>jeton de lecture</b> de ton compte publicitaire (gratuit, il n’expire pas).</p><button class="btn blue" id="metaCo" style="margin-top:10px">Connecter mon compte publicitaire</button></div>`;
+    return `<div class="block metab"><h3>Dépenses automatiques depuis Meta</h3><p class="tag">Plus rien à saisir : l’application peut lire elle-même ce que chaque pub a dépensé, toutes les heures. Il suffit de connecter une fois ton compte publicitaire.</p><button class="btn blue" id="metaParam" style="margin-top:10px">Connecter dans les Paramètres</button></div>`;
   }
-  function metaConnecter(){
+  function metaConnecter(fini){
     const ov = feuille(`<h2>Connecter Meta</h2><p class="sub">Colle ici le jeton de l’utilisateur système (Business Manager → Utilisateurs système → Générer un jeton, avec l’autorisation <b>ads_read</b>). Il reste privé : jamais affiché sur ta boutique.</p>
       <label class="lbl" for="metaJ">Jeton de lecture des publicités</label><input class="field" id="metaJ" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EAA…">
       <button class="btn blue" id="metaOk" style="margin-top:12px">Vérifier et connecter</button><p class="tag" id="metaMsg" style="margin-top:8px"></p>
@@ -6144,24 +6131,17 @@ function nettoyerHtml(h){
     const ok = ov.querySelector('#metaOk'), msg = ov.querySelector('#metaMsg');
     ok.onclick = async () => { const j = ov.querySelector('#metaJ').value.trim(); if (!j) return;
       ok.disabled = true; ok.textContent = 'Vérification chez Meta…'; msg.textContent = '';
-      try { const r = await call({type: 'analysePub', action: 'metaJeton', jeton: j}); ov.remove(); toast('✅ Meta connecté : dépenses lues automatiquement'); if (FB) FB.meta = r.meta; drawFB(); loadFB(true); }
+      try { const r = await call({type: 'analysePub', action: 'metaJeton', jeton: j}); ov.remove(); toast('✅ Meta connecté : dépenses lues automatiquement'); if (FB) FB.meta = r.meta; FB = null; if (fini) fini(); loadFB(true); }
       catch(e){ ok.disabled = false; ok.textContent = 'Vérifier et connecter'; msg.innerHTML = '<span class="metaerr">' + esc(e.message) + '</span>'; } };
   }
   function lierFB(){
-    const mco = document.getElementById('metaCo'); if (mco) mco.onclick = metaConnecter;
-    const mmj = document.getElementById('metaMaj'); if (mmj) mmj.onclick = async () => { mmj.disabled = true; mmj.textContent = 'Lecture chez Meta…';
-      try { const r = await call({type: 'analysePub', action: 'metaSync'}); if (FB) FB.meta = r.meta; toast('✅ Dépenses mises à jour'); loadFB(true); }
-      catch(e){ alert('Raison : ' + e.message); } finally { if (mmj.isConnected){ mmj.disabled = false; mmj.textContent = 'Mettre à jour maintenant'; } } };
-    const mof = document.getElementById('metaOff'); if (mof) mof.onclick = async () => {
-      if (!(await confirmer({titre: 'Déconnecter Meta ?', texte: 'Les dépenses ne seront plus lues automatiquement : il faudra les saisir à la main.', ok: 'Déconnecter'}))) return;
-      try { await call({type: 'analysePub', action: 'metaJeton', jeton: ''}); toast('Meta déconnecté'); loadFB(true); } catch(e){ alert('Raison : ' + e.message); } };
+    const mpa = document.getElementById('metaParam'); if (mpa) mpa.onclick = () => parametres('publicites');
     const tdv = document.getElementById('ttDv'); if (tdv) tdv.onclick = async () => {
       const o = await menuListe('', 'Afficher les montants en', [['USD', '$ Dollar américain'], ['EUR', '€ Euro'], ['FCFA', 'FCFA (franc CFA)']]);
       if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawFB(); };
     const pd = document.getElementById('fbPd'); if (pd) pd.onclick = () => choisirPeriode(fbPer, true, o => {
       if (!o || o === fbPer) return; fbPer = o; S.set('adm_fbper', o); try { FB = JSON.parse(S.get('adm_fb_' + o) || 'null'); } catch(e){ FB = null; } drawFB(); loadFB(true); });
     const cp = document.getElementById('fbCopy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(FB_UTM); cp.textContent = '✓ Copié'; } catch(e){ prompt('Copie ce texte :', FB_UTM); } };
-    const gd = document.getElementById('fbGuide'); if (gd) gd.onclick = () => { fbGuide = !fbGuide; drawFB(); };
     const on = document.getElementById('fbOn'); if (on) on.onclick = async () => { on.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); toast('✅ Suivi des pubs Facebook activé'); FB = null; drawFB(); loadFB(true); } catch(x){ on.disabled = false; alert(x.message); } };
     app.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => fbDetail(FB.pubs[+b.dataset.fb]));
     const bia = document.getElementById('fbIA'); if (bia) bia.onclick = async () => {
@@ -6495,7 +6475,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '201';
+  const VERSION_APP = '202';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
@@ -6533,7 +6513,7 @@ function nettoyerHtml(h){
   }
 
   /* ---------- Paramètres (plein écran, comme Shopify) : on touche une ligne, son contenu s'ouvre ---------- */
-  function parametres(){
+  function parametres(page){
     if (document.getElementById('pgp')) return;
     const pan = document.createElement('div'); pan.className = 'pgp'; pan.id = 'pgp'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Paramètres');
     document.body.appendChild(pan); document.body.style.overflow = 'hidden';
@@ -6556,6 +6536,7 @@ function nettoyerHtml(h){
           ${b ? L('pays', 'pays', 'Pays de vente', esc(nomsPaysBq(b.pays)) || '') : ''}
           ${b ? L('pixelsMeta', 'pixels', 'Pixels Meta', 'Plusieurs pixels, communs ou par pays') : ''}
           ${b ? L('reglages', 'reglages', 'Réglages de la boutique', 'TikTok, WhatsApp, commandes, apparence') : ''}
+          ${L('publicites', 'pubs', 'Publicités', 'Connexion Meta, coût maximum par commande, taux du dollar')}
           ${L('agences', 'agences', 'Agences de livraison', 'L’e-mail de l’agence de chaque pays')}
           ${L('conseilleres', 'agences', 'Conseillères dédiées', 'Le numéro de la conseillère de chaque pays')}
           ${L('closeuses', 'agences', 'Liens des closeuses', 'Commandes de chaque pays et mise à jour des statuts')}
@@ -6571,6 +6552,7 @@ function nettoyerHtml(h){
         <p class="pver">Vendoo · version ${esc(VERSION_APP)}</p>`;
     }
     function sousPage(id){
+      if (id === 'publicites') return `<div id="pgPub"><div class="charge"><span class="spin"></span></div></div>`;
       if (id === 'notifs') return `<div class="set"><div><b>Notifications (même application fermée)</b><p>${!D.onesignal ? 'À configurer : ajoute l’App ID OneSignal dans ton Google Sheets.' : pushOn ? 'Activées sur ce téléphone.' : ('Notification' in window && Notification.permission === 'denied') ? 'Bloquées : autorise les notifications pour ce site dans les réglages de Chrome.' : 'Reçois chaque commande même téléphone verrouillé.'}</p></div>${D.onesignal && !pushOn && !('Notification' in window && Notification.permission === 'denied') ? '<button class="chip" style="background:var(--main);border-color:var(--main)" id="notifOS">Activer</button>' : ''}</div>
         <div class="set"><div><b>Tester les notifications</b><p>Envoie une notification de test à l’application. Verrouille ton téléphone juste après avoir appuyé.</p></div><button class="chip" style="background:var(--main);border-color:var(--main)" id="testPush">Tester</button></div>
         <div class="help" id="diag" style="margin-top:6px;font-size:13px;word-break:break-word">Diagnostic : appuie sur « Tester ».</div>`;
@@ -6588,7 +6570,7 @@ function nettoyerHtml(h){
         ${peutColler ? `<div class="set"><div><b>Coller les produits</b><p>${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} de « ${esc(pp.nom)} »</p></div><button class="chip" style="background:var(--main);border-color:var(--main)" data-a="coller">Coller</button></div>` : '<p class="sub" style="margin-top:12px">Pour coller : copie les produits ici, ouvre l’autre boutique, puis reviens dans Paramètres → Produits entre boutiques.</p>'}`; }
       return '';
     }
-    const TITRES = {notifs: 'Notifications push', sons: 'Sons', installer: 'Installer l’application', general: 'Général', produitsBq: 'Produits entre boutiques'};
+    const TITRES = {notifs: 'Notifications push', sons: 'Sons', installer: 'Installer l’application', general: 'Général', produitsBq: 'Produits entre boutiques', publicites: 'Publicités'};
     function dessiner(sens){
       const id = pile[pile.length - 1];
       pan.innerHTML = `<div class="pghd">${id ? `<button class="pgback" id="pgBack" aria-label="Retour">${ic('retour')}</button>` : `<button class="pgback" id="pgBack" aria-label="Fermer">${ic('retour')}</button>`}</div>
@@ -6627,6 +6609,7 @@ function nettoyerHtml(h){
       if (k === 'suppr') return b && supprimerBq(b, msg => { ret(msg); });
     }
     function lierSousPage(id){
+      if (id === 'publicites') pubParam();
       if (id === 'sons'){
         pan.querySelector('#sw').onclick = () => { sound = !sound; S.set('adm_sound', sound ? '1' : '0'); if (sound) chime(); dessiner(); };
         pan.querySelector('#test').onclick = () => { const s = sound; sound = true; chime(); sound = s; };
@@ -6648,7 +6631,39 @@ function nettoyerHtml(h){
         };
       }
     }
+    // Paramètres → Publicités : connexion Meta, coût maximum par commande (TikTok et Facebook), taux du dollar, paramètres d'URL Facebook
+    async function pubParam(){
+      const z = pan.querySelector('#pgPub'); if (!z) return;
+      let R;
+      try { R = await call({type: 'tiktok', action: 'reglagesLire'}); }
+      catch(e){ if (z.isConnected) z.innerHTML = `<p class="pterr">${esc(e.message)}</p>`; return; }
+      if (!z.isConnected) return;
+      const m = R.meta || {}, mn = m.t ? Math.round((Date.now() - m.t) / 6e4) : -1;
+      const quand = mn < 0 ? 'Première lecture en cours' : mn < 1 ? 'Mises à jour à l’instant' : mn < 60 ? 'Mises à jour il y a ' + mn + ' min' : 'Mises à jour il y a ' + Math.round(mn / 60) + ' h';
+      const chip = (id, txt, plein) => `<button class="chip" id="${id}" style="${plein ? 'background:var(--main);border-color:var(--main)' : 'background:var(--surface);color:var(--ink);border-color:var(--line)'}">${txt}</button>`;
+      z.innerHTML = `<h3 class="pgh3">Facebook (Meta)</h3>
+        ${m.connecte ? `<div class="set"><div><b>Dépenses lues automatiquement</b><p>${m.erreur ? '<span class="metaerr">Dernière lecture impossible : ' + esc(m.erreur) + '</span>' : esc(quand) + ' · toutes les heures' + (m.comptes && m.comptes.length ? ' · ' + esc(m.comptes.join(', ')) : '')}</p></div>${chip('ppMaj', 'Mettre à jour', true)}</div>
+          <div class="set"><div><b>Déconnecter Meta</b><p>Les dépenses Facebook ne seront plus lues automatiquement.</p></div><button class="chip" id="ppOff" style="background:var(--surface);color:#B42318;border-color:var(--line)">Déconnecter</button></div>`
+        : `<div class="set"><div><b>Dépenses Facebook automatiques</b><p>Connecte une fois ton compte publicitaire avec un jeton de lecture (gratuit, il n’expire pas) : plus rien à saisir.</p></div>${chip('ppCo', 'Connecter', true)}</div>`}
+        <div class="set"><div><b>Paramètres d’URL de tes pubs</b><p>À coller dans chaque pub Facebook (Paramètres d’URL) pour savoir quelle pub donne quelle commande.</p></div>${chip('ppUtm', 'Copier')}</div>
+        <h3 class="pgh3">TikTok et Facebook</h3>
+        <div class="set" style="display:block"><div><b>Coût maximum accepté par commande</b><p>Au-dessus, la pub ou la promotion est marquée « Trop chère ».</p></div>
+          <div class="frow" style="margin-top:10px"><input class="field" id="ppCible" type="number" inputmode="decimal" placeholder="Ex : 3" value="${R.cibleBrut ? esc(String(R.cibleBrut)) : ''}"><select class="field" id="ppDev" aria-label="Devise">${['USD','EUR','FCFA'].map(d => `<option ${d === (R.cibleDevise || 'USD') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+          <button class="btn blue" id="ppSave" style="margin-top:10px">Enregistrer</button></div>
+        <div class="set"><div><b>Taux du dollar</b><p>1 $ = ${esc(String(R.usd).replace('.', ','))} FCFA · 1 € = 655,957 FCFA · ${R.usdAuto ? 'taux du jour, mis à jour automatiquement' : 'taux automatique indisponible, nouvel essai dans 1 heure'}</p></div></div>`;
+      const q = id => z.querySelector('#' + id);
+      if (q('ppCo')) q('ppCo').onclick = () => metaConnecter(() => { const f = pan.__redessiner; if (f) f(); });
+      if (q('ppMaj')) q('ppMaj').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.innerHTML = '<span class="spin spin-s"></span>';
+        try { await call({type: 'analysePub', action: 'metaSync'}); toast('✅ Dépenses Facebook mises à jour'); FB = null; pubParam(); } catch(x){ b.disabled = false; b.textContent = 'Mettre à jour'; alert('Raison : ' + x.message); } };
+      if (q('ppOff')) q('ppOff').onclick = async () => {
+        if (!(await confirmer({titre: 'Déconnecter Meta ?', texte: 'Les dépenses Facebook ne seront plus lues automatiquement : il faudra les saisir à la main.', ok: 'Déconnecter'}))) return;
+        try { await call({type: 'analysePub', action: 'metaJeton', jeton: ''}); toast('Meta déconnecté'); FB = null; pubParam(); } catch(x){ alert('Raison : ' + x.message); } };
+      q('ppUtm').onclick = async e => { try { await navigator.clipboard.writeText(FB_UTM); e.currentTarget.textContent = '✓ Copié'; } catch(x){ prompt('Copie ce texte :', FB_UTM); } };
+      q('ppSave').onclick = async e => { const b = e.currentTarget; b.textContent = 'Enregistrement…';
+        try { await call({type: 'tiktok', action: 'reglages', cible: q('ppCible').value, cibleDevise: q('ppDev').value}); b.textContent = 'Enregistré ✓'; TT = null; FB = null; } catch(x){ b.textContent = 'Échec : réessayer'; } };
+    }
     pan.__redessiner = () => dessiner();
+    if (page && TITRES[page]) pile.push(page);
     dessiner();
   }
 
