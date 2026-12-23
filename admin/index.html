@@ -1299,6 +1299,7 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmp .etapes>li:before{content:counter(e);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#13203A;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 .fmp .deux{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 10px}@media(min-width:560px){.fmp .deux{grid-template-columns:1fr 1fr}}
 .fmp .carte{border:1px solid #E2E6EC;border-radius:10px;padding:10px 12px}.fmp .carte b.t{display:block;margin-bottom:4px}
+.fmp .box.quiz{background:#F4F6F9;border-left:4px solid #13203A}.fmp .box.quiz ol{margin:4px 0 0 18px;padding:0}.fmp details.rep{margin-top:8px}.fmp details.rep summary{cursor:pointer;font-weight:700;color:#0E7A4D}.fmp .duo{display:block}
 .fmp .ok{color:#0E7A4D;font-weight:700}.fmp .non{color:#B42318;font-weight:700}
 .fmmod code{font-size:12px;background:#f1f3f8;padding:1px 4px;border-radius:4px;word-break:break-all}
 .fmbut{background:#f2f5fc;border-left:3px solid #1736A6;padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:6px}
@@ -1829,7 +1830,7 @@ function nettoyerHtml(h){
   /* ---------- Formation « Publicité rentable » : chapitres, vidéo, PDF et QCM noté (pour tous les utilisateurs) ---------- */
   /* ---------- Formations : la liste, puis chaque formation (modules, PDF, vidéo, QCM) ---------- */
   const FORMATIONS = [
-    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '15 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=3', pdf: 'produit-gagnant.pdf?v=3', pages: 25, total: 15, prefixe: 'Épisode'},
+    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '16 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=4', pdf: 'produit-gagnant.pdf?v=4', pages: 34, total: 16, xlsx: 'Calculateur-produit-gagnant.xlsx?v=1', prefixe: 'Épisode'},
     {id: 'pub', nom: 'Publicité rentable', desc: 'Facebook et Instagram · vendre sans gaspiller son budget', cle: 'adm_formation', base: 'formation/', glob: 'FORMATION', script: 'cours.js?v=1', pdf: 'formation-publicite.pdf', pages: 24, video: 'formation-publicite.mp4?v=2', affiche: 'affiche.jpg', prefixe: 'Module'}];
   function formations(){
     const ov = feuille('<div id="fmL"></div>'), z = ov.querySelector('#fmL');
@@ -1858,6 +1859,7 @@ function nettoyerHtml(h){
             <small>${lus} ${CF.prefixe === 'Épisode' ? 'épisode' : 'module'}${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} sur ${N}${st.note != null ? ' · meilleure note au QCM : ' + st.note + '/20' + (st.note >= 16 ? ' · formation validée' : '') : ''}</small></div>
           ${CF.video ? `<div class="fmvid"><video controls playsinline preload="none" poster="${BASE}${CF.affiche}" src="${BASE}${CF.video}"></video></div>` : ''}
           <a class="btn ghost fmpdf" href="${BASE}${CF.pdf}" target="_blank" rel="noopener" download>Télécharger le PDF (${CF.pages} pages)</a>
+          ${CF.xlsx ? `<a class="btn ghost fmpdf" style="margin-top:8px" href="${BASE}${CF.xlsx}" download="Calculateur-produit-gagnant.xlsx">Télécharger le calculateur (Excel / Google Sheets)</a>` : ''}
           <h3 class="fmh">${CF.prefixe === 'Épisode' ? 'Les épisodes' : 'Les modules'}</h3>
           <div class="fmliste">${F.modules.map((m, i) => `<button class="fmrow" data-m="${i}"><span class="fmn ${st.lus.includes(i) ? 'ok' : ''}">${st.lus.includes(i) ? '✓' : i + 1}</span><span class="fmt"><b>${esc(m.titre)}</b><small>${esc(m.but)}</small></span><span class="fmch">›</span></button>`).join('')}
             <button class="fmrow fmqcm" id="fmQ"><span class="fmn ${st.note >= 16 ? 'ok' : ''}">${st.note >= 16 ? '✓' : 'Q'}</span><span class="fmt"><b>QCM final</b><small>20 questions · objectif 16/20${st.note != null ? ' · votre note : ' + st.note + '/20' : ''}</small></span><span class="fmch">›</span></button></div>`;
@@ -6503,7 +6505,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '206';
+  const VERSION_APP = '207';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
