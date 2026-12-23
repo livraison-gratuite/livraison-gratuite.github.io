@@ -1258,14 +1258,28 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .charge{display:flex;justify-content:center;align-items:center;padding:36px 0}
 .charge .spin{width:26px;height:26px}
 
-/* Formation */
-.fmhero{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#0f1b3d,#1736A6);color:#fff;margin-bottom:12px}
-.fmhero b{font-size:18px;line-height:1.3}.fmhero span{font-size:14px;opacity:.85}.fmhero small{font-size:13px;opacity:.85}
-.fmprog{height:6px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}.fmprog i{display:block;height:100%;background:#7fd1a8;border-radius:4px}
-.fmvid{border-radius:14px;overflow:hidden;background:#0f1b3d;margin-bottom:10px;aspect-ratio:9/16;max-height:62vh;margin-left:auto;margin-right:auto}
-.fmvid video{width:100%;height:100%;display:block;object-fit:contain;background:#0f1b3d}
-.fmpdf{display:block;text-align:center;text-decoration:none}
-.fmh{font-size:16px;margin:18px 0 8px}
+/* Formation e-commerce */
+.fecsous{color:var(--soft);font-size:14px;margin:-4px 0 14px;line-height:1.45}
+.fecinfo{color:var(--soft);font-size:14px;line-height:1.5;margin:4px 0 12px}
+.fech{font-size:16px;margin:20px 0 8px}
+.feclist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.fecrow{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card,#fff);border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;width:100%}
+.fecrow:last-child{border-bottom:0}button.fecrow{cursor:pointer}button.fecrow:active{background:#f5f6f8}
+.fecn{flex:0 0 26px;font-weight:700;color:#8C2F1C;font-size:15px}
+.fect{flex:1;min-width:0;font-size:15px;line-height:1.35;display:flex;flex-direction:column;gap:2px}.fect small{font-size:13px;color:var(--soft)}
+.fecdl{display:flex;gap:6px;flex:0 0 auto}
+.fecb{border:1px solid var(--line);background:#fff;color:#13203A;border-radius:9px;height:34px;padding:0 10px;font:600 13px/1 inherit;cursor:pointer;min-width:52px}
+.fecb .spin{width:14px;height:14px}
+.fecl{flex:0 0 auto;opacity:.55}
+.feccr.annule .fect b{text-decoration:line-through;color:var(--soft)}
+.fecoffre{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.fecoffre>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.fecoffre b{font-size:15.5px}.fecoffre span{font-size:14px;color:var(--soft);line-height:1.45}.fecoffre em{font-style:normal;font-weight:700;color:#8C2F1C;margin-top:2px}
+.feccode{margin-top:16px}.feccode label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.feccode>div{display:flex;gap:8px;align-items:stretch}.feccode .field{flex:1 1 auto;min-width:0;width:auto;margin:0;text-transform:uppercase;letter-spacing:.5px}.feccode .btn{flex:0 0 auto;width:auto;padding:0 18px}.feccode p{color:#B42318;font-size:14px;margin:8px 0 0;min-height:1px}
+.fecacc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.fecacc b{font-size:15px}.fecacc span{font-size:14px;color:var(--soft);line-height:1.45}.fecacc .btn{margin-top:4px;text-align:center;text-decoration:none}
+@media (prefers-color-scheme: dark){.fecb{background:transparent;color:inherit}.fecn,.fecoffre em{color:#E07A5F}}
 .fmliste{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .fmrow{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card,#fff);border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
 .fmrow:last-child{border-bottom:0}.fmrow:active{background:#f5f6f8}
@@ -1273,35 +1287,6 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmn.ok{background:#e3f4ea;color:#11743f}
 .fmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fmt b{font-size:15px}.fmt small{font-size:13px;color:var(--soft);line-height:1.35}
 .fmch{color:var(--soft);font-size:22px}
-.fmmod{font-size:15.5px;line-height:1.6}.fmmod h3{font-size:16.5px;margin:20px 0 6px}.fmmod p{margin:0 0 10px}.fmmod ul,.fmmod ol{margin:0 0 10px;padding-left:20px}.fmmod li{margin-bottom:5px}
-.fmmod table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px;display:block;overflow-x:auto}.fmmod th{background:#0f1b3d;color:#fff;text-align:left;padding:7px 8px;font-weight:600}.fmmod td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
-.fmmod .ex{background:#fbfaf6;border:1px solid #ece7d8;border-radius:10px;padding:10px 12px;margin:6px 0 12px;font-size:14.5px}
-.fmp{background:#fff;color:#13203A;border:1px solid var(--line);border-radius:14px;padding:14px 14px 6px;margin-top:10px;font-size:15px;line-height:1.55}
-.fmp h3{font-size:16.5px;margin:18px 0 6px;color:#13203A}.fmp h3:first-child{margin-top:4px}.fmp h4{font-size:15px;margin:12px 0 4px}
-.fmp p{margin:0 0 10px}.fmp b,.fmp strong{color:#13203A}
-.detail.fmdet,.detail.fmdet *{touch-action:pan-x pan-y pinch-zoom}
-.fmp .fig{cursor:zoom-in}
-.fmzoom{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
-.fmzoom .fmzh{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid #E2E6EC;font-size:13px;color:#5B6475}
-.fmzoom .fmzh button{border:0;background:#F1F3F6;color:#13203A;border-radius:10px;height:36px;padding:0 14px;font:600 14px Inter,sans-serif}
-.fmzoom .fmzb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:16px}
-.fmzoom .fmzb svg{display:block;width:var(--zl,200%);max-width:none;height:auto}
-.fmzoom .fmzb .leg{font-size:14px;color:#5B6475;margin-top:10px;max-width:90vw}
-.fmp .fig{margin:10px 0 14px;text-align:center}.fmp .fig svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.fmp .fig .leg{font-size:12.5px;color:#5B6475;margin-top:4px}
-.fmp table{font-size:13.5px}.fmp td{color:#13203A}
-.fmp .box{border-radius:10px;padding:10px 12px;margin:10px 0}.fmp .box .t{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.fmp .retenir{background:#E7F5EE;border-left:4px solid #0E7A4D}.fmp .retenir .t{color:#0E7A4D}
-.fmp .exo{background:#EAF0FE;border-left:4px solid #1D4ED8}.fmp .exo .t{color:#1D4ED8}
-.fmp .piege{background:#FDECEA;border-left:4px solid #B42318}.fmp .piege .t{color:#B42318}
-.fmp .astuce{background:#FDF4E3;border-left:4px solid #B7791F}.fmp .astuce .t{color:#B7791F}
-.fmp .calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F6F9;border-radius:8px;padding:10px 12px;margin:8px 0 12px;white-space:pre-wrap;overflow-x:auto}
-.fmp .prompt{border:1.5px dashed #0E7A4D;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;background:#fff;user-select:text}.fmp .prompt .t{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0E7A4D;margin-bottom:5px}
-.fmp .etapes{list-style:none;padding:0;counter-reset:e}.fmp .etapes>li{counter-increment:e;position:relative;padding-left:32px;margin:8px 0}
-.fmp .etapes>li:before{content:counter(e);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#13203A;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
-.fmp .deux{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 10px}@media(min-width:560px){.fmp .deux{grid-template-columns:1fr 1fr}}
-.fmp .carte{border:1px solid #E2E6EC;border-radius:10px;padding:10px 12px}.fmp .carte b.t{display:block;margin-bottom:4px}
-.fmp .box.quiz{background:#F4F6F9;border-left:4px solid #13203A}.fmp .box.quiz ol{margin:4px 0 0 18px;padding:0}.fmp details.rep{margin-top:8px}.fmp details.rep summary{cursor:pointer;font-weight:700;color:#0E7A4D}.fmp .duo{display:block}
-.fmp .ok{color:#0E7A4D;font-weight:700}
 .selpages{margin-top:8px;text-align:left;display:block;width:100%;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .overlay.mmov{z-index:60}.overlay.avov{z-index:70}
 .avsheet{max-height:92vh;overflow-y:auto}.avtete{padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}.avtete b{display:block;font-size:19px}.avtete small{display:block;color:var(--muted);margin-top:4px;line-height:1.45;font-size:14px}
@@ -1310,18 +1295,7 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .avliste{border:1px solid var(--line);border-radius:12px;overflow:hidden}.avliste label{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}.avliste label:first-child{border-top:0}.avliste input{width:20px;height:20px;accent-color:var(--main)}
 .averr{color:#B42318;margin:8px 4px 0;font-size:14px}.avbas{display:flex;gap:10px;padding:14px 4px calc(6px + env(safe-area-inset-bottom))}.avbas .btn{flex:1}.mmsheet{max-height:82vh;display:flex;flex-direction:column}.mmsheet .pmtete{flex-direction:column;align-items:flex-start;gap:2px}.mmsheet .pmtete small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
 .mmliste{overflow:auto;flex:1}.mmopt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.3}.mmopt input{width:22px;height:22px;flex:none;accent-color:var(--main)}
-.mmbas{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.mmbas .btn{flex:1}.fmp .non{color:#B42318;font-weight:700}
-.fmmod code{font-size:12px;background:#f1f3f8;padding:1px 4px;border-radius:4px;word-break:break-all}
-.fmbut{background:#f2f5fc;border-left:3px solid #1736A6;padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:6px}
-.fmret{border:1.5px solid #1736A6;border-radius:12px;padding:12px 14px;margin:18px 0 6px}.fmret b{color:#1736A6;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.fmret ul{margin:6px 0 0}
-.fmnav{display:flex;gap:8px;margin-top:14px}.fmnav .btn{flex:1}.fmnav span{flex:1}
-.fmq{padding:14px 0;border-bottom:1px solid var(--line)}.fmq>b{display:block;font-size:15px;line-height:1.4;margin-bottom:8px}
-.fmo{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14.5px;cursor:pointer}
-.fmo input{margin-top:3px;accent-color:#1736A6}
-.fmo.juste{border-color:#11743f;background:#eef8f2}.fmo.errone{border-color:#c62828;background:#fdf0f0}
-.fmq.faux>b{color:#b42318}.fmexp{font-size:13.5px;color:var(--soft);margin:4px 0 0}
-.fmres{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#fdf0f0;margin:4px 0 8px}.fmres.ok{background:#eef8f2}.fmres b{font-size:28px}.fmres span{font-size:14.5px;line-height:1.45}
-html.ordi .fmvid{max-width:360px}
+.mmbas{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.mmbas .btn{flex:1}
 .waal{display:flex;flex-direction:column;gap:8px}.waar{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.waar span{font-weight:700;font-size:14px;line-height:1.2}.waar small{display:block;color:var(--soft);font-weight:600;font-size:12px}
 .rgaide{font-size:13px;color:var(--soft);line-height:1.5;margin:4px 0 10px}
 .rgwa{margin:6px 0 14px}.rgwat{display:flex;gap:8px;margin-top:10px}.rgwat .field{flex:1;margin:0}.rgwat .btn{width:auto;margin:0;white-space:nowrap}
@@ -1837,89 +1811,89 @@ function nettoyerHtml(h){
       gt.disabled = false; };
   }
   // Feuille par-dessus (sans fermer la liste des boutiques)
-  /* ---------- Formation « Publicité rentable » : chapitres, vidéo, PDF et QCM noté (pour tous les utilisateurs) ---------- */
-  /* ---------- Formations : la liste, puis chaque formation (modules, PDF, vidéo, QCM) ---------- */
-  const FORMATIONS = [
-    {id: 'produit', nom: 'Trouver un produit gagnant', desc: '16 épisodes · de la recherche au test chiffré', cle: 'adm_formation_pg', base: 'formation/produit/', glob: 'FORMATION_PRODUIT', script: 'cours.js?v=4', pdf: 'produit-gagnant.pdf?v=4', pages: 34, total: 16, xlsx: 'Calculateur-produit-gagnant.xlsx?v=1', prefixe: 'Épisode'},
-    {id: 'pub', nom: 'Publicité rentable', desc: 'Facebook et Instagram · vendre sans gaspiller son budget', cle: 'adm_formation', base: 'formation/', glob: 'FORMATION', script: 'cours.js?v=1', pdf: 'formation-publicite.pdf', pages: 24, video: 'formation-publicite.mp4?v=2', affiche: 'affiche.jpg', prefixe: 'Module'}];
+  /* ---------- Formation e-commerce (payante) : codes à usage unique, fichiers personnels servis par le serveur ---------- */
+  const FEC_MSG = (code, deb) => `Bonjour, merci pour votre achat. Voici votre code d’accès à la Formation e-commerce : ${code}\n\nDans votre application Vendoo : Réglages › Formations › « J’ai un code d’accès ». Le code ne fonctionne qu’une seule fois, sur votre compte.` + (deb ? `\n\nVotre accompagnement continue jusqu’à votre première livraison : écrivez-moi ici à chaque étape.` : '');
   function formations(){
-    const ov = feuille('<div id="fmL"></div>'), z = ov.querySelector('#fmL');
-    const etat = f => { let st = {}; try { st = JSON.parse(S.get(f.cle) || '{}') || {}; } catch(e){} const lus = (st.lus || []).length;
-      return st.note >= 16 ? '✓ Formation validée' : lus ? lus + ' partie' + (lus > 1 ? 's' : '') + ' lue' + (lus > 1 ? 's' : '') : 'Pas encore commencée'; };
-    z.innerHTML = `<h2>Formations</h2><p class="sub">Apprends le métier pas à pas. Chaque formation se lit ici, se télécharge en PDF et se termine par un QCM.</p>
-      <div class="fmliste">${FORMATIONS.map(f => `<button class="fmrow" data-f="${f.id}"><span class="fmn">${f.id === 'produit' ? '🔎' : '📣'}</span><span class="fmt"><b>${esc(f.nom)}</b><small>${esc(f.desc)}</small><small>${esc(etat(f))}</small></span><span class="fmch">›</span></button>`).join('')}</div>
-      <button class="btn ghost" id="fmX" style="margin-top:12px">Fermer</button>`;
-    z.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { ov.remove(); ouvrirFormation(b.dataset.f); });
-    z.querySelector('#fmX').onclick = () => ov.remove();
-  }
-  function ouvrirFormation(id){
-    const CF = FORMATIONS.find(f => f.id === id) || FORMATIONS[1];
-    const K = CF.cle, BASE = CF.base;
-    let st; try { st = JSON.parse(S.get(K) || '{}'); } catch(e){ st = {}; }
-    st.lus = st.lus || []; const garder = () => { try { S.set(K, JSON.stringify(st)); } catch(e){} };
-    const ov = feuille('<h2>' + esc(CF.nom) + '</h2><div class="charge"><span class="spin"></span></div>');
-    const d = ov.querySelector('.detail'); d.classList.add('fmdet');
-    let vue = 'accueil', mi = 0, rep = {}, fini = false, ordre = null;
-    const go = () => { const F = window[CF.glob]; if (!F) return;
-      const N = F.modules.length, lus = st.lus.filter(i => i < N).length;
-      if (vue === 'accueil'){
-        d.innerHTML = `<h2>${esc(CF.nom)}</h2>
-          <div class="fmhero"><b>${esc(F.titre)}</b><span>${esc(F.sousTitre)}</span>
-            <div class="fmprog"><i style="width:${Math.round(lus / N * 100)}%"></i></div>
-            <small>${lus} ${CF.prefixe === 'Épisode' ? 'épisode' : 'module'}${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} sur ${N}${st.note != null ? ' · meilleure note au QCM : ' + st.note + '/20' + (st.note >= 16 ? ' · formation validée' : '') : ''}</small></div>
-          ${CF.video ? `<div class="fmvid"><video controls playsinline preload="none" poster="${BASE}${CF.affiche}" src="${BASE}${CF.video}"></video></div>` : ''}
-          <a class="btn ghost fmpdf" href="${BASE}${CF.pdf}" target="_blank" rel="noopener" download>Télécharger le PDF (${CF.pages} pages)</a>
-          ${CF.xlsx ? `<a class="btn ghost fmpdf" style="margin-top:8px" href="${BASE}${CF.xlsx}" download="Calculateur-produit-gagnant.xlsx">Télécharger le calculateur (Excel / Google Sheets)</a>` : ''}
-          <h3 class="fmh">${CF.prefixe === 'Épisode' ? 'Les épisodes' : 'Les modules'}</h3>
-          <div class="fmliste">${F.modules.map((m, i) => `<button class="fmrow" data-m="${i}"><span class="fmn ${st.lus.includes(i) ? 'ok' : ''}">${st.lus.includes(i) ? '✓' : i + 1}</span><span class="fmt"><b>${esc(m.titre)}</b><small>${esc(m.but)}</small></span><span class="fmch">›</span></button>`).join('')}
-            <button class="fmrow fmqcm" id="fmQ"><span class="fmn ${st.note >= 16 ? 'ok' : ''}">${st.note >= 16 ? '✓' : 'Q'}</span><span class="fmt"><b>QCM final</b><small>20 questions · objectif 16/20${st.note != null ? ' · votre note : ' + st.note + '/20' : ''}</small></span><span class="fmch">›</span></button></div>`;
-        d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mi = +b.dataset.m; vue = 'module'; go(); d.scrollTop = 0; });
-        d.querySelector('#fmQ').onclick = () => { vue = 'qcm'; rep = {}; fini = false; ordre = null; go(); d.scrollTop = 0; };
-      } else if (vue === 'module'){
-        const m = F.modules[mi];
-        if (!st.lus.includes(mi)){ st.lus.push(mi); garder(); }
-        const ep = CF.prefixe === 'Épisode';
-        d.innerHTML = `<h2>${CF.prefixe} ${mi + 1} · ${esc(m.titre)}</h2>
-          <div class="fmmod"><div class="fmbut"><b>${ep ? 'En bref' : 'Objectif'} :</b> ${esc(m.but)}</div>
-          ${m.html ? `<div class="fmp">${m.html}</div>` : m.sections.map(x => `<h3>${esc(x.h)}</h3>${x.html}`).join('')}
-          ${m.retenir && m.retenir.length ? `<div class="fmret"><b>À retenir</b><ul>${m.retenir.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}</div>
-          <div class="fmnav">${mi > 0 ? '<button class="btn ghost" id="fmP">‹ Précédent</button>' : '<span></span>'}${mi < N - 1 ? `<button class="btn blue" id="fmS">${ep ? 'Épisode' : 'Module'} suivant ›</button>` : '<button class="btn blue" id="fmQ2">Passer le QCM</button>'}</div>
-          <button class="btn ghost" id="fmA" style="margin-top:8px">${ep ? 'Tous les épisodes' : 'Tous les modules'}</button>`;
-        // Figures : un appui les ouvre en grand (on peut aussi zoomer avec deux doigts partout dans l'épisode)
-        d.querySelectorAll('.fmp .fig').forEach(fg => fg.onclick = () => {
-          const z = document.createElement('div'); z.className = 'fmzoom';
-          z.innerHTML = '<div class="fmzh"><span>Faites glisser pour voir toute la figure · deux doigts pour zoomer</span><button type="button">Fermer</button></div><div class="fmzb"></div>';
-          const c = fg.cloneNode(true); c.onclick = null; z.querySelector('.fmzb').appendChild(c);
-          z.querySelector('button').onclick = () => z.remove(); document.body.appendChild(z); });
-        // Messages pour l'IA : un bouton pour les copier
-        d.querySelectorAll('.fmp .prompt').forEach(pr => { const t = pr.querySelector('.t'), txt = pr.textContent.replace(t ? t.textContent : '', '').trim();
-          const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ghost'; bt.style.cssText = 'margin-top:8px;width:100%'; bt.textContent = 'Copier le message';
-          bt.onclick = async () => { try { await navigator.clipboard.writeText(txt); bt.textContent = '✓ Message copié'; } catch(e){ prompt('Copie ce message :', txt); } setTimeout(() => bt.textContent = 'Copier le message', 1600); };
-          pr.appendChild(bt); });
-        const b1 = d.querySelector('#fmP'), b2 = d.querySelector('#fmS'), b3 = d.querySelector('#fmQ2');
-        if (b1) b1.onclick = () => { mi--; go(); d.scrollTop = 0; };
-        if (b2) b2.onclick = () => { mi++; go(); d.scrollTop = 0; };
-        if (b3) b3.onclick = () => { vue = 'qcm'; rep = {}; fini = false; ordre = null; go(); d.scrollTop = 0; };
-        d.querySelector('#fmA').onclick = () => { vue = 'accueil'; go(); d.scrollTop = 0; };
+    const ov = feuille('<div id="fecZ"><h2>Formation e-commerce</h2><div class="charge"><span class="spin"></span></div></div>'), z = ov.querySelector('#fecZ');
+    let E = null;
+    const dateFr = t => t ? new Date(t).toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit', year: 'numeric'}) : '';
+    const waLien = (num, txt) => 'https://wa.me/' + String(num || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(txt);
+    const deb = o => /débutant/i.test(o || '');
+    async function telecharger(btn, n, format){
+      const avant = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+      try {
+        const j = await call({type: 'formation', action: 'fichier', n, format});
+        const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const blob = new Blob([u8], {type: j.mime}), f = new File([blob], j.nom, {type: j.mime});
+        if (!html_ordi() && navigator.canShare && navigator.canShare({files: [f]})){
+          try { await navigator.share({files: [f], title: j.nom}); return; } catch(e){ if (e && e.name === 'AbortError') return; }
+        }
+        const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = j.nom; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 60000); toast('Fichier téléchargé');
+      } catch(e){ toast(e.message); }
+      finally { btn.disabled = false; btn.innerHTML = avant; }
+    }
+    function codesHtml(){
+        const st = c => c.statut === 'utilise' ? `Utilisé par ${esc(c.nom || c.email)} · ${dateFr(c.active)}${deb(c.offre) ? (c.livraison ? ' · première livraison faite' : ' · accompagnement en cours') : ''}` : c.statut === 'annule' ? 'Annulé' : 'Libre · créé le ' + dateFr(c.cree);
+        return `<h3 class="fech">Codes d’accès</h3><button class="btn" id="fecN">Créer un code</button>
+          ${E.codes.length ? `<div class="feclist">${E.codes.map(c => `<button class="fecrow feccr ${c.statut}" data-c="${esc(c.code)}"><span class="fect"><b>${esc(c.code)}</b><small>${esc(deb(c.offre) ? 'Offre débutants' : 'Formation seule')}</small><small>${st(c)}</small></span><span class="fmch">›</span></button>`).join('')}</div>` : '<p class="fecinfo">Aucun code pour l’instant. Crée-en un après chaque paiement reçu.</p>'}`;
+    }
+    function rendre(){
+      const I = E.infos || {}, prix = Number(I.prix || 50000).toLocaleString('fr-FR') + ' F';
+      const mods = E.modules.map(m => `<div class="fecrow"><span class="fecn">${m.n}</span><span class="fect">${esc(m.titre)}</span>
+        ${E.acces ? `<span class="fecdl"><button class="fecb" data-dl="${m.n}" data-fo="pdf">PDF</button><button class="fecb" data-dl="${m.n}" data-fo="pptx">PowerPoint</button></span>` : '<span class="fecl" aria-label="Verrouillé">🔒</span>'}</div>`).join('');
+      let h = `<h2>Formation e-commerce</h2><p class="fecsous">Faites votre premier million à partir de 150 000 F · ${E.modules.length} modules, chacun en PDF et en PowerPoint</p>`;
+      if (E.proprio) h += codesHtml();
+      if (E.acces){
+        if (E.proprio) h += `<h3 class="fech">Les modules</h3>`;
+        h += `${!E.proprio ? `<p class="fecinfo">Chaque fichier porte ton nom : il est personnel, ne le partage pas.</p>` : ''}
+          ${!E.proprio && deb(E.offre) ? `<div class="fecacc"><b>Accompagnement jusqu’à ta première livraison</b><span>${E.livraison ? 'Première livraison atteinte : félicitations.' : 'Écris-nous sur WhatsApp à chaque étape : produit, vidéo, page, publicité.'}</span>${E.livraison ? '' : `<a class="btn" href="${waLien(I.whatsapp, 'Bonjour, je suis la Formation e-commerce (offre débutants) et j’ai besoin d’aide pour avancer.')}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>`}</div>` : ''}
+          <div class="feclist">${mods}</div>`;
       } else {
-        // Les réponses sont mélangées à chaque tentative
-        if (!ordre) ordre = F.qcm.map(q => q.o.map((_, j) => j).sort(() => Math.random() - .5));
-        const note = F.qcm.reduce((t, q, i) => t + (rep[i] === q.r ? 1 : 0), 0), nr = Object.keys(rep).length;
-        d.innerHTML = `<h2>QCM final</h2>
-          ${fini ? `<div class="fmres ${note >= 16 ? 'ok' : ''}"><b>${note}/20</b><span>${note >= 16 ? 'Formation validée. Vous maîtrisez les règles : appliquez-les chaque jour.' : 'Pas encore : relisez les modules des questions en rouge, puis recommencez. Objectif : 16/20.'}</span></div>` : `<p class="sub">Une seule bonne réponse par question. ${nr}/20 répondues.</p>`}
-          ${F.qcm.map((q, i) => `<div class="fmq ${fini ? (rep[i] === q.r ? 'bon' : 'faux') : ''}"><b>${i + 1}. ${esc(q.q)}</b>
-            ${ordre[i].map(j => `<label class="fmo ${fini && j === q.r ? 'juste' : ''} ${fini && rep[i] === j && j !== q.r ? 'errone' : ''}"><input type="radio" name="q${i}" value="${j}" ${rep[i] === j ? 'checked' : ''} ${fini ? 'disabled' : ''}><span>${esc(q.o[j])}</span></label>`).join('')}
-            ${fini ? `<p class="fmexp">${esc(q.e)}</p>` : ''}</div>`).join('')}
-          ${fini ? '<button class="btn blue" id="fmR">Recommencer</button>' : `<button class="btn blue" id="fmV" ${nr < 20 ? 'disabled' : ''}>Valider mes réponses${nr < 20 ? ' (' + (20 - nr) + ' restantes)' : ''}</button>`}
-          <button class="btn ghost" id="fmA" style="margin-top:8px">Retour à la formation</button>`;
-        d.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => { rep[+r.name.slice(1)] = +r.value; const y = d.scrollTop; go(); d.scrollTop = y; });
-        const v = d.querySelector('#fmV'); if (v) v.onclick = () => { fini = true; if (st.note == null || note > st.note) st.note = note; st.date = new Date().toISOString(); garder(); go(); d.scrollTop = 0; };
-        const r = d.querySelector('#fmR'); if (r) r.onclick = () => { rep = {}; fini = false; ordre = null; go(); d.scrollTop = 0; };
-        d.querySelector('#fmA').onclick = () => { vue = 'accueil'; go(); d.scrollTop = 0; };
+        h += `<div class="fecoffre"><div><b>Formation seule</b><span>Les ${E.modules.length} modules en PDF et en PowerPoint, avec exercices et corrigés.</span><em>${prix}</em></div>
+            <div><b>Offre débutants</b><span>La formation, plus un accompagnement jusqu’à ta première livraison.</span><em>${prix}</em></div></div>
+          <a class="btn" href="${waLien(I.whatsapp, 'Bonjour, je souhaite acheter la Formation e-commerce.')}" target="_blank" rel="noopener">Acheter sur WhatsApp</a>
+          <div class="feccode"><label for="fecC">J’ai un code d’accès</label><div><input class="field" id="fecC" placeholder="FEC-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="fecA">Activer</button></div><p id="fecM"></p></div>
+          <h3 class="fech">Au programme</h3><div class="feclist">${mods}</div>`;
       }
-    };
-    if (window[CF.glob]) go();
-    else { const sc = document.createElement('script'); sc.src = BASE + CF.script; sc.onload = go; sc.onerror = () => { d.innerHTML = '<h2>' + esc(CF.nom) + '</h2><p class="sub">Impossible de charger la formation. Vérifiez votre connexion.</p>'; }; document.head.appendChild(sc); }
+      h += `<button class="btn ghost" id="fecX" style="margin-top:14px">Fermer</button>`;
+      z.innerHTML = h;
+      z.querySelector('#fecX').onclick = () => ov.remove();
+      z.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => telecharger(b, +b.dataset.dl, b.dataset.fo));
+      const act = z.querySelector('#fecA');
+      if (act) act.onclick = async () => {
+        const v = z.querySelector('#fecC').value.trim(), msg = z.querySelector('#fecM');
+        if (!v){ msg.textContent = 'Entre le code reçu après ton paiement.'; return; }
+        act.disabled = true; act.textContent = '…';
+        try { E = await call({type: 'formation', action: 'activer', code: v}); rendre(); toast('Formation débloquée'); }
+        catch(e){ act.disabled = false; act.textContent = 'Activer'; msg.textContent = e.message; }
+      };
+      const nv = z.querySelector('#fecN');
+      if (nv) nv.onclick = async () => {
+        const o = await menuListe('', 'Quelle offre le client a-t-il payée ?', [['formation', 'Formation seule · ' + prix], ['debutant', 'Offre débutants · ' + prix]]);
+        if (!o) return;
+        nv.disabled = true;
+        try { E = await call({type: 'formation', action: 'creer', offre: o}); rendre(); copierCode(E.nouveau, o === 'debutant'); }
+        catch(e){ toast(e.message); nv.disabled = false; }
+      };
+      z.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
+        const c = E.codes.find(x => x.code === b.dataset.c); if (!c) return;
+        const opts = [['copier', 'Copier le message pour le client']];
+        if (c.statut === 'utilise' && deb(c.offre)) opts.push(['liv', c.livraison ? 'Retirer « première livraison faite »' : 'Marquer la première livraison faite']);
+        if (c.statut !== 'annule') opts.push(['annuler', 'Annuler ce code', 'dang']);
+        const r = await menuListe('', c.code, opts); if (!r) return;
+        if (r === 'copier') return copierCode(c.code, deb(c.offre));
+        if (r === 'annuler' && !(await confirmer({titre: 'Annuler ce code ?', texte: c.statut === 'utilise' ? 'L’acheteur perdra son accès à la formation.' : 'Le code ne pourra plus être utilisé.', ok: 'Annuler le code', annuler: 'Garder'}))) return;
+        try { E = await call({type: 'formation', action: r === 'liv' ? 'livraison' : 'annuler', code: c.code, oui: !c.livraison}); rendre(); }
+        catch(e){ toast(e.message); }
+      });
+    }
+    async function copierCode(code, d){
+      const t = FEC_MSG(code, d);
+      try { await navigator.clipboard.writeText(t); toast('Code ' + code + ' copié avec le message'); } catch(e){ prompt('Message à envoyer au client :', t); }
+    }
+    call({type: 'formation', action: 'etat'}).then(j => { E = j; rendre(); })
+      .catch(e => { z.innerHTML = `<h2>Formation e-commerce</h2><p class="fecinfo">${esc(e.message)}</p><button class="btn ghost" id="fecX">Fermer</button>`; z.querySelector('#fecX').onclick = () => ov.remove(); });
   }
   /* ---------- Tutoriels vidéo : une vidéo par fonction (liste de haut en bas, lecture dans la feuille) ---------- */
   const TUTOS = [
@@ -6590,7 +6564,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '212';
+  const VERSION_APP = '213';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
