@@ -5226,7 +5226,7 @@ function nettoyerHtml(h){
     ['mode', 'Mode et accessoires', 'Vêtements, chaussures, montres, sacs'],
     ['autre', 'Autre produit', 'Tout le reste']];
   const PRUDENCE_DEF = 'Demandez l’avis de votre médecin ou pharmacien avant de commencer si vous :\n• êtes enceinte ou allaitez ;\n• suivez un traitement médical ;\n• avez une maladie des reins, du foie ou du cœur.\nNe pas dépasser la dose indiquée sur la boîte.';
-  function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : ''}; }
+  function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
       const ov = document.createElement('div'); ov.className = 'overlay';
@@ -5327,6 +5327,8 @@ function nettoyerHtml(h){
             <label>Réduction si livré aujourd'hui<input class="field" inputmode="numeric" data-px="${k}|jour" value="${esc(x.jour || '')}"></label><label>Offre : achetés<input class="field" inputmode="numeric" data-px="${k}|oa" value="${esc(x.oa || '')}" placeholder="ex : 2"></label>
             <label>Offre : offerts<input class="field" inputmode="numeric" data-px="${k}|oo" value="${esc(x.oo || '')}" placeholder="ex : 1"></label><label>Offre : prix<input class="field" inputmode="numeric" data-px="${k}|op" value="${esc(x.op || '')}" placeholder="auto"></label></div>
             <button class="lnk" data-cp="${k}">Copier ces prix dans tous les pays ${esc(p.devise)}</button></details>`; }).join('')}</div>`}
+        <div class="card"><h3>Même produit que</h3><p class="tag">Tu fais une page par angle pour le même produit ? Choisis ici sa page principale : un client ne pourra commander qu’une seule fois ce produit, sur toutes ses pages.</p>
+          <select class="field" id="eBase" style="margin-top:8px" aria-label="Page principale de ce produit"><option value="">Aucun : c’est un produit à part</option>${((PR && PR.produits) || []).filter(x => x.id && x.id !== P.id).map(x => `<option value="${esc(x.id)}" ${P.options.base === x.id ? 'selected' : ''}>${esc(x.nom || x.id)}</option>`).join('')}</select></div>
         <div class="card"><h3>Coût d’achat <span class="oblig">obligatoire</span></h3><p class="tag">Combien te coûte <b>une pièce</b> de ce produit (achat + transport), en FCFA. Jamais affiché sur le site : il sert au point automatique de chaque dimanche.</p>
           <input class="field" id="eCout" inputmode="numeric" value="${esc(P.cout || '')}" placeholder="ex : 3500" aria-label="Coût d’achat d’une pièce en FCFA" style="margin-top:8px"></div>
         <div class="card"><div class="iah"><h3>Avantages</h3><button class="iab" data-ia="avantages">Rédiger</button></div><textarea class="field" id="eAv" rows="4" placeholder="Un avantage par ligne">${esc(P.avantages)}</textarea>
@@ -5381,6 +5383,7 @@ function nettoyerHtml(h){
       const v = id => { const e = ed.querySelector('#' + id); return e ? e.value : ''; };
       P.nom = v('eNom'); P.accroche = v('eAcc'); if (ed.querySelector('#eCout')) P.cout = String(v('eCout')).replace(/[^\d]/g, ''); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
       if (ed.querySelector('#eType')) P.options.type = v('eType');
+      if (ed.querySelector('#eBase')) P.options.base = v('eBase');
       if (ed.querySelector('#auT')){ P.options.autorite.texte = v('auT'); P.options.autorite.qualite = v('auQ'); P.options.autorite.titre = v('auN'); }
       if (ed.querySelector('#ePru')) P.options.prudence = v('ePru');
       const z = ed.querySelector('#eDesc'); if (z) descHtml = lireDesc(z);
@@ -6505,7 +6508,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '207';
+  const VERSION_APP = '208';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
