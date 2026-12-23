@@ -1301,7 +1301,10 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmp .carte{border:1px solid #E2E6EC;border-radius:10px;padding:10px 12px}.fmp .carte b.t{display:block;margin-bottom:4px}
 .fmp .box.quiz{background:#F4F6F9;border-left:4px solid #13203A}.fmp .box.quiz ol{margin:4px 0 0 18px;padding:0}.fmp details.rep{margin-top:8px}.fmp details.rep summary{cursor:pointer;font-weight:700;color:#0E7A4D}.fmp .duo{display:block}
 .fmp .ok{color:#0E7A4D;font-weight:700}
-.memes{display:flex;flex-direction:column;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.memes .meme{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}.memes .meme:first-child{border-top:0}.memes .meme input{width:20px;height:20px;flex:none;accent-color:var(--main)}.memes .meme span{font-size:15px;line-height:1.3}.fmp .non{color:#B42318;font-weight:700}
+.selpages{margin-top:8px;text-align:left;display:block;width:100%;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.overlay.mmov{z-index:60}.mmsheet{max-height:82vh;display:flex;flex-direction:column}.mmsheet .pmtete{flex-direction:column;align-items:flex-start;gap:2px}.mmsheet .pmtete small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.mmliste{overflow:auto;flex:1}.mmopt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.3}.mmopt input{width:22px;height:22px;flex:none;accent-color:var(--main)}
+.mmbas{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.mmbas .btn{flex:1}.fmp .non{color:#B42318;font-weight:700}
 .fmmod code{font-size:12px;background:#f1f3f8;padding:1px 4px;border-radius:4px;word-break:break-all}
 .fmbut{background:#f2f5fc;border-left:3px solid #1736A6;padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:6px}
 .fmret{border:1.5px solid #1736A6;border-radius:12px;padding:12px 14px;margin:18px 0 6px}.fmret b{color:#1736A6;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.fmret ul{margin:6px 0 0}
@@ -5236,6 +5239,26 @@ function nettoyerHtml(h){
     if (!ids[id]) return [];
     return Object.keys(ids).filter(x => x !== id && f(x) === f(id));
   }
+  // Bouton « Même produit que » : résumé du choix
+  function libMemes(sel){
+    if (!sel.length) return 'Aucun : c’est un produit à part';
+    const n = (PR.produits.find(p => p.id === sel[0]) || {}).nom || sel[0];
+    return sel.length === 1 ? n : sel.length + ' autres pages liées';
+  }
+  // Fenêtre de choix (plusieurs pages possibles), comme une liste d'options native
+  function choisirMemes(id, sel, fini){
+    const L = ((PR && PR.produits) || []).filter(x => x.id && x.id !== id);
+    const m = document.createElement('div'); m.className = 'overlay mmov';
+    m.innerHTML = `<div class="detail pmsheet mmsheet" role="dialog" aria-modal="true" aria-label="Même produit que"><div class="grab"></div>
+      <div class="pmtete"><b>Même produit que</b><small>Coche toutes les autres pages de ce produit</small></div>
+      <div class="mmliste">${L.length ? L.map(x => `<label class="mmopt"><span>${esc(x.nom || x.id)}</span><input type="checkbox" value="${esc(x.id)}" ${sel.indexOf(x.id) >= 0 ? 'checked' : ''}></label>`).join('') : '<p class="tag" style="padding:14px 18px">Aucune autre page pour l’instant.</p>'}</div>
+      <div class="mmbas"><button type="button" class="btn ghost" data-mm="aucun">Aucun</button><button type="button" class="btn" data-mm="ok">Valider</button></div></div>`;
+    const fermer = () => m.remove();
+    m.onclick = e => { if (e.target === m) return fermer(); const t = e.target.closest('[data-mm]'); if (!t) return;
+      if (t.dataset.mm === 'aucun'){ m.querySelectorAll('.mmliste input').forEach(i => i.checked = false); return; }
+      fini([...m.querySelectorAll('.mmliste input:checked')].map(i => i.value)); fermer(); };
+    document.body.appendChild(m);
+  }
   function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
@@ -5338,8 +5361,8 @@ function nettoyerHtml(h){
             <label>Réduction si livré aujourd'hui<input class="field" inputmode="numeric" data-px="${k}|jour" value="${esc(x.jour || '')}"></label><label>Offre : achetés<input class="field" inputmode="numeric" data-px="${k}|oa" value="${esc(x.oa || '')}" placeholder="ex : 2"></label>
             <label>Offre : offerts<input class="field" inputmode="numeric" data-px="${k}|oo" value="${esc(x.oo || '')}" placeholder="ex : 1"></label><label>Offre : prix<input class="field" inputmode="numeric" data-px="${k}|op" value="${esc(x.op || '')}" placeholder="auto"></label></div>
             <button class="lnk" data-cp="${k}">Copier ces prix dans tous les pays ${esc(p.devise)}</button></details>`; }).join('')}</div>`}
-        <div class="card"><h3>Autres pages de ce produit</h3><p class="tag">Tu fais une page par angle pour le même produit ? Coche toutes ses autres pages : un client ne pourra commander qu’une seule fois ce produit, sur l’ensemble de ces pages.</p>
-          <div class="memes" id="eMemes">${((PR && PR.produits) || []).filter(x => x.id && x.id !== P.id).map(x => `<label class="meme"><input type="checkbox" value="${esc(x.id)}" ${memesSel.indexOf(x.id) >= 0 ? 'checked' : ''}><span>${esc(x.nom || x.id)}</span></label>`).join('') || '<p class="tag">Aucune autre page pour l’instant.</p>'}</div></div>
+        <div class="card"><h3>Même produit que</h3><p class="tag">Une page par angle pour le même produit ? Choisis ses autres pages : un client ne pourra commander ce produit qu’une seule fois, sur toutes ces pages. Rien de tout ça n’apparaît sur la page produit.</p>
+          <button type="button" class="field selpages" id="eMemesBtn" aria-haspopup="dialog">${libMemes(memesSel)}</button></div>
         <div class="card"><h3>Coût d’achat <span class="oblig">obligatoire</span></h3><p class="tag">Combien te coûte <b>une pièce</b> de ce produit (achat + transport), en FCFA. Jamais affiché sur le site : il sert au point automatique de chaque dimanche.</p>
           <input class="field" id="eCout" inputmode="numeric" value="${esc(P.cout || '')}" placeholder="ex : 3500" aria-label="Coût d’achat d’une pièce en FCFA" style="margin-top:8px"></div>
         <div class="card"><div class="iah"><h3>Avantages</h3><button class="iab" data-ia="avantages">Rédiger</button></div><textarea class="field" id="eAv" rows="4" placeholder="Un avantage par ligne">${esc(P.avantages)}</textarea>
@@ -5394,7 +5417,6 @@ function nettoyerHtml(h){
       const v = id => { const e = ed.querySelector('#' + id); return e ? e.value : ''; };
       P.nom = v('eNom'); P.accroche = v('eAcc'); if (ed.querySelector('#eCout')) P.cout = String(v('eCout')).replace(/[^\d]/g, ''); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
       if (ed.querySelector('#eType')) P.options.type = v('eType');
-      { const bx = ed.querySelector('#eMemes'); if (bx) memesSel = [...bx.querySelectorAll('input:checked')].map(i => i.value); }
       if (ed.querySelector('#auT')){ P.options.autorite.texte = v('auT'); P.options.autorite.qualite = v('auQ'); P.options.autorite.titre = v('auN'); }
       if (ed.querySelector('#ePru')) P.options.prudence = v('ePru');
       const z = ed.querySelector('#eDesc'); if (z) descHtml = lireDesc(z);
@@ -5671,6 +5693,7 @@ function nettoyerHtml(h){
       ed.querySelector('#aAdd').onclick = maj(() => P.avis.push({nom: '', texte: '', note: 5, photo: '', age: '', avatar: '', audio: '', video: '', verifie: true}));
       ed.querySelectorAll('[data-ax]').forEach(b => b.onclick = async () => { if (await confirmer({titre: 'Retirer cet avis ?', texte: 'L’avis sera retiré du produit quand tu enregistreras.', ok: 'Retirer l’avis'})) maj(() => P.avis.splice(+b.dataset.ax, 1))(); });
       ed.querySelectorAll('[data-amed]').forEach(b => b.onclick = () => { const [i, c] = b.dataset.amed.split('|'); ajouterMediaAvis(+i, c); });
+      { const b = ed.querySelector('#eMemesBtn'); if (b) b.onclick = () => choisirMemes(P.id, memesSel, sel => { memesSel = sel; b.textContent = libMemes(sel); majActions(); }); }
       { const t = ed.querySelector('#eType'); if (t) t.onchange = maj(() => { if (P.options.type === 'sante' && !P.options.prudence.trim()) P.options.prudence = PRUDENCE_DEF; }); }
       { const b = ed.querySelector('#pruDef'); if (b) b.onclick = async () => { lire(); if (P.options.prudence.trim() && P.options.prudence.trim() !== PRUDENCE_DEF && !(await confirmer({titre: 'Remplacer le texte ?', texte: 'Ton texte actuel sera remplacé par le texte conseillé.', ok: 'Remplacer', annuler: 'Garder le mien'}))) return; P.options.prudence = PRUDENCE_DEF; sale = true; dessiner(); }; }
       { const b = ed.querySelector('#auPh'); if (b) b.onclick = async () => {
@@ -5815,7 +5838,7 @@ function nettoyerHtml(h){
       if (neuf) PR.produits.push(fait); else PR.produits[PR.produits.findIndex(p => p.id === src.id)] = fait;
       memoPR();
       enfiler({action: 'sauver', produit: fait, ancienId: ancien});
-      { const bx = ed.querySelector('#eMemes'); if (bx){ const coches = memesSel.slice();
+      { if (ed.querySelector('#eMemesBtn')){ const coches = memesSel.slice();
         const avant = memesInit.slice().sort().join('|'); if (coches.slice().sort().join('|') !== avant || (ancien && ancien !== fait.id && coches.length)){
           // Mise à jour locale (comme le serveur) puis envoi
           const touches = memesPages(ancien || fait.id).concat(coches), memb = [fait.id].concat(coches);
@@ -6526,7 +6549,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '209';
+  const VERSION_APP = '210';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
