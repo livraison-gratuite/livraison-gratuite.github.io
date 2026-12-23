@@ -1303,7 +1303,12 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .fmp .box.quiz{background:#F4F6F9;border-left:4px solid #13203A}.fmp .box.quiz ol{margin:4px 0 0 18px;padding:0}.fmp details.rep{margin-top:8px}.fmp details.rep summary{cursor:pointer;font-weight:700;color:#0E7A4D}.fmp .duo{display:block}
 .fmp .ok{color:#0E7A4D;font-weight:700}
 .selpages{margin-top:8px;text-align:left;display:block;width:100%;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.overlay.mmov{z-index:60}.mmsheet{max-height:82vh;display:flex;flex-direction:column}.mmsheet .pmtete{flex-direction:column;align-items:flex-start;gap:2px}.mmsheet .pmtete small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.overlay.mmov{z-index:60}.overlay.avov{z-index:70}
+.avsheet{max-height:92vh;overflow-y:auto}.avtete{padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}.avtete b{display:block;font-size:19px}.avtete small{display:block;color:var(--muted);margin-top:4px;line-height:1.45;font-size:14px}
+.avbloc{padding:12px 4px 4px}.avq{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.avet{display:flex;gap:6px}.avet button{border:0;background:none;padding:2px;cursor:pointer;line-height:0}.avet svg{fill:none;stroke:#C9CED8;stroke-width:1.5;stroke-linejoin:round}.avet button.on svg{fill:#F5A524;stroke:#F5A524}
+.avliste{border:1px solid var(--line);border-radius:12px;overflow:hidden}.avliste label{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}.avliste label:first-child{border-top:0}.avliste input{width:20px;height:20px;accent-color:var(--main)}
+.averr{color:#B42318;margin:8px 4px 0;font-size:14px}.avbas{display:flex;gap:10px;padding:14px 4px calc(6px + env(safe-area-inset-bottom))}.avbas .btn{flex:1}.mmsheet{max-height:82vh;display:flex;flex-direction:column}.mmsheet .pmtete{flex-direction:column;align-items:flex-start;gap:2px}.mmsheet .pmtete small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
 .mmliste{overflow:auto;flex:1}.mmopt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.3}.mmopt input{width:22px;height:22px;flex:none;accent-color:var(--main)}
 .mmbas{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.mmbas .btn{flex:1}.fmp .non{color:#B42318;font-weight:700}
 .fmmod code{font-size:12px;background:#f1f3f8;padding:1px 4px;border-radius:4px;word-break:break-all}
@@ -3019,14 +3024,49 @@ function nettoyerHtml(h){
     if (!j.ok && j.erreur === 'VENDOO_BLOQUE'){ vendooBloque(j.vendoo || {}); throw new Error('VENDOO_BLOQUE'); }
     if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur');
     if (j.vendoo) vendooBandeau(j.vendoo);
+    if (j.vendoo && j.vendoo.avis) setTimeout(demanderAvis, 2500);
     if (j.vmail) vmailExige(j.vmail);
     return j;
+  }
+  /* ---------- Avis sur Vendoo : demandé une fois, vers la fin du premier mois d'utilisation ---------- */
+  let avisOuvert = false;
+  function demanderAvis(){
+    if (avisOuvert || !VID || document.querySelector('.avov')) return;
+    try { if (Date.now() - Number(localStorage.getItem('vavis_plus_tard') || 0) < 3 * 864e5) return; } catch(e){}
+    avisOuvert = true;
+    const et = '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.4l-5.4 3 1.2-5.9L3.4 9.4l6-.7z"/></svg>';
+    const m = document.createElement('div'); m.className = 'overlay avov';
+    m.innerHTML = `<div class="detail pmsheet avsheet" role="dialog" aria-modal="true" aria-label="Ton avis sur Vendoo"><div class="grab"></div>
+      <div class="avtete"><b>Ton avis sur Vendoo</b><small>Tu utilises Vendoo depuis bientôt un mois. Ton retour nous aide à améliorer l’application pour toi.</small></div>
+      <div class="avbloc"><span class="avq">Ta note</span><div class="avet" role="radiogroup" aria-label="Note sur 5">${[1,2,3,4,5].map(n => `<button type="button" data-n="${n}" aria-label="${n} sur 5">${et}</button>`).join('')}</div></div>
+      <div class="avbloc"><span class="avq">Recommanderais-tu Vendoo à un autre e-commerçant ?</span>
+        <div class="avliste"><label><span>Oui</span><input type="radio" name="avreco" value="oui"></label><label><span>Non</span><input type="radio" name="avreco" value="non"></label></div></div>
+      <div class="avbloc"><label class="avq" for="avPl">Ce qui te plaît le plus</label><textarea class="field" id="avPl" rows="3" maxlength="1500"></textarea></div>
+      <div class="avbloc"><label class="avq" for="avAm">Ce qu’il faut améliorer ou ajouter</label><textarea class="field" id="avAm" rows="3" maxlength="1500"></textarea></div>
+      <div id="avMsg"></div>
+      <div class="avbas"><button type="button" class="btn ghost" id="avTard">Plus tard</button><button type="button" class="btn" id="avOk">Envoyer mon avis</button></div></div>`;
+    let note = 0;
+    const etoiles = () => m.querySelectorAll('.avet button').forEach(b => b.classList.toggle('on', +b.dataset.n <= note));
+    m.querySelectorAll('.avet button').forEach(b => b.onclick = () => { note = +b.dataset.n; etoiles(); m.querySelector('#avMsg').innerHTML = ''; });
+    const fermer = () => { m.remove(); };
+    m.querySelector('#avTard').onclick = () => { try { localStorage.setItem('vavis_plus_tard', String(Date.now())); } catch(e){} fermer(); };
+    m.onclick = e => { if (e.target === m) m.querySelector('#avTard').click(); };
+    m.querySelector('#avOk').onclick = async () => {
+      const msg = m.querySelector('#avMsg'), b = m.querySelector('#avOk');
+      if (!note){ msg.innerHTML = '<p class="averr">Choisis une note de 1 à 5 étoiles.</p>'; return; }
+      b.disabled = true; b.textContent = 'Envoi…';
+      try {
+        await call({type: 'vavis', action: 'envoyer', note, reco: (m.querySelector('input[name=avreco]:checked') || {}).value || '', plait: m.querySelector('#avPl').value, ameliorer: m.querySelector('#avAm').value});
+        fermer(); toast('Merci pour ton avis');
+      } catch(e){ b.disabled = false; b.textContent = 'Envoyer mon avis'; msg.innerHTML = `<p class="averr">${esc(e.message)}</p>`; }
+    };
+    document.body.appendChild(m);
   }
   /* ---------- Abonnement Vendoo : alerte avant la fin, écran de coupure ---------- */
   const PAYER = 'https://livraison-gratuite.github.io/vendoo/#compte';
   function vendooBandeau(L){
     const el = document.getElementById('vband'); if (!el) return;
-    const t = L.statut === 'essai' ? `🎁 Essai gratuit Vendoo : ${L.jours} jour${L.jours > 1 ? 's' : ''} restant${L.jours > 1 ? 's' : ''}.`
+    const t = L.statut === 'essai' ? `🎁 Mois gratuit Vendoo : ${L.jours} jour${L.jours > 1 ? 's' : ''} restant${L.jours > 1 ? 's' : ''}.`
       : L.statut === 'grace' ? `⚠️ Abonnement Vendoo terminé : tes boutiques seront coupées dans ${L.grace} jour${L.grace > 1 ? 's' : ''}.`
       : L.statut === 'actif' && L.alerte ? `⏳ Ton abonnement Vendoo se termine dans ${L.jours} jour${L.jours > 1 ? 's' : ''}.` : '';
     el.innerHTML = t ? `<span>${t}</span><a href="${PAYER}" target="_blank" rel="noopener">${L.statut === 'essai' ? 'M’abonner' : 'Renouveler'}</a>` : '';
@@ -6550,7 +6590,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '211';
+  const VERSION_APP = '212';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;

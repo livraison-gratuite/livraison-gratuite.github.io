@@ -53,7 +53,24 @@ header .lnk{color:#fff}
 .hero{background:radial-gradient(1200px 520px at 85% 15%,rgba(35,80,216,.55),transparent 60%),radial-gradient(900px 500px at 10% 100%,rgba(18,160,140,.28),transparent 60%),linear-gradient(160deg,#0A1230 0%,#101B4A 55%,#12308F 100%);color:#fff;overflow:hidden}
 .hero .large{display:grid;gap:34px;padding-top:56px;padding-bottom:64px}
 .hero h1{font-size:44px;line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
-.hero h1 em{font-style:normal;color:var(--gold)}
+.hero h1 em{font-style:normal;color:#fff}
+.sur{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--main);margin-bottom:14px}
+.hero .sur{color:rgba(255,255,255,.72)}
+.ecran .direct{color:var(--ok);font-weight:700;font-size:13px}
+.confiance{border-bottom:1px solid var(--line);background:#fff}
+.confiance .large{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-top:22px;padding-bottom:22px}
+.confiance .large>div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.confiance svg{color:var(--main);flex:0 0 22px}
+@media (min-width:900px){.confiance .large{grid-template-columns:repeat(4,1fr)}}
+.faqw{display:grid;gap:24px}
+@media (min-width:900px){.faqw{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;padding:16px 36px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{margin:0 0 16px;color:var(--soft)}
+.cta li svg{color:#7FA2FF;margin-right:10px;vertical-align:-5px}
 .hero p.lead{color:rgba(255,255,255,.82);font-size:18px;margin:0 0 26px;max-width:520px}
 .capte{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px;max-width:520px}
 .capte input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff;padding:10px 16px;font-size:16px}
@@ -71,7 +88,7 @@ header .lnk{color:#fff}
 .notif{position:absolute;left:-18px;right:24px;bottom:-26px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;font-size:14px}
 .notif i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--main);color:#fff;display:grid;place-items:center;flex:0 0 36px}
 .notif small{display:block;color:var(--soft)}
-@media (min-width:900px){.hero .large{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:90px;padding-bottom:110px}.hero h1{font-size:72px}}
+@media (min-width:900px){.hero .large{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:90px;padding-bottom:110px}.hero h1{font-size:60px}}
 /* Sections */
 section.bloc{padding:64px 0}
 section.bloc h2{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
@@ -92,7 +109,7 @@ section.bloc p.intro{color:var(--soft);font-size:17px;max-width:620px;margin:0 0
 .v2 .mini .go{margin-top:8px;background:var(--main);color:#fff;text-align:center;border-radius:8px;padding:6px;font-weight:800}
 .v3 .bulles{display:grid;grid-template-columns:repeat(4,44px);gap:12px}
 .v3 .bulles i{color:#fff;font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.1)}
-.fonctions{display:grid;gap:14px}
+.fonctions{display:grid;gap:14px;margin-top:28px}
 @media (min-width:700px){.fonctions{grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){.fonctions{grid-template-columns:repeat(3,1fr)}}
 .fonc{background:var(--surface);border-radius:18px;padding:18px}
@@ -104,7 +121,7 @@ section.bloc p.intro{color:var(--soft);font-size:17px;max-width:620px;margin:0 0
 @media (min-width:900px){.tarifs{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 .plan{border:1.5px solid var(--line);border-radius:22px;padding:24px;background:#fff;position:relative;display:flex;flex-direction:column}
 .plan.top{border-color:var(--main);box-shadow:0 16px 44px rgba(35,80,216,.16)}
-.plan .tag{position:absolute;top:-12px;left:24px;background:var(--gold);color:#3A2A00;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px}
+.plan .tag{position:absolute;top:-12px;left:24px;background:var(--main);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px}
 .plan .nom{font-weight:700;color:var(--soft)}
 .plan .p{font-size:clamp(32px,3.4vw,42px);white-space:nowrap;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px}
 .plan .p small{font-size:16px;color:var(--soft);font-weight:600;letter-spacing:0;display:block;margin-top:4px}
@@ -125,7 +142,7 @@ section.bloc p.intro{color:var(--soft);font-size:17px;max-width:620px;margin:0 0
 .cta{background:var(--deep);color:#fff;border-radius:28px;padding:40px 26px;display:grid;gap:26px}
 .cta h2{color:#fff}
 .cta ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:18px;font-weight:600}
-.cta li:before{content:"✓";margin-right:10px;color:var(--gold)}
+
 @media (min-width:900px){.cta{grid-template-columns:1.2fr .8fr;padding:64px 56px;align-items:center}}
 /* Pied de page */
 footer{background:var(--deep);color:rgba(255,255,255,.8);padding:56px 0 34px;margin-top:0}
@@ -214,12 +231,12 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 </head>
 <body>
 <header><div class="large"><a class="brand" href="#"><img src="icon-192.png" alt="">Vendoo</a>
-  <nav class="liens" id="nav"><a href="#fonctions" data-ancre>Fonctions</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#comment" data-ancre>Comment ça marche</a></nav>
-  <div class="hdroite"><button class="lnk" id="hBtn">Se connecter</button><a class="pill blanc" id="hCta" href="#inscription"><span class="lg">Démarrer gratuitement</span><span class="ct">Essai gratuit</span></a></div></div></header>
+  <nav class="liens" id="nav"><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#comment" data-ancre>Démarrage</a><a href="#questions" data-ancre>Questions</a></nav>
+  <div class="hdroite"><button class="lnk" id="hBtn">Se connecter</button><a class="pill blanc" id="hCta" href="#inscription"><span class="lg">Commencer gratuitement</span><span class="ct">1 mois offert</span></a></div></div></header>
 <main id="app"></main>
 <footer><div class="large"><div class="cols">
-  <div><a class="brand" href="#" style="margin:0 0 10px"><img src="icon-192.png" alt="">Vendoo</a><p style="margin:0;font-size:14.5px;max-width:300px">Ta boutique en ligne avec paiement à la livraison, ton application de gestion et tes données chez toi.</p></div>
-  <div><h4>Vendoo</h4><a href="#fonctions" data-ancre>Fonctions</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#comment" data-ancre>Comment ça marche</a></div>
+  <div><a class="brand" href="#" style="margin:0 0 10px"><img src="icon-192.png" alt="">Vendoo</a><p style="margin:0;font-size:14.5px;max-width:300px">La plateforme e-commerce conçue pour l’Afrique et le paiement à la livraison.</p></div>
+  <div><h4>Vendoo</h4><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#comment" data-ancre>Démarrage</a><a href="#questions" data-ancre>Questions fréquentes</a></div>
   <div><h4>Compte</h4><a href="#inscription">Créer mon compte</a><a href="#connexion">Se connecter</a><a href="#compte">Mon abonnement</a></div>
   <div><h4>Assistance</h4><a href="https://wa.me/2290160422139" target="_blank" rel="noopener">WhatsApp</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a></div>
 </div><div class="bas"><span>© <span id="an"></span> Vendoo</span><span>Paiement par Mobile Money · Prix en FCFA</span></div></div></footer>
@@ -292,67 +309,102 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     pleinePage(true);
     hBtn.textContent = jeton ? 'Mon compte' : 'Se connecter';
     hBtn.onclick = () => { location.hash = jeton ? '#compte' : '#connexion'; };
-    const P = CFG ? CFG.prix : PRIX0;
-    const plan = (fo, nom, prix, par, extra, top, tag) => `<div class="plan${top ? ' top' : ''}">${tag ? `<span class="tag">${tag}</span>` : ''}<div class="nom">${nom}</div>
-      <div class="p">${USD(prix)} <small>${par}</small></div><div class="eq">${extra}</div>
-      <ul><li>Toutes les fonctions</li><li>Boutiques illimitées</li><li>Application de gestion + notifications</li><li>Assistant IA et analyse publicitaire</li></ul>
-      <a class="pill ${top ? 'bleu' : 'contour'}" href="#inscription" data-fo="${fo}">Choisir ${nom.toLowerCase()}</a></div>`;
+    const P = CFG ? CFG.prix : PRIX0, INTRO = (P && P.intro) || 4900;
+    const ic = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const I = {
+      boutique: ic('<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8"/>'),
+      camion: ic('<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'),
+      pub: ic('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'),
+      stock: ic('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'),
+      benef: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+      fiche: ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
+      livraison: ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h3"/>'),
+      momo: ic('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/>'),
+      monde: ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+      cle: ic('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+      ok: ic('<path d="M5 12.5 10 17 19 7"/>')
+    };
     app.innerHTML = `
       <section class="hero"><div class="large">
-        <div><h1>Ta boutique en ligne.<br><em>Paiement à la livraison.</em></h1>
-          <p class="lead">Crée ton site, reçois chaque commande en notification et sur WhatsApp, et gère tout depuis ton téléphone. Boutiques illimitées sur un seul compte.</p>
-          <form class="capte" id="capte"><input type="email" id="capMail" placeholder="Ton adresse e-mail" autocomplete="email" aria-label="Ton adresse e-mail"><button class="pill blanc">Démarrer gratuitement</button></form>
-          <small class="note">7 jours d’essai gratuit · Sans carte bancaire · Tes données restent dans ton Google</small></div>
-        <div class="apercu" aria-hidden="true"><div class="ecran"><div class="t"><span>Aujourd’hui</span><span style="color:var(--ok)">● 12 en direct</span></div>
+        <div><span class="sur">Plateforme e-commerce · Paiement à la livraison</span>
+          <h1>La plateforme e-commerce conçue pour l’Afrique.</h1>
+          <p class="lead">Boutique en ligne, commandes, livraisons, stocks et publicité : Vendoo réunit tout ce dont un e-commerçant a besoin pour vendre en paiement à la livraison, dans un seul outil, depuis son téléphone.</p>
+          <form class="capte" id="capte"><input type="email" id="capMail" placeholder="Votre adresse e-mail" autocomplete="email" aria-label="Votre adresse e-mail"><button class="pill blanc">Commencer gratuitement</button></form>
+          <small class="note">1 mois offert · Sans carte bancaire · Sans engagement</small></div>
+        <div class="apercu" aria-hidden="true"><div class="ecran"><div class="t"><span>Aujourd’hui</span><span class="direct">● 12 visiteurs en direct</span></div>
           <div class="k"><div><small>Ventes</small><b>148 500 F</b></div><div><small>Commandes</small><b>9</b></div></div>
           <div class="courbe"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 60 C40 55 60 30 100 38 S160 20 200 26 S260 8 300 12" fill="none" stroke="#2350D8" stroke-width="3"/></svg></div></div>
-          <div class="notif"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg></i><div><b>Commande n°2047</b><small>19 900 F · paiement à la livraison</small></div></div></div>
+          <div class="notif"><i>${I.boutique}</i><div><b>Nouvelle commande n°2047</b><small>19 900 F · paiement à la livraison</small></div></div></div>
+      </div></section>
+      <section class="confiance"><div class="large">
+        <div>${I.livraison}<span>Paiement à la livraison</span></div>
+        <div>${I.momo}<span>Abonnement par Mobile Money</span></div>
+        <div>${I.monde}<span>Plusieurs pays, plusieurs devises</span></div>
+        <div>${I.cle}<span>Vos données restent à vous</span></div>
       </div></section>
       <section class="bloc" id="fonctions"><div class="large">
-        <h2>Fais passer ta boutique à la vitesse supérieure</h2>
-        <p class="intro">Tout ce qu’il faut pour vendre en paiement à la livraison, au même endroit.</p>
+        <span class="sur">Pourquoi Vendoo</span>
+        <h2>Pensé pour la réalité du e-commerce africain</h2>
+        <p class="intro">Les grands outils du marché ont été conçus pour le paiement par carte. En Afrique, la vente se conclut au téléphone, à la livraison et sur WhatsApp. Vendoo part de cette réalité, du premier clic du client jusqu’à l’argent encaissé.</p>
         <div class="trois">
-          <div class="carte"><div class="visuel v1"><div class="mini"><b>Montre connectée Sport X8</b>19 900 F · Livraison gratuite<br><span>Je commande maintenant</span></div></div><h3>Un site qui fait commander</h3><p>Pages produits riches, avis clients, offres 1-2-3 pièces, stock limité, relance des paniers abandonnés.</p></div>
-          <div class="carte"><div class="visuel v2"><div class="mini"><div><span>Commande n°2047</span><span>19 900 F</span></div><div><span>Livraison</span><span>Gratuite</span></div><div class="tot"><span>À payer à la livraison</span><span>19 900 F</span></div><div class="go">Nouvelle commande ✓</div></div></div><h3>Chaque commande, tout de suite</h3><p>Notification même téléphone verrouillé, WhatsApp, e-mail et agences de livraison reliées.</p></div>
-          <div class="carte"><div class="visuel v3"><div class="bulles"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></i><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></i></div></div><h3>Tous tes outils dans une appli</h3><p>Statistiques, pixels Meta et TikTok, analyse publicitaire, stocks, points de l’agence, assistant IA.</p></div>
+          <div class="carte"><div class="visuel v1"><div class="mini"><b>Montre connectée Sport X8</b>19 900 F · Livraison gratuite<br><span>Je commande maintenant</span></div></div><h3>Des pages qui font commander</h3><p>Pages produits complètes, avis clients, offres 1, 2 ou 3 pièces, formulaire pensé pour le paiement à la livraison et relance des paniers abandonnés.</p></div>
+          <div class="carte"><div class="visuel v2"><div class="mini"><div><span>Commande n°2047</span><span>19 900 F</span></div><div><span>Livraison</span><span>Gratuite</span></div><div class="tot"><span>À payer à la livraison</span><span>19 900 F</span></div><div class="go">Transmise à l’agence</div></div></div><h3>Chaque commande au bon endroit</h3><p>Notification instantanée, même téléphone verrouillé. Chaque commande part automatiquement vers l’agence de livraison et la closeuse de son pays.</p></div>
+          <div class="carte"><div class="visuel v3"><div class="bulles"><i>${I.benef}</i><i>${I.pub}</i><i>${I.stock}</i><i>${I.camion}</i></div></div><h3>Le pilotage de votre activité</h3><p>Statistiques en direct, pixels Meta et TikTok, coût de chaque commande par publicité, stocks et bénéfice réel, semaine après semaine.</p></div>
         </div>
-        <div class="fonctions" style="margin-top:28px">
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8"/></svg></i><b>Boutiques illimitées</b><span>Une boutique par marché ou par agence : les commandes ne se mélangent jamais.</span></div>
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><b>Agences de livraison</b><span>Chaque agence reçoit ses commandes et ses relances, avec des rappels sur son téléphone.</span></div>
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></i><b>Analyse publicitaire</b><span>Quelles vidéos refaire, lesquelles arrêter, d’après tes vraies commandes.</span></div>
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></i><b>Gestion des stocks</b><span>Coût par produit, alerte à la moitié du stock, bilan de rentabilité.</span></div>
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></i><b>Bénéfice réel</b><span>Point du jour ou sur une période : chiffre d’affaires, pub, achats, bénéfice net.</span></div>
-          <div class="fonc"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>Rédaction automatique</b><span>Il écrit tes descriptions, reformule tes avis et note ta page avant publication.</span></div>
+        <div class="fonctions">
+          <div class="fonc"><i>${I.boutique}</i><b>Boutiques illimitées</b><span>Une boutique par pays ou par agence : les commandes ne se mélangent jamais.</span></div>
+          <div class="fonc"><i>${I.camion}</i><b>Agences de livraison reliées</b><span>Chaque agence reçoit ses commandes et ses relances, avec des rappels sur son téléphone.</span></div>
+          <div class="fonc"><i>${I.pub}</i><b>Suivi publicitaire</b><span>Le coût réel de chaque commande, par campagne, par promotion et par vidéo.</span></div>
+          <div class="fonc"><i>${I.stock}</i><b>Gestion des stocks</b><span>Coût de revient par produit, alerte à mi-stock et bilan de rentabilité.</span></div>
+          <div class="fonc"><i>${I.benef}</i><b>Point hebdomadaire</b><span>Chiffre d’affaires, publicité, achats et bénéfice net, calculés chaque semaine et par pays.</span></div>
+          <div class="fonc"><i>${I.fiche}</i><b>Fiches produits soignées</b><span>Descriptions, avantages et questions fréquentes rédigés en quelques instants, prêts à publier.</span></div>
         </div>
       </div></section>
       <section class="bloc" id="tarifs" style="background:var(--surface)"><div class="large">
-        <h2>Un prix simple</h2>
-        <p class="intro">Commence par 7 jours gratuits. Ensuite, choisis ta formule et paie par Mobile Money.</p>
+        <span class="sur">Tarifs</span>
+        <h2>Une offre claire, sans engagement</h2>
+        <p class="intro">Commencez gratuitement pendant un mois. Payez ensuite par Mobile Money, sans carte bancaire. Vous arrêtez quand vous le souhaitez.</p>
         <div class="tarifs">
-          ${plan('mois', 'Mensuel', P.mois, '/ mois', 'Payé chaque mois')}
-          ${plan('six', '6 mois', P.six, '/ 6 mois', 'soit ' + USD(P.six / 6) + ' par mois', true, 'Économise ' + USD(P.mois * 6 - P.six))}
-          ${plan('an', 'Annuel', P.an, '/ an', 'soit ' + USD(P.an / 12) + ' par mois', false, 'Meilleur prix')}
+          <div class="plan"><div class="nom">Mois 1</div><div class="p">Gratuit</div><div class="eq">Toutes les fonctionnalités, sans paiement</div>
+            <ul><li>Votre boutique en ligne</li><li>L’application de gestion</li><li>Les notifications de commande</li></ul>
+            <a class="pill contour" href="#inscription">Commencer gratuitement</a></div>
+          <div class="plan top"><span class="tag">Tarif de lancement</span><div class="nom">Mois 2 à 4</div><div class="p">${USD(INTRO)} <small>par mois</small></div><div class="eq">Pendant trois mois</div>
+            <ul><li>Toutes les fonctionnalités</li><li>Boutiques illimitées</li><li>Assistance sur WhatsApp</li></ul>
+            <a class="pill bleu" href="#inscription">Commencer gratuitement</a></div>
+          <div class="plan"><div class="nom">À partir du mois 5</div><div class="p">${USD(P.mois)} <small>par mois</small></div><div class="eq">ou ${USD(P.six)} pour 6 mois · ${USD(P.an)} pour un an</div>
+            <ul><li>Toutes les fonctionnalités</li><li>Mises à jour incluses</li><li>Rien n’est perdu, même en pause</li></ul>
+            <a class="pill contour" href="#inscription">Commencer gratuitement</a></div>
         </div>
       </div></section>
       <section class="bloc" id="comment"><div class="large grille2">
-        <div><h2>Prêt en 5 minutes</h2><p class="intro">Pas besoin de savoir coder : tout se fait depuis ton téléphone.</p></div>
+        <div><span class="sur">Démarrage</span><h2>Votre boutique en ligne en quelques minutes</h2><p class="intro">Aucune compétence technique n’est nécessaire : tout se fait depuis votre téléphone.</p></div>
         <ol class="etapes">
-          <li><b>Crée ton compte</b><span class="soft">Avec ton e-mail ou ton compte Google, puis active tes 7 jours gratuits.</span></li>
-          <li><b>Installe ta boutique</b><span class="soft">Un Google Sheets à toi, partagé avec Vendoo : tes commandes restent chez toi.</span></li>
-          <li><b>Ajoute tes produits</b><span class="soft">Depuis l’application, avec l’aide de l’assistant IA.</span></li>
-          <li><b>Vends</b><span class="soft">Partage le lien de ta boutique dans tes publicités et reçois tes commandes.</span></li>
+          <li><b>Créez votre compte</b><span class="soft">Avec votre adresse e-mail ou votre compte Google. Votre premier mois est offert.</span></li>
+          <li><b>Installez votre boutique</b><span class="soft">Vos commandes sont enregistrées dans un Google Sheets à votre nom : elles restent chez vous.</span></li>
+          <li><b>Ajoutez vos produits</b><span class="soft">Photos, prix par pays, offres et avis clients, depuis l’application.</span></li>
+          <li><b>Vendez</b><span class="soft">Partagez le lien de votre boutique dans vos publicités et recevez vos commandes.</span></li>
         </ol></div></section>
+      <section class="bloc" id="questions" style="padding-top:0"><div class="large faqw">
+        <div><span class="sur">Questions fréquentes</span><h2>Vos questions, nos réponses</h2></div>
+        <div class="faq">
+          <details><summary>Faut-il savoir coder ou avoir un ordinateur ?</summary><p>Non. Vendoo se gère entièrement depuis un téléphone, sans aucune connaissance technique.</p></details>
+          <details><summary>Où sont stockées mes données ?</summary><p>Dans un Google Sheets à votre nom, sur votre propre compte Google. Vos commandes et vos clients vous appartiennent.</p></details>
+          <details><summary>Comment se passe le paiement de l’abonnement ?</summary><p>Par Mobile Money, depuis votre espace client. Vous envoyez la capture du paiement et votre abonnement est activé dès sa vérification.</p></details>
+          <details><summary>Que se passe-t-il si je ne renouvelle pas ?</summary><p>Votre boutique est mise en pause, sans rien effacer. Elle redevient active dès votre paiement.</p></details>
+          <details><summary>Puis-je vendre dans plusieurs pays ?</summary><p>Oui. Chaque pays peut avoir sa boutique, sa devise, ses prix et son agence de livraison, sans limite de nombre.</p></details>
+          <details><summary>Suis-je engagé sur une durée ?</summary><p>Non. Vous payez mois par mois, ou pour 6 mois ou un an si vous préférez, et vous arrêtez quand vous le souhaitez.</p></details>
+        </div></div></section>
       <section class="bloc" style="padding-top:0"><div class="large"><div class="cta">
-        <div><h2>Ça rapporte de vendre avec Vendoo</h2>
-          <form class="capte" id="capte2" style="margin-top:22px"><input type="email" id="capMail2" placeholder="Ton adresse e-mail" autocomplete="email" aria-label="Ton adresse e-mail"><button class="pill blanc">Démarrer un essai gratuit</button></form></div>
-        <ul><li>7 jours gratuits pour tout essayer</li><li>Paiement simple par Mobile Money</li><li>Rien n’est perdu, même en pause</li></ul>
+        <div><h2>Lancez votre boutique dès aujourd’hui</h2>
+          <form class="capte" id="capte2" style="margin-top:22px"><input type="email" id="capMail2" placeholder="Votre adresse e-mail" autocomplete="email" aria-label="Votre adresse e-mail"><button class="pill blanc">Commencer gratuitement</button></form></div>
+        <ul><li>${I.ok}Un mois offert pour tout essayer</li><li>${I.ok}Paiement par Mobile Money</li><li>${I.ok}Rien n’est perdu, même en pause</li></ul>
       </div></div></section>`;
     const go = mail => { if (mail) S.set('vendoo_mail', mail); location.hash = jeton ? '#compte' : '#inscription'; };
     ['capte', 'capte2'].forEach(id => { const f = document.getElementById(id); f.onsubmit = e => { e.preventDefault(); go(f.querySelector('input').value.trim()); }; });
     app.querySelectorAll('[data-fo]').forEach(c => c.onclick = e => { e.preventDefault(); choixFo = c.dataset.fo; S.set('vendoo_fo', choixFo); location.hash = jeton ? '#payer' : '#inscription'; });
-    const hc = document.getElementById('hCta'); hc.innerHTML = jeton ? 'Mon compte' : '<span class="lg">Démarrer gratuitement</span><span class="ct">Essai gratuit</span>'; hc.setAttribute('href', jeton ? '#compte' : '#inscription');
+    const hc = document.getElementById('hCta'); hc.innerHTML = jeton ? 'Mon compte' : '<span class="lg">Commencer gratuitement</span><span class="ct">1 mois offert</span>'; hc.setAttribute('href', jeton ? '#compte' : '#inscription');
   }
-  const ANCRES = ['fonctions', 'tarifs', 'comment'];
+  const ANCRES = ['fonctions', 'tarifs', 'comment', 'questions'];
   const versAncre = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: 'smooth'}); };
   document.querySelectorAll('[data-ancre]').forEach(a => a.onclick = e => { const id = a.getAttribute('href').slice(1); if (document.getElementById(id)){ e.preventDefault(); versAncre(id); } });
 
@@ -376,14 +428,14 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     app.innerHTML = `<div class="wrap">
       <div class="tabs"><button data-m="inscription" class="${mode === 'inscription' ? 'on' : ''}">Créer un compte</button><button data-m="connexion" class="${mode === 'connexion' ? 'on' : ''}">Se connecter</button></div>
       <div class="card">
-        <div id="gzone" class="hidden"><div id="gbtn"></div><div class="ou">ou avec ton e-mail</div></div>
+        <div id="gzone" class="hidden"><div id="gbtn"></div><div class="ou">ou avec votre e-mail</div></div>
         <form id="f" autocomplete="on">
-          ${mode === 'inscription' ? `<h3 style="margin:0 0 4px">Commence ton essai gratuit de 7 jours</h3><p class="soft" style="margin:0 0 6px">Sans carte bancaire.</p><label for="nom">Ton nom</label><input class="field" id="nom" autocomplete="name" required>
-          <label for="tel">Ton numéro WhatsApp</label><input class="field" id="tel" type="tel" autocomplete="tel" inputmode="tel" required>` : ''}
+          ${mode === 'inscription' ? `<h3 style="margin:0 0 4px">Créez votre compte : le premier mois est offert</h3><p class="soft" style="margin:0 0 6px">Sans carte bancaire, sans engagement.</p><label for="nom">Votre nom</label><input class="field" id="nom" autocomplete="name" required>
+          <label for="tel">Votre numéro WhatsApp</label><input class="field" id="tel" type="tel" autocomplete="tel" inputmode="tel" required>` : ''}
           <label for="email">E-mail</label><input class="field" id="email" type="email" autocomplete="email" required>
           <label for="mdp">Mot de passe</label><input class="field" id="mdp" type="password" autocomplete="${mode === 'inscription' ? 'new-password' : 'current-password'}" minlength="6" required>
           <div id="m"></div>
-          <button class="btn" style="margin-top:16px">${mode === 'inscription' ? 'Commencer mon essai gratuit' : 'Se connecter'}</button>
+          <button class="btn" style="margin-top:16px">${mode === 'inscription' ? 'Créer mon compte' : 'Se connecter'}</button>
         </form>
         ${mode === 'connexion' ? '<p style="text-align:center;margin:14px 0 0"><button class="lnk" id="oubli">Mot de passe oublié ?</button></p>' : ''}
       </div></div>`;
@@ -418,7 +470,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   function oubli(){
     pleinePage(false);
     app.innerHTML = `<div class="wrap"><div class="card" style="margin-top:20px"><h3>Mot de passe oublié</h3>
-      <p class="soft">On t’envoie un code à 6 chiffres par e-mail.</p>
+      <p class="soft">Vous recevez un code à 6 chiffres par e-mail.</p>
       <label for="email">E-mail</label><input class="field" id="email" type="email" autocomplete="email">
       <div id="etape2" class="hidden"><label for="code">Code reçu</label><input class="field" id="code" inputmode="numeric" autocomplete="one-time-code">
       <label for="mdp">Nouveau mot de passe</label><input class="field" id="mdp" type="password" autocomplete="new-password" minlength="6"></div>
@@ -436,7 +488,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   }
 
   /* ------------ Mon compte ------------ */
-  const LIB = {actif: 'Actif', essai: 'Essai gratuit', grace: 'Délai de grâce', attente: 'En attente de paiement', expire: 'Coupé', bloque: 'Suspendu'};
+  const LIB = {actif: 'Actif', essai: 'Mois gratuit', grace: 'Délai de grâce', attente: 'En attente de paiement', expire: 'Coupé', bloque: 'Suspendu'};
   function compteVue(){
     if (!jeton){ location.hash = '#connexion'; return; }
     pleinePage(false);
@@ -447,34 +499,35 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   }
   function dessinerCompte(){
     const c = compte; if (!c){ app.innerHTML = '<div class="wrap"><div class="card" style="margin-top:20px">Chargement…</div></div>'; return; }
-    const P = CFG ? CFG.prix : null, enAttente = (c.paiements || []).find(p => /valider/i.test(p.statut));
+    const P0 = CFG ? CFG.prix : null, intro = !!(P0 && P0.intro && c.intro && c.intro.reste > 0), P = P0 ? Object.assign({}, P0, intro ? {mois: P0.intro} : {}) : null, enAttente = (c.paiements || []).find(p => /valider/i.test(p.statut));
     let alerte = '';
     if (c.statut === 'attente' && c.essaiAActiver && !enAttente) alerte = '';
     else if (c.statut === 'attente' && c.essaiRefuse && !enAttente) alerte = `<div class="msg warn">Tu as déjà utilisé ton essai gratuit sur ce téléphone. Abonne-toi pour ouvrir tes boutiques.</div>`;
     else if (c.statut === 'attente') alerte = enAttente ? `<div class="msg ok">⏳ Ta capture de paiement est en cours de vérification. Ton abonnement sera activé très vite et tu recevras ton reçu par e-mail.</div>` : `<div class="msg warn">Paie ton abonnement pour activer tes boutiques.</div>`;
     if (c.statut === 'actif' && c.alerte) alerte = `<div class="msg warn">Ton abonnement se termine dans ${c.jours} jour${c.jours > 1 ? 's' : ''}. Renouvelle-le pour ne pas être coupé.</div>`;
     if (c.statut === 'grace') alerte = `<div class="msg warn">Ton abonnement est arrivé à sa fin. Renouvelle-le dans les ${c.grace} jour${c.grace > 1 ? 's' : ''} : sinon ta boutique sera mise en pause (rien n’est perdu).</div>`;
-    if (c.statut === 'essai') alerte = `<div class="msg ok">Ton essai gratuit se termine le ${esc(c.expire)}. Abonne-toi quand tu veux pour continuer ensuite${c.alerte ? ' : il ne reste que ' + c.jours + ' jour' + (c.jours > 1 ? 's' : '') : ''}.</div>`;
-    if (c.statut === 'expire') alerte = c.essaiFini ? `<div class="msg err">⏳ Ton essai gratuit est terminé. Abonne-toi pour continuer : tes boutiques, produits et commandes t’attendent.</div>` : `<div class="msg err">⏸️ Ta boutique est en pause. Rien n’est perdu : elle se rouvre automatiquement dès que ton paiement est validé.</div>`;
+    if (c.statut === 'essai') alerte = `<div class="msg ok">Ton mois gratuit se termine le ${esc(c.expire)}. Abonne-toi quand tu veux pour continuer ensuite${c.alerte ? ' : il ne reste que ' + c.jours + ' jour' + (c.jours > 1 ? 's' : '') : ''}.</div>`;
+    if (c.statut === 'expire') alerte = c.essaiFini ? `<div class="msg err">⏳ Ton mois gratuit est terminé. Abonne-toi pour continuer : tes boutiques, produits et commandes t’attendent.</div>` : `<div class="msg err">⏸️ Ta boutique est en pause. Rien n’est perdu : elle se rouvre automatiquement dès que ton paiement est validé.</div>`;
     if (c.statut === 'bloque') alerte = `<div class="msg err">Ton compte est suspendu. Contacte Vendoo.</div>`;
     const paye = c.statut === 'actif' || c.statut === 'grace' || c.statut === 'essai';
     app.innerHTML = `<div class="wrap">
       <div class="card" style="margin-top:20px">
         <button class="lnk" id="gvOpen" style="float:right;margin:-6px -6px 0 0">Guide</button>
         <div class="statut" style="clear:both"><div><div class="soft">Bonjour</div><div style="font-weight:800;font-size:20px">${esc(c.nom)}</div></div><span class="badge b-${c.essaiAActiver && c.statut === 'attente' ? 'essai' : c.statut}">${c.essaiAActiver && c.statut === 'attente' ? 'Essai à activer' : LIB[c.statut] || c.statut}</span></div>
-        ${paye ? `<div class="gros">${c.jours ? c.jours + ' jour' + (c.jours > 1 ? 's' : '') + (c.statut === 'essai' ? ' d’essai' : '') + ' restant' + (c.jours > 1 ? 's' : '') : 'Délai de grâce'}</div><div class="soft">${c.statut === 'essai' ? 'Essai gratuit · ' : c.formule ? 'Abonnement ' + esc(c.formule.toLowerCase()) + ' · ' : ''}jusqu’au ${esc(c.expire)}</div>` : ''}
+        ${paye ? `<div class="gros">${c.jours ? c.jours + ' jour' + (c.jours > 1 ? 's' : '') + (c.statut === 'essai' ? ' gratuits' : '') + ' restant' + (c.jours > 1 ? 's' : '') : 'Délai de grâce'}</div><div class="soft">${c.statut === 'essai' ? 'Mois gratuit · ' : c.formule ? 'Abonnement ' + esc(c.formule.toLowerCase()) + ' · ' : ''}jusqu’au ${esc(c.expire)}</div>` : ''}
         ${alerte}
       </div>
-      ${c.statut === 'attente' && c.essaiAActiver ? `<div class="card" style="border:1.5px solid var(--main)"><h3>Active ton essai gratuit de 7 jours</h3>
-        <p class="soft" style="margin:0 0 12px">Tout Vendoo, gratuitement, pendant 7 jours. Un seul essai par personne.</p>
-        <button class="btn" id="essaiGo">Activer mon essai gratuit</button><div id="me"></div></div>` : ''}
+      ${c.statut === 'attente' && c.essaiAActiver ? `<div class="card" style="border:1.5px solid var(--main)"><h3>Active ton mois gratuit</h3>
+        <p class="soft" style="margin:0 0 12px">Tout Vendoo, gratuitement, pendant un mois. Ensuite ${P && P.intro ? F(P.intro) : '4 900 F'} par mois pendant 3 mois, puis ${P ? F(P0.mois) : '14 900 F'} par mois. Un seul mois gratuit par personne.</p>
+        <button class="btn" id="essaiGo">Activer mon mois gratuit</button><div id="me"></div></div>` : ''}
       ${paye ? installation(c) : ''}
       <div class="card" id="payer"><h3>${c.statut === 'essai' || c.essaiFini ? 'M’abonner' : paye ? 'Renouveler mon abonnement' : 'Payer mon abonnement'}</h3>
-        ${c.statut === 'essai' ? '<p class="soft">Les jours d’essai qui restent sont gardés : ton abonnement commence après.</p>' : ''}
+        ${c.statut === 'essai' ? '<p class="soft">Les jours gratuits qui restent sont gardés : ton abonnement commence après.</p>' : ''}
+        ${intro ? `<div class="msg ok">Tarif de lancement : ${F(P0.intro)} par mois au lieu de ${F(P0.mois)}, encore ${c.intro.reste} mois.</div>` : ''}
         ${enAttente ? `<div class="msg ok">⏳ Paiement de ${F(enAttente.montant)} envoyé le ${esc(enAttente.date)} : capture en cours de vérification.</div>` : `
         ${c.credit ? `<div class="msg ok">${F(c.credit)} déjà payés sont déduits du prix ci-dessous.</div>` : ''}
         <div class="choix">
-          ${[['mois', 'Mensuel', '30 jours', ''], ['six', '6 mois', '182 jours', 'Populaire'], ['an', 'Annuel', '365 jours', 'Meilleur prix']].map(([k, l, d, t]) => `<label>${t ? `<em>${t}</em>` : ''}<input type="radio" name="fo" value="${k}" ${choixFo === k ? 'checked' : ''}> ${l}<b data-px="${k}">${P ? F(Math.max(0, P[k] - (c.credit || 0))) : '…'}</b><span class="soft">${d}</span></label>`).join('')}
+          ${[['mois', 'Mensuel', '30 jours', intro ? 'Lancement' : ''], ['six', '6 mois', '182 jours', intro ? '' : 'Populaire'], ['an', 'Annuel', '365 jours', intro ? '' : 'Meilleur prix']].map(([k, l, d, t]) => `<label>${t ? `<em>${t}</em>` : ''}<input type="radio" name="fo" value="${k}" ${choixFo === k ? 'checked' : ''}> ${l}<b data-px="${k}">${P ? F(Math.max(0, P[k] - (c.credit || 0))) : '…'}</b><span class="soft">${d}</span></label>`).join('')}
         </div>
         <div id="zCode"><label for="code">Code promo (optionnel, formule mensuelle)</label><div class="row"><input class="field" id="code" autocapitalize="characters"><button class="btn sec" id="okCode" style="flex:0 0 auto;width:auto">Appliquer</button></div></div>
         <div class="etape"><span>1</span>Envoie le paiement par Mobile Money</div>
@@ -530,7 +583,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     const k = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
     const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', .85)); }; im.src = r.result; }; r.readAsDataURL(f); });
   function lierEvenements(c){
-    const P = CFG ? CFG.prix : null; let prixMois = P ? P.mois : 0, codeOk = '', capture = '';
+    const P0 = CFG ? CFG.prix : null, intro = !!(P0 && P0.intro && c.intro && c.intro.reste > 0), P = P0 ? Object.assign({}, P0, intro ? {mois: P0.intro} : {}) : null; let prixMois = P ? P.mois : 0, codeOk = '', capture = '';
     const fo = () => (app.querySelector('[name=fo]:checked') || {}).value || 'mois';
     const montantDu = () => Math.max(0, (fo() === 'mois' ? prixMois : P[fo()]) - (c.credit || 0));
     const majMontant = () => { const m = document.getElementById('montant'); if (!P || !m) return; m.textContent = F(montantDu()); document.getElementById('zCode').classList.toggle('hidden', fo() !== 'mois'); };
@@ -540,7 +593,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     if (okc) okc.onclick = async e => {
       const b = e.currentTarget, code = document.getElementById('code').value.trim(); if (!code) return;
       occupe(b, true);
-      try { const j = await call({action: 'code', code}); prixMois = j.prix; codeOk = code; document.querySelector('[data-px=mois]').innerHTML = `<s class="soft" style="font-weight:600">${F(P.mois)}</s> ${F(Math.max(0, j.prix - (c.credit || 0)))}`; majMontant(); message(mp, 'Code appliqué : ' + F(Math.max(0, j.prix - (c.credit || 0))) + ' par mois', 'ok'); }
+      try { const j = await call({action: 'code', code}); if (intro && j.prix >= P.mois) throw new Error('Le tarif de lancement (' + F(P.mois) + ') est déjà plus avantageux que ce code.'); prixMois = j.prix; codeOk = code; document.querySelector('[data-px=mois]').innerHTML = `<s class="soft" style="font-weight:600">${F(P0.mois)}</s> ${F(Math.max(0, j.prix - (c.credit || 0)))}`; majMontant(); message(mp, 'Code appliqué : ' + F(Math.max(0, j.prix - (c.credit || 0))) + ' par mois', 'ok'); }
       catch(err){ message(mp, esc(err.message)); }
       occupe(b, false);
     };
@@ -600,7 +653,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   /* ------------ Guide de bienvenue : tout expliquer de A à Z ------------ */
   const GUIDE = [
     ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3 15a1.5 1.5 0 0 1 2.3-2L7 14.5"/></svg>', 'Bienvenue sur Vendoo', `<p>En quelques minutes tu vas avoir :</p><ul><li><b>Ton site boutique</b> : tes clients commandent et paient à la livraison.</li><li><b>Ton application</b> sur ton téléphone : commandes, relances, ventes, pubs.</li><li><b>Ton Google Sheets</b> : toutes tes données, chez toi.</li></ul><p>Ce guide t’explique tout, étape par étape.</p>`],
-    ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="4" rx="1"/><path d="M4.6 11.5V20a1 1 0 0 0 1 1h12.8a1 1 0 0 0 1-1v-8.5M12 7.5V21M12 7.5C10.6 4.6 7 4 7 6.2c0 1.3 2.2 1.3 5 1.3zM12 7.5c1.4-2.9 5-3.5 5-1.3 0 1.3-2.2 1.3-5 1.3z"/></svg>', 'Active ton essai gratuit', `<p>Tu as <b>7 jours d’essai gratuit</b>, une seule fois : appuie sur <b>« Activer mon essai gratuit »</b> sur ton compte.</p>`],
+    ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="4" rx="1"/><path d="M4.6 11.5V20a1 1 0 0 0 1 1h12.8a1 1 0 0 0 1-1v-8.5M12 7.5V21M12 7.5C10.6 4.6 7 4 7 6.2c0 1.3 2.2 1.3 5 1.3zM12 7.5c1.4-2.9 5-3.5 5-1.3 0 1.3-2.2 1.3-5 1.3z"/></svg>', 'Active ton mois gratuit', `<p>Ton <b>premier mois est gratuit</b>, une seule fois : appuie sur <b>« Activer mon mois gratuit »</b> sur ton compte. Ensuite, 3 mois au tarif de lancement, puis le prix normal.</p>`],
     ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>', 'Installe ta boutique', `<ul><li>Appuie sur <b>« Créer mon Google Sheets »</b> (un fichier vide dans ton Google).</li><li>Dans ce fichier : <b>Partager</b> → ajoute l’e-mail affiché sur ton compte, en <b>Éditeur</b>.</li><li>Copie le lien du fichier, colle-le ici et appuie sur <b>« Installer ma boutique »</b> (environ 1 minute).</li></ul><p>Tes données restent dans ton Google : Vendoo travaille dessus pour toi.</p>`],
     ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>', 'Ouvre ton application', `<ul><li>Appuie sur <b>« Ouvrir mon application »</b> et entre le <b>mot de passe</b> affiché sur ton compte.</li><li>Installe-la sur ton téléphone : Chrome → menu ⋮ → <b>« Ajouter à l’écran d’accueil »</b> (iPhone : Partager → « Sur l’écran d’accueil »).</li><li>Dans Réglages, active les <b>notifications</b> : chaque commande arrive tout de suite, même application fermée.</li></ul>`],
     ['<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>', 'Ajoute tes produits', `<p>Dans l’application : <b>Produits → + Ajouter</b>.</p><ul><li>Photos (recadrer, enlever le fond…), nom, accroche, belle description.</li><li><b>Prix par pays</b> et offres (1, 2, 3 pièces…).</li><li>Avis clients : texte, capture WhatsApp, note vocale, vidéo.</li><li>Mets-le <b>en ligne</b> quand il est prêt (sinon il reste en brouillon).</li></ul><p>Le bouton <b>⋮</b> de chaque produit permet de le modifier, dupliquer, copier son lien ou le supprimer.</p>`],
