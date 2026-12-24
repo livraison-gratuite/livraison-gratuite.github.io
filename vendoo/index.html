@@ -15,8 +15,8 @@
 <title>Vendoo – Ta boutique en ligne, paiement à la livraison</title>
 <meta name="description" content="Crée des boutiques en ligne illimitées avec paiement à la livraison, commandes sur WhatsApp et application de gestion.">
 <meta name="theme-color" content="#0A1230">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="icon" href="vendoo-v2-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="vendoo-v2-192.png">
 <style>
 :root{--main:#2350D8;--main2:#12308F;--deep:#0A1230;--ink:#141A2E;--soft:#5A6178;--line:#E3E6EF;--bg:#FFFFFF;--surface:#F3F5FB;--card:#fff;--ok:#12805C;--warn:#B45309;--bad:#B42318;--gold:#FFC93C}
 *{box-sizing:border-box}
@@ -262,10 +262,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .lp .tel .ecr img.on{opacity:1;transform:scale(1)}
 .lp .tel:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:#05080F;z-index:3}
 .lp .notifs{position:absolute;z-index:4;left:50%;top:70px;transform:translateX(-50%);width:min(330px,92vw);display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.lp .nt{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.97);color:#111;border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-12px) scale(.96);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.lp .nt{display:flex;gap:10px;align-items:center;background:#fff;color:#111;border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-12px) scale(.96);transition:all .5s cubic-bezier(.2,.8,.2,1)}
 .lp .nt.on{opacity:1;transform:none}
 .lp .nt b{display:block;font-size:13.5px;line-height:1.25}.lp .nt small{font-size:12.5px;color:#5b6474}
-.lp .nt i{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;font-size:15px}
+.lp .nt img{flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e6e8ee}.lp .nt em{display:block;font-style:normal;font-size:11.5px;color:#5b6474;margin-bottom:1px}
 .lp .chiff{background:var(--n);border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:2}
 .lp .chg{display:grid;grid-template-columns:repeat(2,1fr)}
 .lp .chg>div{padding:20px 0}
@@ -306,12 +306,16 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .lp .cmp thead th{font-size:15px;font-weight:800;color:var(--txt);background:#fff;position:sticky;top:0}
 .lp .cmp tbody th{font-weight:700;color:var(--txt);width:150px;min-width:130px;background:#FBFBFD;position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--trait)}
 .lp .cmp thead th:first-child{position:sticky;left:0;z-index:2}
-.lp .cmp td{min-width:160px}
+.lp .cmp td{min-width:150px}
+.lp .cmp tbody th{min-width:200px;font-weight:700;color:var(--txt)}
+.lp table.cmp{font-size:14px}
 .lp .cmp td{color:var(--gris)}
 .lp .cmp .vd{background:#F3F6FF;color:var(--txt);font-weight:600;border-left:2px solid #2350D8;border-right:2px solid #2350D8}
 .lp .cmp thead .vd{color:#2350D8;border-top:2px solid #2350D8;border-radius:10px 10px 0 0}
 .lp .cmp tr:last-child .vd{border-bottom:2px solid #2350D8}
 .lp .cmp .oui{color:var(--vert);font-weight:700}.lp .cmp .non{color:#B42318}
+.lp .cmpnote{font-size:13px;color:var(--soft,#5b6474);margin:12px 0 0;max-width:820px}
+.lp .cmp tr.prix th,.lp .cmp tr.prix td{border-top:2px solid var(--trait,#dfe3ea)}
 .lp .sources{font-size:13px;color:var(--gris);line-height:1.55;margin:14px 0 0}
 .lp .sources a{color:var(--gris)}
 .lp .calc2{display:grid;gap:12px;margin-top:26px}
@@ -374,12 +378,12 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 </style>
 </head>
 <body>
-<header><div class="large"><a class="brand" href="#"><img src="logo.svg?v=2" alt="">Vendoo</a>
+<header><div class="large"><a class="brand" href="#"><img src="vendoo-v2.svg" alt="">Vendoo</a>
   <nav class="liens" id="nav"><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#comparer" data-ancre>Comparer</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#questions" data-ancre>Questions</a></nav>
   <div class="hdroite"><button class="lnk" id="hBtn">Se connecter</button><a class="pill blanc" id="hCta" href="#inscription"><span class="lg">Commencer gratuitement</span><span class="ct">1 mois offert</span></a></div></div></header>
 <main id="app"></main>
 <footer><div class="large"><div class="cols">
-  <div><a class="brand" href="#" style="margin:0 0 10px"><img src="logo.svg?v=2" alt="">Vendoo</a><p style="margin:0;font-size:14.5px;max-width:300px">La plateforme e-commerce conçue pour l’Afrique et le paiement à la livraison.</p></div>
+  <div><a class="brand" href="#" style="margin:0 0 10px"><img src="vendoo-v2.svg" alt="">Vendoo</a><p style="margin:0;font-size:14.5px;max-width:300px">La plateforme e-commerce conçue pour l’Afrique et le paiement à la livraison.</p></div>
   <div><h4>Vendoo</h4><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#comparer" data-ancre>Comparer</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#questions" data-ancre>Questions fréquentes</a></div>
   <div><h4>Compte</h4><a href="#inscription">Créer mon compte</a><a href="#connexion">Se connecter</a><a href="#compte">Mon abonnement</a></div>
   <div><h4>Assistance</h4><a href="https://wa.me/2290160422139" target="_blank" rel="noopener">WhatsApp</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a></div>
@@ -459,7 +463,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     const P = CFG ? CFG.prix : PRIX0, INTRO = (P && P.intro) || 4900;
     const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>';
     const form = id => `<form class="form2" id="${id}"><input type="email" placeholder="Votre adresse e-mail" autocomplete="email" aria-label="Votre adresse e-mail"><button class="btnp">Essayer gratuitement</button></form>
-      <p class="garanties"><span>${ok}1 mois offert</span><span>${ok}Sans carte bancaire</span><span>${ok}Abonnement par Mobile Money</span></p>`;
+      <p class="garanties"><span>${ok}1 mois offert</span><span>${ok}Boutiques et commandes illimitées</span><span>${ok}Abonnement par Mobile Money</span></p>`;
     const vit = (img, titre, texte, points, inv) => `<div class="vit rv${inv ? ' inv' : ''}"><div><h3>${titre}</h3><p>${texte}</p><ul>${points.map(p => `<li>${ok}<span>${p}</span></li>`).join('')}</ul></div>
       <div class="mini-tel"><div><img src="img/${img}" alt="Écran de l’application Vendoo" loading="lazy" width="620"></div></div></div>`;
     app.innerHTML = `<div class="lp">
@@ -503,35 +507,39 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <section class="sec"><div class="w">
         <div class="titre rv"><h2>Douze raisons de choisir Vendoo</h2></div>
         <div class="raisons">
-          ${[['Pensé pour le paiement à la livraison', 'Formulaire, closing, agences, relances : tout part de la façon dont on vend vraiment en Afrique.'],
-             ['Aucune commission sur vos ventes', 'Vous payez un abonnement fixe. Ce que vous vendez reste à vous.'],
-             ['Un prix en francs CFA, payé par Mobile Money', 'Pas de carte bancaire, pas de dollars, pas de mauvaise surprise sur le relevé.'],
-             ['Un mois complet pour essayer', 'Toutes les fonctionnalités, sans payer, sans carte.'],
-             ['Boutiques, produits et pays illimités', 'Une boutique par pays ou par produit, sans payer plus.'],
-             ['Vos données vous appartiennent', 'Vos commandes sont dans un Google Sheets à votre nom. Si vous arrêtez, rien n’est effacé.'],
-             ['Le coût réel de chaque publicité', 'Par campagne Facebook et par promotion TikTok, jusqu’aux colis livrés.'],
-             ['Votre équipe dans la même application', 'Closeuses et agences de livraison ont chacune leur accès.'],
-             ['Des outils de rédaction intégrés', 'Fiches produits, voix off, traduction des commentaires, avec des clés gratuites.'],
-             ['Le bénéfice net par pays', 'Le point de la semaine se fait tout seul, et vous pouvez le corriger.'],
-             ['Tout depuis votre téléphone', 'Aucune compétence technique, aucun ordinateur nécessaire.'],
-             ['Une formation e-commerce complète', 'Disponible dans l’application, avec outils, ateliers pratiques et QCM.']]
+          ${[['Boutiques illimitées, un seul abonnement', 'Une boutique par produit, par pays ou par marque : ouvrez-en autant que vous voulez sans payer un franc de plus. Sur Shopify, chaque nouvelle boutique est un nouvel abonnement.'],
+             ['Formulaire intégré, commandes illimitées', 'Le formulaire de commande est déjà dans votre boutique. Dix ou dix mille commandes par mois : votre prix ne bouge pas, aucune application à ajouter.'],
+             ['Zéro commande en double', 'Le client qui valide deux fois ne crée qu’une seule commande. Vos closeuses n’appellent pas deux fois la même personne, votre agence ne prépare pas deux colis.'],
+             ['Chaque commande sur le WhatsApp de la closeuse', 'Elle la reçoit sur son téléphone à la seconde où elle tombe. Plus aucune commande oubliée au fond du fichier Google Sheets.'],
+             ['Les formulaires abandonnés relancés tout seuls', 'Le client qui a commencé sans finir reçoit automatiquement un message prêt, avec le lien pour finaliser sa commande. Des ventes récupérées sans lever le petit doigt.'],
+             ['Votre bénéfice calculé chaque fin de semaine', 'Publicité, achats, livraisons, retours : le point se fait tout seul, pays par pays. Le lundi matin, vous savez exactement ce que vous avez gagné.'],
+             ['Le son de commande que tout le monde adore', 'Le fameux « cha-ching » retentit à chaque commande, même téléphone verrouillé. Le son qui donne envie de relancer la pub suivante.'],
+             ['Des tutoriels vidéo gratuits, de A à Z', 'Chaque fonction est expliquée en vidéo, en français, directement dans l’application. Vous n’êtes jamais bloqué, même en partant de zéro.'],
+             ['Aucune commission sur vos ventes', 'Un abonnement fixe, c’est tout. Ce que vous vendez reste à vous.'],
+             ['Le coût réel de chaque publicité', 'Par campagne Facebook et par promotion TikTok, jusqu’aux colis réellement livrés.'],
+             ['Votre équipe dans la même application', 'Closeuses et agences de livraison ont chacune leur accès, avec seulement ce dont elles ont besoin.'],
+             ['Une formation e-commerce complète', 'Dans l’application, avec outils, ateliers pratiques et QCM, pour passer de débutant à vendeur aguerri.']]
             .map((r, i) => `<div class="rs rv"><em>${String(i + 1).padStart(2, '0')}</em><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
         </div>
       </div></section>
 
       <section class="sec gris" id="comparer"><div class="w">
-        <div class="titre rv"><h2>Vendoo face aux autres plateformes</h2><p>Les chiffres ci-dessous viennent des pages de prix publiques de chaque plateforme. Comparez vous-même.</p></div>
+        <div class="titre rv"><h2>Ce que les autres vous font payer en plus</h2><p>Les huit points qui font gagner ou perdre de l’argent à un vendeur en paiement à la livraison, comparés un par un avec les plateformes du marché.</p></div>
         <div class="tabw rv"><table class="cmp">
-          <thead><tr><th></th><th class="vd">Vendoo</th><th>Selika</th><th>Shopify</th><th>YouCan</th><th>Lightfunnels</th><th>WooCommerce</th></tr></thead>
+          <thead><tr><th></th><th class="vd">Vendoo</th><th>Shopify</th><th>YouCan</th><th>Lightfunnels</th><th>Selika</th><th>WooCommerce</th></tr></thead>
           <tbody>
-            <tr><th>Abonnement</th><td class="vd">${F(INTRO)} par mois les 3 premiers mois payés, puis ${F(P.mois)}</td><td>Gratuit jusqu’à 50 produits, puis 15 000 F par mois (offre Pro)</td><td>39 $ par mois (environ 22 200 F), 29 $ en payant à l’année</td><td>De 29 $ à 187 $ par mois (environ 16 500 à 106 600 F)</td><td>De 9,99 $ à 99,99 $ par mois (offre « COD » à 99,99 $)</td><td>Extension gratuite, mais hébergement, nom de domaine et extensions à payer</td></tr>
-            <tr><th>Paiement de l’abonnement</th><td class="vd">Mobile Money, en francs CFA</td><td>En francs CFA (moyen de paiement non précisé)</td><td>Carte bancaire, en dollars</td><td>En dollars</td><td>Carte bancaire, en dollars</td><td>Selon votre hébergeur</td></tr>
-            <tr><th>Commission sur les ventes</th><td class="vd"><span class="oui">Aucune</span></td><td>Non précisé sur leur site</td><td>Frais sur les paiements par carte</td><td>Frais par commande selon le mode de paiement</td><td>Un pourcentage des ventes en plus de l’abonnement</td><td>Aucune</td></tr>
-            <tr><th>Essai gratuit</th><td class="vd">1 mois complet, sans limite de produits</td><td>Offre gratuite limitée à 50 produits</td><td>3 jours, puis 1 $ par mois pendant 3 mois</td><td>Offre gratuite avec des frais par commande plus élevés</td><td>Essai gratuit</td><td>—</td></tr>
-            <tr><th>Formulaire de paiement à la livraison</th><td class="vd"><span class="oui">Inclus</span></td><td>Non précisé sur leur site</td><td>Avec une application à ajouter</td><td>Inclus</td><td>Inclus</td><td>Avec une extension à ajouter</td></tr>
-            <tr><th>Si vous arrêtez de payer</th><td class="vd">Boutique en pause, rien n’est effacé</td><td>Non précisé sur leur site</td><td>Selon leurs conditions</td><td>Boutique fermée après 7 jours, données supprimées après 14 jours</td><td>Selon leurs conditions</td><td>Selon votre hébergeur</td></tr>
-            <tr><th>Closeuses, agences, point par pays, formation</th><td class="vd"><span class="oui">Tout inclus dans l’application</span></td><td colspan="5">À assembler avec d’autres outils ou applications, selon les besoins (Selika, encore en version bêta, propose des livreurs et des statistiques de visites)</td></tr>
+            <tr><th>Nombre de boutiques</th><td class="vd"><span class="oui">Illimité, un seul abonnement</span></td><td><span class="non">Une boutique par abonnement</span></td><td>Jusqu’à 3, uniquement avec le forfait Unlimited</td><td>1 incluse (3 sur les offres supérieures), puis 5&nbsp;$ par boutique</td><td>Plusieurs boutiques par abonnement, selon leur site</td><td>Un hébergement à payer par site</td></tr>
+            <tr><th>Formulaire de commande, commandes illimitées</th><td class="vd"><span class="oui">Inclus, sans limite</span></td><td><span class="non">Application à ajouter</span>, souvent limitée en commandes sur l’offre gratuite</td><td>Inclus, mais plafond de ventes selon le forfait (50&nbsp;000&nbsp;$ par mois en Solopreneur)</td><td>Inclus</td><td>Non indiqué sur leur site</td><td>Extension à ajouter</td></tr>
+            <tr><th>Commandes en double bloquées</th><td class="vd"><span class="oui">Automatique</span></td><td><span class="non">Non inclus de base</span></td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Extension à ajouter</td></tr>
+            <tr><th>Commande envoyée sur le WhatsApp de la closeuse</th><td class="vd"><span class="oui">Automatique</span></td><td><span class="non">Application WhatsApp à ajouter</span></td><td>Via un service externe</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Extension à ajouter</td></tr>
+            <tr><th>Relance automatique des formulaires abandonnés</th><td class="vd"><span class="oui">Message WhatsApp prêt, avec le lien</span></td><td>Par e-mail ; WhatsApp avec une application payante (dès 9,99&nbsp;$ par mois)</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Extension à ajouter</td></tr>
+            <tr><th>Bénéfice net calculé chaque fin de semaine</th><td class="vd"><span class="oui">Automatique, pays par pays</span></td><td>Rapports de ventes ; le bénéfice réel demande une application payante</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Statistiques de ventes et de visites</td><td>Extension à ajouter</td></tr>
+            <tr><th>Son « cha-ching » à chaque commande</th><td class="vd"><span class="oui">Oui, même téléphone verrouillé</span></td><td>Oui, dans leur application</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Non indiqué sur leur site</td><td>Non</td></tr>
+            <tr><th>Tutoriels vidéo de A à Z, en français</th><td class="vd"><span class="oui">Gratuits, dans l’application</span></td><td>Centre d’aide et formations en ligne, surtout en anglais</td><td>Centre d’aide en ligne</td><td>Centre d’aide en ligne</td><td>Non indiqué sur leur site</td><td>Documentation en ligne</td></tr>
+            <tr class="prix"><th>Abonnement</th><td class="vd">${F(INTRO)}&nbsp;par mois les 3 premiers mois, puis ${F(P.mois)}</td><td>39&nbsp;$ par mois (environ 22&nbsp;200&nbsp;F), par boutique</td><td>De 29&nbsp;$ à 187&nbsp;$ par mois (environ 16&nbsp;500 à 106&nbsp;600&nbsp;F)</td><td>De 9,99&nbsp;$ à 99,99&nbsp;$ par mois, plus un pourcentage des ventes</td><td>Gratuit jusqu’à 50 produits, puis 15&nbsp;000&nbsp;F par mois</td><td>Hébergement, nom de domaine et extensions à payer</td></tr>
+            <tr><th>Commission sur vos ventes</th><td class="vd"><span class="oui">Aucune</span></td><td>Frais sur les paiements par carte</td><td>Frais par commande selon le mode de paiement</td><td>Un pourcentage des ventes</td><td>Non indiqué sur leur site</td><td>Aucune</td></tr>
           </tbody></table></div>
+        <p class="cmpnote rv">« Non indiqué sur leur site » : la fonction n’apparaît pas sur les pages publiques de la plateforme au moment du relevé. Elle peut exister ailleurs ou arriver plus tard.</p>
         <div class="calc2 rv">
           <div class="vd"><b>${F(3 * INTRO + 8 * P.mois)}</b><span>Vendoo la première année : 1 mois offert, 3 mois à ${F(INTRO)}, puis ${F(P.mois)}</span></div>
           <div><b>180 000 F</b><span>Selika Pro pendant un an (15 000 F par mois)</span></div>
@@ -539,7 +547,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
           <div><b>≈ 198 400 F</b><span>YouCan Solopreneur pendant un an, avant frais par commande</span></div>
           <div><b>≈ 683 900 F</b><span>Lightfunnels, offre « COD », pendant un an, avant pourcentage des ventes</span></div>
         </div>
-        <p class="sources">Tarifs publics relevés en décembre 2026 sur <a href="https://selika.io" target="_blank" rel="noopener">selika.io</a>, <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">shopify.com/pricing</a>, le centre d’aide de YouCan et <a href="https://www.lightfunnels.com/pricing" target="_blank" rel="noopener">lightfunnels.com/pricing</a>. Conversion indicative : 1 $ ≈ 570 F. Ces tarifs peuvent changer : vérifiez-les sur le site de chaque plateforme.</p>
+        <p class="sources">Informations publiques relevées en décembre 2026 sur <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">shopify.com/pricing</a>, le forum officiel et la boutique d’applications de Shopify, le centre d’aide de YouCan, <a href="https://www.lightfunnels.com/pricing" target="_blank" rel="noopener">lightfunnels.com/pricing</a> et <a href="https://selika.io" target="_blank" rel="noopener">selika.io</a>. Conversion indicative : 1 $ ≈ 570 F. Ces tarifs peuvent changer : vérifiez-les sur le site de chaque plateforme.</p>
       </div></section>
 
       <section class="sec" id="tarifs"><div class="w">
@@ -561,7 +569,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         <div class="titre rv"><h2>Questions fréquentes</h2></div>
         <div class="faq2 rv">
           <details><summary>Faut-il savoir coder ou avoir un ordinateur ?</summary><p>Non. Tout se fait depuis un téléphone, sans connaissance technique. Les tutoriels vidéo de l’application vous guident pas à pas.</p></details>
-          <details><summary>Pourquoi pas Shopify, YouCan ou Selika ?</summary><p>Ce sont de bons outils de boutique. Vendoo va plus loin pour le paiement à la livraison : closeuses, agences, relances, coût réel de chaque publicité et bénéfice par pays sont inclus, pour un abonnement en francs CFA payé par Mobile Money, sans commission sur vos ventes.</p></details>
+          <details><summary>Pourquoi pas Shopify, YouCan ou Selika ?</summary><p>Ce sont de bons outils de boutique. Mais pour vendre en paiement à la livraison, il faut leur ajouter des applications payantes : formulaire, WhatsApp, relances, calcul du bénéfice… et payer un abonnement par boutique. Avec Vendoo, tout est déjà dedans : boutiques et commandes illimitées, doublons bloqués, commandes sur le WhatsApp de vos closeuses, relances automatiques et bénéfice calculé chaque semaine, sans commission sur vos ventes.</p></details>
           <details><summary>Où sont mes données ?</summary><p>Dans un Google Sheets à votre nom, sur votre propre compte Google. Vos commandes et vos clients vous appartiennent.</p></details>
           <details><summary>Comment payer l’abonnement ?</summary><p>Par Mobile Money, depuis votre espace client. Vous envoyez la capture du paiement et votre abonnement est activé dès sa vérification.</p></details>
           <details><summary>Que se passe-t-il si je ne renouvelle pas ?</summary><p>Votre boutique est mise en pause, sans rien effacer. Elle redevient active dès votre paiement.</p></details>
@@ -571,7 +579,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       </div></section>
 
       <section class="sec" style="padding-top:0"><div class="w"><div class="fin rv">
-        <h2>Votre boutique peut vendre dès ce soir</h2><p>Créez votre compte en deux minutes. Le premier mois est offert, sans carte bancaire.</p>
+        <h2>Votre boutique peut vendre dès ce soir</h2><p>Créez votre compte en deux minutes. Le premier mois est offert, sans engagement.</p>
         ${form('capte2')}
       </div></div></section>
     </div>`;
@@ -586,11 +594,11 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     clearInterval(window.__lpT1); clearInterval(window.__lpT2);
     const imgs = [...app.querySelectorAll('.tel .ecr img')]; let k = 0;
     if (!calme) window.__lpT1 = setInterval(() => { if (!document.body.contains(imgs[0])) return clearInterval(window.__lpT1); imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 3600);
-    const N = [['#16A34A', '✓', 'Nouvelle commande · KS1049', '15 000 FCFA · paiement à la livraison'], ['#2350D8', '☎', 'Commande confirmée par Aïcha', 'Livraison demain matin'], ['#F2B233', '▲', 'Promotion TikTok', '1 820 F par commande, sous votre maximum'], ['#0E1B3D', 'F', 'Colis livré et payé', '+ 6 470 F de bénéfice net']];
+    const N = [['icon-commande-v5.png', 'Commande #KS1049', '15 000 FCFA, 1 article • Kalia Shop'], ['icon-info-v2.png', 'Commande #KS1049 confirmée', 'Aïcha a confirmé • livraison demain matin'], ['icon-commande-v5.png', 'Commande #KS1050', '27 000 FCFA, 2 articles • Kalia Shop'], ['icon-info-v2.png', 'Colis livré et payé', '+ 6 470 F de bénéfice net • Kalia Shop']];
     const zone = document.getElementById('lpNotifs'); let j = 0;
     const montrer = () => { if (!zone || !document.body.contains(zone)) return clearInterval(window.__lpT2);
-      const [c, s, t, d] = N[j % N.length]; j++;
-      const el = document.createElement('div'); el.className = 'nt'; el.innerHTML = `<i style="background:${c}">${s}</i><div><b>${t}</b><small>${d}</small></div>`;
+      const [ic, t, d] = N[j % N.length]; j++;
+      const el = document.createElement('div'); el.className = 'nt'; el.innerHTML = `<img src="../admin/${ic}" alt=""><div><em>Vendoo • maintenant</em><b>${t}</b><small>${d}</small></div>`;
       zone.prepend(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
       [...zone.children].slice(2).forEach(x => { x.classList.remove('on'); setTimeout(() => x.remove(), 500); }); };
     if (zone){ montrer(); if (!calme) window.__lpT2 = setInterval(montrer, 2600); }
@@ -621,7 +629,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <div class="card">
         <div id="gzone" class="hidden"><div id="gbtn"></div><div class="ou">ou avec votre e-mail</div></div>
         <form id="f" autocomplete="on">
-          ${mode === 'inscription' ? `<h3 style="margin:0 0 4px">Créez votre compte : le premier mois est offert</h3><p class="soft" style="margin:0 0 6px">Sans carte bancaire, sans engagement.</p><label for="nom">Votre nom</label><input class="field" id="nom" autocomplete="name" required>
+          ${mode === 'inscription' ? `<h3 style="margin:0 0 4px">Créez votre compte : le premier mois est offert</h3><p class="soft" style="margin:0 0 6px">Sans engagement.</p><label for="nom">Votre nom</label><input class="field" id="nom" autocomplete="name" required>
           <label for="tel">Votre numéro WhatsApp</label><input class="field" id="tel" type="tel" autocomplete="tel" inputmode="tel" required>` : ''}
           <label for="email">E-mail</label><input class="field" id="email" type="email" autocomplete="email" required>
           <label for="mdp">Mot de passe</label><input class="field" id="mdp" type="password" autocomplete="${mode === 'inscription' ? 'new-password' : 'current-password'}" minlength="6" required>

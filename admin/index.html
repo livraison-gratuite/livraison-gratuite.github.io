@@ -58,7 +58,6 @@ const SITE = "https://livraison-gratuite.github.io/boutique/";
 if (VENDOO){
   document.title = 'Vendoo';
   document.querySelector('link[rel=manifest]').href = '../vendoo/manifest.webmanifest';
-  const ic = document.querySelector('link[rel=apple-touch-icon]'); if (ic) ic.href = '../vendoo/icon-192.png';
   document.documentElement.classList.add('vendoo');
 }
 </script>
@@ -1388,12 +1387,113 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .turow:last-child{border-bottom:0}.tunum{flex:0 0 28px;height:28px;border-radius:50%;background:#0b1433;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
 .tutx{flex:1;display:flex;flex-direction:column}.tutx small{color:var(--muted);font-size:12.5px;margin-top:2px}.tupl{color:#1d4ed8;font-size:14px}
 .tuvid{width:100%;max-height:70vh;border-radius:14px;background:#0b1433;display:block}
+
+
+/* ===================== SYSTÈME DE DESIGN (jetons communs) ===================== */
+:root{--pg:#F1F1F1;--chip:#F1F1F1;--elev:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06);--btn:#303030;--onbtn:#FFFFFF;--wa:#0F7B43}
+.vband{z-index:39}
+@media (prefers-color-scheme:dark){:root{--pg:#0B0B0B;--chip:#262626;--elev:0 0 0 1px rgba(255,255,255,.06);--btn:#EDEDED;--onbtn:#111111;--wa:#3DDC84}}
+
+/* ===================== FINITIONS GÉNÉRALES ===================== */
+/* Bandeau d'abonnement : une seule ligne, sobre */
+.vband{padding:8px 12px 8px 16px;font-size:13px;font-weight:500;gap:12px;background:var(--card)!important;color:var(--ink)!important;border-bottom:1px solid var(--line);white-space:nowrap}
+.vband span{overflow:hidden;text-overflow:ellipsis}
+.vband a{padding:6px 12px!important;border-radius:8px!important;font-size:13px;font-weight:600!important;background:var(--btn)!important;color:var(--onbtn)!important}
+html.ordi .vband{font-size:12.5px;padding:8px 12px}
+/* Bouton principal : sobre, comme l'administration Shopify */
+.btn.blue{background:var(--btn)!important;color:var(--onbtn)!important}
+/* TikTok : pas de rouge criard, on garde le noir et blanc de la marque */
+.tt-top .chip.on{background:#FFFFFF;border-color:#FFFFFF;color:#111111}
+.btn.tt{background:#FFFFFF;color:#111111;font-weight:600}
+/* Abandons : boutons homogènes, une seule action mise en avant */
+.ab{padding:16px 0}
+.ab .l1 b{font-weight:600;font-size:15.5px}
+.ab p{font-size:14px;line-height:1.45;margin:3px 0 12px}
+.ab .row{gap:8px}
+.ab .row a,.ab .row button{height:40px;padding:0 10px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600;font-size:14px;background:var(--chip);color:var(--ink)}
+.ab .row .a-wa,.ab .row button.a-wa{background:var(--btn)!important;color:var(--onbtn)!important}
+html.ordi .ab .row .a-wa{background:var(--btn)!important;border-color:var(--btn)!important;color:var(--onbtn)!important}
+html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(--pcline)!important;color:var(--ink)!important}
+/* Liste des commandes : lecture rapide */
+.order{padding:14px 2px}
+.order .l1 b{font-weight:600!important;font-size:15.5px!important;letter-spacing:-.01em}
+.order .l1 span{font-weight:600;font-variant-numeric:tabular-nums}
+.order .l2{color:var(--soft)!important;font-size:14px!important;margin:3px 0 8px!important}
+.order .l3{gap:6px}
+.tag{font-size:12.5px}
+.badge{font-weight:550}
+/* Titres de pages */
+.page h1{font-size:24px;font-weight:650;letter-spacing:-.025em}
+/* ===================== FICHE COMMANDE (téléphone) ===================== */
+.detail.plein.oc2{padding:0;background:var(--pg)}
+.oc2 .cmdbar{margin:0;padding:calc(env(safe-area-inset-top) + 6px) 6px 6px;gap:2px;background:var(--pg);border-bottom:1px solid transparent}
+.oc2 .cmdbar .sp{font-size:13px;font-weight:500;color:var(--soft);text-align:left;padding-left:4px}
+.oc2 .cmdbar button{width:40px;height:40px;border-radius:10px}
+.oc2 .cmdbar svg{width:20px;height:20px}
+.oc2 .ocplus svg{fill:currentColor;stroke-width:1}
+.ocwrap{padding:4px 12px 110px;display:flex;flex-direction:column;gap:10px}
+.och{padding:6px 4px 8px}
+.och h2{font-size:26px!important;font-weight:650;letter-spacing:-.025em;line-height:1.1;margin:0}
+.och p{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.ocst{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ocst .badge{font-size:12.5px;padding:3px 9px;border-radius:7px}
+.ocpay{font-size:12.5px;font-weight:550;padding:3px 9px;border-radius:7px;background:var(--chip);color:var(--soft)}
+.ocb{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--elev)}
+.ocb h3{font-size:13px!important;font-weight:600;color:var(--soft);margin:0 0 10px;letter-spacing:0}
+.occl{display:flex;align-items:center;gap:12px}
+.ocav{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.02em}
+.occl b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.occl small{display:block;color:var(--soft);font-size:14px;margin-top:1px;font-variant-numeric:tabular-nums}
+.ocact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ocact>a,.ocact>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:62px;border-radius:12px;background:var(--chip);color:var(--ink);font-size:12.5px;font-weight:600;transition:background .15s}
+.ocact svg{width:20px;height:20px}
+.ocact>a:active,.ocact>button:active{background:var(--line)}
+.ocact>a.wa{color:var(--wa)}
+.ocact>button.fait{color:var(--ok)}
+.ocadr{display:flex;align-items:center;gap:10px;justify-content:space-between;color:inherit}
+.ocadr span{min-width:0}.ocadr b{display:block;font-size:15px;font-weight:550;line-height:1.35}
+.ocadr small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.ocadr svg{flex:0 0 18px;width:18px;height:18px;color:var(--soft)}
+.ocli{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.ocli span{color:var(--soft)}.ocli b{font-weight:550;text-align:right}
+.ocart{display:flex;align-items:center;gap:12px}
+.ocart img,.ocimg{flex:0 0 48px;width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--chip);border:1px solid var(--line)}
+.ocimg{display:grid;place-items:center;color:var(--soft)}.ocimg svg{width:22px;height:22px}
+.ocart>div{flex:1;min-width:0}
+.ocart b{display:block;font-size:14.5px;font-weight:550;line-height:1.35}
+.ocart small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.ocq{color:var(--soft);font-size:13.5px;white-space:nowrap}
+.ocsum{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ocsum>div{display:flex;justify-content:space-between;gap:12px}
+.ocsum>div>span:first-child{color:var(--soft)}
+.ocsum .tot{padding-top:10px;margin-top:2px;border-top:1px solid var(--line);align-items:baseline}
+.ocsum .tot span{color:var(--ink)!important;font-weight:600}
+.ocsum .tot b{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ocnote{font-size:14.5px;line-height:1.5;white-space:pre-line}
+.ocdl{display:flex;flex-direction:column;gap:10px;margin:0}
+.ocdl>div{display:grid;grid-template-columns:42% 1fr;gap:12px;font-size:14px}
+.ocdl dt{color:var(--soft)}.ocdl dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.ocfoot{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.ocsel{flex:1;min-width:0;position:relative;display:block}
+.ocsel>span{position:absolute;left:13px;top:6px;font-size:11px;font-weight:600;color:var(--soft);pointer-events:none}
+.ocsel select{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--pg);color:var(--ink);font:600 15px "Inter",sans-serif;padding:16px 34px 2px 12px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.ocsave{flex:0 0 auto;height:48px;padding:0 20px;border-radius:12px;background:var(--btn);color:var(--onbtn);font-weight:600;font-size:15px}
+.ocsave[disabled]{opacity:.6}
+.oc2.fantome .ocfoot{display:none}
+/* Fiche commande — ordinateur */
+.pccmd .pcart{display:flex;align-items:center;gap:12px}
+.pccmd .pcart>div{flex:1;min-width:0}
+.pccmd .pcph{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:var(--chip)}
+.pccmd .pcq{color:var(--soft);font-size:13.5px;margin-right:12px}
+.pccmd .pccl{margin-bottom:12px}
+.pccmd .pcbtn.wa{background:var(--pccard,var(--card))!important;color:var(--wa)!important;border:1px solid var(--line)!important}
+.pccmd #dsup{color:var(--ink)!important}
+
 </style>
 </head>
 <body>
 <!-- Écran de démarrage : logo seul au centre, fond blanc (comme Shopify) -->
 <div id="demarrage" style="position:fixed;inset:0;z-index:999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .15s"><img src="logo-v8-192.png" alt="" width="132" height="132" id="demLogo"></div>
-<script>if (VENDOO) document.getElementById('demLogo').src = '../vendoo/icon-192.png';</script>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></div>
 <div class="vband hidden" id="vband" role="status"></div>
 <div class="app" id="app"></div>
@@ -1737,7 +1837,7 @@ function nettoyerHtml(h){
         const reg = await navigator.serviceWorker?.getRegistration();
         if (document.visibilityState !== 'visible'){
           const nA = Math.max(1, parseInt(o.qte, 10) || parseInt(String(o.offre || ''), 10) || 1);
-          const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: VID ? '../vendoo/icon-192.png' : 'icon-commande-v5.png', badge: 'badge-commande-v2-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
+          const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: 'icon-commande-v5.png', badge: 'badge-commande-v2-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
           if (reg) reg.showNotification('Commande #' + o.numero, opts); else new Notification('Commande #' + o.numero, opts);
         }
       }
@@ -3273,9 +3373,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   const PAYER = 'https://livraison-gratuite.github.io/vendoo/#compte';
   function vendooBandeau(L){
     const el = document.getElementById('vband'); if (!el) return;
-    const t = L.statut === 'essai' ? `🎁 Mois gratuit Vendoo : ${L.jours} jour${L.jours > 1 ? 's' : ''} restant${L.jours > 1 ? 's' : ''}.`
-      : L.statut === 'grace' ? `⚠️ Abonnement Vendoo terminé : tes boutiques seront coupées dans ${L.grace} jour${L.grace > 1 ? 's' : ''}.`
-      : L.statut === 'actif' && L.alerte ? `⏳ Ton abonnement Vendoo se termine dans ${L.jours} jour${L.jours > 1 ? 's' : ''}.` : '';
+    const t = L.statut === 'essai' ? `Essai gratuit · ${L.jours} jour${L.jours > 1 ? 's' : ''} restant${L.jours > 1 ? 's' : ''}`
+      : L.statut === 'grace' ? `Abonnement terminé · boutiques coupées dans ${L.grace} jour${L.grace > 1 ? 's' : ''}`
+      : L.statut === 'actif' && L.alerte ? `Ton abonnement se termine dans ${L.jours} jour${L.jours > 1 ? 's' : ''}` : '';
     el.innerHTML = t ? `<span>${t}</span><a href="${PAYER}" target="_blank" rel="noopener">${L.statut === 'essai' ? 'M’abonner' : 'Renouveler'}</a>` : '';
     el.classList.toggle('essai', L.statut === 'essai');
     el.classList.toggle('hidden', !t);
@@ -3288,7 +3388,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       : L.statut === 'bloque' ? 'Contacte Vendoo pour réactiver ton compte.'
       : 'Ton abonnement Vendoo est terminé' + (L.expire ? ' depuis le ' + esc(L.expire) : '') + '. Rien n’est perdu : tes produits et commandes reviennent dès que ton paiement est validé.';
     const ov = document.createElement('div'); ov.id = 'vbloc'; ov.className = 'vbloc';
-    ov.innerHTML = `<div><img src="../vendoo/icon-192.png" alt="" width="72" height="72"><h1>${titre}</h1><p>${texte}</p>
+    ov.innerHTML = `<div><img src="logo-v8-192.png" alt="" width="72" height="72"><h1>${titre}</h1><p>${texte}</p>
       <a class="btn blue" href="${PAYER}">${L.statut === 'inconnu' ? 'Ouvrir mon compte Vendoo' : L.essaiFini ? 'M’abonner' : 'Payer mon abonnement'}</a>
       <button class="btn ghost" id="vRe" style="margin-top:10px">J’ai payé, réessayer</button></div>`;
     document.body.appendChild(ov); finDemarrage();
@@ -3300,7 +3400,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (M.actif){ if (ex){ ex.remove(); toast('Envoi des e-mails activé'); } return; }
     if (ex) return;
     const ov = document.createElement('div'); ov.id = 'vmbloc'; ov.className = 'vbloc vmbloc';
-    ov.innerHTML = `<div><img src="../vendoo/icon-192.png" alt="" width="64" height="64">
+    ov.innerHTML = `<div><img src="logo-v8-192.png" alt="" width="64" height="64">
       <h1>${M.deja ? 'Réactive l’envoi des e-mails' : 'Active l’envoi des e-mails depuis ton Gmail'}</h1>
       <p>${M.deja ? 'L’autorisation de ton Gmail' + (M.email ? ' (' + esc(M.email) + ')' : '') + ' ne répond plus. Réactive-la pour continuer.' : 'Étape obligatoire pour continuer.'} Les e-mails de ta boutique (nouvelles commandes, alertes et relances de ton agence) partent de ton propre Gmail : ta limite d’envoi n’est partagée avec personne et aucun e-mail n’est perdu.</p>
       <ol class="vmsteps"><li>Touche «&nbsp;Activer avec mon Gmail&nbsp;».</li><li>Choisis ton compte Google, puis touche «&nbsp;Autoriser&nbsp;».</li>
@@ -3444,7 +3544,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   function login(msg){
     nav.classList.add('hidden');
     app.innerHTML = `<form class="login" id="lf">
-      <div class="logo"><img src="${VENDOO ? '../vendoo/icon-192.png' : 'logo-v8-192.png'}" alt=""></div>
+      <div class="logo"><img src="logo-v8-192.png" alt=""></div>
       <h1>Ta boutique, en direct.</h1>
       <p>Entre le mot de passe de l'application. Tu le trouves dans ton Google Sheets, onglet « Réglages ».</p>
       <div class="pw"><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe"><button type="button" class="pwb" id="pwOeil" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -4046,7 +4146,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     return `<div class="detail plein pccmd" role="dialog" aria-modal="true" aria-label="Commande ${esc(o.numero)}"><div class="pcin">
       <div class="pchd">
         <button class="pcico" id="cmdBack" aria-label="Retour aux commandes" title="Retour (Échap)">${SVG('<path d="M15 18l-6-6 6-6"/>')}</button>
-        <div class="pctit"><h2>Commande #${esc(o.numero)}</h2>${badge(o.statut)}<p>${esc(dayName(o.date))} à ${esc(o.heure)} · ${esc(o.pays)}${o.source ? ' · ' + esc(o.source) : ''}</p></div>
+        <div class="pctit"><h2>Commande #${esc(o.numero)}</h2>${badge(o.statut)}<p>${esc(dayName(o.date))} à ${esc(o.heure)} · ${esc(o.pays)}${o.source ? ' · ' + esc(nomSource(o.source)) : ''}</p></div>
         <div class="pcact">
           <button class="pcbtn" id="cmdPdf">${SVG('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>')}<span>Bon de commande</span></button>
           <button class="pcbtn" id="dsup">${ic('corbeille')}<span>Supprimer</span></button>
@@ -4054,55 +4154,72 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         </div></div>
       <div class="pcgrid"><div class="pccol">
         <section class="pccard"><h3>Article</h3>
-          <div class="pcart"><div><b>${esc(o.produit)}</b><small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></div><span>${esc(fmt(o.total, o.devise))}</span></div>
-          <div class="pcsum">${lig('Livraison', o.livraison)}<div class="pcl tot"><span>À encaisser à la livraison</span><b>${esc(fmt(o.total, o.devise))}</b></div></div></section>
+          <div class="pcart">${photoCmd(o) ? `<img class="pcph" src="${esc(photoCmd(o))}" alt="">` : `<span class="pcph ocimg">${SVG('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>')}</span>`}<div><b>${esc(o.produit)}</b><small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></div><span class="pcq">× ${esc(Number(o.qte) || 1)}</span><span>${esc(fmt(o.total, o.devise))}</span></div>
+          <div class="pcsum">${lig('Créneau de livraison', o.livraison)}<div class="pcl"><span>Livraison</span><b>Gratuite</b></div><div class="pcl tot"><span>À encaisser à la livraison</span><b>${esc(fmt(o.total, o.devise))}</b></div></div></section>
         <section class="pccard"><h3>Statut de la commande</h3>
           <div class="pcst"><select class="st" id="st" aria-label="Statut">${D.statuts.map(x => `<option ${x === o.statut ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn blue" id="save">Enregistrer</button></div></section>
-        ${o.campagne || o.ensemble || o.pub ? `<section class="pccard"><h3>Publicité</h3>${lig('Campagne', o.campagne)}${lig('Ensemble de pub', o.ensemble)}${lig('Publicité', o.pub)}</section>` : ''}
+        ${o.source || o.campagne || o.ensemble || o.pub ? `<section class="pccard"><h3>Origine de la commande</h3>${lig('Source', o.source ? nomSource(o.source) : '')}${lig('Campagne', o.campagne)}${lig('Ensemble de publicités', o.ensemble)}${lig('Publicité', o.pub)}</section>` : ''}
       </div><div class="pccol">
-        <section class="pccard"><h3>Client</h3><p class="pcnom">${esc(o.nom || 'Sans nom')}</p>
-          <p class="pctel">${esc(telJoli(tel))}</p>
+        <section class="pccard"><h3>Client</h3><div class="occl pccl"><span class="ocav">${esc(initiales(o.nom))}</span><div><b>${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(tel))}</small></div></div>
           <div class="pcbtns"><a class="pcbtn" href="tel:+${tel}">Appeler</a><a class="pcbtn wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a><button class="pcbtn" data-copytel="${esc(telJoli(tel))}">Copier le numéro</button></div></section>
         <section class="pccard"><h3>Adresse de livraison</h3><p>${esc(o.adresse || '—')}</p><p class="pcsoft">${esc(o.pays)}</p><a class="pclien" href="${carte}" target="_blank" rel="noopener">Voir sur la carte</a></section>
-        ${o.commentaire ? `<section class="pccard"><h3>Commentaire</h3><p>${esc(o.commentaire)}</p></section>` : ''}
+        ${o.commentaire ? `<section class="pccard"><h3>Note du client</h3><p>${esc(o.commentaire)}</p></section>` : ''}
       </div></div>
       <button id="close" hidden></button></div></div>`;
   }
+  /* Photo du produit commandé (si la liste des produits est connue) */
+  function photoCmd(o){ try { const nom = String(o.produit || '').trim(); const L = [].concat((typeof PR !== 'undefined' && PR && PR.produits) || [], (pubData && pubData.produits) || []);
+    const p = L.find(x => x.nom === nom) || L.find(x => x.nom && nom.startsWith(x.nom)); return p && p.photos && p.photos[0] ? vignette(p.photos[0], 160) : ''; } catch(e){ return ''; } }
+  const initiales = n => String(n || '').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || '?';
   function pageCommande(o, sens){
     if (estOrdi()) return pageCommandePC(o);
     const tel = String(o.tel).replace(/\D/g, ''), SVG = SVGd;
     const i = listeDetail.indexOf(o.numero), prec = listeDetail[i - 1], suiv = listeDetail[i + 1];
-    return `<div class="detail plein ${sens ? 'glisse-' + sens : ''}" role="dialog" aria-modal="true" aria-label="Commande ${esc(o.numero)}">
+    const carte = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(String(o.adresse || '').replace(/\s+[–-]\s+/g, ', ') + ', ' + o.pays);
+    const ph = photoCmd(o), liv = String(o.livraison || '').trim();
+    const qte = Number(o.qte) || 1;
+    const orig = [['Source', o.source ? nomSource(o.source) : ''], ['Campagne', o.campagne], ['Ensemble de publicités', o.ensemble], ['Publicité', o.pub]].filter(x => String(x[1] || '').trim());
+    const CHEV = SVG('<path d="M9 18l6-6-6-6"/>');
+    return `<div class="detail plein oc2 ${sens ? 'glisse-' + sens : ''}" role="dialog" aria-modal="true" aria-label="Commande ${esc(o.numero)}">
       <div class="cmdbar"><button id="cmdBack" aria-label="Retour">${SVG('<path d="M15 18l-6-6 6-6"/>')}</button>
+        <span class="sp">${i + 1} sur ${listeDetail.length}</span>
         <button data-aller="${esc(prec || '')}" ${prec ? '' : 'disabled'} aria-label="Commande précédente">${SVG('<path d="M18 15l-6-6-6 6"/>')}</button>
         <button data-aller="${esc(suiv || '')}" ${suiv ? '' : 'disabled'} aria-label="Commande suivante">${SVG('<path d="M6 9l6 6 6-6"/>')}</button>
-        <span class="sp">${i + 1} / ${listeDetail.length}</span>
-        <button id="cmdPdf" aria-label="Bon de commande en PDF">${SVG('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>')}</button></div>
-      <div class="dnav" style="display:none"><button class="dnavb" data-aller="${esc(prec || '')}" ${prec ? '' : 'disabled'} aria-label="Commande précédente">‹</button><span>${i + 1} / ${listeDetail.length}</span><button class="dnavb" data-aller="${esc(suiv || '')}" ${suiv ? '' : 'disabled'} aria-label="Commande suivante">›</button></div>
-      <h2>Commande #${esc(o.numero)}</h2>
-      <p class="sub">${esc(dayName(o.date))} à ${esc(o.heure)} · ${esc(o.pays)}${o.source ? ' · ' + esc(nomSource(o.source)) : ''}</p>
-      ${badge(o.statut)}
-      <div class="ticket">
-        <div class="row"><span>Client</span><span>${esc(o.nom)}</span></div>
-        <div class="row"><span>Téléphone</span><span>${esc(telJoli(tel))}</span></div>
-        <div class="row"><span>Adresse</span><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(o.adresse || '').replace(/\s+[–-]\s+/g, ', ') + ', ' + o.pays)}" target="_blank" rel="noopener">${esc(o.adresse)}<small>📍 Voir sur la carte</small></a></div>
-        <div class="row"><span>Produit</span><span>${esc(o.produit)}</span></div>
-        <div class="row"><span>Offre</span><span>${esc(o.offre)}</span></div>
-        ${String(o.livraison || '').trim() ? `<div class="row"><span>Livraison</span><span>${esc(o.livraison)}</span></div>` : ''}
-        ${o.campagne ? `<div class="row"><span>Campagne</span><span>${esc(o.campagne)}</span></div>` : ''}
-        ${o.ensemble ? `<div class="row"><span>Ensemble de pub</span><span>${esc(o.ensemble)}</span></div>` : ''}
-        ${o.pub ? `<div class="row"><span>Publicité</span><span>${esc(o.pub)}</span></div>` : ''}
-        ${o.commentaire ? `<div class="row"><span>Commentaire</span><span>${esc(o.commentaire)}</span></div>` : ''}
-        <div class="row total"><span>À encaisser</span><span>${esc(fmt(o.total, o.devise))}</span></div>
+        <button class="ocplus" aria-label="Plus d’options">${SVG('<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>')}</button></div>
+      <div class="ocwrap">
+      <header class="och">
+        <h2>#${esc(o.numero)}</h2>
+        <p>${esc(dayName(o.date))} à ${esc(o.heure)} · ${esc(o.pays)}</p>
+        <div class="ocst">${badge(o.statut)}<span class="ocpay">Paiement à la livraison</span></div>
+      </header>
+      <section class="ocb">
+        <div class="occl"><span class="ocav">${esc(initiales(o.nom))}</span><div><b>${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(tel))}</small></div></div>
+        <div class="ocact">
+          <a href="tel:+${tel}">${SVG('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}<span>Appeler</span></a>
+          <a class="wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">${SVG('<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>')}<span>WhatsApp</span></a>
+          <button data-copytel="${esc(telJoli(tel))}">${SVG('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>')}<span class="cpl">Copier</span></button>
+        </div>
+      </section>
+      <section class="ocb">
+        <h3>Livraison</h3>
+        <a class="ocadr" href="${carte}" target="_blank" rel="noopener"><span><b>${esc(o.adresse || 'Adresse non renseignée')}</b><small>${esc(o.pays)}</small></span>${CHEV}</a>
+        ${liv ? `<div class="ocli"><span>Créneau</span><b>${esc(liv)}</b></div>` : ''}
+      </section>
+      <section class="ocb">
+        <h3>Article</h3>
+        <div class="ocart">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<span class="ocimg">${SVG('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>')}</span>`}
+          <div><b>${esc(o.produit)}</b><small>${esc(o.offre || (qte + ' pièce' + (qte > 1 ? 's' : '')))}</small></div><span class="ocq">× ${qte}</span></div>
+        <div class="ocsum"><div><span>Livraison</span><span>Gratuite</span></div>
+          <div class="tot"><span>À encaisser</span><b>${esc(fmt(o.total, o.devise))}</b></div></div>
+      </section>
+      ${o.commentaire ? `<section class="ocb"><h3>Note du client</h3><p class="ocnote">${esc(o.commentaire)}</p></section>` : ''}
+      ${orig.length ? `<section class="ocb"><h3>Origine de la commande</h3><dl class="ocdl">${orig.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : ''}
       </div>
-      <div class="actions"><a class="a-call" href="tel:+${tel}">📞 Appeler</a><a class="a-wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a></div>
-      <button class="copy" data-copytel="${esc(telJoli(tel))}">📋 Copier le numéro (${esc(telJoli(tel))})</button>
-      <label class="lbl" for="st">Statut de la commande</label>
-      <select class="st" id="st">${D.statuts.map(s => `<option ${s === o.statut ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
-      <button class="btn blue" id="save" style="margin-top:12px">Enregistrer le statut</button>
-      <button class="btn ghost" id="close" style="margin-top:10px;display:none">Fermer</button>
-      <button class="lnk dsuppr" id="dsup">🗑 Mettre à la corbeille (test, erreur…)</button></div>`;
+      <div class="ocfoot"><label class="ocsel"><span>Statut</span><select class="st" id="st" aria-label="Statut de la commande">${D.statuts.map(s => `<option ${s === o.statut ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+        <button class="ocsave" id="save">Enregistrer</button></div>
+      <button id="cmdPdf" hidden></button><button id="dsup" hidden></button><button id="close" hidden></button></div>`;
   }
+
   function detail(num, sens, ovExistant){
     const o = D.commandes.find(x => x.numero === num); if (!o) return;
     if (!listeDetail.includes(num)) listeDetail = D.commandes.map(x => x.numero);
@@ -4139,6 +4256,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       placer(-c * w, 200); setTimeout(() => detail(n, null, ov), 205); };
     ov.querySelectorAll('[data-aller]').forEach(b => b.onclick = () => aller(b.dataset.aller, b.dataset.aller === suiv ? 'g' : 'd'));
     ov.querySelector('#cmdBack').onclick = () => close();
+    const plus = ov.querySelector('.ocplus');
+    if (plus) plus.onclick = () => { const m = document.createElement('div'); m.className = 'overlay';
+      m.innerHTML = `<div class="detail pmsheet" role="dialog" aria-modal="true" aria-label="Options de la commande"><div class="grab"></div><div class="pmtete"><b>Commande #${esc(o.numero)}<br><small style="font-weight:500;color:var(--soft)">${esc(o.nom || '')}</small></b></div>
+        <button data-x="pdf">Télécharger le bon de commande</button><button data-x="tel">Copier le numéro du client</button><button data-x="sup" class="danger">Mettre à la corbeille</button><button data-x="non" class="annul">Annuler</button></div>`;
+      m.onclick = async e => { if (e.target === m) return m.remove(); const t = e.target.closest('[data-x]'); if (!t) return; m.remove();
+        if (t.dataset.x === 'pdf') ov.querySelector('#cmdPdf').click();
+        if (t.dataset.x === 'sup') ov.querySelector('#dsup').click();
+        if (t.dataset.x === 'tel') { const v = telJoli(String(o.tel).replace(/\D/g, '')); try { await navigator.clipboard.writeText(v); toast('Numéro copié'); } catch(x){ prompt('Téléphone :', v); } } };
+      document.body.appendChild(m); };
     ov.querySelector('#cmdPdf').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await bonDeCommande(o); } catch(x){ alert('PDF impossible : ' + x.message); } b.disabled = false; };
     // le téléphone peut annuler le geste (touchcancel) : on termine proprement dans ce cas aussi
     let x0 = 0, y0 = 0, x1 = 0, y1 = 0, suivi = false, horiz = null, pts = [];
@@ -4567,6 +4693,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const t = b.dataset.copytel, label = b.textContent;
       try { await navigator.clipboard.writeText(t); }
       catch(e){ const i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); } catch(x){} i.remove(); }
+      const cl = b.querySelector('.cpl'); if (cl) { const l0 = cl.textContent; cl.textContent = 'Copié'; b.classList.add('fait'); setTimeout(() => { cl.textContent = l0; b.classList.remove('fait'); }, 1500); return; }
       b.textContent = '✓ Numéro copié'; setTimeout(() => b.textContent = label, 1500);
     });
   }
@@ -4653,9 +4780,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const carte = (a, i) => `<div class="ab ${aRelancer(a) ? '' : 'fait'}">
         <div class="l1"><b>${esc(a.nom || 'Sans nom')}</b><span class="tag">${esc(dayName(a.date))} ${esc(a.heure)}</span></div>
         <p>${esc(a.produit)} · ${esc(/^\d+$/.test(String(a.offre).trim()) ? a.offre + (a.offre > 1 ? ' pièces' : ' pièce') : a.offre)} · ${esc(/^\d+$/.test(String(a.prix).replace(/\s/g, '')) ? fmt(String(a.prix).replace(/\s/g, ''), a.devise || (D && D.devise) || 'FCFA') : a.prix)} · ${esc(a.pays)}${!aRelancer(a) ? ` · <b class="okrel">✓ ${esc(a.suivi)}</b>` : ''}</p>
-        <div class="row"><a class="a-call" href="tel:+${esc(String(a.tel).replace(/\D/g,''))}">📞 Appeler</a><button data-copytel="${esc(telJoli(a.tel))}">📋 Copier</button>${
-          aRelancer(a) ? (a.lien ? `<a class="a-wa" href="${esc(a.lien)}" target="_blank" rel="noopener" data-rel="${i}" data-wa="1">📲 Relancer</a>` : `<button class="a-wa" data-rel="${i}">✓ Fait</button>`)
-                       : `<button data-annule="${i}">↩ Annuler</button>`}</div></div>`;
+        <div class="row"><a class="a-call" href="tel:+${esc(String(a.tel).replace(/\D/g,''))}">Appeler</a><button data-copytel="${esc(telJoli(a.tel))}">Copier</button>${
+          aRelancer(a) ? (a.lien ? `<a class="a-wa" href="${esc(a.lien)}" target="_blank" rel="noopener" data-rel="${i}" data-wa="1">Relancer</a>` : `<button class="a-wa" data-rel="${i}">Fait</button>`)
+                       : `<button data-annule="${i}">Annuler</button>`}</div></div>`;
     const tous = D.abandons.map((a, i) => [a, i]).filter(([a]) => a.suivi !== 'Numéro invalide'), afaire = tous.filter(([a]) => aRelancer(a)), faits = tous.filter(([a]) => !aRelancer(a));
     app.innerHTML = `<div class="page"><h1>Abandons</h1>
       <p class="tag" style="margin:-6px 0 8px">Appelez ou écrivez au client, puis touchez « Fait » : il passe dans « Déjà relancés ».</p>
@@ -6799,7 +6926,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '217';
+  const VERSION_APP = '218';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
