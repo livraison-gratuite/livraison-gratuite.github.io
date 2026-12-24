@@ -21,8 +21,8 @@ const ABANDONS = ['Clarisse A.', 'Seydou K.', 'Nadège B.'].map((nom, i) => { co
 function dash() {
   const ca = CMDS.reduce((s, c) => s + (c.statut !== 'Annulée' ? c.total : 0), 0);
   return { ok: true, periode: 'jour', parJour: false, debut: '', fin: '', etiquettes: ['08h', '10h', '12h', '14h', '16h', '18h'], partiel: 5, live: 3, liveParProduit: { 'Lampe solaire LED 300 W': 2, 'Mixeur portable rechargeable': 1 },
-    cur: { commandes: CMDS.length, ca: { FCFA: ca }, caLivre: { FCFA: 30000 }, livrees: 2, annulees: 1, confirmees: 2, visites: 412 },
-    prev: { commandes: 5, ca: { FCFA: 76000 }, caLivre: {}, livrees: 1, annulees: 0, confirmees: 1, visites: 298 },
+    cur: { commandes: CMDS.length, ca: { FCFA: ca }, caLivre: { FCFA: 30000 }, livrees: 2, livreesCmd: 2, annulees: 1, retournees: 0, confirmees: 2, visites: 412 },
+    prev: { commandes: 5, ca: { FCFA: 76000 }, caLivre: {}, livrees: 1, livreesCmd: 1, annulees: 0, retournees: 0, confirmees: 1, visites: 298 },
     serie: { ventes: [15000, 27000, 12500, 30000, 27000, 15000], commandes: [1, 2, 1, 2, 1, 1], visites: [40, 75, 66, 90, 81, 60] }, serieP: { ventes: [12500, 15000, 0, 27000, 12500, 9000], commandes: [1, 1, 0, 2, 1, 0], visites: [30, 50, 41, 70, 60, 47] },
     devise: 'FCFA', commandes: CMDS, abandons: ABANDONS, statuts: STATUTS, dernier: { numero: CMDS[0].numero, total: CMDS[0].total, devise: 'FCFA', produit: CMDS[0].produit, nom: CMDS[0].nom, pays: 'CI' },
     sheetUrl: 'https://docs.google.com/spreadsheets/d/exemple/edit', boutique: 'Kalia Shop', onesignal: 'x', notifs: 2, vendoo: { statut: 'essai', expire: '23/12/2026', jours: 6 } };

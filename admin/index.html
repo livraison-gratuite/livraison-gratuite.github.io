@@ -1508,8 +1508,8 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .abl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--btn);color:var(--onbtn);font-weight:800;font-size:13px}
 .abc dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:13px;margin:0}.abc dt{color:var(--soft)}.abc dd{margin:0;font-weight:700;text-align:right}
 .abv{font-size:13.5px;line-height:1.5;margin:10px 0 0}.aba{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.aba .btn{width:auto;flex:1 1 auto;padding:9px 12px;font-size:13.5px;margin:0}
-.demobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:#111827;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.demobar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.demobar a{flex:none;background:#fff;color:#111827;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 14px}
+.demobar{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:#111827;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.demobar span{white-space:nowrap;flex:none}.demobar a{flex:none;background:#fff;color:#111827;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 14px}
 @media (min-width:1000px){.demobar{bottom:20px}}
 .svrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .svn{flex:1;min-width:0}.svn b{display:block;font-size:14.5px;font-weight:600}
@@ -1831,7 +1831,7 @@ function nettoyerHtml(h){
   // Démo : connecté d'office à la boutique fictive, avec un bandeau qui rappelle que rien n'est enregistré
   if (window.DEMO && window.VDEMO){ if (!S.get('adm_key')) S.set('adm_key', 'demo');
     const bd = () => { if (document.querySelector('.demobar')) return; const el = document.createElement('div'); el.className = 'demobar'; el.setAttribute('role', 'note');
-      el.innerHTML = '<span><b>Démo</b> · rien n’est enregistré</span><a href="https://getvendoo.com/#inscription">Créer ma boutique</a>'; document.body.appendChild(el); document.body.classList.add('demo'); };
+      el.innerHTML = '<span><b>Mode démo</b></span><a href="https://getvendoo.com/#inscription">Créer ma boutique</a>'; document.body.appendChild(el); document.body.classList.add('demo'); };
     if (document.body) bd(); else document.addEventListener('DOMContentLoaded', bd); }
   const VUES = ['home','orders','abandons','tiktok','products','settings','apercu','direct'];
   /* ---------- Affichage Ordinateur / Mobile (sur PC) ---------- */
@@ -1847,7 +1847,7 @@ function nettoyerHtml(h){
   grandEcran.addEventListener ? grandEcran.addEventListener('change', () => { appliquerVue(); render(); }) : 0;
   const vueDemandee = new URLSearchParams(location.search).get('v');
   /* Nom de la boutique masqué par défaut (comme un compte bancaire) : l'œil l'affiche */
-  let nomVisible = false;
+  let nomVisible = !!window.DEMO;   // démo : le nom fictif « Kalia Shop » est affiché d'office
   const ICO_BOUTIQUE = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M4 9.8 5.8 5.2C6.2 4.4 6.9 4 7.7 4h8.6c.8 0 1.5.4 1.9 1.2L20 9.8a2.67 2.3 0 0 1-5.33 0 2.67 2.3 0 0 1-5.34 0A2.67 2.3 0 0 1 4 9.8z"/><path d="M5.6 11h12.8v7.5c0 .8-.7 1.5-1.5 1.5H7.1c-.8 0-1.5-.7-1.5-1.5zM13 18.4v-3.1c0-.6.5-1.1 1.1-1.1h.7c.6 0 1.1.5 1.1 1.1v3.1z"/><path d="M4 10.9a2.67 2.3 0 0 0 5.33 0 2.67 2.3 0 0 0 5.34 0 2.67 2.3 0 0 0 5.33 0" fill="none" stroke="#22E728" stroke-width="1.25"/></svg>';
   const ICO_OEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const ICO_OEIL_BARRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.5-.6 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
@@ -7066,7 +7066,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '221';
+  const VERSION_APP = '222';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
