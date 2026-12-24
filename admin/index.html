@@ -32,9 +32,25 @@
 <script>window.OneSignalDeferred = window.OneSignalDeferred || [];</script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
+/* Démo Vendoo (?demo=1) : boutique fictive « Kalia Shop », sans compte. Tout reste dans le téléphone : aucune requête au serveur. */
+window.DEMO = /[?&]demo=1(&|$)/.test(location.search);
+if (window.DEMO) document.write('<script src="demo/donnees.js"><\/script>');
+</script>
+<script>
+if (window.DEMO && window.VDEMO){
+  const f0 = window.fetch.bind(window);
+  window.fetch = (u, o) => { const s = String(u && u.url || u);
+    if (!/script\.google/.test(s)) return f0(u, o);
+    let b = {}; try { b = JSON.parse(o && typeof o.body === 'string' ? o.body : '{}'); } catch(e){}
+    if (!o || !o.body){ try { b = Object.assign(Object.fromEntries(new URL(s).searchParams), {__get: true}); } catch(e){} }
+    return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify(VDEMO.repondre(b)), {headers: {'Content-Type': 'application/json'}})), 220)); };
+  navigator.sendBeacon = () => true;
+}
+</script>
+<script>
 const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrpY_q74iQQZwkr1vrUBjczfCCVWwamG69uqnUQZsba/exec";
 // Vendoo : un abonné ouvre l'application avec ?vendoo=<son id> (gardé sur le téléphone ; ?vendoo=abro = revenir à ABROMARKET)
-const VID = (() => { let v = ''; try { const u = new URLSearchParams(location.search).get('vendoo');
+const VID = (() => { if (window.DEMO && window.VDEMO) return VDEMO.VID; let v = ''; try { const u = new URLSearchParams(location.search).get('vendoo');
   if (u === 'abro') localStorage.removeItem('vendoo_v');
   else if (u && /^[a-f0-9]{10,16}$/.test(u)) localStorage.setItem('vendoo_v', u);
   v = localStorage.getItem('vendoo_v') || ''; } catch(e){} return v; })();
@@ -1480,6 +1496,58 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .ocsave{flex:0 0 auto;height:48px;padding:0 20px;border-radius:12px;background:var(--btn);color:var(--onbtn);font-weight:600;font-size:15px}
 .ocsave[disabled]{opacity:.6}
 .oc2.fantome .ocfoot{display:none}
+/* Livraisons par ville */
+.svseg{display:flex;gap:4px;padding:3px;border-radius:11px;background:var(--chip);margin:12px 0 0}
+.svseg button{flex:1;height:36px;border-radius:8px;font-size:14px;font-weight:600;color:var(--soft)}
+.svseg button.on{background:var(--card);color:var(--ink);box-shadow:var(--elev)}
+.svseg.sm button{height:30px;font-size:12.5px}
+#svL{margin-top:10px}
+.abnew{display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--elev)}.abnew label{display:grid;gap:5px;font-size:13px;color:var(--soft);font-weight:600}
+.abt{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--elev)}.abt.off{opacity:.75}.abh{font-size:12.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.abcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.abc{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.abc>b{display:block;font-size:14px;line-height:1.3;margin:4px 0 6px;overflow-wrap:anywhere}
+.abl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--btn);color:var(--onbtn);font-weight:800;font-size:13px}
+.abc dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:13px;margin:0}.abc dt{color:var(--soft)}.abc dd{margin:0;font-weight:700;text-align:right}
+.abv{font-size:13.5px;line-height:1.5;margin:10px 0 0}.aba{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.aba .btn{width:auto;flex:1 1 auto;padding:9px 12px;font-size:13.5px;margin:0}
+.demobar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:#111827;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.demobar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.demobar a{flex:none;background:#fff;color:#111827;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 14px}
+@media (min-width:1000px){.demobar{bottom:20px}}
+.svrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.svn{flex:1;min-width:0}.svn b{display:block;font-size:14.5px;font-weight:600}
+.svn small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.svbar{display:block;height:4px;border-radius:2px;background:var(--chip);margin-top:8px;overflow:hidden}
+.svbar i{display:block;height:100%;background:var(--soft)}.svbar i.ok{background:var(--ok)}.svbar i.ko{background:var(--err)}.svbar i.moy{background:#E8A33B}
+.svtx{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.svtx.ok{color:var(--ok)}.svtx.ko{color:var(--err)}
+
+/* Activité (journal) */
+.ocjlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ocjlist li{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.ocjlist li:last-child{padding-bottom:0}
+.ocjlist li i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px;background:var(--line);position:relative;z-index:1}
+.ocjlist li.on i{background:var(--ink)}
+.ocjlist li:not(:last-child)::before{content:"";position:absolute;left:4.5px;top:15px;bottom:0;width:1px;background:var(--line)}
+.ocjlist b{display:block;font-size:14px;font-weight:600}
+.ocjlist small{display:block;font-size:12.5px;color:var(--soft);margin-top:1px}
+.ocjload{padding:8px 0 0 22px}.ocjload .spin{width:16px;height:16px}
+
+/* Historique du client sur la fiche */
+.ochi{margin-top:12px;border-radius:12px;background:var(--chip)}
+.ochi>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;list-style:none;cursor:pointer}
+.ochi>summary::-webkit-details-marker{display:none}
+.ochi>summary>span:nth-child(2){flex:1;min-width:0}
+.ochi b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.ochi small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.ochi>summary svg{width:16px;height:16px;color:var(--soft);flex:0 0 16px;transition:transform .15s}
+.ochi[open]>summary svg{transform:rotate(180deg)}
+.ochd{flex:0 0 8px;height:8px;border-radius:50%;background:var(--soft)}
+.ochi.ok .ochd{background:var(--ok)}.ochi.ko .ochd{background:var(--err)}
+.ochi.ko b{color:var(--err)}
+.ochl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ochl>button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.ochl>button:last-child{border-bottom:0}
+.ochl>button>span{font-size:13.5px;font-weight:600}.ochl>button>small{grid-column:1;font-size:12.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ochl>button>.badge{grid-column:2;grid-row:1/3}
+
 /* Fiche commande — ordinateur */
 .pccmd .pcart{display:flex;align-items:center;gap:12px}
 .pccmd .pcart>div{flex:1;min-width:0}
@@ -1760,6 +1828,11 @@ function nettoyerHtml(h){
   const short = n => { n = Number(n)||0; return n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','') + ' M' : n >= 1e3 ? Math.round(n/1e3) + ' k' : String(Math.round(n)); };
 
   const SS = { get(k){ try{return sessionStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{sessionStorage.setItem(k,v)}catch(e){} } };
+  // Démo : connecté d'office à la boutique fictive, avec un bandeau qui rappelle que rien n'est enregistré
+  if (window.DEMO && window.VDEMO){ if (!S.get('adm_key')) S.set('adm_key', 'demo');
+    const bd = () => { if (document.querySelector('.demobar')) return; const el = document.createElement('div'); el.className = 'demobar'; el.setAttribute('role', 'note');
+      el.innerHTML = '<span><b>Démo</b> · rien n’est enregistré</span><a href="https://getvendoo.com/#inscription">Créer ma boutique</a>'; document.body.appendChild(el); document.body.classList.add('demo'); };
+    if (document.body) bd(); else document.addEventListener('DOMContentLoaded', bd); }
   const VUES = ['home','orders','abandons','tiktok','products','settings','apercu','direct'];
   /* ---------- Affichage Ordinateur / Mobile (sur PC) ---------- */
   const grandEcran = matchMedia('(min-width: 1000px)');
@@ -2407,7 +2480,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const K = {wa: 'WhatsApp des commandes', apres: 'Après la commande (MERCI = page de remerciement / WHATSAPP = le client envoie sur WhatsApp)', mail: 'Email qui reçoit les commandes (vide = ton Gmail)',
       pre: 'Préfixe n° commande (optionnel)', reco: 'Nouvelle commande permise si la précédente est livrée (OUI/NON)', test: 'Numéros de test (jamais bloqués, séparés par des virgules)', preuves: 'Notifications de ventes sur le site (OUI/NON)',
       coul: 'Couleur principale', logo: 'Logo (lien image, optionnel)', band: 'Bandeau du haut', fb: 'Pixel Facebook (ID)', fbj: 'Jeton API Conversions Meta (optionnel)', fbt: 'Code test événements Meta (optionnel)',
-      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
+      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', nbmail: 'E-mail affiché dans le NB', upp: 'Offre après commande – produit (identifiant)', upr: 'Offre après commande – réduction (montant)', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
       waw: 'WhatsApp API – identifiant du compte (WABA ID)', wap: 'WhatsApp API – identifiant du numéro (Phone number ID)', waj: 'WhatsApp API – jeton d’accès permanent',
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
       livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)'};
@@ -2473,6 +2546,10 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ${(() => { const v = String(V[K.nb] || '').toUpperCase(), def = VENDOO ? 'NON' : 'OUI', cur = v || (sub ? '' : def);
         return `<div class="rgc"><label>Afficher le bloc NB<small>Jours de livraison, contact WhatsApp, conditions pour l’intérieur du pays</small></label><select class="field" data-k="${esc(K.nb)}">${sub ? `<option value="" ${!cur ? 'selected' : ''}>Comme la principale</option>` : ''}<option value="OUI" ${cur === 'OUI' ? 'selected' : ''}>Oui</option><option value="NON" ${cur === 'NON' ? 'selected' : ''}>Non</option></select></div>`; })()}
       ${champ('nbwa', 'Numéro WhatsApp affiché dans le NB', VENDOO ? 'Avec l’indicatif. Vide = le WhatsApp des commandes' : 'Avec l’indicatif. Vide = 2290150420757')}
+      ${champ('nbmail', 'E-mail affiché dans le NB', VENDOO ? 'Facultatif. Vide = aucun e-mail affiché' : 'Vide = contact@abromarket.com')}
+      <h3 class="rgt">🛒 Offre après commande</h3>
+      ${champ('upp', 'Produit proposé après la commande', 'L’identifiant du produit : la fin du lien de sa page, après « p= » (ex. lampe-solaire). Vide = aucune offre. Le client l’ajoute en un clic, livré avec sa commande, en commande séparée.')}
+      ${champ('upr', 'Réduction sur ce produit', 'Montant retiré du prix de sa 1re offre (ex. 2000). Vide ou 0 = prix normal.')}
       <h3 class="rgt">✅ Garanties affichées</h3>
       ${[1, 2, 3, 4].map(n => `<div class="rggar"><b>Garantie ${n}</b>${champ('Garantie ' + n + ' – emoji', 'Emoji')}${champ('Garantie ' + n + ' – titre', 'Titre')}${champ('Garantie ' + n + ' – texte', 'Texte')}</div>`).join('')}
       <button class="btn blue" id="rgOk" style="margin-top:14px">Enregistrer</button>
@@ -2701,7 +2778,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   async function vendooAdmin(){
     const ov = document.createElement('div'); ov.className = 'overlay';
     let V = null, onglet = 'payer';
-    const VLIEN = 'https://livraison-gratuite.github.io/vendoo/';
+    const VLIEN = 'https://getvendoo.com/';
     const LIB = {actif: 'Actif', essai: 'Essai', grace: 'Grâce', attente: 'Pas payé', expire: 'Coupé', bloque: 'Suspendu'};
     const appel = async (o) => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'vendoo', action: 'admin', key}, o))}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur'); V = j; return j; };
     const dessiner = msg => {
@@ -2729,7 +2806,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           ${V.codes.map(c => `<div class="vpay"><div class="l"><b class="tx">${esc(c.code)}</b><b>${fmt(c.prix)} F / mois</b></div><div class="sub">${c.utilisations} utilisation${c.utilisations > 1 ? 's' : ''} · ${c.actif ? 'actif' : 'désactivé'}</div>
             <div class="act"><button style="background:var(--surface)" data-vc="${esc(c.code)}" data-va="${c.actif ? '0' : '1'}">${c.actif ? 'Désactiver' : 'Activer'}</button></div></div>`).join('')}
           <button class="btn blue" id="vNewCode" style="margin-top:12px">＋ Nouveau code promo</button>` : ''}
-        <a class="btn ghost" href="../vendoo/" target="_blank" rel="noopener" style="margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none">Voir le site Vendoo</a>`}
+        <a class="btn ghost" href="https://getvendoo.com/" target="_blank" rel="noopener" style="margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none">Voir le site Vendoo</a>`}
         <button class="btn ghost" id="vX" style="margin-top:10px">Fermer</button></div>`;
       ov.querySelector('#vX').onclick = () => ov.remove();
       ov.querySelectorAll('[data-vo]').forEach(b => b.onclick = () => { onglet = b.dataset.vo; dessiner(); });
@@ -3370,7 +3447,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     document.body.appendChild(m);
   }
   /* ---------- Abonnement Vendoo : alerte avant la fin, écran de coupure ---------- */
-  const PAYER = 'https://livraison-gratuite.github.io/vendoo/#compte';
+  const PAYER = 'https://getvendoo.com/#compte';
   function vendooBandeau(L){
     const el = document.getElementById('vband'); if (!el) return;
     const t = L.statut === 'essai' ? `Essai gratuit · ${L.jours} jour${L.jours > 1 ? 's' : ''} restant${L.jours > 1 ? 's' : ''}`
@@ -3419,6 +3496,22 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const vis = () => { if (!document.getElementById('vmbloc')) { document.removeEventListener('visibilitychange', vis); return; } if (document.visibilityState === 'visible') verifier(); };
     document.addEventListener('visibilitychange', vis);
   }
+  /* ---------- Hors connexion : statuts gardés sur le téléphone, envoyés dès que le réseau revient ---------- */
+  const FSTAT = { lire(){ try { return JSON.parse(S.get('adm_stfile') || '[]') || []; } catch(e){ return []; } }, ecrire(L){ S.set('adm_stfile', JSON.stringify(L)); } };
+  function stGarder(numero, statut){ const L = FSTAT.lire().filter(x => x.numero !== numero); L.push({numero, statut, t: Date.now()}); FSTAT.ecrire(L); }
+  function stAppliquer(){ if (!D || !D.commandes) return; FSTAT.lire().forEach(x => { const c = D.commandes.find(o => o.numero === x.numero); if (c) c.statut = x.statut; }); }
+  let stEnvoi = false;
+  async function stEnvoyer(){
+    if (stEnvoi || navigator.onLine === false) return; let L = FSTAT.lire(); if (!L.length) return; stEnvoi = true; let n = 0, ko = 0;
+    try { while (L.length) { const x = L[0];
+        try { await call({type: 'statut', numero: x.numero, statut: x.statut}); n++; }
+        catch(e){ if (e instanceof TypeError) break; ko++; console.error(e); }
+        L.shift(); FSTAT.ecrire(L); } }
+    finally { stEnvoi = false; }
+    if (n) { toast(n + ' statut' + (n > 1 ? 's' : '') + ' enregistré' + (n > 1 ? 's' : '') + ' sans réseau : envoyé' + (n > 1 ? 's' : '') + ' ✓'); refresh(true); }
+    else if (ko) toast('Un statut gardé sans réseau n’a pas pu être envoyé : vérifie la commande');
+  }
+  window.addEventListener('online', () => setTimeout(stEnvoyer, 1500));
   async function refresh(silent){
     if (busy) return; busy = true;
     try {
@@ -3426,7 +3519,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const j = await call(dashBody());
       if (demande !== periode) return;
       const pareil = D && JSON.stringify(D) === JSON.stringify(j);
-      D = j;
+      D = j; stAppliquer(); if (FSTAT.lire().length) setTimeout(stEnvoyer, 800);
       try { S.set('adm_dash_' + periode, JSON.stringify(j)); } catch(e){}
       setBusy(false);
       initPush(); swCache();
@@ -3557,7 +3650,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       e.preventDefault(); unlock();
       key = document.getElementById('pw').value.trim();
       const b = e.target.querySelector('.btn'); b.textContent = 'Connexion…';
-      try { const j = await call(dashBody()); S.set('adm_key', key); D = j; try { S.set('adm_dash_' + periode, JSON.stringify(j)); } catch(x){} initPush(); lastNum = j.dernier ? j.dernier.numero : ''; S.set('adm_last', lastNum); start(); }
+      try { const j = await call(dashBody()); S.set('adm_key', key); D = j; stAppliquer(); setTimeout(stEnvoyer, 1500); try { S.set('adm_dash_' + periode, JSON.stringify(j)); } catch(x){} initPush(); lastNum = j.dernier ? j.dernier.numero : ''; S.set('adm_last', lastNum); start(); }
       catch(err){ if (err.message === 'VENDOO_BLOQUE') return; b.textContent = 'Ouvrir mon tableau de bord'; document.getElementById('lerr').textContent = /trop d.essais/i.test(err.message) ? err.message : /mot de passe/i.test(err.message) ? 'Mot de passe incorrect.' : 'Connexion impossible. Vérifie ta connexion internet.'; }
     };
   }
@@ -4149,6 +4242,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <div class="pctit"><h2>Commande #${esc(o.numero)}</h2>${badge(o.statut)}<p>${esc(dayName(o.date))} à ${esc(o.heure)} · ${esc(o.pays)}${o.source ? ' · ' + esc(nomSource(o.source)) : ''}</p></div>
         <div class="pcact">
           <button class="pcbtn" id="cmdPdf">${SVG('<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>')}<span>Bon de commande</span></button>
+          <button class="pcbtn" id="cmdBloq"><span>${(histoClient(o) || {}).bloque ? 'Débloquer le numéro' : 'Bloquer le numéro'}</span></button>
           <button class="pcbtn" id="dsup">${ic('corbeille')}<span>Supprimer</span></button>
           <span class="pcnav"><button class="pcico" data-aller="${esc(prec || '')}" ${prec ? '' : 'disabled'} aria-label="Commande précédente" title="Précédente (↑)">${SVG('<path d="M18 15l-6-6-6 6"/>')}</button><span>${i + 1} / ${listeDetail.length}</span><button class="pcico" data-aller="${esc(suiv || '')}" ${suiv ? '' : 'disabled'} aria-label="Commande suivante" title="Suivante (↓)">${SVG('<path d="M6 9l6 6 6-6"/>')}</button></span>
         </div></div>
@@ -4159,8 +4253,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <section class="pccard"><h3>Statut de la commande</h3>
           <div class="pcst"><select class="st" id="st" aria-label="Statut">${D.statuts.map(x => `<option ${x === o.statut ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select><button class="btn blue" id="save">Enregistrer</button></div></section>
         ${o.source || o.campagne || o.ensemble || o.pub ? `<section class="pccard"><h3>Origine de la commande</h3>${lig('Source', o.source ? nomSource(o.source) : '')}${lig('Campagne', o.campagne)}${lig('Ensemble de publicités', o.ensemble)}${lig('Publicité', o.pub)}</section>` : ''}
+        <section class="pccard ocjr" data-jr="${esc(o.numero)}"><h3>Activité</h3><div class="ocjl">${jrHtml(o)}</div></section>
       </div><div class="pccol">
-        <section class="pccard"><h3>Client</h3><div class="occl pccl"><span class="ocav">${esc(initiales(o.nom))}</span><div><b>${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(tel))}</small></div></div>
+        <section class="pccard"><h3>Client</h3><div class="occl pccl"><span class="ocav">${esc(initiales(o.nom))}</span><div><b>${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(tel))}</small></div></div>${blocHisto(o)}
           <div class="pcbtns"><a class="pcbtn" href="tel:+${tel}">Appeler</a><a class="pcbtn wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a><button class="pcbtn" data-copytel="${esc(telJoli(tel))}">Copier le numéro</button></div></section>
         <section class="pccard"><h3>Adresse de livraison</h3><p>${esc(o.adresse || '—')}</p><p class="pcsoft">${esc(o.pays)}</p><a class="pclien" href="${carte}" target="_blank" rel="noopener">Voir sur la carte</a></section>
         ${o.commentaire ? `<section class="pccard"><h3>Note du client</h3><p>${esc(o.commentaire)}</p></section>` : ''}
@@ -4170,6 +4265,32 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   /* Photo du produit commandé (si la liste des produits est connue) */
   function photoCmd(o){ try { const nom = String(o.produit || '').trim(); const L = [].concat((typeof PR !== 'undefined' && PR && PR.produits) || [], (pubData && pubData.produits) || []);
     const p = L.find(x => x.nom === nom) || L.find(x => x.nom && nom.startsWith(x.nom)); return p && p.photos && p.photos[0] ? vignette(p.photos[0], 160) : ''; } catch(e){ return ''; } }
+  /* Historique du client (toutes ses commandes, par numéro de téléphone) et numéros bloqués */
+  const cleT = v => { const x = String(v || '').replace(/\D/g, ''); return x.length >= 8 ? x.slice(-8) : ''; };
+  const REFUS = /^(Annulée|Retournée|Refusée)/i;
+  function histoClient(o){ const k = cleT(o.tel); if (!k || !D || !D.commandes) return null;
+    const L = D.commandes.filter(c => cleT(c.tel) === k && !/^TEST/i.test(String(c.numero)) && c.statut !== 'Test');
+    const liv = L.filter(c => c.statut === 'Livrée').length, ref = L.filter(c => REFUS.test(String(c.statut || ''))).length;
+    return { L, n: L.length, liv, ref, bloque: !!(D.bloques && D.bloques.indexOf(k) >= 0) }; }
+  function blocHisto(o){ const h = histoClient(o); if (!h) return '';
+    const ton = h.bloque || h.ref >= 2 || (h.ref && h.ref > h.liv) ? 'ko' : h.liv && !h.ref ? 'ok' : '';
+    const titre = h.bloque ? 'Numéro bloqué : il ne peut plus commander' : h.n <= 1 ? 'Nouveau client · première commande'
+      : `${h.n} commandes · ${h.liv} livrée${h.liv > 1 ? 's' : ''} · ${h.ref} refusée${h.ref > 1 ? 's' : ''}`;
+    const conseil = h.bloque ? '' : ton === 'ko' ? 'Client à risque : confirme bien avant d’expédier.' : ton === 'ok' ? 'Client fiable : il a déjà payé ses colis.' : '';
+    const autres = h.L.filter(c => c.numero !== o.numero);
+    return `<details class="ochi ${ton}"><summary><span class="ochd"></span><span><b>${esc(titre)}</b>${conseil ? `<small>${esc(conseil)}</small>` : ''}</span>${autres.length ? SVGd('<path d="M6 9l6 6 6-6"/>') : ''}</summary>
+      ${autres.length ? `<div class="ochl">${autres.map(c => `<button data-voir="${esc(c.numero)}"><span>#${esc(c.numero)} · ${esc(c.date)}</span><small>${esc(c.produit)}</small>${badge(c.statut)}</button>`).join('')}</div>` : ''}</details>`; }
+  /* Activité de la commande (journal du serveur : qui a changé le statut, et quand) */
+  const JR = {};
+  function jrHtml(o){ const L = JR[o.numero];
+    const item = (t, s2, on) => `<li class="${on ? 'on' : ''}"><i></i><div><b>${esc(t)}</b><small>${esc(s2)}</small></div></li>`;
+    const fin = item('Commande reçue', o.date + ' à ' + o.heure + (o.source ? ' · ' + nomSource(o.source) : ''));
+    if (!L) return `<ul class="ocjlist">${fin}</ul><div class="ocjload"><span class="spin"></span></div>`;
+    return `<ul class="ocjlist">${L.map((x, i) => item(x.apres || 'Statut modifié', x.quand + ' · ' + (x.par || '') + (x.avant ? ' · avant : ' + x.avant : ''), i === 0)).join('')}${fin}</ul>`; }
+  async function chargerJournal(o, ov){
+    const z = () => ov.querySelector('.detail:not(.fantome) [data-jr="' + CSS.escape(o.numero) + '"] .ocjl');
+    if (!JR[o.numero]) { try { const j = await call({type: 'journal', numero: o.numero}); JR[o.numero] = j.lignes || []; } catch(e){ JR[o.numero] = []; } }
+    const el = z(); if (el) el.innerHTML = jrHtml(o); }
   const initiales = n => String(n || '').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || '?';
   function pageCommande(o, sens){
     if (estOrdi()) return pageCommandePC(o);
@@ -4194,6 +4315,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       </header>
       <section class="ocb">
         <div class="occl"><span class="ocav">${esc(initiales(o.nom))}</span><div><b>${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(tel))}</small></div></div>
+        ${blocHisto(o)}
         <div class="ocact">
           <a href="tel:+${tel}">${SVG('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}<span>Appeler</span></a>
           <a class="wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">${SVG('<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>')}<span>WhatsApp</span></a>
@@ -4214,12 +4336,22 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       </section>
       ${o.commentaire ? `<section class="ocb"><h3>Note du client</h3><p class="ocnote">${esc(o.commentaire)}</p></section>` : ''}
       ${orig.length ? `<section class="ocb"><h3>Origine de la commande</h3><dl class="ocdl">${orig.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : ''}
+      <section class="ocb ocjr" data-jr="${esc(o.numero)}"><h3>Activité</h3><div class="ocjl">${jrHtml(o)}</div></section>
       </div>
       <div class="ocfoot"><label class="ocsel"><span>Statut</span><select class="st" id="st" aria-label="Statut de la commande">${D.statuts.map(s => `<option ${s === o.statut ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
         <button class="ocsave" id="save">Enregistrer</button></div>
       <button id="cmdPdf" hidden></button><button id="dsup" hidden></button><button id="close" hidden></button></div>`;
   }
 
+  async function bloquerNum(o, bloquer, ov){
+    const tj = telJoli(String(o.tel).replace(/\D/g, ''));
+    if (!(await confirmer(bloquer ? {titre: 'Bloquer le ' + esc(tj) + ' ?', texte: 'Ce numéro ne pourra plus passer de commande sur tes boutiques. Ses commandes déjà reçues restent dans la liste.<br><br>Tu pourras le débloquer à tout moment.', ok: 'Bloquer'}
+      : {titre: 'Débloquer le ' + esc(tj) + ' ?', texte: 'Ce numéro pourra de nouveau commander.', ok: 'Débloquer', danger: false}))) return;
+    try { const j = await call({type: 'bloques', action: bloquer ? 'ajouter' : 'retirer', tel: String(o.tel), raison: 'Commande n°' + o.numero + (o.nom ? ' · ' + o.nom : '')});
+      D.bloques = j.bloques || []; try { S.set('adm_dash_' + periode, JSON.stringify(D)); } catch(x){}
+      toast(bloquer ? 'Numéro bloqué' : 'Numéro débloqué'); if (ov && ov.isConnected) detail(o.numero, null, ov); }
+    catch(e){ alert((bloquer ? 'Blocage' : 'Déblocage') + ' impossible : ' + (/inconnu|introuvable/i.test(e.message) && !/Bloqués/.test(e.message) ? 'ton serveur n’a pas encore la mise à jour.' : e.message)); }
+  }
   function detail(num, sens, ovExistant){
     const o = D.commandes.find(x => x.numero === num); if (!o) return;
     if (!listeDetail.includes(num)) listeDetail = D.commandes.map(x => x.numero);
@@ -4256,13 +4388,17 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       placer(-c * w, 200); setTimeout(() => detail(n, null, ov), 205); };
     ov.querySelectorAll('[data-aller]').forEach(b => b.onclick = () => aller(b.dataset.aller, b.dataset.aller === suiv ? 'g' : 'd'));
     ov.querySelector('#cmdBack').onclick = () => close();
+    chargerJournal(o, ov);
+    ov.querySelectorAll('.detail:not(.fantome) [data-voir]').forEach(b => b.onclick = () => { const n = b.dataset.voir; if (!listeDetail.includes(n)) listeDetail = D.commandes.map(x => x.numero); detail(n, null, ov); });
+    const btBl = ov.querySelector('#cmdBloq'); if (btBl) btBl.onclick = () => bloquerNum(o, !(histoClient(o) || {}).bloque, ov);
     const plus = ov.querySelector('.ocplus');
     if (plus) plus.onclick = () => { const m = document.createElement('div'); m.className = 'overlay';
       m.innerHTML = `<div class="detail pmsheet" role="dialog" aria-modal="true" aria-label="Options de la commande"><div class="grab"></div><div class="pmtete"><b>Commande #${esc(o.numero)}<br><small style="font-weight:500;color:var(--soft)">${esc(o.nom || '')}</small></b></div>
-        <button data-x="pdf">Télécharger le bon de commande</button><button data-x="tel">Copier le numéro du client</button><button data-x="sup" class="danger">Mettre à la corbeille</button><button data-x="non" class="annul">Annuler</button></div>`;
+        <button data-x="pdf">Télécharger le bon de commande</button><button data-x="tel">Copier le numéro du client</button>${(histoClient(o) || {}).bloque ? '<button data-x="debl">Débloquer ce numéro</button>' : '<button data-x="bloq" class="danger">Bloquer ce numéro</button>'}<button data-x="sup" class="danger">Mettre à la corbeille</button><button data-x="non" class="annul">Annuler</button></div>`;
       m.onclick = async e => { if (e.target === m) return m.remove(); const t = e.target.closest('[data-x]'); if (!t) return; m.remove();
         if (t.dataset.x === 'pdf') ov.querySelector('#cmdPdf').click();
         if (t.dataset.x === 'sup') ov.querySelector('#dsup').click();
+        if (t.dataset.x === 'bloq' || t.dataset.x === 'debl') bloquerNum(o, t.dataset.x === 'bloq', ov);
         if (t.dataset.x === 'tel') { const v = telJoli(String(o.tel).replace(/\D/g, '')); try { await navigator.clipboard.writeText(v); toast('Numéro copié'); } catch(x){ prompt('Téléphone :', v); } } };
       document.body.appendChild(m); };
     ov.querySelector('#cmdPdf').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await bonDeCommande(o); } catch(x){ alert('PDF impossible : ' + x.message); } b.disabled = false; };
@@ -4303,9 +4439,13 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     };
     ov.querySelector('#save').onclick = async e => {
       const b = e.target, st = ov.querySelector('#st').value; b.textContent = 'Enregistrement…'; b.disabled = true;
-      try { await call({type:'statut', numero: o.numero, statut: st}); o.statut = st; b.textContent = 'Statut enregistré ✓';
+      try { await call({type:'statut', numero: o.numero, statut: st}); o.statut = st; delete JR[o.numero]; b.textContent = 'Statut enregistré ✓';
         if (estOrdi()) { toast('Statut enregistré : ' + st); setTimeout(() => { if (ov.isConnected) detail(o.numero, null, ov); }, 500); } else setTimeout(close, 700); }
-      catch(err){ b.disabled = false; b.textContent = 'Échec : réessayer'; }
+      catch(err){
+        // Pas de réseau : le statut est gardé sur le téléphone et part tout seul dès que la connexion revient
+        if (err instanceof TypeError || navigator.onLine === false) { stGarder(o.numero, st); o.statut = st; b.textContent = 'Gardé sur le téléphone';
+          toast('Pas de réseau : le statut partira tout seul dès que la connexion revient'); setTimeout(() => { if (ov.isConnected) estOrdi() ? detail(o.numero, null, ov) : close(); }, 900); return; }
+        b.disabled = false; b.textContent = 'Échec : réessayer'; }
     };
   }
 
@@ -6926,13 +7066,79 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '219';
+  const VERSION_APP = '221';
+  /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
+  function statsVilles(){
+    let per = 30, axe = 'ville';
+    const o = feuille(`<h2>Livraisons par ville</h2><p class="sub">Le taux de livraison compte les colis livrés parmi les commandes terminées (livrées ou refusées). En dessous de 50 %, chaque commande de cette zone te coûte plus qu’elle ne rapporte.</p>
+      <div class="svseg" id="svAxe"><button data-a="ville" class="on">Villes</button><button data-a="produit">Produits</button><button data-a="pays">Pays</button></div>
+      <div class="svseg sm" id="svPer"><button data-p="7">7 jours</button><button data-p="30" class="on">30 jours</button><button data-p="90">90 jours</button><button data-p="0">Tout</button></div>
+      <div id="svL"></div><button class="btn ghost" id="svX" style="margin-top:14px">Fermer</button>`);
+    o.querySelector('#svX').onclick = () => o.remove();
+    const jour = t => { const m = String(t || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0; };
+    const ville = a => { const v = String(a || '').split(/\s+[–-]\s+|,/)[0].trim().replace(/\s+/g, ' '); return v ? v.charAt(0).toUpperCase() + v.slice(1) : 'Non précisée'; };
+    const dessiner = () => {
+      const lim = per ? Date.now() - per * 864e5 : 0, G = {};
+      (D.commandes || []).forEach(c => { if (/^TEST/i.test(String(c.numero)) || c.statut === 'Test') return; if (lim && jour(c.date) < lim) return;
+        const k = axe === 'ville' ? ville(c.adresse) + (c.pays ? ' · ' + c.pays : '') : axe === 'produit' ? (c.produit || '—') : (c.pays || '—');
+        const g = G[k] = G[k] || {n: 0, liv: 0, ref: 0, ca: 0, dev: c.devise || 'FCFA'}; g.n++;
+        if (c.statut === 'Livrée') { g.liv++; g.ca += Number(c.total) || 0; } else if (REFUS.test(String(c.statut || ''))) g.ref++; });
+      const L = Object.entries(G).sort((a, b) => b[1].n - a[1].n);
+      o.querySelector('#svL').innerHTML = L.length ? L.map(([k, g]) => { const fin = g.liv + g.ref, tx = fin ? Math.round(g.liv / fin * 100) : null;
+        const ton = tx == null ? '' : tx < 50 ? 'ko' : tx >= 75 ? 'ok' : 'moy';
+        return `<div class="svrow"><div class="svn"><b>${esc(k)}</b><small>${g.n} commande${g.n > 1 ? 's' : ''} · ${g.liv} livrée${g.liv > 1 ? 's' : ''} · ${g.ref} refusée${g.ref > 1 ? 's' : ''}${g.ca ? ' · ' + esc(fmt(g.ca, g.dev)) + ' encaissés' : ''}</small>
+          <span class="svbar"><i style="width:${tx || 0}%" class="${ton}"></i></span></div><span class="svtx ${ton}">${tx == null ? '—' : tx + ' %'}</span></div>`; }).join('')
+        : '<div class="empty">Aucune commande sur cette période.</div>';
+    };
+    o.querySelectorAll('#svAxe button').forEach(b => b.onclick = () => { axe = b.dataset.a; o.querySelectorAll('#svAxe button').forEach(x => x.classList.toggle('on', x === b)); o.querySelector('h2').textContent = 'Livraisons par ' + {ville: 'ville', produit: 'produit', pays: 'pays'}[axe]; dessiner(); });
+    o.querySelectorAll('#svPer button').forEach(b => b.onclick = () => { per = +b.dataset.p; o.querySelectorAll('#svPer button').forEach(x => x.classList.toggle('on', x === b)); dessiner(); });
+    dessiner();
+  }
+  /* ---------- Tests A/B : un lien, deux pages, on garde celle qui fait le plus de commandes livrées ---------- */
+  function abTests(){
+    const o = feuille(`<h2>Tests A/B des pages</h2><p class="sub">Un seul lien pour ta pub : la moitié des visiteurs voit la page A, l’autre moitié la page B (toujours la même pour un même visiteur). Au bout de quelques jours, garde la page qui fait le plus de commandes <b>livrées</b>.</p>
+      <div class="abnew"><b>Nouveau test</b><label>Page A<select class="field" id="abA"><option value="">Chargement…</option></select></label><label>Page B<select class="field" id="abB"></select></label>
+      <button class="btn blue" id="abGo">Créer le test et copier le lien</button></div>
+      <div id="abL"><div class="charge"><span class="spin"></span></div></div><button class="btn ghost" id="abX" style="margin-top:14px">Fermer</button>`);
+    o.querySelector('#abX').onclick = () => o.remove();
+    const t_ = c => { const m = String(c.date || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/), h = String(c.heure || '').match(/(\d{1,2})[:h](\d{2})/); return m ? new Date(+m[3], +m[2] - 1, +m[1], h ? +h[1] : 0, h ? +h[2] : 0).getTime() : 0; };
+    const lien = code => lienSite('ab=' + code);
+    const compte = (nom, t) => { const g = {n: 0, liv: 0, ref: 0}; (D.commandes || []).forEach(c => { if (/^TEST/i.test(String(c.numero)) || c.statut === 'Test' || c.produit !== nom) return; const x = t_(c); if (x < t.t0 - 6e4 || (t.t1 && x > t.t1)) return;
+      g.n++; if (c.statut === 'Livrée') g.liv++; else if (REFUS.test(String(c.statut || ''))) g.ref++; }); return g; };
+    const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + ' %' : '—';
+    const carte = t => {
+      const A = compte(t.nomA, t), B = compte(t.nomB, t), cA = t.vA ? A.n / t.vA : 0, cB = t.vB ? B.n / t.vB : 0;
+      const assez = t.vA >= 100 && t.vB >= 100 && A.n + B.n >= 10;
+      let verdict = 'Encore trop tôt pour conclure : attends au moins 100 visites sur chaque page et 10 commandes au total.';
+      if (assez){ const g = cA === cB ? '' : cA > cB ? 'A' : 'B', bas = Math.min(cA, cB), ecart = bas ? Math.round((Math.max(cA, cB) / bas - 1) * 100) : 100;
+        verdict = !g || ecart < 15 ? 'Les deux pages font à peu près pareil (moins de 15 % d’écart). Continue le test ou garde la plus simple.' : `La page <b>${g}</b> transforme ${ecart} % de visiteurs en plus en commandes. Vérifie aussi ses commandes livrées avant de couper l’autre.`; }
+      const col = (L, nom, v, g, c) => `<div class="abc"><span class="abl">${L}</span><b>${esc(nom)}</b><dl><dt>Visites</dt><dd>${v}</dd><dt>Commandes</dt><dd>${g.n}</dd><dt>Conversion</dt><dd>${pct(g.n, v)}</dd><dt>Livrées</dt><dd>${g.liv}</dd><dt>Taux de livraison</dt><dd>${pct(g.liv, g.liv + g.ref)}</dd></dl></div>`;
+      const dt = new Date(t.t0).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
+      return `<div class="abt${t.on ? '' : ' off'}"><div class="abh"><span>${t.on ? 'En cours' : 'Arrêté'} · depuis le ${esc(dt)}</span></div>
+        <div class="abcols">${col('A', t.nomA, t.vA, A, cA)}${col('B', t.nomB, t.vB, B, cB)}</div><p class="abv">${verdict}</p>
+        <div class="aba">${t.on ? `<button class="btn ghost sm" data-ab="lien" data-c="${esc(t.code)}">Copier le lien</button><button class="btn ghost sm" data-ab="arreter" data-c="${esc(t.code)}">Arrêter</button>` : `<button class="btn ghost sm" data-ab="relancer" data-c="${esc(t.code)}">Relancer</button>`}<button class="btn ghost sm" data-ab="supprimer" data-c="${esc(t.code)}">Supprimer</button></div></div>`;
+    };
+    const dessiner = L => { const z = o.querySelector('#abL'); if (!z) return;
+      z.innerHTML = L.length ? L.map(carte).join('') : '<div class="empty">Aucun test pour l’instant. Choisis deux pages du même produit (deux angles différents) et crée ton premier test.</div>';
+      z.querySelectorAll('[data-ab]').forEach(b => b.onclick = async () => { const a = b.dataset.ab, c = b.dataset.c;
+        if (a === 'lien'){ const u = lien(c); try { await navigator.clipboard.writeText(u); toast('Lien du test copié'); } catch(e){ prompt('Lien du test :', u); } return; }
+        if (a === 'supprimer' && !confirm('Supprimer ce test et ses chiffres de visites ? Les commandes, elles, restent.')) return;
+        b.disabled = true; try { dessiner((await call({type: 'abtests', action: a, code: c})).tests || []); } catch(e){ b.disabled = false; alert(e.message); } }); };
+    call({type: 'abtests'}).then(r => dessiner(r.tests || [])).catch(e => { const z = o.querySelector('#abL'); if (z) z.innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
+    call({type: 'produits'}).then(r => { const P = (r.produits || []).filter(p => p.enLigne !== false), opts = P.map(p => `<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('');
+      const a = o.querySelector('#abA'), b = o.querySelector('#abB'); if (!a) return; a.innerHTML = '<option value="">Choisis la page A</option>' + opts; b.innerHTML = '<option value="">Choisis la page B</option>' + opts; }).catch(() => {});
+    o.querySelector('#abGo').onclick = async e => { const a = o.querySelector('#abA').value, b = o.querySelector('#abB').value;
+      if (!a || !b || a === b) return alert('Choisis deux pages différentes.');
+      e.target.disabled = true; try { const r = await call({type: 'abtests', action: 'creer', a, b}); dessiner(r.tests || []); const t = (r.tests || [])[0];
+        if (t){ const u = lien(t.code); try { await navigator.clipboard.writeText(u); toast('Test créé, lien copié : colle-le dans ta pub'); } catch(x){ prompt('Lien du test à mettre dans ta pub :', u); } } }
+      catch(x){ alert(x.message); } e.target.disabled = false; };
+  }
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
     app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
-      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}
+      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
       <h3 class="mhd">Canaux de vente</h3>
       <a class="mrow" href="${esc(lienSite(''))}" target="_blank" rel="noopener">${ic('site')}<span>Boutique en ligne</span></a>
       ${m('apercu', 'apercu', 'Aperçu du site')}${m('lien', 'lien', 'Copier le lien du site')}
@@ -6953,6 +7159,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (k === 'prep') return aPreparerUI();
       if (k === 'avis') return avisUI();
       if (k === 'point') return pointHebdo();
+      if (k === 'villes') return statsVilles();
+      if (k === 'ab') return abTests();
       if (k === 'boutiques') return mesBoutiques();
       if (k === 'vendoo') return vendooAdmin();
       if (k === 'lien'){ const u = lienSite(''); try { await navigator.clipboard.writeText(u); toast('Lien du site copié'); } catch(x){ prompt('Lien du site :', u); } }

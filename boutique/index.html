@@ -186,6 +186,17 @@ body.has-sticky:has(.sticky.brou){padding-bottom:116px}
 .nbi p{color:var(--soft);font-size:15px;line-height:1.5;margin-top:4px}
 .nbi p b{display:inline;font-size:inherit}
 .nbi .nbnum{color:var(--main)!important;white-space:nowrap}
+/* Offre après commande */
+.upc{text-align:left;margin:18px 0 6px;border:1.5px solid var(--main);border-radius:16px;padding:16px;background:#fff}
+.upc.ok{border-color:#1F8A4C;background:#F1FAF4}.upc.ok .upey{color:#1F8A4C}.upc.ok p{font-size:15px;line-height:1.5;color:var(--ink)}.upc.ok p b{white-space:nowrap}
+.upey{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--main);margin-bottom:10px}
+.uprow{display:flex;gap:12px;align-items:flex-start}.uprow img,.uprow svg{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#F3F4F8}
+.uprow b{font-size:16px;line-height:1.3;display:block;color:var(--ink)}.uppx{margin:4px 0}.uppx s{color:var(--soft);margin-right:8px;font-size:14px}.uppx span{font-weight:800;font-size:17px;color:var(--main);white-space:nowrap}.uppx s{white-space:nowrap}
+.uprow small{display:block;color:var(--soft);font-size:13.5px;line-height:1.45}
+.upok{display:block;width:100%;margin-top:14px;background:var(--main);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:16px;cursor:pointer}.upok:disabled{opacity:.7}
+.upno{display:block;margin:8px auto 0;background:none;border:0;color:var(--soft);font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+.uperr{color:#B42318;font-size:14px;margin-top:8px;text-align:center}
+.nbmail{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:10px;border:1.5px solid var(--main);color:var(--main);font-weight:800;font-size:15px;border-radius:999px;padding:9px 16px;text-decoration:none}.nbmail svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nbmail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nbwa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--main);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;text-decoration:none}
 .paysl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-radius:12px;padding:11px 13px;font-size:14.5px}
 .paysl .lnk{background:none;border:0;color:var(--main);font:600 13.5px "Inter",sans-serif;text-decoration:underline;cursor:pointer;padding:0}
@@ -741,7 +752,15 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   const ACCUEIL = PV ? './?' + PV.slice(0, -1) : './';
   const K_CMD = 'commandes' + (VID ? '_v' + VID : '') + (BQ ? '_' + BQ : '');
   const K_DATA = VID ? 'data:v' + VID + (BQ ? ':' + BQ : '') : 'data:' + API;
-  const pid = (params.get('p') || '').trim().toLowerCase();
+  let pid = (params.get('p') || '').trim().toLowerCase();
+  // Test A/B : le lien ?ab=CODE envoie chaque visiteur toujours sur la même des deux pages (choisie au hasard la 1re fois)
+  const AB = (params.get('ab') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12); let ABV = '';
+  function abAppliquer(d){
+    if (!AB || pid || !d || !d.ab || !d.ab[AB]) return;
+    const k = 'ab_' + (VID || '') + '_' + AB; let v = ''; try { v = localStorage.getItem(k) || ''; } catch(e){}
+    if (!/^[AB]$/.test(v)){ v = Math.random() < 0.5 ? 'A' : 'B'; try { localStorage.setItem(k, v); } catch(e){} }
+    ABV = v; pid = d.ab[AB][v === 'A' ? 0 : 1] || '';
+  }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const store = {
     get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -1017,6 +1036,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     casque: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M20 15v2a2 2 0 0 1-2 2h-2v-6h4zM4 15v2a2 2 0 0 0 2 2h2v-6H4z"/><path d="M16 19c0 1.5-1.5 2.5-4 2.5"/>',
     cadenas: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     calendrier: '<rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
     bulle: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/>',
     micro: '<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
     colis: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
@@ -1056,12 +1076,15 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     // Chaque boutique a son propre bloc : un abonné l'active dans ses Réglages avec SON numéro (jamais celui d'ABROMARKET)
     if (String(R('Bloc NB en bas du site (OUI/NON)') || (VID ? 'NON' : 'OUI')).trim().toUpperCase() === 'NON') return '';
     const wa = String(R('WhatsApp affiché dans le NB') || (VID ? R('WhatsApp des commandes') : WA_NB)).replace(/\D/g, '');
+    const mail = String(R('E-mail affiché dans le NB') || (VID ? '' : 'contact@abromarket.com')).trim();
     const waAff = wa ? '+' + wa.slice(0, 3) + ' ' + wa.slice(3).replace(/(\d{2})(?=\d)/g, '$1 ') : '';
     return `<section class="nbz" aria-label="Note importante"><div class="nbc">
       <div class="nbh"><span class="nbt">NB</span><h2>À lire avant de commander</h2></div>
       <div class="nbi"><span class="nbe">${ico('calendrier')}</span><div><b>Nous livrons du lundi au samedi.</b><p>Mais vous pouvez commander <b>tous les jours</b>, même le dimanche.</p></div></div>
       ${wa ? `<div class="nbi"><span class="nbe">${ico('bulle')}</span><div><b>Vous avez une question&nbsp;?</b><p>Écrivez-nous sur WhatsApp au <b class="nbnum">${esc(waAff)}</b>. Laissez-nous un message, nous allons vous répondre.</p>
         <a class="nbwa" href="https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai une question sur un produit.')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Écrire sur WhatsApp</a></div></div>` : ''}
+      ${mail ? `<div class="nbi"><span class="nbe">${ico('mail')}</span><div><b>Vous préférez l'e-mail&nbsp;?</b><p>Écrivez-nous, nous vous répondons rapidement.</p>
+        <a class="nbmail" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Question sur un produit')}">${ico('mail')}<span>${esc(mail)}</span></a></div></div>` : ''}
       <div class="nbi"><span class="nbe">${ico('camion')}</span><div><b>La livraison est gratuite pour tout le monde.</b>
         <div class="nbcas"><b>Vous êtes dans une grande ville&nbsp;?</b><p>${ACOMPTE() ? `Avant le départ du livreur, vous envoyez une <b>avance de ${money(ACOMPTE(), (((D && D.pays) || []).find(x => x.code === country) || {}).devise || 'FCFA')}</b>, déduite de votre prix. Vous payez <b>le reste quand le livreur vous donne le colis</b>.` : `Vous payez <b>seulement quand le livreur vous donne le colis</b>. Vous n'envoyez rien avant.`}</p></div>
         <div class="nbcas"><b>Vous êtes dans une autre ville du pays&nbsp;?</b><p>Nous vous envoyons le colis par expédition. <b>Avant l'envoi, vous payez le prix du produit + 2&nbsp;000&nbsp;F de frais d'envoi par Mobile Money.</b> Votre conseillère vous donne le numéro.</p></div>
@@ -1593,6 +1616,7 @@ Heure de la livraison : ${r.livraison}`;
       try { if (!APERCU && !r.test){ etape = 'achat'; beacon('ping'); } } catch(x){}
       // Lance tout de suite les notifications (WhatsApp, email, application) et l'envoi aux agences
       try { const bd = avecB(JSON.stringify(r.b ? {type: 'apres', numero: r.numero, b: r.b} : {type: 'apres', numero: r.numero})); if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([bd], {type: 'text/plain'})); else fetch(API, {method: 'POST', body: bd, keepalive: true}); } catch(x){}
+      if (modeMerci) setTimeout(() => upsell(r, payload, pays, P), 900);
       if (modeMerci){ const n = $('numCmd'); if (n){ n.textContent = r.numero; document.querySelectorAll('.savNum').forEach(x => x.textContent = r.numero); const z = $('apresZ'); if (z) z.outerHTML = apresHtml(r); } else merci(r, P, pays); savNumero(r.numero, r.b); return; }
       $('mNum').textContent = r.numero;
       $('waLink').href = url;
@@ -1821,6 +1845,47 @@ Heure de la livraison : ${r.livraison}`;
       <p>Votre ville est en dehors de nos zones de livraison à domicile. Comme convenu, le paiement se fait <b>avant l’envoi</b> : <b>${tot}</b> (prix du produit + ${money(FRAIS_EXP, dev)} de frais d’envoi), par Mobile Money.</p>
       <ol><li>Votre conseillère vous appelle et vous donne le numéro Mobile Money.</li><li>Vous envoyez <b>${tot}</b>.</li><li>Nous expédions votre colis dès réception du paiement.</li><li>Nous vous donnons toutes les informations pour le récupérer.</li></ol></section>`;
   }
+  /* ---------- Offre après commande : un 2e produit, livré avec la commande, enregistré comme commande séparée ----------
+     Le total de la 1re commande ne change jamais. La réduction est vérifiée par le serveur (commande d'origine, même numéro). */
+  const K_UP_P = 'Offre après commande – produit (identifiant)', K_UP_R = 'Offre après commande – réduction (montant)';
+  function upsell(r, payload, pays, P0){
+    const z = $('upZ'); if (!z || !r || !r.numero || r.ajout || payload.expedition) return;
+    const id = String(R(K_UP_P) || '').trim().toLowerCase(); if (!id || id === P0.id || dejaPour(id)) return;
+    const B = (D.produits || []).find(x => x.id === id), px = B && B.prix && B.prix[pays.code]; if (!px || !px.offres || !px.offres[0]) return;
+    const o = px.offres[0], red = Math.min(Math.max(0, Number(String(R(K_UP_R) || '').replace(/[^\d]/g, '')) || 0), o.prix), net = o.prix - red, dev = px.devise || pays.devise;
+    const img = B.photos && B.photos[0] ? `<img src="${esc(imgM(B.photos[0]))}" alt="${esc(B.nom)}" loading="lazy">` : svgS('colis');
+    z.innerHTML = `<section class="upc" aria-label="Offre réservée à votre commande">
+      <div class="upey">Offre réservée à votre commande</div>
+      <div class="uprow">${img}<div><b>${esc(B.nom)}</b><div class="uppx">${red ? `<s>${money(o.prix, dev)}</s>` : ''}<span>${money(net, dev)}</span></div>
+        <small>Livré avec votre commande, par le même livreur. Aucun frais de livraison en plus. Vous payez à la livraison.</small></div></div>
+      <button type="button" class="upok" id="upOk">Oui, ajouter à ma livraison</button>
+      <button type="button" class="upno" id="upNo">Non merci</button>
+      <p class="uperr" id="upErr" hidden></p></section>`;
+    $('upNo').onclick = () => { z.innerHTML = ''; };
+    let envoi = false;
+    $('upOk').onclick = async () => {
+      if (envoi) return; envoi = true; const b = $('upOk'); b.disabled = true; b.textContent = 'Ajout en cours…';
+      const pl = Object.assign({}, payload, {produit: B.id, offre: o.key, ajout: r.numero, deja: '', jour: '', expedition: false, accepteExpedition: false,
+        rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), secours: {total: net, label: o.label, qte: o.qte}});
+      let q = null;
+      for (let t = 0; t < 3 && !(q && (q.ok || q.doublon || q.bloque)); t++){
+        if (t) await new Promise(ok => setTimeout(ok, 1500 * t));
+        try { const res = await fetch(API, {method: 'POST', body: avecB(JSON.stringify(pl))}); q = await res.json(); } catch(x){ q = null; }
+      }
+      if (q && q.ok){
+        memo(B.id, q.numero);
+        try { if (window.fbq && !q.test){ const cur = pays.codeDevise || undefined; idsPixels().forEach(pid => fbq('trackSingle', pid, 'Purchase', {value: q.total, currency: cur, content_ids: [B.id], content_type: 'product', num_items: q.qte, pays: String(pays.code || '').toUpperCase()}, {eventID: 'cmd-' + q.numero})); } } catch(x){}
+        try { if (window.ttq && !q.test) ttq.track('CompletePayment', {value: q.total, currency: pays.codeDevise || undefined, contents: [{content_id: B.id, quantity: q.qte}], content_type: 'product'}, {event_id: 'cmd-' + q.numero}); } catch(x){}
+        try { const bd = avecB(JSON.stringify(q.b ? {type: 'apres', numero: q.numero, b: q.b} : {type: 'apres', numero: q.numero})); if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([bd], {type: 'text/plain'})); else fetch(API, {method: 'POST', body: bd, keepalive: true}); } catch(x){}
+        z.innerHTML = `<section class="upc ok" aria-live="polite"><div class="upey">C’est ajouté</div><p><b>${esc(B.nom)}</b> arrive avec votre commande (n°${esc(q.numero)}). Vous payez <b>${money(q.total, q.devise || dev)}</b> en plus, à la livraison.</p></section>`;
+        return;
+      }
+      envoi = false; b.disabled = false; b.textContent = 'Oui, ajouter à ma livraison';
+      const e = $('upErr'); e.hidden = false; e.textContent = q && q.doublon ? 'Vous avez déjà commandé ce produit.' : (q && q.erreur) || 'Connexion difficile. Réessayez.';
+      if (q && q.doublon){ b.remove(); }
+    };
+  }
+
   function merci(r, P, pays){
     const EXD = !!r.expedition, AC = EXD ? 0 : (Number(r.acompte) || ACOMPTE()); if (AC) r.acompte = AC;
     const st = $('sticky'); if (st) st.remove();
@@ -1881,6 +1946,7 @@ Heure de la livraison : ${r.livraison}`;
           <div class="row"><span>Acompte (Mobile Money, avant le départ du livreur)</span><span>${money(AC, r.devise)}</span></div>
           <div class="row total"><span>Reste à payer à la livraison</span><span>${money(Math.max(0, r.total - AC), r.devise)}</span></div>` : `<div class="row total"><span>À payer à la livraison</span><span>${money(r.total, r.devise)}</span></div>`}
         </div>
+        <div id="upZ"></div>
         ${apresHtml(r)}
         <a class="cta" href="./?c=${esc(country || '')}">Voir nos autres produits</a>
       </div>
@@ -1943,6 +2009,7 @@ Heure de la livraison : ${r.livraison}`;
   /* ---------- Rendu ---------- */
   function render(){
     if (!D) return;
+    if (AB && !pid){ abAppliquer(D); if (!pid && !liveDone) return; }
     const c = R('Couleur principale'); if (/^#[0-9a-f]{3,8}$/i.test(c)) document.documentElement.style.setProperty('--main', c);
     if (pid){
       const P = D.produits.find(x => x.id === pid);
@@ -1990,6 +2057,7 @@ Heure de la livraison : ${r.livraison}`;
     let ttCode = ttUrl;
     if (!ttCode){ try { const a = attribGardee(); if (a.tt && a.t && Date.now() - a.t < 7*864e5) ttCode = a.tt; } catch(e){} }
     const o = {type, sid, produit: pid, pays: country || '', tt: ttCode.slice(0, 20), ttNew: type === 'visite' && ttUrl ? 1 : 0, et: etape || (pid ? 'produit' : '')};
+    if (AB && ABV && type === 'visite'){ o.ab = AB; o.abv = ABV; if (PROPRIO || APERCU) o.moi = 1; }
     if (o.ttNew){ if (PROPRIO) o.moi = 1; if (ipClient) o.ip = ipClient; if (ip4Client) o.ip4 = ip4Client; o.ua = navigator.userAgent.slice(0, 200); if (params.get('ttclid')) o.ttc = 1; }
     // Analyse publicitaire : la visite qui arrive d'une pub dit de quelle campagne / quel ensemble / quelle publicité elle vient
     if (type === 'visite'){ const c = params.get('utm_campaign') || '', e = params.get('utm_term') || '', a = params.get('utm_content') || '';
@@ -2052,6 +2120,7 @@ Heure de la livraison : ${r.livraison}`;
       if (fresh.imgs){ Object.assign(IMG, fresh.imgs); try { localStorage.setItem('imgs', JSON.stringify(IMG)); } catch(e){} }
       if (fresh.imgsM){ Object.assign(IMGM, fresh.imgsM); try { localStorage.setItem('imgsM', JSON.stringify(IMGM)); } catch(e){} }
       if (save) store.set(K_DATA, JSON.stringify(fresh));
+      abAppliquer(fresh);
       if (D && same(D, fresh)) return;
       const first = !D; D = fresh;
       if (first) ready = precharger(imagesPage(D), 600).then(() => { shown = true; render(); });
@@ -2064,7 +2133,7 @@ Heure de la livraison : ${r.livraison}`;
     const fichier = VID ? 'data/v-' + VID + (BQ ? '-' + BQ : '') + '.json' : BQ ? 'data/' + BQ + '.json' : 'data.json';
     const snap = fetch(fichier, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j && VID) indispo = true; if (!liveOk) use(j); }).catch(() => {});
     const live = fetch(API + (API.includes('?') ? '&' : '?') + (VID ? 'v=' + VID + '&' : '') + (BQ ? 'b=' + BQ + '&' : '') + 't=' + Date.now()).then(r => r.json()).then(j => { liveOk = true; use(j, true); }).catch(() => {})
-      .finally(() => { liveDone = true; if (D && shown && pid && !D.produits.some(x => x.id === pid)) render(); });
+      .finally(() => { liveDone = true; if (D && shown && (pid && !D.produits.some(x => x.id === pid) || AB && !pid)) render(); });
     await Promise.race([live, snap.then(() => D ? null : live)]);
     if (!D) await live;
     if (ready) await ready;

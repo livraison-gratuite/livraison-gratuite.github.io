@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script>if(location.hostname==='livraison-gratuite.github.io'&&/^\/vendoo(\/|$)/.test(location.pathname))location.replace('https://getvendoo.com'+(location.pathname.replace(/^\/vendoo/,'')||'/')+location.search+location.hash);</script>
 <meta charset="utf-8">
 <script>
 /* Déménagement depuis l'ancienne adresse : tes réglages (connexion, boutique choisie…) arrivent avec toi, une seule fois */
@@ -15,6 +16,9 @@
 <title>Vendoo – Ta boutique en ligne, paiement à la livraison</title>
 <meta name="description" content="Crée des boutiques en ligne illimitées avec paiement à la livraison, commandes sur WhatsApp et application de gestion.">
 <meta name="theme-color" content="#0A1230">
+<link rel="canonical" href="https://getvendoo.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Vendoo"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://getvendoo.com/">
+<meta property="og:title" content="Vendoo – Ta boutique en ligne, paiement à la livraison"><meta property="og:description" content="Boutiques illimitées avec paiement à la livraison, commandes sur WhatsApp, closeuses, agences et bénéfice réel : tout dans une seule application.">
 <link rel="icon" href="vendoo-v2-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="vendoo-v2-192.png">
 <style>
@@ -161,6 +165,7 @@ main.compte{background:var(--surface);min-height:calc(100vh - 64px);padding:8px 
 .btn[disabled]{opacity:.55}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
 .card h3{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+.parrl{display:flex;gap:8px}.parrl .field{flex:1;min-width:0;margin:0;font-size:14px}.parrl .btn{width:auto;margin:0;padding:0 18px;flex:none}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .field{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none}
 .field:focus{border-color:var(--main)}
@@ -252,6 +257,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .lp .form2 input::placeholder{color:#9aa6c4}
 .lp .form2 input:focus{border-color:var(--or)}
 .lp .form2 .btnp{width:100%}
+.lp .demo2{display:flex;align-items:center;justify-content:center;gap:10px;max-width:480px;margin:16px 0 4px;color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid rgba(255,255,255,.28);border-radius:12px;padding:13px 16px;text-align:left}.lp .demo2 svg{width:22px;height:22px;flex:none;fill:#fff;background:rgba(255,255,255,.14);border-radius:50%;padding:5px}.lp .demo2:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 .lp .garanties{display:flex;flex-wrap:wrap;gap:8px 16px;color:#aeb8d3;font-size:14px;margin:0}
 .lp .garanties span{display:inline-flex;align-items:center;gap:6px}
 .lp .garanties svg{width:16px;height:16px;color:#22C55E}
@@ -384,9 +390,9 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 <main id="app"></main>
 <footer><div class="large"><div class="cols">
   <div><a class="brand" href="#" style="margin:0 0 10px"><img src="vendoo-v2.svg" alt="">Vendoo</a><p style="margin:0;font-size:14.5px;max-width:300px">La plateforme e-commerce conçue pour l’Afrique et le paiement à la livraison.</p></div>
-  <div><h4>Vendoo</h4><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#comparer" data-ancre>Comparer</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#questions" data-ancre>Questions fréquentes</a></div>
+  <div><h4>Vendoo</h4><a href="#fonctions" data-ancre>Fonctionnalités</a><a href="#comparer" data-ancre>Comparer</a><a href="#tarifs" data-ancre>Tarifs</a><a href="#questions" data-ancre>Questions fréquentes</a><a href="guides/">Guides gratuits</a><a href="https://livraison-gratuite.github.io/admin/?demo=1">Démo</a></div>
   <div><h4>Compte</h4><a href="#inscription">Créer mon compte</a><a href="#connexion">Se connecter</a><a href="#compte">Mon abonnement</a></div>
-  <div><h4>Assistance</h4><a href="https://wa.me/2290160422139" target="_blank" rel="noopener">WhatsApp</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a></div>
+  <div><h4>Assistance</h4><a href="https://wa.me/2290160422139" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:contact@getvendoo.com">contact@getvendoo.com</a><a href="conditions.html">Conditions</a><a href="confidentialite.html">Confidentialité</a></div>
 </div><div class="bas"><span>© <span id="an"></span> Vendoo</span><span>Paiement par Mobile Money · Prix en FCFA</span></div></div></footer>
 <script>
 (() => {
@@ -394,6 +400,9 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   const app = document.getElementById('app'), hBtn = document.getElementById('hBtn');
   document.getElementById('an').textContent = new Date().getFullYear();
   const S = { get: k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch(e){} }, del: k => { try { localStorage.removeItem(k); } catch(e){} } };
+  // Parrainage : le lien d'un abonné (?ref=…) est gardé 60 jours, puis envoyé avec la création du compte
+  (() => { const r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-f0-9]/g, '').slice(0, 16); if (r) S.set('vendoo_ref', JSON.stringify({r, t: Date.now()})); })();
+  const refParrain = () => { try { const o = JSON.parse(S.get('vendoo_ref') || 'null'); return o && Date.now() - o.t < 60 * 864e5 ? o.r : undefined; } catch(e){ return undefined; } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   /* ---------- Tout en français : erreurs réseau, réponses du serveur Google ---------- */
   const frErr = m => { m = String(m || '').replace(/^(Exception|Error|TypeError|SyntaxError):\s*/i, '');
@@ -473,6 +482,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
           <h1>Vendez plus. <em>Encaissez</em> chaque colis.</h1>
           <p class="sous2">Votre boutique en ligne, vos commandes, vos closeuses, vos agences de livraison, vos publicités et votre bénéfice réel : tout est dans une seule application, pensée pour l’Afrique, depuis votre téléphone.</p>
           ${form('capte')}
+          <a class="demo2" href="https://livraison-gratuite.github.io/admin/?demo=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Voir la démo, sans inscription</a>
         </div>
         <div class="scene" aria-hidden="true">
           <div class="notifs" id="lpNotifs"></div>
@@ -598,7 +608,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     const zone = document.getElementById('lpNotifs'); let j = 0;
     const montrer = () => { if (!zone || !document.body.contains(zone)) return clearInterval(window.__lpT2);
       const [ic, t, d] = N[j % N.length]; j++;
-      const el = document.createElement('div'); el.className = 'nt'; el.innerHTML = `<img src="../admin/${ic}" alt=""><div><em>Vendoo • maintenant</em><b>${t}</b><small>${d}</small></div>`;
+      const el = document.createElement('div'); el.className = 'nt'; el.innerHTML = `<img src="https://livraison-gratuite.github.io/admin/${ic}" alt=""><div><em>Vendoo • maintenant</em><b>${t}</b><small>${d}</small></div>`;
       zone.prepend(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
       [...zone.children].slice(2).forEach(x => { x.classList.remove('on'); setTimeout(() => x.remove(), 500); }); };
     if (zone){ montrer(); if (!calme) window.__lpT2 = setInterval(montrer, 2600); }
@@ -645,7 +655,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     document.getElementById('f').onsubmit = async e => {
       e.preventDefault(); const btn = e.target.querySelector('.btn'); occupe(btn, true); message(m, '');
       const v = id => (document.getElementById(id) || {}).value || '';
-      try { connecte(await call({action: mode, email: v('email'), mdp: v('mdp'), nom: v('nom'), tel: v('tel'), appareil: mode === 'inscription' ? await appareil() : undefined})); }
+      try { connecte(await call({action: mode, email: v('email'), mdp: v('mdp'), nom: v('nom'), tel: v('tel'), appareil: mode === 'inscription' ? await appareil() : undefined, ref: mode === 'inscription' ? refParrain() : undefined})); }
       catch(err){ message(m, esc(err.message)); occupe(btn, false); }
     };
     const ob = document.getElementById('oubli'); if (ob) ob.onclick = oubli;
@@ -656,7 +666,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       try {
         window.google.accounts.id.initialize({ client_id: clientId, callback: async r => {
           const m = document.getElementById('m'); message(m, 'Connexion…', 'ok');
-          try { connecte(await call({action: 'google', credential: r.credential, appareil: await appareil()})); } catch(err){ message(m, esc(err.message)); }
+          try { connecte(await call({action: 'google', credential: r.credential, appareil: await appareil(), ref: refParrain()})); } catch(err){ message(m, esc(err.message)); }
         }});
         const z = document.getElementById('gbtn'); if (!z) return;
         window.google.accounts.id.renderButton(z, {theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: Math.min(360, z.offsetWidth || 320), locale: 'fr'});
@@ -747,6 +757,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         <button class="btn" id="envoyer" style="margin-top:16px" disabled>Envoyer ma capture de paiement</button>`}
       </div>
       ${(c.paiements || []).length ? `<div class="card"><h3>Mes paiements</h3><table class="hist">${c.paiements.map(p => `<tr><td>${esc(p.date)}<br><span class="soft">${p.formule === 'an' ? '1 an' : p.formule === 'six' ? '6 mois' : p.formule === 'mois' ? '1 mois' : esc(p.formule)}</span></td><td>${F(p.montant)}<br><span class="soft">${/valider/i.test(p.statut) ? 'En vérification' : /refus/i.test(p.statut) ? 'Refusé' + (p.raison ? ' : ' + esc(p.raison) : '') : 'Validé'}</span></td></tr>`).join('')}</table></div>` : ''}
+      ${c.parrainage ? `<div class="card parr"><h3>Parraine un ami : 1 mois offert</h3><p class="soft" style="margin:0 0 12px">Partage ton lien. Chaque ami qui crée son compte avec et paie son abonnement t’offre <b>1 mois gratuit</b>, ajouté tout seul à ton abonnement.</p>
+        <div class="parrl"><input class="field" id="parrL" readonly value="${esc(c.parrainage.lien)}"><button class="btn" id="parrC" type="button">Copier</button></div>
+        <a class="btn ghost" id="parrW" style="margin-top:10px" href="https://wa.me/?text=${encodeURIComponent('Je gère ma boutique en ligne et mes commandes avec Vendoo (paiement à la livraison, closeuses, agences, pubs). 1 mois offert pour essayer : ' + c.parrainage.lien)}" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+        <p class="soft" style="margin:12px 0 0">${c.parrainage.filleuls ? `${c.parrainage.filleuls} ami${c.parrainage.filleuls > 1 ? 's' : ''} inscrit${c.parrainage.filleuls > 1 ? 's' : ''} avec ton lien · ${c.parrainage.mois} mois gagné${c.parrainage.mois > 1 ? 's' : ''}` : 'Aucun ami inscrit pour l’instant.'}</p></div>` : ''}
       <div class="card"><h3>Mon profil</h3><div class="soft">${esc(c.email)}${c.google ? ' · Google' : ''}</div>
         <label for="pNom">Nom</label><input class="field" id="pNom" value="${esc(c.nom)}">
         <label for="pTel">Numéro WhatsApp</label><input class="field" id="pTel" type="tel" value="${esc(c.tel)}">
@@ -840,6 +854,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         occupe(lb, false);
       }
     };
+    const pc = document.getElementById('parrC'); if (pc) pc.onclick = async () => { const i = document.getElementById('parrL'); try { await navigator.clipboard.writeText(i.value); pc.textContent = 'Copié ✓'; } catch(x){ i.select(); document.execCommand('copy'); pc.textContent = 'Copié ✓'; } setTimeout(() => { pc.textContent = 'Copier'; }, 2000); };
     document.getElementById('sProf').onclick = async e => {
       const b = e.currentTarget; occupe(b, true);
       try { const j = await call({action: 'profil', jeton, nom: document.getElementById('pNom').value, tel: document.getElementById('pTel').value}); compte = j.compte; S.set('vendoo_compte', JSON.stringify(compte)); message(document.getElementById('mprof'), 'Enregistré', 'ok'); }
@@ -890,5 +905,6 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   config().then(() => { const h = location.hash.slice(1); if (!h || ANCRES.includes(h)) accueil(); }).catch(() => {});
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "83db1259eac3478c8e960a3762199fbf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
