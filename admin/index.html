@@ -1258,6 +1258,17 @@ html.ordi .detail.page>.pgh+*{margin-top:0}
 .charge{display:flex;justify-content:center;align-items:center;padding:36px 0}
 .charge .spin{width:26px;height:26px}
 
+/* Traduction des commentaires */
+.trbtns{display:flex;gap:8px;margin:10px 0 4px}.trbtns .btn{flex:1;text-align:center}
+.trimg{display:flex;flex-direction:column;gap:8px;margin:10px 0}.trimg img{max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px}
+.trsum{font-size:14px;color:var(--soft);margin:14px 0 8px}
+.trc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.trh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.trl{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--soft)}
+.trty{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;background:#f1f2f5}.trty.ok{background:#e3f4ea;color:#11743f}.trty.info{background:#eaf0fe;color:#1d4ed8}.trty.att{background:#fdf4e3;color:#9a6412}.trty.ko{background:#fdecea;color:#b42318}
+.tro{font-size:13.5px;color:var(--soft);margin:0 0 4px;font-style:italic}.trf{font-size:15.5px;font-weight:600;margin:0 0 8px;line-height:1.4}
+.trrep{border-top:1px solid var(--line);padding-top:8px}.trrep small{font-size:12px;color:var(--soft)}.trrep p{margin:4px 0;font-size:14.5px;line-height:1.45}.trrep .trrf{color:var(--soft);font-size:13.5px}.trrep .btn{margin-top:6px}
+@media (prefers-color-scheme: dark){.trty{background:#1c1f26}.trty.ok{background:#12301f;color:#9be3b6}.trty.info{background:#16233f;color:#9db7f5}.trty.att{background:#33270f;color:#f0c77a}.trty.ko{background:#3a1512;color:#f2b8b0}}
 /* Formation e-commerce */
 .fecsous{color:var(--soft);font-size:14px;margin:-4px 0 14px;line-height:1.45}
 .fecinfo{color:var(--soft);font-size:14px;line-height:1.5;margin:4px 0 12px}
@@ -2068,6 +2079,54 @@ function nettoyerHtml(h){
         } catch(e){ b.disabled = false; b.textContent = 'Valider mes réponses'; m.textContent = e.message; }
       };
     }).catch(e => { body.innerHTML = `<p class="fecinfo">${esc(e.message)}</p>`; });
+  }
+  /* ---------- Traduire des commentaires TikTok (texte collé ou capture d'écran) : traduction, intention, réponse prête ---------- */
+  function traduireCommentaires(){
+    const TYPES = {achat: ['Veut acheter', 'ok'], question: ['Question', 'info'], doute: ['Doute', 'att'], plainte: ['Plainte', 'ko'], blague: ['Blague', ''], autre: ['Autre', '']};
+    const {ov} = sheet(`<h2>Traduire des commentaires</h2><p class="sub">Colle les commentaires TikTok (un par ligne) ou envoie une capture d’écran. Tu obtiens la traduction en français, ce que veut la personne et une réponse prête à copier.</p>
+      <textarea class="field" id="trT" rows="5" placeholder="¿Dónde lo puedo comprar?&#10;How much is it?&#10;Funciona de verdad?"></textarea>
+      <div class="trbtns"><label class="btn ghost" for="trF">Envoyer une capture</label><input type="file" id="trF" accept="image/*" hidden><button class="btn" id="trGo">Traduire</button></div>
+      <div id="trIm"></div><div id="trR"></div>`);
+    let image = null;
+    const img = ov.querySelector('#trIm'), res = ov.querySelector('#trR');
+    ov.querySelector('#trF').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', 0.85); image = {b64: d.split(',')[1], mime: 'image/jpeg'};
+        img.innerHTML = `<div class="trimg"><img src="${d}" alt="Capture des commentaires"><button class="btn ghost" id="trX">Retirer la capture</button></div>`;
+        img.querySelector('#trX').onclick = () => { image = null; img.innerHTML = ''; ov.querySelector('#trF').value = ''; };
+      }; im.src = fr.result; }; fr.readAsDataURL(f);
+    };
+    ov.querySelector('#trGo').onclick = async () => {
+      const t = ov.querySelector('#trT').value.trim(), b = ov.querySelector('#trGo');
+      if (!t && !image){ res.innerHTML = '<p class="averr">Colle au moins un commentaire ou envoie une capture.</p>'; return; }
+      b.disabled = true; b.textContent = 'Traduction…'; res.innerHTML = '<div class="iaload"><span class="spin"></span> Lecture des commentaires…</div>';
+      const consigne = `Tu aides un vendeur africain francophone qui vend en paiement à la livraison et reçoit des commentaires sous ses vidéos TikTok, parfois dans d’autres langues.
+${image ? 'Lis tous les commentaires visibles sur la capture d’écran jointe (ignore les noms, les dates et les boutons).' : 'Voici les commentaires, un par ligne :\n' + t.slice(0, 6000)}
+Pour CHAQUE commentaire, donne :
+- "original" : le commentaire tel quel ;
+- "langue" : la langue, en français (ex. espagnol, anglais, portugais, arabe, français) ;
+- "traduction" : la traduction fidèle en français simple ;
+- "type" : un seul mot parmi achat (veut acheter, demande où acheter, veut commander), question (prix, livraison, utilisation, taille), doute (« ça marche vraiment ? », méfiance), plainte, blague, autre ;
+- "reponse" : une réponse publique courte, polie et chaleureuse, DANS LA LANGUE du commentaire, en vouvoyant, qui ne donne JAMAIS de prix et invite à écrire sur WhatsApp pour les détails ; pour une blague, une réponse légère ; pour une plainte, des excuses et une invitation à écrire sur WhatsApp ;
+- "reponse_fr" : la même réponse traduite en français.
+Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises de code.`;
+      try {
+        const j = await callIA({type: 'ia', action: 'ia', mode: 'texte', consigne, contexte: '', image}, 90000);
+        if (j.sansCle){ res.innerHTML = '<p class="averr">La rédaction automatique n’est pas encore activée : ajoute tes clés gratuites Groq et Gemini dans Réglages › Paramètres › Assistant IA.</p>'; return; }
+        let L; try { L = JSON.parse(String(j.texte || '').replace(/^[^\[]*/, '').replace(/[^\]]*$/, '')); } catch(e){ L = null; }
+        if (!Array.isArray(L) || !L.length){ res.innerHTML = `<p class="averr">Je n’ai pas pu lire les commentaires. Réessaie, ou colle-les en texte.</p>`; return; }
+        const nb = k => L.filter(x => (x.type || '').toLowerCase() === k).length;
+        res.innerHTML = `<p class="trsum">${L.length} commentaire${L.length > 1 ? 's' : ''} · <b>${nb('achat')}</b> veu${nb('achat') > 1 ? 'lent' : 't'} acheter · ${nb('question')} question${nb('question') > 1 ? 's' : ''} · ${nb('doute')} doute${nb('doute') > 1 ? 's' : ''}</p>`
+          + L.map((x, i) => { const ty = TYPES[(x.type || '').toLowerCase()] || TYPES.autre;
+            return `<div class="trc"><div class="trh"><span class="trl">${esc(x.langue || '')}</span><span class="trty ${ty[1]}">${ty[0]}</span></div>
+              <p class="tro">${esc(x.original || '')}</p><p class="trf">${esc(x.traduction || '')}</p>
+              ${x.reponse ? `<div class="trrep"><small>Réponse proposée</small><p>${esc(x.reponse)}</p>${x.reponse_fr && x.reponse_fr !== x.reponse ? `<p class="trrf">${esc(x.reponse_fr)}</p>` : ''}<button class="btn ghost" data-cp="${i}">Copier la réponse</button></div>` : ''}</div>`; }).join('');
+        res.querySelectorAll('[data-cp]').forEach(bt => bt.onclick = async () => { const r = L[+bt.dataset.cp].reponse; try { await navigator.clipboard.writeText(r); toast('Réponse copiée'); } catch(e){ prompt('Réponse :', r); } });
+      } catch(e){ res.innerHTML = `<p class="averr">${esc(e.message)}</p>`; }
+      finally { b.disabled = false; b.textContent = 'Traduire'; }
+    };
   }
   /* ---------- Tutoriels vidéo : une vidéo par fonction (liste de haut en bas, lecture dans la feuille) ---------- */
   const TUTOS = [
@@ -6136,6 +6195,7 @@ function nettoyerHtml(h){
         <div class="big"><span><small>Visites venues de TikTok</small><b>${vis}</b></span><span style="text-align:right"><small>En direct</small><b><span class="pulse"></span>${live}</b></span></div>
       </div>
       <button class="btn tt" id="ttNew">+ Nouvelle promotion</button>
+      <button class="btn ghost" id="ttTrad" style="margin-top:8px">Traduire des commentaires</button>
     </div>`;
   }
   const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
@@ -6180,6 +6240,7 @@ function nettoyerHtml(h){
       if (!o) return; ttDev = o; S.set('adm_ttdev2', o); drawTT(); };
     const tpd = document.getElementById('ttPd'); if (tpd) tpd.onclick = () => choisirPeriode(ttPer, true, k => { ttPer = k; S.set('adm_ttper', ttPer); TT = ttCache(); drawTT(); loadTT(true); });
     const n = document.getElementById('ttNew'); if (n) n.onclick = newPromo;
+    const trd = document.getElementById('ttTrad'); if (trd) trd.onclick = traduireCommentaires;
     app.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => promoDetail(b.dataset.autre ? TT.autres[b.dataset.tt] : TT.promos[b.dataset.tt], !!b.dataset.autre));
     const tpa = document.getElementById('ttParam'); if (tpa) tpa.onclick = () => parametres('publicites');
   }
@@ -6738,7 +6799,7 @@ function nettoyerHtml(h){
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '215';
+  const VERSION_APP = '216';
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
