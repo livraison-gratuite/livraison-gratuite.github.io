@@ -2485,6 +2485,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
       livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)'};
     const SECRET = /jeton|clé|cle /i, ph = k => sub && H[k] ? (SECRET.test(k) ? 'Vide = comme la principale (déjà rempli)' : 'Vide = comme la principale (' + H[k] + ')') : '';
+    // Offre après commande : la liste des produits en ligne de CETTE boutique, au lieu de taper un identifiant
+    setTimeout(() => call({type: 'produits', b: code}).then(r => { const sel = document.getElementById('rg_upp'); if (!sel) return; const cur = sel.value;
+      const P = (r.produits || []).filter(p => p.enLigne !== false);
+      sel.innerHTML = '<option value="">Aucune offre</option>' + P.map(p => `<option value="${esc(p.id)}" ${p.id === cur ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')
+        + (cur && !P.some(p => p.id === cur) ? `<option value="${esc(cur)}" selected>${esc(cur)} (hors ligne)</option>` : ''); }).catch(() => {}), 50);
     const champ = (k, lib, aide, type) => `<div class="rgc"><label for="rg_${String(k).replace(/\W/g, '')}">${lib}${aide ? `<small>${aide}</small>` : ''}</label><input class="field" id="rg_${String(k).replace(/\W/g, '')}" data-k="${esc(K[k] || k)}" ${type ? `type="${type}"` : ''} value="${esc(V[K[k] || k] || '')}" placeholder="${esc(ph(K[k] || k))}"></div>`;
     const ouiNon = (k, lib, aide) => { const v = String(V[K[k]] || (sub ? '' : '')).toUpperCase(); return `<div class="rgc"><label>${lib}${aide ? `<small>${aide}</small>` : ''}</label><select class="field" data-k="${esc(K[k])}">${sub ? `<option value="" ${!v ? 'selected' : ''}>Comme la principale${H[K[k]] ? ' (' + esc(H[K[k]]) + ')' : ''}</option>` : ''}<option value="OUI" ${v === 'OUI' ? 'selected' : ''}>Oui</option><option value="NON" ${v === 'NON' ? 'selected' : ''}>Non</option></select></div>`; };
     // Pixel : nouveau, le même qu'une autre boutique, ou celui de la principale
@@ -2548,7 +2553,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ${champ('nbwa', 'Numéro WhatsApp affiché dans le NB', VENDOO ? 'Avec l’indicatif. Vide = le WhatsApp des commandes' : 'Avec l’indicatif. Vide = 2290150420757')}
       ${champ('nbmail', 'E-mail affiché dans le NB', VENDOO ? 'Facultatif. Vide = aucun e-mail affiché' : 'Vide = contact@abromarket.com')}
       <h3 class="rgt">🛒 Offre après commande</h3>
-      ${champ('upp', 'Produit proposé après la commande', 'L’identifiant du produit : la fin du lien de sa page, après « p= » (ex. lampe-solaire). Vide = aucune offre. Le client l’ajoute en un clic, livré avec sa commande, en commande séparée.')}
+      <div class="rgc"><label for="rg_upp">Produit proposé après la commande<small>Choisis le produit. Le client l’ajoute en un clic sur la page de remerciement, livré avec sa commande (commande séparée). « Aucune offre » = rien n’est proposé.</small></label>
+        <select class="field" id="rg_upp" data-k="${esc(K.upp)}"><option value="">Aucune offre</option>${V[K.upp] ? `<option value="${esc(V[K.upp])}" selected>${esc(V[K.upp])}</option>` : ''}</select></div>
       ${champ('upr', 'Réduction sur ce produit', 'Montant retiré du prix de sa 1re offre (ex. 2000). Vide ou 0 = prix normal.')}
       <h3 class="rgt">✅ Garanties affichées</h3>
       ${[1, 2, 3, 4].map(n => `<div class="rggar"><b>Garantie ${n}</b>${champ('Garantie ' + n + ' – emoji', 'Emoji')}${champ('Garantie ' + n + ' – titre', 'Titre')}${champ('Garantie ' + n + ' – texte', 'Texte')}</div>`).join('')}
@@ -7066,7 +7072,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '222';
+  const VERSION_APP = '223';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
