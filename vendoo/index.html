@@ -301,7 +301,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .lp .rs b{font-size:16.5px;color:var(--txt)}.lp .rs span{font-size:15px;color:var(--gris);line-height:1.5}
 /* Comparatif */
 .lp .tabw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--trait);border-radius:16px;background:#fff}
-.lp table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:880px;font-size:14.5px}
+.lp table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1040px;font-size:14.5px}
 .lp .cmp th,.lp .cmp td{padding:14px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--trait);line-height:1.45}
 .lp .cmp thead th{font-size:15px;font-weight:800;color:var(--txt);background:#fff;position:sticky;top:0}
 .lp .cmp tbody th{font-weight:700;color:var(--txt);width:150px;min-width:130px;background:#FBFBFD;position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--trait)}
@@ -365,7 +365,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   .lp .vit{grid-template-columns:1fr 1fr;gap:60px;padding:48px 0}
   .lp .vit.inv>div:first-child{order:2}
   .lp .raisons{grid-template-columns:1fr 1fr;column-gap:48px}
-  .lp .calc2{grid-template-columns:repeat(4,1fr)}
+  .lp .calc2{grid-template-columns:repeat(5,1fr)}
   .lp .plans{grid-template-columns:repeat(3,1fr)}
   .lp .fond{grid-template-columns:340px 1fr;gap:48px}
   .lp .amb{grid-template-columns:repeat(3,1fr)}
@@ -522,23 +522,24 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <section class="sec gris" id="comparer"><div class="w">
         <div class="titre rv"><h2>Vendoo face aux autres plateformes</h2><p>Les chiffres ci-dessous viennent des pages de prix publiques de chaque plateforme. Comparez vous-même.</p></div>
         <div class="tabw rv"><table class="cmp">
-          <thead><tr><th></th><th class="vd">Vendoo</th><th>Shopify</th><th>YouCan</th><th>Lightfunnels</th><th>WooCommerce</th></tr></thead>
+          <thead><tr><th></th><th class="vd">Vendoo</th><th>Selika</th><th>Shopify</th><th>YouCan</th><th>Lightfunnels</th><th>WooCommerce</th></tr></thead>
           <tbody>
-            <tr><th>Abonnement</th><td class="vd">${F(INTRO)} par mois les 3 premiers mois payés, puis ${F(P.mois)}</td><td>39 $ par mois (environ 22 200 F), 29 $ en payant à l’année</td><td>De 29 $ à 187 $ par mois (environ 16 500 à 106 600 F)</td><td>De 9,99 $ à 99,99 $ par mois (offre « COD » à 99,99 $)</td><td>Extension gratuite, mais hébergement, nom de domaine et extensions à payer</td></tr>
-            <tr><th>Paiement de l’abonnement</th><td class="vd">Mobile Money, en francs CFA</td><td>Carte bancaire, en dollars</td><td>En dollars</td><td>Carte bancaire, en dollars</td><td>Selon votre hébergeur</td></tr>
-            <tr><th>Commission sur les ventes</th><td class="vd"><span class="oui">Aucune</span></td><td>Frais sur les paiements par carte</td><td>Frais par commande selon le mode de paiement</td><td>Un pourcentage des ventes en plus de l’abonnement</td><td>Aucune</td></tr>
-            <tr><th>Essai gratuit</th><td class="vd">1 mois complet</td><td>3 jours, puis 1 $ par mois pendant 3 mois</td><td>Offre gratuite avec des frais par commande plus élevés</td><td>Essai gratuit</td><td>—</td></tr>
-            <tr><th>Formulaire de paiement à la livraison</th><td class="vd"><span class="oui">Inclus</span></td><td>Avec une application à ajouter</td><td>Inclus</td><td>Inclus</td><td>Avec une extension à ajouter</td></tr>
-            <tr><th>Si vous arrêtez de payer</th><td class="vd">Boutique en pause, rien n’est effacé</td><td>Selon leurs conditions</td><td>Boutique fermée après 7 jours, données supprimées après 14 jours</td><td>Selon leurs conditions</td><td>Selon votre hébergeur</td></tr>
-            <tr><th>Closeuses, agences, point par pays, formation</th><td class="vd"><span class="oui">Tout inclus dans l’application</span></td><td colspan="4">À assembler avec d’autres outils ou applications, selon les besoins</td></tr>
+            <tr><th>Abonnement</th><td class="vd">${F(INTRO)} par mois les 3 premiers mois payés, puis ${F(P.mois)}</td><td>Gratuit jusqu’à 50 produits, puis 15 000 F par mois (offre Pro)</td><td>39 $ par mois (environ 22 200 F), 29 $ en payant à l’année</td><td>De 29 $ à 187 $ par mois (environ 16 500 à 106 600 F)</td><td>De 9,99 $ à 99,99 $ par mois (offre « COD » à 99,99 $)</td><td>Extension gratuite, mais hébergement, nom de domaine et extensions à payer</td></tr>
+            <tr><th>Paiement de l’abonnement</th><td class="vd">Mobile Money, en francs CFA</td><td>En francs CFA (moyen de paiement non précisé)</td><td>Carte bancaire, en dollars</td><td>En dollars</td><td>Carte bancaire, en dollars</td><td>Selon votre hébergeur</td></tr>
+            <tr><th>Commission sur les ventes</th><td class="vd"><span class="oui">Aucune</span></td><td>Non précisé sur leur site</td><td>Frais sur les paiements par carte</td><td>Frais par commande selon le mode de paiement</td><td>Un pourcentage des ventes en plus de l’abonnement</td><td>Aucune</td></tr>
+            <tr><th>Essai gratuit</th><td class="vd">1 mois complet, sans limite de produits</td><td>Offre gratuite limitée à 50 produits</td><td>3 jours, puis 1 $ par mois pendant 3 mois</td><td>Offre gratuite avec des frais par commande plus élevés</td><td>Essai gratuit</td><td>—</td></tr>
+            <tr><th>Formulaire de paiement à la livraison</th><td class="vd"><span class="oui">Inclus</span></td><td>Non précisé sur leur site</td><td>Avec une application à ajouter</td><td>Inclus</td><td>Inclus</td><td>Avec une extension à ajouter</td></tr>
+            <tr><th>Si vous arrêtez de payer</th><td class="vd">Boutique en pause, rien n’est effacé</td><td>Non précisé sur leur site</td><td>Selon leurs conditions</td><td>Boutique fermée après 7 jours, données supprimées après 14 jours</td><td>Selon leurs conditions</td><td>Selon votre hébergeur</td></tr>
+            <tr><th>Closeuses, agences, point par pays, formation</th><td class="vd"><span class="oui">Tout inclus dans l’application</span></td><td colspan="5">À assembler avec d’autres outils ou applications, selon les besoins (Selika, encore en version bêta, propose des livreurs et des statistiques de visites)</td></tr>
           </tbody></table></div>
         <div class="calc2 rv">
           <div class="vd"><b>${F(3 * INTRO + 8 * P.mois)}</b><span>Vendoo la première année : 1 mois offert, 3 mois à ${F(INTRO)}, puis ${F(P.mois)}</span></div>
+          <div><b>180 000 F</b><span>Selika Pro pendant un an (15 000 F par mois)</span></div>
           <div><b>≈ 201 800 F</b><span>Shopify Basic la première année au mois (offre de lancement comprise), avant applications</span></div>
           <div><b>≈ 198 400 F</b><span>YouCan Solopreneur pendant un an, avant frais par commande</span></div>
           <div><b>≈ 683 900 F</b><span>Lightfunnels, offre « COD », pendant un an, avant pourcentage des ventes</span></div>
         </div>
-        <p class="sources">Tarifs publics relevés en décembre 2026 sur <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">shopify.com/pricing</a>, le centre d’aide de YouCan et <a href="https://www.lightfunnels.com/pricing" target="_blank" rel="noopener">lightfunnels.com/pricing</a>. Conversion indicative : 1 $ ≈ 570 F. Ces tarifs peuvent changer : vérifiez-les sur le site de chaque plateforme.</p>
+        <p class="sources">Tarifs publics relevés en décembre 2026 sur <a href="https://selika.io" target="_blank" rel="noopener">selika.io</a>, <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">shopify.com/pricing</a>, le centre d’aide de YouCan et <a href="https://www.lightfunnels.com/pricing" target="_blank" rel="noopener">lightfunnels.com/pricing</a>. Conversion indicative : 1 $ ≈ 570 F. Ces tarifs peuvent changer : vérifiez-les sur le site de chaque plateforme.</p>
       </div></section>
 
       <section class="sec" id="tarifs"><div class="w">
@@ -560,7 +561,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         <div class="titre rv"><h2>Questions fréquentes</h2></div>
         <div class="faq2 rv">
           <details><summary>Faut-il savoir coder ou avoir un ordinateur ?</summary><p>Non. Tout se fait depuis un téléphone, sans connaissance technique. Les tutoriels vidéo de l’application vous guident pas à pas.</p></details>
-          <details><summary>Pourquoi pas Shopify ou YouCan ?</summary><p>Ce sont de bons outils de boutique. Vendoo va plus loin pour le paiement à la livraison : closeuses, agences, relances, coût réel de chaque publicité et bénéfice par pays sont inclus, pour un abonnement en francs CFA payé par Mobile Money, sans commission sur vos ventes.</p></details>
+          <details><summary>Pourquoi pas Shopify, YouCan ou Selika ?</summary><p>Ce sont de bons outils de boutique. Vendoo va plus loin pour le paiement à la livraison : closeuses, agences, relances, coût réel de chaque publicité et bénéfice par pays sont inclus, pour un abonnement en francs CFA payé par Mobile Money, sans commission sur vos ventes.</p></details>
           <details><summary>Où sont mes données ?</summary><p>Dans un Google Sheets à votre nom, sur votre propre compte Google. Vos commandes et vos clients vous appartiennent.</p></details>
           <details><summary>Comment payer l’abonnement ?</summary><p>Par Mobile Money, depuis votre espace client. Vous envoyez la capture du paiement et votre abonnement est activé dès sa vérification.</p></details>
           <details><summary>Que se passe-t-il si je ne renouvelle pas ?</summary><p>Votre boutique est mise en pause, sans rien effacer. Elle redevient active dès votre paiement.</p></details>
