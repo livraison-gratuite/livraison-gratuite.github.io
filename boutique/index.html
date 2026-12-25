@@ -117,6 +117,24 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .pricetag .off{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:9px 13px 8px;white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 16px rgba(20,26,46,.22)}
 .pricetag .off b{font-size:27px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .pricetag .off small{font-size:9.5px;font-weight:600;letter-spacing:.07em;line-height:1.25;text-transform:uppercase;margin-top:5px;opacity:.85}
+/* Fêtes de l'année : ruban sous l'en-tête, étiquette de l'offre et badge aux couleurs de la fête */
+.evr{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;background:linear-gradient(100deg,var(--ev1),var(--ev2) 55%,var(--ev1));color:#fff;overflow:hidden;text-align:left}
+.evr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;animation:evLueur 5.5s ease-in-out infinite;pointer-events:none}
+.evr .evi{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--evor) 55%,transparent);background:rgba(255,255,255,.06)}
+.evr .evi svg{width:17px;height:17px;fill:none;stroke:var(--evor);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.evr .evt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.evr .evt b{font-size:14px;font-weight:700;letter-spacing:.01em;color:var(--evor);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evr .evs{font-size:11.5px;font-weight:500;opacity:.88;letter-spacing:.02em}
+.evr .evd{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--evdrap)}
+.ev-on .pricetag .off.evp{background:linear-gradient(150deg,var(--ev2),var(--ev1));border:1px solid color-mix(in srgb,var(--evor) 45%,transparent);position:relative;overflow:hidden;box-shadow:0 8px 20px color-mix(in srgb,var(--ev1) 35%,transparent)}
+.ev-on .pricetag .off.evp::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:260% 100%;animation:evLueur 3.8s ease-in-out infinite;pointer-events:none}
+.ev-on .pricetag .off.evp b{color:#fff;position:relative;z-index:1}
+.ev-on .pricetag .off.evp small{position:relative;z-index:1;color:var(--evor);opacity:1;letter-spacing:.06em}
+.ev-on .pricetag .off.evp.drap::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--evdrap)}
+.ev-on .card .badge{background:linear-gradient(150deg,var(--ev2),var(--ev1));color:#fff}
+.evc{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+@keyframes evLueur{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.evr::after,.ev-on .pricetag .off.evp::after{animation:none;display:none}}
 .stock{margin:12px 18px 0;font-size:15px;color:var(--err);font-weight:600}
 .stk{margin:12px 18px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .stk .sl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink)}
@@ -1025,7 +1043,155 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     // Bandeau fixe et sobre ; logo : l'image choisie dans les Réglages, sinon un monogramme (initiale) + le nom
     const mono = `<i class="mono" aria-hidden="true">${esc((name.match(/[A-Za-zÀ-ÿ0-9]/) || ['B'])[0].toUpperCase())}</i>`;
     return `<div class="topbar">Livraison gratuite<span class="pt">·</span>${ACOMPTE() ? 'Avance déduite, le reste à la livraison' : 'Paiement à la livraison'}</div>
-      <header><a class="brand" href="${ACCUEIL}" aria-label="${esc(name)} – accueil">${logo ? `<img src="${esc(img(logo))}" alt="">` : mono}<span>${esc(name)}</span></a></header>`;
+      <header><a class="brand" href="${ACCUEIL}" aria-label="${esc(name)} – accueil">${logo ? `<img src="${esc(img(logo))}" alt="">` : mono}<span>${esc(name)}</span></a></header>${feteRuban()}`;
+  }
+  /* ---------- Fêtes de l'année : couleurs, petite animation et étiquette de l'offre pendant chaque fête ----------
+     Le prix et le pourcentage ne changent pas : seule l'étiquette « Aujourd'hui seulement » laisse place à la fête.
+     Aperçu de n'importe quelle fête : ajouter ?fete=noel (nouvelan, valentin, femmes, paques, meres, peres, korite, tabaski, independance, blackfriday) */
+  const EV_ICN = {
+    flocon: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M4 10.6l3.3-1.1L6.6 6M20 13.4l-3.3 1.1.7 3.5M4 13.4l3.3 1.1-.7 3.5M20 10.6l-3.3-1.1.7-3.5"/>',
+    eclat: '<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+    coeur: '<path d="M12 20s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/>',
+    fleur: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C10 8.6 10 4.6 12 3.4c2 1.2 2 5.2 0 6.8zM13.8 12c1.6-2 5.6-2 6.8 0-1.2 2-5.2 2-6.8 0zM12 13.8c2 1.6 2 5.6 0 6.8-2-1.2-2-5.2 0-6.8zM10.2 12c-1.6 2-5.6 2-6.8 0 1.2-2 5.2-2 6.8 0z"/>',
+    feuille: '<path d="M5 19c0-8 5.5-13.5 14-14-.5 8.5-6 14-14 14z"/><path d="M5 19l8-8"/>',
+    lune: '<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 16 7 7 0 0 1 15.5 3.5z"/><path d="M19 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>',
+    drapeau: '<path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/>',
+    etiquette: '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>'
+  };
+  const EV_PAYS = { BJ: ['08-01', ['#008751', '#FCD116', '#E8112D']], CI: ['08-07', ['#F77F00', '#FFFFFF', '#009E60']], TG: ['04-27', ['#006A4E', '#FFCE00', '#D21034']],
+    SN: ['04-04', ['#00853F', '#FDEF42', '#E31B23']], BF: ['08-05', ['#EF2B2D', '#FCD116', '#009E49']], ML: ['09-22', ['#14B53A', '#FCD116', '#CE1126']],
+    NE: ['08-03', ['#E05206', '#FFFFFF', '#0DB02B']], CM: ['05-20', ['#007A5E', '#CE1126', '#FCD116'], 1], GN: ['10-02', ['#CE1126', '#FCD116', '#009460']],
+    GA: ['08-17', ['#009E60', '#FCD116', '#3A75C4']], CG: ['08-15', ['#009543', '#FBDE4A', '#DC241F']], TD: ['08-11', ['#002664', '#FECB00', '#C60C30']],
+    CF: ['08-13', ['#003082', '#FFFFFF', '#289728', '#FFCE00']], CD: ['06-30', ['#007FFF', '#F7D618', '#CE1021']], GH: ['03-06', ['#CE1126', '#FCD116', '#006B3F']], NG: ['10-01', ['#008751', '#FFFFFF']] };
+  // Fêtes du calendrier musulman (dates observées en Afrique de l'Ouest, ± 1 jour : la fenêtre de l'offre couvre l'écart)
+  const EV_AID = { 2027: '03-10', 2028: '02-27', 2029: '02-15', 2030: '02-05', 2031: '01-25', 2032: '01-14', 2033: '01-03' };
+  const EV_TABASKI = { 2027: '05-17', 2028: '05-06', 2029: '04-25', 2030: '04-14', 2031: '04-04', 2032: '03-23', 2033: '03-12' };
+  const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  function paques(y){
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const n = h + l - 7 * m + 114; return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+  }
+  function evenements(y, code){
+    const J = (m, d) => new Date(y, m - 1, d), plus = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n), md = s => J(+s.slice(0, 2), +s.slice(3));
+    const L = [], pa = paques(y);
+    const dimMai = (() => { const d = J(5, 31); return plus(d, -d.getDay()); })();
+    const dimJuin = (() => { const d = J(6, 1); return plus(d, (7 - d.getDay()) % 7 + 14); })();
+    const bf = (() => { const d = J(11, 1); return plus(d, (12 - d.getDay()) % 7 + 21); })();
+    const ind = EV_PAYS[String(code || '').toUpperCase()];
+    if (ind){ const d = md(ind[0]); L.push({k: 'independance', de: plus(d, -3), a: d, drap: ind[1], nat: ind[2]}); }
+    if (EV_AID[y]){ const d = md(EV_AID[y]); L.push({k: 'korite', de: plus(d, -3), a: plus(d, 1)}); }
+    if (EV_TABASKI[y]){ const d = md(EV_TABASKI[y]); L.push({k: 'tabaski', de: plus(d, -4), a: plus(d, 1)}); }
+    L.push({k: 'paques', de: plus(pa, -4), a: plus(pa, 1)});
+    L.push({k: 'noel', de: J(12, 18), a: J(12, 26)});
+    L.push({k: 'nouvelan', de: J(12, 27), a: J(12, 31)}, {k: 'nouvelan', de: J(1, 1), a: J(1, 3)});
+    L.push({k: 'valentin', de: J(2, 9), a: J(2, 14)}, {k: 'femmes', de: J(3, 5), a: J(3, 8)});
+    L.push({k: 'meres', de: plus(dimMai, -4), a: dimMai}, {k: 'peres', de: plus(dimJuin, -4), a: dimJuin});
+    L.push({k: 'blackfriday', de: plus(bf, -4), a: plus(bf, 3)});
+    return L;
+  }
+  const EV_STYLE = {
+    noel:        {c: ['#7E1621', '#B3202F'], or: '#E8C77A', fx: 'neige',   ic: 'flocon',    pl: ['Offre de', 'Noël'],          v: 'Joyeux Noël'},
+    nouvelan:    {c: ['#0D1838', '#22356E'], or: '#E9C46A', fx: 'feux',    ic: 'eclat',     pl: ['Offre du', 'Nouvel An'],     v: ''},
+    valentin:    {c: ['#8E1034', '#C92A5F'], or: '#FFD3DE', fx: 'coeurs',  ic: 'coeur',     pl: ['Offre', 'Saint-Valentin'],   v: 'Joyeuse Saint-Valentin'},
+    femmes:      {c: ['#47286F', '#7448AD'], or: '#E6D3FF', fx: 'petales', ic: 'fleur',     pl: ['Offre', 'des femmes'],       v: 'Bonne fête à toutes les femmes', p: ['#C9A7F2', '#E4D1FA', '#A57BDB']},
+    paques:      {c: ['#285E45', '#43895F'], or: '#F5E2A0', fx: 'pastel',  ic: 'feuille',   pl: ['Offre de', 'Pâques'],        v: 'Joyeuses Pâques'},
+    meres:       {c: ['#93294F', '#C4527C'], or: '#FFE1EA', fx: 'petales', ic: 'fleur',     pl: ['Fête des', 'mères'],         v: 'Bonne fête à toutes les mamans', p: ['#F4A9C0', '#FBD3DF', '#E27B9E']},
+    peres:       {c: ['#12264A', '#244477'], or: '#D8B36E', fx: 'or',      ic: 'eclat',     pl: ['Fête des', 'pères'],         v: 'Bonne fête à tous les papas'},
+    korite:      {c: ['#0E4A2F', '#1C7149'], or: '#E8C77A', fx: 'etoiles', ic: 'lune',      pl: ['Offre de', 'l’Aïd'],         v: 'Bonne fête du Ramadan'},
+    tabaski:     {c: ['#0B4537', '#177259'], or: '#E8C77A', fx: 'etoiles', ic: 'lune',      pl: ['Offre de', 'Tabaski'],       v: 'Bonne fête de Tabaski'},
+    independance:{c: ['#141A2E', '#232B47'], or: '#FFFFFF', fx: 'drapeau', ic: 'drapeau',   pl: ['Offre de', 'l’indépendance'], v: 'Bonne fête de l’indépendance'},
+    blackfriday: {c: ['#0A0A0A', '#2A2A2A'], or: '#E7C36A', fx: 'or',      ic: 'etiquette', pl: ['Black', 'Friday'],           v: 'Black Friday'}
+  };
+  let EV_MEMO = null;
+  function fete(){
+    const code = country || '';
+    if (EV_MEMO && EV_MEMO.code === code) return EV_MEMO.e;
+    let e = null;
+    const voir = (params.get('fete') || '').toLowerCase();
+    if (voir || !/^non$/i.test(String(R('Animations des fêtes (OUI/NON)')).trim())){
+      const auj = new Date(), t = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate()).getTime();
+      const L = evenements(auj.getFullYear(), code);
+      let x = voir ? (L.find(o => o.k === voir) || (EV_STYLE[voir] ? {k: voir, de: new Date(t), a: new Date(t + 3 * 864e5)} : null))
+                   : L.find(o => t >= o.de.getTime() && t <= o.a.getTime());
+      if (x && x.k === 'independance' && !x.drap) x.drap = ['#008751', '#FCD116', '#E8112D'];
+      if (x){
+        const s = EV_STYLE[x.k];
+        e = Object.assign({}, s, x);
+        if (x.k === 'nouvelan') e.v = auj.getMonth() === 11 ? 'Bonnes fêtes de fin d’année' : 'Bonne année ' + auj.getFullYear();
+        if (x.k === 'independance' && x.nat){ e.v = 'Bonne fête nationale'; e.pl = ['Offre de la', 'fête nationale']; }
+        e.fin = x.a.getDate() + (x.a.getDate() === 1 ? 'er' : '') + ' ' + MOIS_FR[x.a.getMonth()];
+      }
+    }
+    EV_MEMO = {code, e};
+    if (e){
+      const r = document.documentElement.style;
+      r.setProperty('--ev1', e.c[0]); r.setProperty('--ev2', e.c[1]); r.setProperty('--evor', e.or);
+      r.setProperty('--evdrap', e.drap ? 'linear-gradient(90deg,' + e.drap.map((c, i, a) => c + ' ' + (i * 100 / a.length) + '% ' + ((i + 1) * 100 / a.length) + '%').join(',') + ')' : 'none');
+      document.body.classList.add('ev-on');
+    } else document.body.classList.remove('ev-on');
+    return e;
+  }
+  const evIcone = e => `<svg viewBox="0 0 24 24" aria-hidden="true">${EV_ICN[e.ic] || ''}</svg>`;
+  function feteRuban(){
+    const e = fete(); if (!e) return '';
+    setTimeout(feteFx, 500);
+    return `<div class="evr" role="note">${e.drap ? '<i class="evd" aria-hidden="true"></i>' : ''}<span class="evi">${evIcone(e)}</span><span class="evt"><b>${esc(e.v)}</b><span class="evs">Offre spéciale jusqu’au ${esc(e.fin)}</span></span></div>`;
+  }
+  // Étiquette du pourcentage : pendant une fête, « Aujourd'hui seulement » laisse place au nom de la fête
+  const etiquetteOffre = () => { const e = fete(); return e ? e.pl.map(esc).join('<br>') : 'Aujourd’hui<br>seulement'; };
+
+  // Animation légère : quelques secondes, puis elle s'éteint d'elle-même (rien ne gêne la lecture ni le formulaire)
+  let evFxFait = false;
+  function feteFx(){
+    const e = fete(); if (!e || evFxFait) return; evFxFait = true;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(x){}
+    const cv = document.createElement('canvas'); cv.className = 'evc'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    const g = cv.getContext('2d'); if (!g){ cv.remove(); return; }
+    const dpr = Math.min(2, window.devicePixelRatio || 1); let W = 0, H = 0;
+    const taille = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    taille(); addEventListener('resize', taille);
+    const R2 = (a, b) => a + Math.random() * (b - a), N = W < 600 ? 34 : 50, DUREE = 10000, t0 = performance.now();
+    const coul = e.fx === 'drapeau' ? e.drap : e.fx === 'pastel' ? ['#F6E7A6', '#CDE8C4', '#DCCBF2', '#F8CFD8', '#BFE0F0'] : e.fx === 'coeurs' ? ['#E8476F', '#F27A97', '#C92A5F', '#FFC2D1'] : e.p || [e.or];
+    const P = [];
+    const naitre = (debut) => {
+      const monte = e.fx === 'coeurs';
+      P.push({x: R2(0, W), y: debut ? R2(-H * .15, H * .95) : monte ? H + R2(10, 40) : -R2(10, 30), vy: e.fx === 'neige' ? R2(.7, 1.5) : e.fx === 'etoiles' || e.fx === 'or' || e.fx === 'feux' ? R2(.45, .9) : monte ? -R2(.8, 1.5) : R2(.9, 1.7),
+        s: e.fx === 'neige' ? R2(1.4, 3.4) : e.fx === 'coeurs' ? R2(7, 12) : e.fx === 'petales' ? R2(6, 10) : e.fx === 'etoiles' || e.fx === 'or' ? R2(3, 5.6) : R2(5, 9),
+        a: R2(0, 6.28), va: R2(-.03, .03), ph: R2(0, 6.28), c: coul[Math.floor(Math.random() * coul.length)], o: R2(.55, .95)});
+    };
+    for (let i = 0; i < N; i++) naitre(true);
+    const bursts = [];
+    const etoile = (x, y, r) => { g.beginPath(); for (let i = 0; i < 8; i++){ const rr = i % 2 ? r * .38 : r, an = i * Math.PI / 4; g.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } g.closePath(); g.fill(); };
+    const coeur = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .3); g.bezierCurveTo(x, y - s * .2, x - s * .6, y - s * .2, x - s * .6, y + s * .15); g.bezierCurveTo(x - s * .6, y + s * .5, x, y + s * .75, x, y + s); g.bezierCurveTo(x, y + s * .75, x + s * .6, y + s * .5, x + s * .6, y + s * .15); g.bezierCurveTo(x + s * .6, y - s * .2, x, y - s * .2, x, y + s * .3); g.fill(); };
+    let fin = false, prochainFeu = 300;
+    const tour = now => {
+      const age = now - t0, sortie = age > DUREE, fondu = sortie ? Math.max(0, 1 - (age - DUREE) / 1600) : Math.min(1, age / 700);
+      g.clearRect(0, 0, W, H);
+      if (e.fx === 'feux' && !sortie && age > prochainFeu){
+        prochainFeu = age + R2(900, 1600);
+        const bx = R2(W * .15, W * .85), by = R2(H * .1, H * .38), n = 26;
+        for (let i = 0; i < n; i++){ const an = i / n * 6.28, v = R2(1.2, 2.4); bursts.push({x: bx, y: by, vx: Math.cos(an) * v, vy: Math.sin(an) * v, l: 1, c: i % 3 ? e.or : '#FFF4D6'}); }
+      }
+      P.forEach(p => {
+        p.y += p.vy; p.ph += .02; p.a += p.va; const x = p.x + Math.sin(p.ph) * (e.fx === 'neige' ? 14 : 8);
+        g.globalAlpha = p.o * fondu; g.fillStyle = p.c;
+        if (e.fx === 'neige'){ g.beginPath(); g.arc(x, p.y, p.s, 0, 6.28); g.fillStyle = '#FFFFFF'; g.shadowColor = 'rgba(80,100,145,.7)'; g.shadowBlur = 4; g.fill(); g.shadowBlur = 0; }
+        else if (e.fx === 'coeurs'){ g.save(); g.translate(x, p.y); g.rotate(Math.sin(p.ph) * .25); coeur(0, 0, p.s); g.restore(); }
+        else if (e.fx === 'petales'){ g.save(); g.translate(x, p.y); g.rotate(p.a); g.beginPath(); g.ellipse(0, 0, p.s * .45, p.s, 0, 0, 6.28); g.fill(); g.restore(); }
+        else if (e.fx === 'etoiles' || e.fx === 'or' || e.fx === 'feux'){ const tw = .55 + .45 * Math.sin(p.ph * 3); g.globalAlpha = p.o * fondu * tw; etoile(x, p.y, p.s); }
+        else { g.save(); g.translate(x, p.y); g.rotate(p.a); g.beginPath(); if (g.roundRect) g.roundRect(-p.s / 2, -p.s * .3, p.s, p.s * .6, 2); else g.rect(-p.s / 2, -p.s * .3, p.s, p.s * .6); g.fill(); g.restore(); }
+        const dehors = p.vy > 0 ? p.y > H + 20 : p.y < -20;
+        if (dehors){ if (!sortie){ p.y = p.vy > 0 ? -20 : H + 20; p.x = R2(0, W); } else p.mort = true; }
+      });
+      for (let i = bursts.length - 1; i >= 0; i--){ const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += .03; b.vx *= .985; b.l -= .014;
+        if (b.l <= 0){ bursts.splice(i, 1); continue; } g.globalAlpha = b.l * fondu; g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, 1.7, 0, 6.28); g.fill(); }
+      g.globalAlpha = 1;
+      if (fondu <= 0 || (sortie && P.every(p => p.mort) && !bursts.length)) fin = true;
+      if (fin){ cv.remove(); removeEventListener('resize', taille); return; }
+      requestAnimationFrame(tour);
+    };
+    requestAnimationFrame(tour);
   }
   // Icônes au trait (plus sérieuses que les emojis)
   const ICO = {
@@ -1219,7 +1385,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const off = o1.ancien > o1.prix ? Math.round((1 - o1.prix/o1.ancien)*100) : 0;
       const gifts = px.offres.filter(estCadeau), g0 = gifts[0];
       const giftBan = g0 ? `<button type="button" class="giftban" id="giftBan" data-k="${esc(g0.key)}"><span class="gic" aria-hidden="true">${GIFT}</span><span class="gbt"><small>Offre cadeau</small><b>Achetez ${cadeau(g0).a}, recevez ${cadeau(g0).a + cadeau(g0).o}</b>${gifts.length > 1 ? `<em>+ ${gifts.length - 1} autre${gifts.length > 2 ? 's' : ''} offre${gifts.length > 2 ? 's' : ''} cadeau</em>` : `<em>${cadeau(g0).o} pièce${cadeau(g0).o > 1 ? 's' : ''} offerte${cadeau(g0).o > 1 ? 's' : ''}</em>`}</span><span class="gch" aria-hidden="true">›</span></button>` : '';
-      priceBlock = `<div class="pricetag"><div><div class="now">${money(o1.prix, dev)}</div>${off?`<div class="old">${money(o1.ancien, dev)}</div>`:''}</div>${off?`<div class="off"><b>−${off} %</b><small>Aujourd’hui<br>seulement</small></div>`:''}</div>${giftBan}
+      priceBlock = `<div class="pricetag"><div><div class="now">${money(o1.prix, dev)}</div>${off?`<div class="old">${money(o1.ancien, dev)}</div>`:''}</div>${off?`<div class="off${fete() ? ' evp' + (fete().drap ? ' drap' : '') : ''}"><b>−${off} %</b><small>${etiquetteOffre()}</small></div>`:''}</div>${giftBan}
         ${P.stock === 'non' ? '' : `<div class="stk" id="stk" aria-live="polite"><div class="sl"><span class="st">Forte demande</span><span class="sn"><span id="stkTxt">Plus que <b id="stkN">${STK.n}</b> en stock</span></span></div><div class="bar"><i id="stkBar" style="width:${STK.n / 3 * 100}%"></i></div><small id="stkSub">Stock très limité : ${esc(P.nom.length > 40 ? P.nom.slice(0, 38).trim() + '…' : P.nom)} part très vite.</small></div>`}`;
       priceBlock += engagements();
       const promo = Number(px.promoJour) || 0;

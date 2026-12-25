@@ -1908,7 +1908,8 @@ function nettoyerHtml(h){
     try {
       if ('Notification' in window && Notification.permission === 'granted'){
         const reg = await navigator.serviceWorker?.getRegistration();
-        if (document.visibilityState !== 'visible'){
+        // Si les notifications push sont actives, c'est le serveur qui envoie LA notification : on n'en crée pas une 2e ici (doublon)
+        if (document.visibilityState !== 'visible' && !pushOn){
           const nA = Math.max(1, parseInt(o.qte, 10) || parseInt(String(o.offre || ''), 10) || 1);
           const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: 'icon-commande-v5.png', badge: 'badge-commande-v2-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
           if (reg) reg.showNotification('Commande #' + o.numero, opts); else new Notification('Commande #' + o.numero, opts);
@@ -2480,7 +2481,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const K = {wa: 'WhatsApp des commandes', apres: 'Après la commande (MERCI = page de remerciement / WHATSAPP = le client envoie sur WhatsApp)', mail: 'Email qui reçoit les commandes (vide = ton Gmail)',
       pre: 'Préfixe n° commande (optionnel)', reco: 'Nouvelle commande permise si la précédente est livrée (OUI/NON)', test: 'Numéros de test (jamais bloqués, séparés par des virgules)', preuves: 'Notifications de ventes sur le site (OUI/NON)',
       coul: 'Couleur principale', logo: 'Logo (lien image, optionnel)', band: 'Bandeau du haut', fb: 'Pixel Facebook (ID)', fbj: 'Jeton API Conversions Meta (optionnel)', fbt: 'Code test événements Meta (optionnel)',
-      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', nbmail: 'E-mail affiché dans le NB', upp: 'Offre après commande – produit (identifiant)', upr: 'Offre après commande – réduction (montant)', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
+      iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', nbmail: 'E-mail affiché dans le NB', fetes: 'Animations des fêtes (OUI/NON)', upp: 'Offre après commande – produit (identifiant)', upr: 'Offre après commande – réduction (montant)', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
       waw: 'WhatsApp API – identifiant du compte (WABA ID)', wap: 'WhatsApp API – identifiant du numéro (Phone number ID)', waj: 'WhatsApp API – jeton d’accès permanent',
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
       livd: 'Livraison – heure de début (ex. 9)', livl: 'Livraison – heure limite pour le jour même (ex. 16)', livo: 'Livraison – jours sans livraison (ex. dimanche)', vid: 'Vidéo de suivi après la commande (OUI/NON)'};
@@ -2545,6 +2546,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ${champ('coul', 'Couleur principale', 'Ex : #1736A6')}
       ${champ('logo', 'Logo (lien d’une image)', 'Facultatif')}
       ${ouiNon('preuves', 'Notifications de ventes sur le site', '« Awa K. vient de commander… »')}
+      ${ouiNon('fetes', 'Animations des fêtes', 'Noël, Nouvel An, Pâques, Tabaski… : couleurs et animation de la fête, et « Offre de Noël » à la place de « Aujourd’hui seulement ». Vide = Oui')}
       ${sub ? '' : `<h3 class="rgt">🤖 Assistant IA (pages produits)</h3>
       ${champ('iak', 'Clé Gemini (gratuite)', 'Crée-la en 1 minute sur aistudio.google.com/app/apikey (bouton « Create API key »), puis colle-la ici. Elle sert à toutes tes boutiques et reste dans ton Google Sheets.', 'password')}`}
       <h3 class="rgt">📌 Bloc NB en bas du site</h3>
@@ -7072,7 +7074,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '223';
+  const VERSION_APP = '224';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
