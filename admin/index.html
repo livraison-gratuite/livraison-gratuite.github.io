@@ -6532,9 +6532,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   const ttMoney = v => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + (ttDev === 'USD' ? ' $' : ' €');
   const F = n => ttDev === 'FCFA' ? fmt(Math.round(Number(n) || 0), 'FCFA') : ttMoney(ttConv(n));
   const K = n => ttDev !== 'FCFA' ? F(n) : (n = Math.round(Number(n) || 0)) >= 1e5 ? short(n) : fmt(n);
-  // Coûts des promotions : toujours en dollars (comme dans TikTok), sauf si l'affichage est en euros
-  const FD = n => { if (ttDev === 'EUR') return F(n); const v = (Number(n) || 0) / ((TT && TT.usd) || 600);
-    return (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})).replace(/[\u202f\u00a0]/g, ' ') + ' $'; };
+  // Coûts des promotions : dans la devise choisie (dollar par défaut, comme dans TikTok ; euro ou FCFA si on le choisit), comme pour Facebook
+  const FD = n => F(n);
   const ratio = (a, b) => b ? a / b : 0;
   const nomsPays = p => { const l = p.pays || []; if (!l.length) return ''; const n = l.map(c => { const x = pubData && pubData.pays.find(q => q.code === c); return x ? x.nom : c; }); return ' · ' + esc(n.length > 3 ? n.slice(0, 3).join(', ') + ' +' + (n.length - 3) : n.join(', ')); };
   const ttDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, TT && TT.cible, FD);
@@ -7161,7 +7160,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '225';
+  const VERSION_APP = '226';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
