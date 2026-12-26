@@ -210,6 +210,18 @@ button:active,.btn:active,.chip:active,.order:active,.prod:active{transform:scal
 .order .l1 span{font-weight:600;white-space:nowrap}
 .order .l2{color:var(--ink);margin:4px 0 8px}
 .order .l3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.osrch{position:relative;display:flex;align-items:center}
+.osrch>svg{position:absolute;left:14px;width:19px;height:19px;color:var(--soft);pointer-events:none}
+.osrch .search{padding-left:44px;padding-right:44px}
+.osrch .search::-webkit-search-cancel-button{display:none}
+.osrch .qx{position:absolute;right:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}
+.osrch .qx svg{width:18px;height:18px}
+.osrch .qk{display:none}
+.qinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 2px 0;font-size:14px;color:var(--soft)}
+.qinfo button{color:var(--main);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.order mark{background:color-mix(in srgb,var(--main) 22%,transparent);color:inherit;font-weight:600;border-radius:3px;padding:0 1px}
+.order .otel{white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty small{display:block;margin-top:6px;color:var(--soft);font-size:13.5px}
 .acch{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}.acch.ok{background:#E3F5EA;color:#0B6B35}.acch.q{background:#FFF3DC;color:#8A5600}.acch.no{background:#FDE8E8;color:#A11B1B}
 .daysep{background:var(--surface);color:var(--soft);font-weight:600;font-size:14px;padding:8px 12px;margin:10px -16px 0}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#FFF1BF;color:#6B4E00}
@@ -1154,6 +1166,14 @@ html.ordi .phbtn:hover{background:var(--pchover)}
 html.ordi .otable{background:var(--pccard);border:1px solid var(--pcline);border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.05);overflow:hidden}
 html.ordi .otools{display:flex;flex-direction:column;gap:2px;padding:12px 14px 4px;border-bottom:1px solid var(--pcline)}
 html.ordi .otools .search{height:36px;padding:0 12px;border-radius:8px;font-size:13.5px;border:1px solid var(--pcline);background:var(--pccard);font-family:"Inter",sans-serif}
+html.ordi .osrch{max-width:520px}
+html.ordi .osrch>svg{left:11px;width:16px;height:16px}
+html.ordi .osrch .search{padding-left:34px;padding-right:64px}
+html.ordi .osrch .search:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 10%,transparent)}
+html.ordi .osrch .qx{right:30px;width:28px;height:28px}html.ordi .osrch .qx svg{width:15px;height:15px}
+html.ordi .osrch .qk{display:block;position:absolute;right:8px;min-width:18px;height:20px;line-height:18px;text-align:center;font:600 11.5px "Inter",sans-serif;color:var(--soft);border:1px solid var(--pcline);border-radius:5px;background:var(--surface)}
+html.ordi .osrch .search:focus~.qk{display:none}
+html.ordi .qinfo{padding:6px 0 2px;font-size:13px}
 html.ordi .otools .filters{padding:8px 0 6px;gap:4px;flex-wrap:wrap}
 html.ordi .otools .filters button{height:30px;padding:0 11px;border-radius:8px;font-size:13px;font-weight:600;background:none;border:0;color:var(--soft)}
 html.ordi .otools .filters button:hover{background:var(--pchover);color:var(--ink)}
@@ -4182,9 +4202,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     return m[1] === 'd’accord' ? '<span class="acch ok">Avance : d’accord</span>' : m[1] === 'refusé' ? '<span class="acch no">Avance refusée</span>' : '<span class="acch q">Avance : question</span>'; };
   const orderRow = o => `<button class="order" data-num="${esc(o.numero)}">
       <div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div>
-      <div class="l2">${esc(o.nom || 'Sans nom')} · ${esc(o.qte)} article${Number(o.qte) > 1 ? 's' : ''} · ${esc(o.heure)}</div>
+      <div class="l2">${o.nom ? marque(o.nom) : 'Sans nom'} · ${q.trim() ? `<span class="otel">${marque(telJoli(o.tel), true)}</span>` : `${esc(o.qte)} article${Number(o.qte) > 1 ? 's' : ''} · ${esc(o.heure)}`}</div>
       <div class="l3">${badge(o.statut)}${accordChip(o)}<span class="tag">${esc(o.pays)}${o.pub ? ' · ' + esc(o.pub) : ''}</span></div>
-      <span class="oc ocn">#${esc(o.numero)}</span><span class="oc ocd">${esc(dayName(o.date))} · ${esc(o.heure)}</span><span class="oc occ">${esc(o.nom || 'Sans nom')}<small>${esc(telJoli(o.tel))}</small></span>
+      <span class="oc ocn">#${esc(o.numero)}</span><span class="oc ocd">${esc(dayName(o.date))} · ${esc(o.heure)}</span><span class="oc occ">${o.nom ? marque(o.nom) : 'Sans nom'}<small>${marque(telJoli(o.tel), true)}</small></span>
       <span class="oc ocp">${esc(o.produit)}<small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></span><span class="oc ocy">${esc(o.pays)}</span><span class="oc ocs">${badge(o.statut)}${accordChip(o)}</span><span class="oc oct">${esc(fmt(o.total, o.devise))}</span></button>`;
   // Ordre des commandes affichées : sert à passer de l'une à l'autre en glissant (comme Shopify)
   let listeDetail = [];
@@ -4200,10 +4220,55 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const reste = d.slice(cc);
     return '+' + d.slice(0, cc) + ' ' + (reste.match(/.{1,2}/g) || []).join(' ');
   }
+  // Recherche comme dans les contacts du téléphone : par numéro (avec ou sans espaces, indicatif ou 0),
+  // par nom et prénoms (dans n'importe quel ordre, sans se soucier des accents), ou par n° de commande
+  const sansAcc = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function scoreRecherche(o, qq){
+    const qd = qq.replace(/\D/g, ''), lettres = qq.replace(/[\d\s+().-]/g, '');
+    const td = String(o.tel || '').replace(/\D/g, ''), num = sansAcc(o.numero), nom = sansAcc(o.nom);
+    if (qd.length >= 3 && !lettres){   // on tape un numéro
+      if (td && (td.includes(qd) || (qd.length >= 8 && qd.includes(td.slice(-8))))) return td.endsWith(qd) || qd.endsWith(td.slice(-8)) ? 3 : 2;
+      return num.replace(/\D/g, '').includes(qd) ? 2 : 0;
+    }
+    const mots = qq.split(/\s+/).filter(Boolean), motsNom = nom.split(/[\s.-]+/);
+    let s = 3;
+    for (const m of mots){
+      if (motsNom.some(w => w.startsWith(m))) continue;              // début d'un nom ou d'un prénom : le plus pertinent
+      if (nom.includes(m) || num.includes(m)){ s = Math.min(s, 2); continue; }
+      if (/\d/.test(m) && td.includes(m.replace(/\D/g, ''))){ s = Math.min(s, 2); continue; }
+      if (sansAcc(o.produit + ' ' + o.pays).includes(m)){ s = Math.min(s, 1); continue; }
+      return 0;
+    }
+    return s;
+  }
+  let rechAutres = 0;
   function listeCommandes(){
-    const qq = q.toLowerCase();
-    return D.commandes.filter(o => (filtre === 'Toutes' || o.statut === filtre) &&
-      (!qq || (o.numero + ' ' + o.nom + ' ' + o.tel + ' ' + o.produit + ' ' + o.pays).toLowerCase().includes(qq)));
+    const qq = sansAcc(q).trim();
+    rechAutres = 0;
+    if (!qq) return D.commandes.filter(o => filtre === 'Toutes' || o.statut === filtre);
+    const res = [];
+    D.commandes.forEach((o, i) => { const sc = scoreRecherche(o, qq); if (!sc) return; if (filtre === 'Toutes' || o.statut === filtre) res.push([sc, i, o]); else rechAutres++; });
+    return res.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(r => r[2]);
+  }
+  // Surligne ce qui correspond à la recherche (nom, numéro de téléphone)
+  function marque(txt, tel){
+    const t = String(txt || ''), qq = sansAcc(q).trim(); if (!qq) return esc(t);
+    const plages = [];
+    if (tel){
+      const qd = qq.replace(/\D/g, ''); if (qd.length < 3) return esc(t);
+      const pos = []; for (let i = 0; i < t.length; i++) if (/\d/.test(t[i])) pos.push(i);
+      const d = pos.map(i => t[i]).join(''); let k = d.indexOf(qd);
+      if (k < 0 && qd.length >= 8){ const fin = d.slice(-8); if (qd.includes(fin)) k = d.length - 8; }
+      if (k >= 0){ const L = Math.min(qd.length, d.length - k); plages.push([pos[k], pos[k + L - 1] + 1]); }
+    } else {
+      const base = sansAcc(t);
+      qq.split(/\s+/).filter(m => m && !/^\d+$/.test(m)).forEach(m => { const k = base.indexOf(m); if (k >= 0) plages.push([k, k + m.length]); });
+    }
+    if (!plages.length) return esc(t);
+    plages.sort((a, b) => a[0] - b[0]);
+    let h = '', i = 0;
+    plages.forEach(([a, b]) => { if (a < i) a = i; if (b <= a) return; h += esc(t.slice(i, a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; i = b; });
+    return h + esc(t.slice(i));
   }
   let rendCmd = 0;
   // Affiche tout de suite les 30 premières commandes, le reste juste après (l'écran ne bloque jamais)
@@ -4211,8 +4276,18 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const box = document.getElementById('olist'); if (!box) return;
     const list = listeCommandes(), id = ++rendCmd;
     let last = '';
-    const bloc = (a, b) => { let h = ''; for (let k = a; k < b && k < list.length; k++){ const o = list[k]; if (o.date !== last){ last = o.date; h += `<div class="daysep">${esc(dayName(o.date))}</div>`; } h += orderRow(o); } return h; };
-    box.innerHTML = list.length ? bloc(0, 30) : `<div class="empty">Aucune commande ici.</div>`;
+    const bloc = (a, b) => { let h = ''; for (let k = a; k < b && k < list.length; k++){ const o = list[k]; if (last !== '\u0000' && o.date !== last){ last = o.date; h += `<div class="daysep">${esc(dayName(o.date))}</div>`; } h += orderRow(o); } return h; };
+    const enRech = !!q.trim();
+    const info = document.getElementById('qinfo');
+    if (info){
+      info.hidden = !enRech;
+      if (enRech) info.innerHTML = `<span>${list.length ? list.length + ' commande' + (list.length > 1 ? 's' : '') + ' trouvée' + (list.length > 1 ? 's' : '') : 'Aucune commande trouvée'}${filtre !== 'Toutes' ? ' dans « ' + esc(filtre === 'Nouvelle' ? 'À traiter' : filtre) + ' »' : ''}</span>`
+        + (rechAutres ? `<button type="button" id="qtout">Voir aussi ${rechAutres} dans les autres statuts</button>` : '');
+      const bt = document.getElementById('qtout');
+      if (bt) bt.onclick = () => { filtre = 'Toutes'; app.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x.dataset.f === 'Toutes')); remplirCommandes(); };
+    }
+    if (enRech) last = '\u0000';   // pendant une recherche : les plus pertinentes d'abord, sans séparer par jour
+    box.innerHTML = list.length ? bloc(0, 30) : `<div class="empty">${enRech ? 'Aucune commande pour « ' + esc(q.trim()) + ' ».<br><small>Vérifie le numéro ou essaie seulement une partie du nom.</small>' : 'Aucune commande ici.'}</div>`;
     listeDetail = list.map(o => o.numero);
     let n = 30;
     const suite = () => { if (id !== rendCmd || n >= list.length || !box.isConnected) return; box.insertAdjacentHTML('beforeend', bloc(n, n + 60)); n += 60; (window.requestIdleCallback || setTimeout)(suite); };
@@ -4220,15 +4295,27 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   }
   function orders(){
     app.innerHTML = `<div class="page pcmd"><div class="phd"><h1>Commandes</h1></div>
-      <div class="otable"><div class="otools"><input class="search" id="q" type="search" placeholder="Rechercher un nom, un numéro, un téléphone…" value="${esc(q)}" aria-label="Rechercher">
+      <div class="otable"><div class="otools"><div class="osrch">${ic('loupe')}<input class="search" id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Téléphone, nom du client ou n° de commande" value="${esc(q)}" aria-label="Rechercher une commande"><button type="button" class="qx" id="qx" aria-label="Effacer la recherche" ${q ? '' : 'hidden'}>${SVGd('<path d="M18 6L6 18M6 6l12 12"/>')}</button><kbd class="qk" aria-hidden="true">/</kbd></div>
+      <div class="qinfo" id="qinfo" hidden></div>
       <div class="filters">${['Toutes','Nouvelle','À rappeler','Confirmée','En livraison','Livrée','Annulée','Injoignable'].map(f => `<button class="${f===filtre?'on':''}" data-f="${f}">${f === 'Nouvelle' ? 'À traiter' : f}</button>`).join('')}</div></div>
       <div class="ohead" aria-hidden="true"><span>Commande</span><span>Date</span><span>Client</span><span>Produit</span><span>Pays</span><span>Statut</span><span>Total</span></div>
       <div id="olist"></div></div></div>`;
     remplirCommandes();
     const qi = document.getElementById('q');
-    let tq; qi.oninput = () => { clearTimeout(tq); tq = setTimeout(() => { q = qi.value; remplirCommandes(); }, 120); };
+    const qx = document.getElementById('qx');
+    let tq; qi.oninput = () => { qx.hidden = !qi.value; clearTimeout(tq); tq = setTimeout(() => { q = qi.value; remplirCommandes(); }, 120); };
+    qx.onclick = () => { qi.value = ''; q = ''; qx.hidden = true; remplirCommandes(); qi.focus(); };
+    qi.onkeydown = e => {
+      if (e.key === 'Escape' && qi.value){ e.stopPropagation(); qx.click(); }
+      if (e.key === 'Enter'){ e.preventDefault(); const l = listeCommandes(); if (l.length === 1) detail(l[0].numero); else qi.blur(); }
+    };
     app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtre = b.dataset.f; app.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); remplirCommandes(); });
   }
+  document.addEventListener('keydown', e => {
+    if (view !== 'orders' || document.querySelector('.overlay,.detail')) return;
+    const t = e.target, ecrit = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if ((e.key === '/' && !ecrit) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){ const qi = document.getElementById('q'); if (qi){ e.preventDefault(); qi.focus(); qi.select(); } }
+  });
   function dayName(s){
     const [d, m, y] = s.split('/').map(Number); const dt = new Date(y, m-1, d), t = new Date(); t.setHours(0,0,0,0);
     const diff = Math.round((t - dt) / 864e5);
@@ -7074,7 +7161,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '224';
+  const VERSION_APP = '225';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
