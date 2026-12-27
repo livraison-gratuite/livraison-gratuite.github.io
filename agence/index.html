@@ -81,6 +81,10 @@ h2{font-size:17px;margin-bottom:6px}
 .rph small{display:block;color:var(--soft);font-weight:400;font-size:13px}
 .rpc{display:none;margin-top:8px;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit}
 .rpc.on{display:block}
+.rp.at{background:#FFF3CD;color:#7A5A00}
+.hl{border-radius:14px;padding:12px 14px;margin-top:16px;background:#FFF3CD;color:#5C4300;font-size:14px}
+.hl b{display:block;font-size:15px;margin-bottom:2px}
+.hl.envoi{background:#E4EBFF;color:#1736A6}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:60;font-size:15px}
 </style>
 </head>
@@ -97,6 +101,44 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), installe = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   let D = null, osOk = false, osErr = '';
   const appel = async o => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'agence', k}, o || {}))}); const j = await r.json(); if (!j.ok) throw new Error(j.erreur || 'Erreur'); return j; };
+  // Sans réseau : la dernière liste reste sur le téléphone, les statuts sont gardés puis envoyés tout seuls dès que le réseau revient
+  const MEM = 'ag_' + k.slice(0, 16) + '_';
+  const memLire = (n, def) => { try { const v = JSON.parse(localStorage.getItem(MEM + n)); return v == null ? def : v; } catch(e){ return def; } };
+  const memEcrire = (n, v) => { try { localStorage.setItem(MEM + n, JSON.stringify(v)); } catch(e){} };
+  const estReseau = e => e instanceof TypeError || navigator.onLine === false || /failed to fetch|networkerror|load failed|network request failed|internet/i.test(String(e && e.message));
+  let horsLigne = false, envoi = false;
+  const attente = () => memLire('file', []);
+  const enAttente = n => attente().some(x => String(x.numero) === String(n));
+  function appliquerAttente(){ if (!C) return; attente().forEach(x => { const c = C.find(y => String(y.numero) === String(x.numero)); if (c){ c.statut = x.statut; c.commentaire = x.commentaire; c.rappel = x.rappel || 0; c.attente = true; } }); }
+  const nouvelId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  async function envoyerAttente(){
+    if (envoi || !k || navigator.onLine === false || !attente().length) return;
+    envoi = true; let n = 0, coupe = false; const notes = [];
+    try {
+      for (let x = attente()[0]; x; x = attente()[0]){
+        const now = Date.now(); let rappel = x.rappel || 0;
+        if (rappel && rappel < now + 90e3) rappel = now + 5 * 6e4;   // l'heure prévue est passée pendant la coupure : rappel dans 5 min
+        try { const r = await appel({action: 'statut', numero: x.numero, statut: x.statut, commentaire: x.commentaire, rappel, id: x.id, avant: x.avant, horsLigne: true});
+          if (r.conflit) notes.push('Commande n°' + x.numero + ' : déjà passée à « ' + r.actuel + ' » par quelqu’un d’autre. Ton changement « ' + x.statut + ' » n’a pas été appliqué.'); else n++; }
+        catch(e){ if (estReseau(e)){ coupe = true; break; } notes.push('Commande n°' + x.numero + ' : ' + (e.message || 'non enregistrée')); }
+        memEcrire('file', attente().filter(y => y.id !== x.id));
+      }
+    } finally { envoi = false; }
+    if (!coupe) horsLigne = false;
+    if (n) toast(n + ' changement' + (n > 1 ? 's' : '') + ' fait' + (n > 1 ? 's' : '') + ' sans réseau : envoyé' + (n > 1 ? 's' : '') + ' ✓');
+    if (n || notes.length) await rafraichir();
+    if (notes.length) alert(notes.join('\n\n'));
+  }
+  async function rafraichir(){
+    try { const d = await appel(); D = d; memEcrire('D', D); horsLigne = false; } catch(e){ if (estReseau(e)) horsLigne = true; }
+    if (!horsLigne){ try { const j = await appel({action: 'commandes'}); C = j.commandes || []; STS = j.statuts || []; memEcrire('C', C); memEcrire('S', STS); memEcrire('t', Date.now()); } catch(e){} }
+    appliquerAttente(); if (D) dessiner();
+  }
+  addEventListener('online', () => setTimeout(() => { if (attente().length) envoyerAttente(); else rafraichir(); }, 1200));
+  addEventListener('offline', () => { horsLigne = true; if (D) dessiner(); });
+  setInterval(() => { if (attente().length) envoyerAttente(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && attente().length) envoyerAttente(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration('./').then(r => { if (!r || !/\/agence\/$/.test(r.scope)) navigator.serviceWorker.register('OneSignalSDKWorker.js', {scope: './'}).catch(() => {}); }).catch(() => {});
   const tel = t => 'tel:' + String(t || '').replace(/[^\d+]/g, '');
   // Commandes du pays : la closeuse met le statut et ce que le client a dit
   let C = null, STS = [], filtre = 'traiter', cherche = '', nVue = 40, cErr = '';
@@ -137,7 +179,7 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
       <div class="det"><b>${esc(c.produit)}</b>${c.offre ? ' · ' + esc(c.offre) : ''}${c.total ? ' · ' + esc(c.total) + ' ' + esc(c.devise || '') : ''}</div>
       <div class="det">${esc(c.tel)}${c.adresse ? ' · ' + esc(c.adresse) : ''}${c.quand ? ' · livraison : ' + esc(c.quand) : ''}</div>
       ${c.commentaire ? `<div class="com">${esc(c.commentaire)}</div>` : ''}
-      ${c.rappel ? `<span class="rp${c.rappel <= Date.now() ? ' du' : ''}">${c.rappel <= Date.now() ? 'À rappeler maintenant · prévu ' + (jourDe(c.rappel) === 'aujourd’hui' ? 'à ' + hh(c.rappel) : quandTxt(c.rappel)) : 'Rappel ' + quandTxt(c.rappel)}</span>` : ''}${c.essais ? `<span class="rp es">${c.essais} appel${c.essais > 1 ? 's' : ''} sans réponse</span>` : ''}
+      ${c.rappel ? `<span class="rp${c.rappel <= Date.now() ? ' du' : ''}">${c.rappel <= Date.now() ? 'À rappeler maintenant · prévu ' + (jourDe(c.rappel) === 'aujourd’hui' ? 'à ' + hh(c.rappel) : quandTxt(c.rappel)) : 'Rappel ' + quandTxt(c.rappel)}</span>` : ''}${c.attente ? '<span class="rp at">En attente d’envoi</span>' : ''}${c.essais ? `<span class="rp es">${c.essais} appel${c.essais > 1 ? 's' : ''} sans réponse</span>` : ''}
       ${c.essais >= 3 && ST_RAP.indexOf(s) >= 0 ? '<div class="conseil">Déjà 3 appels sans réponse : écris-lui sur WhatsApp. S’il ne répond toujours pas demain, mets « Injoignable ».</div>' : ''}
       <div class="act">${c.tel ? `<a class="a-tel" href="${esc(tel(c.tel))}">Appeler</a>` : ''}${w ? `<a class="a-wa" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="a-st" data-st="${esc(c.numero)}">Statut</button></div></div>`;
   }
@@ -160,9 +202,11 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
     z.querySelectorAll('[data-st]').forEach(b => b.onclick = () => feuilleStatut(b.dataset.st));
   }
   async function chargerCommandes(){
-    try { const j = await appel({action: 'commandes'}); C = j.commandes || []; STS = j.statuts || []; cErr = ''; }
-    catch(e){ cErr = /inconnue|introuvable/i.test(e.message) ? 'Liste des commandes pas encore disponible.' : e.message; }
-    brancherCommandes();
+    try { const j = await appel({action: 'commandes'}); C = j.commandes || []; STS = j.statuts || []; cErr = ''; memEcrire('C', C); memEcrire('S', STS); memEcrire('t', Date.now()); }
+    catch(e){ const m = memLire('C', null);
+      if (m && estReseau(e)){ C = m; STS = memLire('S', []); cErr = ''; if (!horsLigne){ horsLigne = true; appliquerAttente(); dessiner(); return; } }
+      else cErr = /inconnue|introuvable/i.test(e.message) ? 'Liste des commandes pas encore disponible.' : e.message; }
+    appliquerAttente(); brancherCommandes();
   }
   const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); };
   function feuilleStatut(numero){
@@ -200,20 +244,29 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
           else { const o = choixRappel().find(x => x[0] === k); quand = o ? o[2] : 0; }
         }
         b.disabled = true; b.textContent = 'Enregistrement…'; er.textContent = '';
-        try { const r = await appel({action: 'statut', numero: c.numero, statut: choix, commentaire: com, rappel: quand});
+        const x0 = {id: nouvelId(), numero: c.numero, statut: choix, commentaire: com, rappel: quand, avant: c.statut || 'Nouvelle', t: Date.now()};
+        // Pas de réseau : gardé sur ce téléphone, envoyé tout seul dès que le réseau revient
+        const garderIci = () => { memEcrire('file', attente().concat([x0])); horsLigne = true;
+          const x = (C || []).find(y => String(y.numero) === String(c.numero)); if (x){ if (choix === 'Ne décroche pas') x.essais = (x.essais || 0) + 1; }
+          appliquerAttente(); ov.remove(); toast('Gardé sur ce téléphone · envoyé dès que le réseau revient'); dessiner(); };
+        if (navigator.onLine === false) return garderIci();
+        try { const r = await appel({action: 'statut', numero: c.numero, statut: choix, commentaire: com, rappel: quand, id: x0.id});
           const x = (C || []).find(y => String(y.numero) === String(c.numero)); if (x){ x.statut = choix; x.commentaire = com; x.rappel = r.rappel || 0; if (choix === 'Ne décroche pas') x.essais = (x.essais || 0) + 1; }
-          ov.remove(); toast(r.rappel ? 'Enregistré · rappel ' + quandTxt(r.rappel) : 'Statut enregistré'); try { D = await appel(); } catch(e){} dessiner(); }
-        catch(x){ b.disabled = false; b.textContent = 'Enregistrer'; alert(x.message || 'Enregistrement impossible. Réessaie.'); }
+          memEcrire('C', C); ov.remove(); toast(r.rappel ? 'Enregistré · rappel ' + quandTxt(r.rappel) : 'Statut enregistré'); try { D = await appel(); memEcrire('D', D); } catch(e){} dessiner(); }
+        catch(x){ if (estReseau(x)) return garderIci(); b.disabled = false; b.textContent = 'Enregistrer'; alert(x.message || 'Enregistrement impossible. Réessaie.'); }
       };
     };
     ov.onclick = e => { if (e.target === ov) ov.remove(); };
     des(); document.body.appendChild(ov);
   }
   function dessiner(msg){
-    const A = D.aFaire || {rappeler: [], statut: []};
+    const A0 = D.aFaire || {rappeler: [], statut: []}, A = {rappeler: (A0.rappeler || []).filter(x => !enAttente(x.numero)), statut: (A0.statut || []).filter(x => !enAttente(x.numero))};
+    const nAtt = attente().length, tMem = memLire('t', 0);
+    const bandeau = horsLigne || nAtt ? `<div class="hl${horsLigne ? '' : ' envoi'}"><b>${horsLigne ? 'Pas de connexion internet' : 'Connexion revenue · envoi en cours…'}</b><span>${horsLigne ? `Tu peux continuer à travailler${tMem ? ' (liste mise à jour ' + esc(jourDe(tMem) === 'aujourd’hui' ? 'à ' + hh(tMem) : quandTxt(tMem)) + ')' : ''} : tes statuts sont gardés sur ce téléphone et envoyés tout seuls dès que le réseau revient.` : ''}${nAtt ? ' ' + nAtt + ' changement' + (nAtt > 1 ? 's' : '') + ' en attente d’envoi.' : ''}</span></div>` : '';
     const liste = (L, vide) => L.length ? L.map(x => `<div class="item" data-st="${esc(x.numero)}"><div><b>${esc(x.nom || 'Sans nom')}${x.relance ? '<span class="tag">Relance</span>' : ''}</b><small>n°${esc(x.numero)} · ${esc(x.produit)}${x.statut ? ' · ' + esc(x.statut) : ''}</small></div>${x.tel ? `<a href="${esc(tel(x.tel))}">Appeler</a>` : ''}</div>`).join('') : `<p class="vide">${vide}</p>`;
     const peut = 'Notification' in window && 'serviceWorker' in navigator;
     app.innerHTML = `<div class="top"><img src="icon-192.png" alt=""><div><h1>Commandes</h1><p class="sub">${esc(D.boutique)} · ${esc(D.pays)}</p></div></div>
+      ${bandeau}
       ${D.actif && osOk ? `<div class="etat ok"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Rappels activés sur ce téléphone</b><span class="sub">Toutes les 30 min : statuts à changer. Chaque heure : clients à rappeler (de 7 h à 21 h). Et à l’heure exacte que tu choisis pour rappeler un client.</span></div></div>`
         : `<div class="etat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>Active les rappels (une seule fois)</b><span class="sub">Tu recevras sur ce téléphone, même verrouillé : toutes les 30 min les commandes dont tu dois changer le statut, chaque heure les clients à rappeler, et à l’heure exacte que tu choisis pour rappeler un client.</span></div></div>
         ${ios && !installe ? `<div class="ios"><b>Sur iPhone, d’abord :</b><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Commandes</b> depuis ton écran d’accueil et touche « Activer les rappels ».</li></ol></div>` : ''}
@@ -255,8 +308,11 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
   }
   async function charger(){
     if (!k){ app.innerHTML = '<div class="err">Lien incomplet. Ouvre le lien envoyé par la boutique.</div>'; return; }
-    try { D = await appel(); } catch(e){ app.innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
-    dessiner(); chargerCommandes(); await initOS(); dessiner(osErr && !osOk && D.actif ? '' : '');
+    try { D = await appel(); memEcrire('D', D); horsLigne = false; }
+    catch(e){ const m = memLire('D', null);
+      if (m && estReseau(e)){ D = m; horsLigne = true; C = memLire('C', null); STS = memLire('S', []); appliquerAttente(); dessiner(); return; }
+      app.innerHTML = `<div class="err">${esc(estReseau(e) ? 'Pas de connexion internet. Vérifie ta connexion puis réessaie.' : e.message)}</div>`; return; }
+    dessiner(); await chargerCommandes(); envoyerAttente(); await initOS(); dessiner(osErr && !osOk && D.actif ? '' : '');
   }
   charger();
 })();

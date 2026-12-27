@@ -1755,6 +1755,12 @@ html.ordi .thpied{padding:14px 26px 0}
 html.ordi .detail.page.thsheet{padding:0 0 18px}
 html.ordi .detail.page.thsheet>.pgbar{margin:0 0 14px}
 
+/* Travail sans réseau */
+.hlband{position:sticky;top:0;z-index:59;display:flex;flex-direction:column;gap:2px;padding:10px 16px;background:#FFF4E5;color:#5C3300;font-size:13.5px;line-height:1.4}
+.hlband b{font-size:14px}
+.hlband em{font-style:normal;font-weight:800}
+.hlband.envoi{background:#EAF0FF;color:#1736A6}
+.hlband.hidden{display:none}
 /* Recherche rapide */
 .rsbtn{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 16px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soft);font:500 15px inherit;font-family:inherit;text-align:left;cursor:pointer}
 .rsbtn svg{width:19px;height:19px;flex:0 0 auto}
@@ -1804,6 +1810,7 @@ html.ordi .rskpi{grid-template-columns:repeat(4,1fr)}
 <div id="demarrage" style="position:fixed;inset:0;z-index:999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .15s"><img src="logo-v8-192.png" alt="" width="132" height="132" id="demLogo"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-9 9"/></svg></div>
 <div class="vband hidden" id="vband" role="status"></div>
+<div class="hlband hidden" id="hlband" role="status" aria-live="polite"></div>
 <div class="app" id="app"></div>
 <nav class="nav hidden" id="nav" aria-label="Navigation">
   <button data-v="home" aria-label="Accueil" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nl">Accueil</span></button>
@@ -3753,20 +3760,42 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   }
   /* ---------- Hors connexion : statuts gardés sur le téléphone, envoyés dès que le réseau revient ---------- */
   const FSTAT = { lire(){ try { return JSON.parse(S.get('adm_stfile') || '[]') || []; } catch(e){ return []; } }, ecrire(L){ S.set('adm_stfile', JSON.stringify(L)); } };
-  function stGarder(numero, statut){ const L = FSTAT.lire().filter(x => x.numero !== numero); L.push({numero, statut, t: Date.now()}); FSTAT.ecrire(L); }
+  // Chaque changement garde son identifiant (jamais appliqué deux fois) et le statut d'avant (pour ne pas écraser le travail d'un autre)
+  const nouvelIdEnvoi = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  function stGarder(numero, statut, avant, id){ const L = FSTAT.lire(); L.push({numero, statut, avant: avant || 'Nouvelle', id: id || nouvelIdEnvoi(), t: Date.now()}); FSTAT.ecrire(L); majReseau(); }
+  const stEnAttente = n => FSTAT.lire().some(x => x.numero === n);
   function stAppliquer(){ if (!D || !D.commandes) return; FSTAT.lire().forEach(x => { const c = D.commandes.find(o => o.numero === x.numero); if (c) c.statut = x.statut; }); }
+  /* Bandeau « Pas de connexion » : l'application reste utilisable avec les dernières données, les changements partent au retour du réseau */
+  let horsLigneA = false, dashT = Number(S.get('adm_dash_t')) || 0;
+  const estReseauErr = e => e instanceof TypeError || navigator.onLine === false || /failed to fetch|networkerror|load failed|network request failed|internet disconnected/i.test(String(e && e.message));
+  function majReseau(){
+    const el = document.getElementById('hlband'); if (!el) return;
+    let nf = 0; try { nf = FILE.length; } catch(e){}
+    const n = FSTAT.lire().length + nf, hl = horsLigneA || navigator.onLine === false;
+    if (!key || (!hl && !n)){ el.classList.add('hidden'); return; }
+    const hm = t => { const d = new Date(t), a = new Date(); const h = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); return d.toDateString() === a.toDateString() ? 'à ' + h : 'le ' + d.getDate() + '/' + (d.getMonth() + 1) + ' à ' + h; };
+    el.classList.remove('hidden'); el.classList.toggle('envoi', !hl);
+    el.innerHTML = hl ? `<b>Pas de connexion</b><span>${dashT ? 'Chiffres mis à jour ' + hm(dashT) + '. ' : ''}Tu peux continuer : tes changements de statut sont gardés sur ce téléphone et partent tout seuls au retour du réseau.${n ? ' <em>' + n + ' en attente d’envoi.</em>' : ''}</span>`
+      : `<b>Connexion revenue</b><span>Envoi de ${n} changement${n > 1 ? 's' : ''} fait${n > 1 ? 's' : ''} sans réseau…</span>`;
+  }
+  addEventListener('offline', () => { horsLigneA = true; majReseau(); });
+  addEventListener('online', () => { majReseau(); setTimeout(() => refresh(true), 2500); });
   let stEnvoi = false;
   async function stEnvoyer(){
-    if (stEnvoi || navigator.onLine === false) return; let L = FSTAT.lire(); if (!L.length) return; stEnvoi = true; let n = 0, ko = 0;
+    if (stEnvoi || navigator.onLine === false) return; let L = FSTAT.lire(); if (!L.length) return; stEnvoi = true; let n = 0, ko = 0; const notes = [];
     try { while (L.length) { const x = L[0];
-        try { await call({type: 'statut', numero: x.numero, statut: x.statut}); n++; }
-        catch(e){ if (e instanceof TypeError) break; ko++; console.error(e); }
-        L.shift(); FSTAT.ecrire(L); } }
-    finally { stEnvoi = false; }
-    if (n) { toast(n + ' statut' + (n > 1 ? 's' : '') + ' enregistré' + (n > 1 ? 's' : '') + ' sans réseau : envoyé' + (n > 1 ? 's' : '') + ' ✓'); refresh(true); }
+        try { const r = await call({type: 'statut', numero: x.numero, statut: x.statut, id: x.id, avant: x.avant, horsLigne: !!x.avant});
+          if (r.conflit) notes.push('Commande n°' + x.numero + ' : déjà passée à « ' + r.actuel + ' » (closeuse ou agence) pendant la coupure. Ton changement « ' + x.statut + ' » n’a pas été appliqué.'); else n++; }
+        catch(e){ if (estReseauErr(e)) break; ko++; console.error(e); }
+        FSTAT.ecrire(FSTAT.lire().filter(y => y.id ? y.id !== x.id : !(y.numero === x.numero && y.t === x.t))); L = FSTAT.lire(); } }
+    finally { stEnvoi = false; majReseau(); }
+    if (n) toast(n + ' statut' + (n > 1 ? 's' : '') + ' enregistré' + (n > 1 ? 's' : '') + ' sans réseau : envoyé' + (n > 1 ? 's' : '') + ' ✓');
+    if (n || notes.length) refresh(true);
+    if (notes.length) alert(notes.join('\n\n'));
     else if (ko) toast('Un statut gardé sans réseau n’a pas pu être envoyé : vérifie la commande');
   }
   window.addEventListener('online', () => setTimeout(stEnvoyer, 1500));
+  setInterval(() => { if (FSTAT.lire().length && navigator.onLine !== false) stEnvoyer(); }, 30000);
   async function refresh(silent){
     if (busy) return; busy = true;
     try {
@@ -3776,6 +3805,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const pareil = D && JSON.stringify(D) === JSON.stringify(j);
       D = j; stAppliquer(); if (FSTAT.lire().length) setTimeout(stEnvoyer, 800);
       try { S.set('adm_dash_' + periode, JSON.stringify(j)); } catch(e){}
+      horsLigneA = false; dashT = Date.now(); try { S.set('adm_dash_t', String(dashT)); } catch(e){} majReseau();
       setBusy(false);
       initPush(); swCache();
       if (j.dernier){
@@ -3800,6 +3830,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (vueDemandee === 'point' && !window.__vPt){ window.__vPt = 1; pointHebdo({jour: new URLSearchParams(location.search).get('jour'), stock: new URLSearchParams(location.search).get('stock')}); }
       if (!precharge){ precharge = true; setTimeout(() => { traiterFile(); loadPub(); loadPR(); loadTT(); }, 400); }
     } catch(e){
+      if (estReseauErr(e)){ horsLigneA = true; majReseau(); }
       if (e.message === 'VENDOO_BLOQUE'){ /* écran de coupure déjà affiché */ }
       else if (/mot de passe/i.test(e.message)){ logout(/trop d.essais/i.test(e.message) ? e.message : 'Mot de passe incorrect.'); }
       else if (!silent && !D){ app.innerHTML = `<div class="login"><h1>Connexion impossible</h1><p>Vérifie ta connexion internet, puis réessaie.</p><button class="btn" id="retry">Réessayer</button></div>`; document.getElementById('retry').onclick = () => refresh(); }
@@ -4436,9 +4467,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   const orderRow = o => `<button class="order" data-num="${esc(o.numero)}">
       <div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div>
       <div class="l2">${o.nom ? marque(o.nom) : 'Sans nom'} · ${q.trim() ? `<span class="otel">${marque(telJoli(o.tel), true)}</span>` : `${esc(o.qte)} article${Number(o.qte) > 1 ? 's' : ''} · ${esc(o.heure)}`}</div>
-      <div class="l3">${badge(o.statut)}${accordChip(o)}<span class="tag">${esc(o.pays)}${o.pub ? ' · ' + esc(o.pub) : ''}</span></div>
+      <div class="l3">${badge(o.statut)}${accordChip(o)}${stEnAttente(o.numero) ? '<span class="acch q">En attente d’envoi</span>' : ''}<span class="tag">${esc(o.pays)}${o.pub ? ' · ' + esc(o.pub) : ''}</span></div>
       <span class="oc ocn">#${esc(o.numero)}</span><span class="oc ocd">${esc(dayName(o.date))} · ${esc(o.heure)}</span><span class="oc occ">${o.nom ? marque(o.nom) : 'Sans nom'}<small>${marque(telJoli(o.tel), true)}</small></span>
-      <span class="oc ocp">${esc(o.produit)}<small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></span><span class="oc ocy">${esc(o.pays)}</span><span class="oc ocs">${badge(o.statut)}${accordChip(o)}</span><span class="oc oct">${esc(fmt(o.total, o.devise))}</span></button>`;
+      <span class="oc ocp">${esc(o.produit)}<small>${esc(o.offre || (o.qte + ' pièce' + (Number(o.qte) > 1 ? 's' : '')))}</small></span><span class="oc ocy">${esc(o.pays)}</span><span class="oc ocs">${badge(o.statut)}${accordChip(o)}${stEnAttente(o.numero) ? '<span class="acch q">En attente d’envoi</span>' : ''}</span><span class="oc oct">${esc(fmt(o.total, o.devise))}</span></button>`;
   // Ordre des commandes affichées : sert à passer de l'une à l'autre en glissant (comme Shopify)
   let listeDetail = [];
   function bindOrders(){
@@ -4766,12 +4797,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       } catch(err){ b.disabled = false; b.innerHTML = txtB; alert('Suppression impossible : ' + (/inconnu|introuvable|^Erreur/i.test(err.message) && !/commande/i.test(err.message) ? 'ton serveur n’a pas encore la mise à jour. Colle le dernier Code.gs dans Apps Script puis « Nouvelle version ». Rien n’a été modifié.' : err.message)); }
     };
     ov.querySelector('#save').onclick = async e => {
-      const b = e.target, st = ov.querySelector('#st').value; b.textContent = 'Enregistrement…'; b.disabled = true;
-      try { await call({type:'statut', numero: o.numero, statut: st}); o.statut = st; delete JR[o.numero]; b.textContent = 'Statut enregistré ✓';
+      const b = e.target, st = ov.querySelector('#st').value, idE = nouvelIdEnvoi(), avantE = o.statut || 'Nouvelle'; b.textContent = 'Enregistrement…'; b.disabled = true;
+      if (navigator.onLine === false){ stGarder(o.numero, st, avantE, idE); o.statut = st; b.textContent = 'Gardé sur le téléphone'; toast('Pas de réseau : le statut partira tout seul dès que la connexion revient');
+        try { S.set('adm_dash_' + periode, JSON.stringify(D)); } catch(x){} setTimeout(() => { if (ov.isConnected) estOrdi() ? detail(o.numero, null, ov) : close(); }, 900); return; }
+      try { await call({type:'statut', numero: o.numero, statut: st, id: idE}); o.statut = st; delete JR[o.numero]; b.textContent = 'Statut enregistré ✓';
         if (estOrdi()) { toast('Statut enregistré : ' + st); setTimeout(() => { if (ov.isConnected) detail(o.numero, null, ov); }, 500); } else setTimeout(close, 700); }
       catch(err){
         // Pas de réseau : le statut est gardé sur le téléphone et part tout seul dès que la connexion revient
-        if (err instanceof TypeError || navigator.onLine === false) { stGarder(o.numero, st); o.statut = st; b.textContent = 'Gardé sur le téléphone';
+        if (estReseauErr(err)) { stGarder(o.numero, st, avantE, idE); o.statut = st; try { S.set('adm_dash_' + periode, JSON.stringify(D)); } catch(x){} b.textContent = 'Gardé sur le téléphone';
           toast('Pas de réseau : le statut partira tout seul dès que la connexion revient'); setTimeout(() => { if (ov.isConnected) estOrdi() ? detail(o.numero, null, ov) : close(); }, 900); return; }
         b.disabled = false; b.textContent = 'Échec : réessayer'; }
     };
@@ -7752,7 +7785,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '235';
+  const VERSION_APP = '236';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */
