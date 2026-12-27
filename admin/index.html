@@ -6602,7 +6602,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   const ttVie = p => ({v: p.visTot != null ? p.visTot : p.visites, c: p.cmdTot != null ? p.cmdTot : p.commandes, dep: p.depenseTotalF || p.depense || 0, est: !!p.estimee});
   const ttPerChiffres = p => ttPer === 'tout' ? null : {v: p.visites, c: p.commandes, dep: p.depense};
   const ttAvis = p => deciderPub(ttVie(p), ttPerChiffres(p), TT && TT.cible, FD, libelle(ttPer));
-  const ttBilan = p => bilanPub(ttVie(p), TT && TT.cible, FD);
+  const ttBilan = p => (p.finDuree ? bilanDuree : bilanPub)(ttVie(p), TT && TT.cible, FD);
+  const ttFinTxt = p => p.finDuree ? 'Durée terminée' : p.coupe ? 'Coupée le ' + new Date(p.coupe).toLocaleDateString('fr-FR', {day: '2-digit', month: '2-digit'}) : 'Arrêtée';
   function promoCard(p, i, autre){
     const ouvre = `class="adcard" data-tt="${i}" data-autre="${autre ? 1 : ''}"`;
     const tete = (droite, sous) => `<div class="adhd"><div class="adtt"><b>${esc(p.nom)}</b><span class="adsb">${sous}</span></div>${droite || ''}</div>`;
@@ -6614,7 +6615,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const L = ttVie(p);
     if (p.statut !== 'Active'){ const B = ttBilan(p);
       return `<button ${ouvre.replace('adcard', 'adcard fin')}>${tete(`<span class="adv pv-${B.k}">${esc(B.titre)}</span>`, sous)}
-        <p class="adres">Arrêtée · ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.c && L.dep ? ' · ' + FD(L.dep / L.c) + ' par commande' : ''}</p>
+        <p class="adres">${ttFinTxt(p)} · ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.c && L.dep ? ' · ' + FD(L.dep / L.c) + ' par commande' : ''}</p>
         <div class="adnote ${kc(B.k)}"><span>${nbsp(B.pourquoi)}</span><span class="adfa"><em>Ce qu’il fallait faire</em>${nbsp(B.fallait)}</span></div></button>`; }
     const d = diffusion(p), on = d.k !== 'off', av = on ? ttAvis(p) : null, J = p.journee;
     const ft = on ? finTT(p).replace(/^ · /, '') : '', extra = (ft ? `<span>${esc(ft)}</span>` : '') + (p.live ? `<span class="live">${p.live} en direct</span>` : '');
@@ -6646,7 +6647,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         return (on.length ? `<div class="block"><h3 class="adsec">En diffusion <span>${on.length}</span></h3><div class="adgrid">${on.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : '')
           + (off.length ? `<div class="block"><h3 class="adsec">À l’arrêt <span>${off.length}</span></h3><p class="tag adsub">Plus aucun visiteur depuis 6 h : elles sont sûrement arrêtées dans TikTok. Coupe-les ici en mettant leur dépense, pour que tes chiffres restent justes.</p><div class="adgrid">${off.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''); })() : ''}
       ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3 class="adsec">Autres commandes venues de TikTok</h3><div class="adgrid">${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div></div>` : ''}
-      ${fT === 'tous' && finies.length ? `<div class="block"><h3 class="adsec">Terminées <span>${finies.length}</span></h3><p class="tag adsub">Le bilan de chaque promotion arrêtée : était-ce la bonne décision, et ce qu’il fallait faire.</p><div class="adgrid">${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''}
+      ${fT === 'tous' && finies.length ? `<div class="block"><h3 class="adsec">Terminées <span>${finies.length}</span></h3><p class="tag adsub">Le bilan de chaque promotion terminée : était-ce le bon moment pour l’arrêter, et ce qu’il fallait faire.</p><div class="adgrid">${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''}
       <div class="block"><button class="lnk" id="ttParam">Coût maximum par commande et taux du dollar : Paramètres → Publicités</button></div></div>`;
     bindTT();
   }
@@ -6759,6 +6760,25 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   }
   const kc = k => k === 'top' ? 'win' : k === 'up' ? 'rel' : k;   // « top » et « up » sont déjà pris ailleurs (en-tête, flèches)
   const nbsp = t => esc(t).replace(/ (\$|€|FCFA|%)/g, '\u00a0$1');
+  // Promotion arrivée au bout de sa durée (pas coupée à la main) : on juge la vidéo, pas la décision de couper
+  function bilanDuree(L, cibleF, argent){
+    const v = L.v, c = L.c, t = v ? c / v * 100 : 0, cpa = c && L.dep ? L.dep / c : 0, tx = tauxTxt(c, v), s = n => n > 1 ? 's' : '';
+    const B = (k, titre, pourquoi, fallait) => ({k, titre, pourquoi, fallait});
+    if (!v) return B('wait', 'Aucun visiteur', 'Elle a fini sa durée sans envoyer de visiteur sur ta boutique.', 'Avant de relancer, vérifie que le lien de la promotion ouvre bien ta page produit.');
+    if (!c){
+      if (v < 150) return B('mid', 'Pas assez de visiteurs', `Elle a fini sa durée avec ${v} visiteur${s(v)} seulement : trop peu pour juger la vidéo.`, 'Pour la juger, relance-la avec plus de budget ou plus de jours, jusqu’à 150 visiteurs.');
+      return B('ok', 'Ne vendait pas', `${v} visiteurs et aucune commande sur toute sa durée.`, 'Ne relance pas cette vidéo. Teste un nouvel angle.');
+    }
+    if (cibleF && cpa > cibleF * 1.5) return B('ok', 'Trop chère', `Une commande coûtait ${argent(cpa)}, bien plus que ton maximum (${argent(cibleF)}).`, 'Ne la relance pas telle quelle. Si son taux était bon, refais la vidéo autrement.');
+    if (v < 300){
+      if (t >= 2 && !(cibleF && cpa > cibleF)) return B('up', 'Prometteuse : à relancer', `${tx} des visiteurs commandaient${cpa ? ', pour ' + argent(cpa) + ' par commande' : ''}, et elle s’est arrêtée à la fin de sa durée.`, 'Il fallait la prolonger. Relance la même vidéo.');
+      return B('mid', 'Pas encore jugée', `${c} commande${s(c)} pour ${v} visiteurs : il en faut 300 pour juger une pub qui vend.`, 'Relance-la pour atteindre 300 visiteurs avant de décider.');
+    }
+    if (t < 1) return B('ok', 'Ne vendait pas', `Moins de 1 % des visiteurs commandaient (${tx}).`, 'Ne relance pas cette vidéo.');
+    if (cibleF && cpa > cibleF) return B('mid', 'Un peu chère', `Elle vendait (${tx}), mais une commande coûtait ${argent(cpa)} (ton maximum : ${argent(cibleF)}).`, 'Relance-la avec un budget plus bas.');
+    if (t < 2) return B('mid', 'Moyenne', `${tx} des visiteurs commandaient.`, 'À garder en secours, sans gros budget.');
+    return B('up', t >= 3 ? 'Gagnante : à relancer' : 'Bonne : à relancer', `${tx} des visiteurs commandaient${cpa ? ', pour ' + argent(cpa) + ' par commande' : ''}.`, 'Relance la même vidéo et augmente son budget petit à petit.');
+  }
   const DEC_VD = {bad: 'v-bad', mid: 'v-mid', ok: 'v-ok', top: 'v-ok', wait: 'v-wait', up: 'v-up'};
   const decBadge = d => `<span class="adv pv-${d.k}">${esc(d.titre)}</span>`;
   const decHtml = (d, pied) => `<div class="dec ${kc(d.k)}"><b>${esc(d.titre)}</b><span>${nbsp(d.action)}</span>${pied ? `<small>${pied}</small>` : ''}</div>`;
@@ -7063,7 +7083,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const {ov} = sheet(`<h2>${esc(p.nom)}</h2>
       <p class="sub">${autre ? 'Commandes venues de TikTok sans lien de promotion' : `n°${esc(p.code)} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · créée le ${esc(p.cree)} · ${esc(libelle(ttPer))}`}</p>
       ${autre || p.statut === 'En attente' ? '' : (() => { const L = ttVie(p), res = `Depuis le lancement : ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.dep ? ' · ' + (L.est ? '≈ ' : '') + esc(FD(L.dep)) + ' dépensés' : ''}`;
-        if (p.statut !== 'Active') return bilanHtml(ttBilan(p), 'Arrêtée · ' + res.replace('Depuis le lancement : ', ''));
+        if (p.statut !== 'Active') return bilanHtml(ttBilan(p), ttFinTxt(p) + ' · ' + res.replace('Depuis le lancement : ', ''));
         const d = diffusion(p), ft = d.k !== 'off' ? finTT(p).replace(/^ · /, '') : '';
         return etatPub(d, ft ? `<span>${esc(ft)}</span>` : '') + (d.k === 'off' ? `<div class="dec wait"><b>À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : decHtml(ttAvis(p), res)); })()}
       ${autre ? '' : `<div class="admh adper2"><span>Sur « ${esc(libelle(ttPer))} »</span></div>`}
