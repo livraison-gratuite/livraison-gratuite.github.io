@@ -1627,6 +1627,50 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .pccmd .pccl{margin-bottom:12px}
 .pccmd .pcbtn.wa{background:var(--pccard,var(--card))!important;color:var(--wa)!important;border:1px solid var(--line)!important}
 .pccmd #dsup{color:var(--ink)!important}
+/* Argent des agences */
+#caOpen{margin-bottom:16px}
+.ptile.caret{border-color:var(--err)}
+.ptile.caret small{color:var(--err);font-weight:700}
+.cahero{margin:12px 0 6px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cahero small{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.cahero b{display:block;font-size:28px;line-height:1.15;margin:4px 0;letter-spacing:-.01em}
+.cahero span{color:var(--ok);font-size:13px;font-weight:700}
+.cahero.ko{border-color:var(--err)}
+.cahero.ko span{color:var(--err)}
+.cacard{margin-top:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cahd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cahd b{font-size:17px}
+.cahd small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.capill{flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--surface);color:var(--soft)}
+.capill.ok{background:var(--okbg);color:var(--ok)}
+.capill.ko{background:var(--errbg);color:var(--err)}
+.capill.att{background:#FFF4D6;color:#8A5A00}
+.capill.info{background:#E8EEFF;color:#1F44B8}
+.careste{margin:12px 0 4px}
+.careste small{display:block;color:var(--soft);font-size:12.5px;font-weight:600}
+.careste b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.careste span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.cakpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cakpi div{background:var(--surface);border-radius:12px;padding:9px 10px;min-width:0}
+.cakpi small{display:block;color:var(--soft);font-size:11.5px;font-weight:600}
+.cakpi b{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.cakpi em{display:block;font-style:normal;color:var(--soft);font-size:11.5px}
+.caacts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.caacts .btn{flex:1 1 160px;width:auto}
+.casec{font-size:15px;margin:20px 0 8px}
+.calist{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.carow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+.calist .carow:first-child{border-top:0}
+.carow>div{min-width:0}
+.carow b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carow small{display:block;color:var(--soft);font-size:12.5px}
+.carow>span{flex:0 0 auto;font-weight:800;font-size:14px}
+.carow.carg{border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.carow.carg b{white-space:normal}
+.cadel{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--soft);display:grid;place-items:center}
+.cadel .icn{width:18px;height:18px}
+.caerr{color:var(--err);font-size:13.5px;font-weight:700;min-height:1em;margin-top:4px}
+@media (prefers-color-scheme:dark){.capill.att{background:#33270f;color:#f0c77a}.capill.info{background:#16233f;color:#9db7f5}}
 /* Thèmes de la page (galerie comme Shopify) */
 .thlab{margin-top:14px}
 .thcur{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:10px 12px;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--ink);cursor:pointer}
@@ -3673,6 +3717,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       // Notification « client à préparer » : ouvre directement la liste
       if (vueDemandee === 'prep' && !window.__vPr){ window.__vPr = 1; aPreparerUI(new URLSearchParams(location.search).get('f')); }
       if (vueDemandee === 'avis' && !window.__vAv){ window.__vAv = 1; avisUI(); }
+      if (vueDemandee === 'caisse' && !window.__vCa){ window.__vCa = 1; caisseUI(); }
       if (vueDemandee === 'point' && !window.__vPt){ window.__vPt = 1; pointHebdo({jour: new URLSearchParams(location.search).get('jour'), stock: new URLSearchParams(location.search).get('stock')}); }
       if (!precharge){ precharge = true; setTimeout(() => { traiterFile(); loadPub(); loadPR(); loadTT(); }, 400); }
     } catch(e){
@@ -3948,6 +3993,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
             return `<div class="tile"><small>Taux de livraison</small><b>${fin ? Math.min(100, Math.round(liv / fin * 100)) + ' %' : '–'}</b><span class="tsub">${fin ? liv + ' livrée' + (liv > 1 ? 's' : '') + ' sur ' + fin + ' terminée' + (fin > 1 ? 's' : '') : 'Aucune commande terminée'}</span></div>`; })()}
         </div>
         <button class="ptile" id="ptOpen"><span>${ICN.argent}</span><div><b>Point du jour et de la semaine</b><small>Tes revenus réels : chiffre d’affaires, livrés, pub, bénéfice net</small></div><i>›</i></button>
+        <button class="ptile${(CAISSE || []).some(p => p.actif && p.retard) ? ' caret' : ''}" id="caOpen"><span>${ICN.argent}</span><div><b>Argent des agences</b><small id="caTxt">${esc(texteTuileCaisse())}</small></div><i>›</i></button>
         <div class="block"><h3>Chiffre d'affaires</h3><div class="money">
           <div><span>Commandé (brut)</span><span>${esc(fmt(ca, dev))}</span></div>
           <div><span>Livré (encaissé)</span><span>${esc(fmt(c.caLivre[dev] || 0, dev))}</span></div>
@@ -3976,6 +4022,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     });
     app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
     const pto = document.getElementById('ptOpen'); if (pto) pto.onclick = () => pointHebdo();
+    const cao = document.getElementById('caOpen'); if (cao) cao.onclick = () => caisseUI();
+    if ((!CAISSE || Date.now() - CAISSE_T > 600000) && !window.__caCh){ window.__caCh = 1; chargerCaisse().then(majTuileCaisse).catch(() => {}).finally(() => { window.__caCh = 0; }); }
     bindOrders();
     document.getElementById('bqBtn').onclick = () => mesBoutiques();
     document.getElementById('refBtn').onclick = actualiser;
@@ -7592,6 +7640,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
     pubs: '<path d="M3 10v4a1 1 0 0 0 1 1h2l9 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M6 15l1.4 4.3a1 1 0 0 0 1 .7H10"/><path d="M18.5 9a3.5 3.5 0 0 1 0 6"/>',
     point: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    argent: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
     site: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-4h4v4"/>',
     apercu: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
     lien: '<path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
@@ -7622,7 +7671,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '230';
+  const VERSION_APP = '231';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
@@ -7689,12 +7738,155 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         if (t){ const u = lien(t.code); try { await navigator.clipboard.writeText(u); toast('Test créé, lien copié : colle-le dans ta pub'); } catch(x){ prompt('Lien du test à mettre dans ta pub :', u); } } }
       catch(x){ alert(x.message); } e.target.disabled = false; };
   }
+  /* ---------- Argent des agences (paiement à la livraison) ----------
+     Pour chaque pays : ce que l'agence a encaissé sur les colis livrés, ses frais, ce qu'elle t'a versé, ce qu'elle te doit encore.
+     Calculé par le serveur à partir des commandes « Livrée » et des versements que tu notes ici. */
+  var CAISSE = null, CAISSE_T = 0;   // var : lu par l'accueil, qui peut s'afficher avant cette ligne
+  const MOYENS_VERS = ['Mobile Money', 'Wave', 'Espèces', 'Virement bancaire', 'Autre'];
+  const jjmm = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; };
+  const jjmmC = iso => jjmm(iso).slice(0, 5);
+  const isoAuj = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+  const caisseEtat = p => !p.actif ? ['off', 'Pas suivi'] : p.reste < 0 ? ['info', 'Trop versé'] : p.reste === 0 ? ['ok', 'À jour'] : p.retard ? ['ko', 'En retard · ' + p.age + ' j'] : ['att', 'À récupérer'];
+  // Tuile de l'accueil : ce que les agences doivent encore (sans recharger tout l'accueil)
+  function texteTuileCaisse(){
+    const A = (CAISSE || []).filter(p => p.actif);
+    if (!CAISSE) return 'Ce que les agences t’ont versé et ce qu’elles te doivent encore';
+    if (!A.length) return 'Suis l’argent encaissé par tes agences : commence le suivi';
+    const tot = {}, ret = A.filter(p => p.retard); A.forEach(p => { if (p.reste > 0) tot[p.devise] = (tot[p.devise] || 0) + p.reste; });
+    if (!Object.keys(tot).length) return 'Tout est à jour : les agences ne te doivent rien';
+    return 'À récupérer : ' + Object.keys(tot).map(d => fmt(tot[d], d)).join(' · ') + (ret.length ? ' · ' + ret.length + ' pays en retard' : '');
+  }
+  function majTuileCaisse(){ const t = document.getElementById('caTxt'); if (t) t.textContent = texteTuileCaisse(); const b = document.getElementById('caOpen'); if (b) b.classList.toggle('caret', (CAISSE || []).some(p => p.actif && p.retard)); }
+  async function chargerCaisse(){ const j = await call({type: 'caisse'}); CAISSE = j.pays || []; CAISSE_T = Date.now(); return CAISSE; }
+  async function caisseUI(){
+    const o = feuille(`<h2>Argent des agences</h2><div id="caB"><div class="charge"><span class="spin"></span></div></div>`);
+    const Z = () => o.querySelector('.detail');
+    const fermer = () => { o.remove(); majTuileCaisse(); };
+    const pDe = code => (CAISSE || []).find(p => p.code === code);
+    const envoyer = async (corps, ok) => { const r = await call(Object.assign({type: 'caisse'}, corps)); CAISSE = r.pays || []; CAISSE_T = Date.now(); if (ok) toast(ok); return r; };
+    const erreur = (cible, e) => { cible.innerHTML = `<div class="pterr">${esc(e.message || 'Erreur')}</div><button class="btn ghost" data-ca-re>Réessayer</button>`; cible.querySelector('[data-ca-re]').onclick = () => liste(); };
+
+    // 1) Liste des pays
+    function liste(){
+      const L = CAISSE || [], A = L.filter(p => p.actif);
+      const tot = {}, ret = {}; A.forEach(p => { if (p.reste > 0){ tot[p.devise] = (tot[p.devise] || 0) + p.reste; if (p.retard) ret[p.devise] = (ret[p.devise] || 0) + p.reste; } });
+      Z().innerHTML = `<h2>Argent des agences</h2><p class="sub">Ce que chaque agence a encaissé pour toi sur les colis livrés, ce qu’elle t’a déjà versé et ce qu’elle te doit encore.</p>
+        ${A.length ? `<div class="cahero ${Object.keys(ret).length ? 'ko' : ''}"><small>À récupérer auprès des agences</small><b>${Object.keys(tot).length ? Object.keys(tot).map(d => esc(fmt(tot[d], d))).join(' · ') : esc(fmt(0, A[0].devise))}</b>
+          <span>${Object.keys(ret).length ? 'Dont en retard : ' + Object.keys(ret).map(d => esc(fmt(ret[d], d))).join(' · ') : 'Aucun paiement en retard'}</span></div>` : ''}
+        ${!L.length ? '<div class="empty">Aucun pays actif dans cette boutique.</div>' : L.map(p => { const e = caisseEtat(p);
+          return `<div class="cacard"><div class="cahd"><div><b>${esc(p.nom)}</b><small>${p.agences.length ? p.agences.length + ' agence' + (p.agences.length > 1 ? 's' : '') : 'Pas d’agence enregistrée'}${p.actif ? ' · suivi depuis le ' + jjmm(p.debut) : ''}</small></div><span class="capill ${e[0]}">${esc(e[1])}</span></div>
+            ${p.actif ? `<div class="careste"><small>${p.reste < 0 ? 'Versé en trop' : 'Reste à te verser'}</small><b>${esc(fmt(Math.abs(p.reste), p.devise))}</b>${p.reste > 0 && p.vieux ? `<span>Plus ancien colis non payé : livré le ${jjmm(p.vieux)} (il y a ${p.age} jour${p.age > 1 ? 's' : ''})</span>` : ''}</div>
+              <div class="cakpi"><div><small>Encaissé</small><b>${esc(fmt(p.encaisse, p.devise))}</b><em>${p.livrees} livré${p.livrees > 1 ? 's' : ''}</em></div><div><small>Frais de l’agence</small><b>${esc(fmt(p.frais, p.devise))}</b><em>${p.retours} retour${p.retours > 1 ? 's' : ''}</em></div><div><small>Déjà versé</small><b>${esc(fmt(p.verse, p.devise))}</b><em>${p.versements.length} versement${p.versements.length > 1 ? 's' : ''}</em></div></div>
+              <div class="caacts"><button class="btn blue" data-ca-v="${esc(p.code)}">Noter un versement</button><button class="btn ghost" data-ca-d="${esc(p.code)}">Détail et relevé</button></div>`
+            : `<p class="tag">Note ce que l’agence te verse : l’application calcule ce qu’elle te doit encore et te prévient si un paiement tarde.</p><div class="caacts"><button class="btn blue" data-ca-c="${esc(p.code)}">Commencer le suivi</button></div>`}
+          </div>`; }).join('')}
+        <button data-x class="hidden" aria-hidden="true" tabindex="-1"></button>`;
+      Z().querySelector('[data-x]').onclick = fermer;
+      Z().querySelectorAll('[data-ca-v]').forEach(b => b.onclick = () => versement(b.dataset.caV));
+      Z().querySelectorAll('[data-ca-d]').forEach(b => b.onclick = () => detail(b.dataset.caD));
+      Z().querySelectorAll('[data-ca-c]').forEach(b => b.onclick = () => reglage(b.dataset.caC));
+      Z().scrollTop = 0;
+    }
+
+    // 2) Détail d'un pays : colis non payés, versements, relevé à envoyer à l'agence
+    function detail(code){
+      const p = pDe(code); if (!p) return liste();
+      Z().innerHTML = `<h2>${esc(p.nom)} · argent de l’agence</h2>
+        <div class="careste"><small>${p.reste < 0 ? 'Versé en trop' : 'Reste à te verser'}</small><b>${esc(fmt(Math.abs(p.reste), p.devise))}</b><span>Encaissé ${esc(fmt(p.encaisse, p.devise))} − frais ${esc(fmt(p.frais, p.devise))} − déjà versé ${esc(fmt(p.verse, p.devise))}</span></div>
+        <div class="caacts"><button class="btn blue" data-ca-v>Noter un versement</button><button class="btn ghost" data-ca-wa>Envoyer le relevé à l’agence</button></div>
+        <h3 class="casec">Colis livrés pas encore payés ${p.impayes.length ? '(' + p.impayes.length + ')' : ''}</h3>
+        ${p.impayes.length ? `<div class="calist">${p.impayes.map(x => `<div class="carow"><div><b>#${esc(x.numero)} · ${esc(x.client)}</b><small>${esc(x.produit)} · livré le ${jjmm(x.jour)}${x.partiel ? ' · payé en partie' : ''}</small></div><span>${esc(fmt(x.montant, p.devise))}</span></div>`).join('')}</div>` : '<div class="empty">Tous les colis livrés sont payés.</div>'}
+        <h3 class="casec">Versements reçus ${p.versements.length ? '(' + p.versements.length + ')' : ''}</h3>
+        ${p.versements.length ? `<div class="calist">${p.versements.map(v => `<div class="carow"><div><b>${esc(fmt(v.montant, p.devise))}</b><small>${jjmm(v.date)} · ${esc(v.moyen || 'Versement')}${v.ref ? ' · réf. ' + esc(v.ref) : ''}${v.note ? ' · ' + esc(v.note) : ''}</small></div><button class="cadel" data-ca-s="${esc(v.id)}" aria-label="Supprimer ce versement">${ICN.poubelle}</button></div>`).join('')}</div>` : '<div class="empty">Aucun versement noté depuis le ' + jjmm(p.debut) + '.</div>'}
+        <h3 class="casec">Réglages du suivi</h3>
+        <button class="carow carg" data-ca-c><div><b>Frais : ${esc(fmt(p.fl, p.devise))} par colis livré · ${esc(fmt(p.fr, p.devise))} par retour</b><small>Suivi depuis le ${jjmm(p.debut)} · alerte après ${p.delai} jour${p.delai > 1 ? 's' : ''} sans paiement</small></div><span class="thch">Modifier</span></button>
+        <button class="btn ghost" data-x style="margin-top:14px">← Retour</button>`;
+      Z().querySelector('[data-x]').onclick = () => liste();
+      Z().querySelector('[data-ca-v]').onclick = () => versement(code, () => detail(code));
+      Z().querySelector('[data-ca-c]').onclick = () => reglage(code, () => detail(code));
+      Z().querySelector('[data-ca-wa]').onclick = () => {
+        const L = p.impayes.slice().reverse(), lim = 25;
+        const txt = `Bonjour, voici le point des paiements à la livraison (${p.nom}) depuis le ${jjmm(p.debut)} :\n`
+          + `- Colis livrés : ${p.livrees} (${fmt(p.encaisse, p.devise)})\n- Vos frais : ${fmt(p.frais, p.devise)}${p.retours ? ' (frais de ' + p.retours + ' retour' + (p.retours > 1 ? 's' : '') + ' compris)' : ''}\n- Déjà reçu : ${fmt(p.verse, p.devise)}\n`
+          + (p.reste > 0 ? `\nReste à me verser : ${fmt(p.reste, p.devise)}\n\nColis livrés pas encore payés :\n` + L.slice(0, lim).map(x => `#${x.numero} du ${jjmmC(x.jour)} : ${fmt(x.montant, p.devise)}${x.partiel ? ' (reste)' : ''}`).join('\n') + (L.length > lim ? `\n… et ${L.length - lim} autre${L.length - lim > 1 ? 's' : ''}` : '') + '\n\nMerci de faire le versement aujourd’hui.'
+            : p.reste < 0 ? `\nVous m’avez versé ${fmt(-p.reste, p.devise)} de plus que prévu. Merci de vérifier avec moi.` : '\nTout est à jour, merci.');
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+      };
+      Z().querySelectorAll('[data-ca-s]').forEach(b => b.onclick = async () => {
+        const v = p.versements.find(x => x.id === b.dataset.caS);
+        if (!v || !(await confirmer({titre: 'Supprimer ce versement ?', texte: fmt(v.montant, p.devise) + ' du ' + jjmm(v.date) + '. Le reste à verser de l’agence sera recalculé.', ok: 'Supprimer'}))) return;
+        b.disabled = true; try { await envoyer({action: 'supprimer', id: v.id}, 'Versement supprimé'); detail(code); } catch(e){ b.disabled = false; alert(e.message); }
+      });
+      Z().scrollTop = 0;
+    }
+
+    // 3) Noter un versement reçu de l'agence
+    function versement(code, apres){
+      const p = pDe(code); if (!p) return liste(); const retour = apres || liste;
+      Z().innerHTML = `<h2>Versement de l’agence · ${esc(p.nom)}</h2>
+        <p class="sub">${p.reste > 0 ? 'L’agence te doit encore <b>' + esc(fmt(p.reste, p.devise)) + '</b>.' : 'L’agence ne te doit rien pour le moment.'}</p>
+        <div class="ptin"><label for="caM">Montant reçu<small>En ${esc(p.devise)}</small></label><input class="field" id="caM" inputmode="numeric" placeholder="0"></div>
+        ${p.reste > 0 ? `<button class="lnk" id="caTout" style="margin:-2px 0 8px">Mettre tout ce qu’elle doit (${esc(fmt(p.reste, p.devise))})</button>` : ''}
+        <div class="ptin"><label for="caD">Date du versement</label><input class="field" type="date" id="caD" value="${isoAuj()}" max="${isoAuj()}"></div>
+        <div class="ptin"><label for="caMo">Moyen</label><select class="field" id="caMo">${MOYENS_VERS.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
+        <div class="ptin"><label for="caR">Référence<small>Facultatif : l’ID de la transaction, pour retrouver le paiement</small></label><input class="field" id="caR" placeholder="Ex : MP261227.1530.A12345"></div>
+        <div class="ptin"><label for="caN">Note<small>Facultatif</small></label><input class="field" id="caN" placeholder="Ex : versement des livraisons de lundi"></div>
+        <div class="caerr" id="caE" role="alert"></div>
+        <button class="btn blue" id="caOk" style="margin-top:6px">Enregistrer le versement</button>
+        <button class="btn ghost" data-x style="margin-top:8px">Annuler</button>`;
+      const q = s => Z().querySelector(s);
+      q('[data-x]').onclick = () => retour();
+      if (q('#caTout')) q('#caTout').onclick = () => { q('#caM').value = String(Math.round(p.reste)); q('#caE').textContent = ''; };
+      Z().querySelectorAll('input').forEach(i => i.addEventListener('input', () => { q('#caE').textContent = ''; }));
+      q('#caOk').onclick = async e => {
+        const m = Math.round(Number(String(q('#caM').value).replace(/[^\d]/g, '')) || 0), d = q('#caD').value;
+        if (!(m > 0)) { q('#caE').textContent = 'Écris le montant reçu.'; return q('#caM').focus(); }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > isoAuj()) { q('#caE').textContent = 'Choisis une date valide (pas dans le futur).'; return; }
+        if (p.reste > 0 && m > p.reste * 1.5 && !(await confirmer({titre: 'Montant plus grand que prévu', texte: 'L’agence te doit ' + fmt(p.reste, p.devise) + ' et tu notes ' + fmt(m, p.devise) + '. Le montant est-il juste ?', ok: 'Oui, enregistrer', danger: false, icone: 'ℹ️'}))) return;
+        const b = e.currentTarget; b.disabled = true; b.textContent = 'Enregistrement…'; q('#caE').textContent = '';
+        try { await envoyer({action: 'versement', pays: code, montant: m, date: d, moyen: q('#caMo').value, ref: q('#caR').value.trim(), note: q('#caN').value.trim()}, 'Versement enregistré'); retour === liste ? liste() : detail(code); }
+        catch(x){ b.disabled = false; b.textContent = 'Enregistrer le versement'; q('#caE').textContent = x.message; }
+      };
+      setTimeout(() => { const i = q('#caM'); if (i) i.focus(); }, 60);
+    }
+
+    // 4) Réglages du suivi d'un pays : date de départ, frais de l'agence, délai avant alerte
+    function reglage(code, apres){
+      const p = pDe(code); if (!p) return liste(); const retour = apres || liste;
+      Z().innerHTML = `<h2>${p.actif ? 'Réglages du suivi' : 'Commencer le suivi'} · ${esc(p.nom)}</h2>
+        <p class="sub">L’application additionne les colis marqués « Livrée », retire les frais de l’agence et les versements que tu notes. Le reste, c’est ce que l’agence te doit.</p>
+        <div class="ptin"><label for="cgD">Suivre à partir du<small>Les colis livrés avant cette date sont considérés comme déjà payés.</small></label><input class="field" type="date" id="cgD" value="${esc(p.debut || isoAuj())}" max="${isoAuj()}"></div>
+        <div class="ptin"><label for="cgL">Frais de l’agence par colis livré<small>Ce que l’agence garde sur chaque livraison, en ${esc(p.devise)}. 0 si elle te facture à part.</small></label><input class="field" id="cgL" inputmode="numeric" value="${p.actif ? esc(String(p.fl)) : ''}" placeholder="Ex : 1500"></div>
+        <div class="ptin"><label for="cgR">Frais par colis retourné<small>Ce qu’elle garde quand le client refuse ou ne répond pas. 0 si rien.</small></label><input class="field" id="cgR" inputmode="numeric" value="${p.actif ? esc(String(p.fr)) : ''}" placeholder="Ex : 1000"></div>
+        <div class="ptin"><label for="cgJ">Me prévenir si un colis livré n’est pas payé après<small>En jours. Un rappel arrive chaque soir dans la cloche tant que ce n’est pas réglé.</small></label><select class="field" id="cgJ">${[1, 2, 3, 4, 5, 7, 10, 14].map(n => `<option value="${n}" ${n === (p.delai || 2) ? 'selected' : ''}>${n} jour${n > 1 ? 's' : ''}</option>`).join('')}</select></div>
+        <div class="caerr" id="cgE" role="alert"></div>
+        <button class="btn blue" id="cgOk" style="margin-top:6px">${p.actif ? 'Enregistrer' : 'Commencer le suivi'}</button>
+        ${p.actif ? '<button class="btn ghost" id="cgStop" style="margin-top:8px">Arrêter le suivi de ce pays</button>' : ''}
+        <button class="btn ghost" data-x style="margin-top:8px">Annuler</button>`;
+      const q = s => Z().querySelector(s), n = s => Math.round(Number(String(q(s).value).replace(/[^\d]/g, '')) || 0);
+      q('[data-x]').onclick = () => retour();
+      q('#cgOk').onclick = async e => {
+        const d = q('#cgD').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > isoAuj()) { q('#cgE').textContent = 'Choisis une date valide (pas dans le futur).'; return; }
+        const b = e.currentTarget; b.disabled = true; b.textContent = 'Enregistrement…'; q('#cgE').textContent = '';
+        try { await envoyer({action: 'config', pays: code, debut: d, fl: n('#cgL'), fr: n('#cgR'), delai: +q('#cgJ').value}, p.actif ? 'Réglages enregistrés' : 'Suivi commencé'); p.actif ? retour() : detail(code); }
+        catch(x){ b.disabled = false; b.textContent = p.actif ? 'Enregistrer' : 'Commencer le suivi'; q('#cgE').textContent = x.message; }
+      };
+      if (q('#cgStop')) q('#cgStop').onclick = async e => {
+        if (!(await confirmer({titre: 'Arrêter le suivi de ' + p.nom + ' ?', texte: 'L’application ne calculera plus ce que l’agence te doit. Les versements déjà notés restent dans ton Google Sheets.', ok: 'Arrêter le suivi'}))) return;
+        const b = e.currentTarget; b.disabled = true; try { await envoyer({action: 'config', pays: code, debut: ''}, 'Suivi arrêté'); liste(); } catch(x){ b.disabled = false; alert(x.message); }
+      };
+    }
+
+    try { await chargerCaisse(); if (o.isConnected) liste(); }
+    catch(e){ if (o.isConnected) erreur(o.querySelector('#caB'), e); }
+  }
+
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
     app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
-      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
+      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
       <h3 class="mhd">Canaux de vente</h3>
       <a class="mrow" href="${esc(lienSite(''))}" target="_blank" rel="noopener">${ic('site')}<span>Boutique en ligne</span></a>
       ${m('apercu', 'apercu', 'Aperçu du site')}${m('lien', 'lien', 'Copier le lien du site')}
@@ -7716,6 +7908,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (k === 'avis') return avisUI();
       if (k === 'point') return pointHebdo();
       if (k === 'villes') return statsVilles();
+      if (k === 'caisse') return caisseUI();
       if (k === 'ab') return abTests();
       if (k === 'boutiques') return mesBoutiques();
       if (k === 'vendoo') return vendooAdmin();
