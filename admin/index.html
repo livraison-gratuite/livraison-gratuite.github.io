@@ -1627,6 +1627,16 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .pccmd .pccl{margin-bottom:12px}
 .pccmd .pcbtn.wa{background:var(--pccard,var(--card))!important;color:var(--wa)!important;border:1px solid var(--line)!important}
 .pccmd #dsup{color:var(--ink)!important}
+/* Appels de confirmation */
+.apseg2{display:flex;margin:10px 0 2px}
+.apseg2 button{flex:1}
+.cakpi.apk2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cakpi.apk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.apal{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700}
+.apal.ko{background:var(--errbg);color:var(--err)}
+.apal.att{background:#FFF4D6;color:#8A5A00}
+.apal.ok{background:var(--okbg);color:var(--ok)}
+@media (prefers-color-scheme:dark){.apal.att{background:#33270f;color:#f0c77a}}
 /* Argent des agences */
 #caOpen{margin-bottom:16px}
 .ptile.caret{border-color:var(--err)}
@@ -7671,7 +7681,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '231';
+  const VERSION_APP = '232';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
@@ -7881,12 +7891,40 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     catch(e){ if (o.isConnected) erreur(o.querySelector('#caB'), e); }
   }
 
+  /* ---------- Appels de confirmation : comment la closeuse et l'agence de chaque pays traitent les commandes ---------- */
+  async function appelsUI(){
+    let jours = 7, R = null;
+    const o = feuille(`<h2>Appels de confirmation</h2><div id="apB"><div class="charge"><span class="spin"></span></div></div>`);
+    const Z = () => o.querySelector('.detail');
+    const duree = m => m == null ? '–' : m < 60 ? m + ' min' : m < 1440 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : String(Math.round(m / 1440 * 10) / 10).replace('.', ',') + ' j';
+    const dessin = () => {
+      const L = (R && R.pays) || [];
+      Z().innerHTML = `<h2>Appels de confirmation</h2><p class="sub">Comment chaque pays (closeuse et agence) traite tes commandes : combien sont confirmées, en combien de temps, et ce qui attend encore.</p>
+        <div class="seg apseg2" role="radiogroup" aria-label="Période">${[[7, '7 jours'], [30, '30 jours'], [90, '90 jours']].map(([k, l]) => `<button data-j="${k}" class="${k === jours ? 'on' : ''}">${l}</button>`).join('')}</div>
+        ${!R ? '<div class="charge"><span class="spin"></span></div>' : !L.length ? '<div class="empty">Aucune commande sur cette période.</div>' : L.map(p => {
+          const t = p.taux, cl = t == null ? '' : t >= 70 ? 'ok' : t >= 50 ? 'att' : 'ko';
+          return `<div class="cacard"><div class="cahd"><div><b>${esc(p.pays)}</b><small>${p.recues} commande${p.recues > 1 ? 's' : ''} reçue${p.recues > 1 ? 's' : ''}</small></div>${t == null ? '' : `<span class="capill ${cl}">${t} % confirmées</span>`}</div>
+            <div class="cakpi apk"><div><small>Confirmées</small><b>${p.confirmees}</b></div><div><small>Annulées</small><b>${p.annulees}</b></div><div><small>Injoignables</small><b>${p.injoignables}</b></div><div><small>En cours</small><b>${p.enCours}</b></div></div>
+            <div class="cakpi apk2"><div><small>Délai médian avant le 1er appel</small><b>${esc(duree(p.delai))}</b><em>entre la commande et le premier statut</em></div><div><small>Appels sans réponse</small><b>${String(p.essais).replace('.', ',')}</b><em>en moyenne par commande</em></div></div>
+            ${p.attente ? `<div class="apal ko">${p.attente} commande${p.attente > 1 ? 's' : ''} encore « Nouvelle » depuis plus de 30 min : personne n’a appelé.</div>` : ''}
+            ${p.enRetard ? `<div class="apal att">${p.enRetard} rappel${p.enRetard > 1 ? 's' : ''} prévu${p.enRetard > 1 ? 's' : ''} pas encore fait${p.enRetard > 1 ? 's' : ''} (heure passée).</div>` : ''}
+            ${!p.attente && !p.enRetard ? '<div class="apal ok">Rien n’attend : toutes les commandes récentes ont été appelées.</div>' : ''}
+          </div>`; }).join('')}
+        <p class="tag" style="margin-top:12px">Confirmées = confirmées, en livraison, livrées ou retournées. Le taux compte seulement les commandes déjà traitées (pas celles encore en cours).</p>
+        <button data-x class="hidden" aria-hidden="true" tabindex="-1"></button>`;
+      Z().querySelector('[data-x]').onclick = () => o.remove();
+      Z().querySelectorAll('[data-j]').forEach(b => b.onclick = () => { jours = +b.dataset.j; charger(); });
+    };
+    const charger = async () => { R = null; dessin(); try { R = await call({type: 'appels', jours}); if (o.isConnected) dessin(); } catch(e){ if (o.isConnected){ Z().querySelector('.charge') && (Z().querySelector('.charge').outerHTML = `<div class="pterr">${esc(e.message)}</div>`); } } };
+    charger();
+  }
+
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
     app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
-      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
+      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('appels', 'relances', 'Appels de confirmation')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
       <h3 class="mhd">Canaux de vente</h3>
       <a class="mrow" href="${esc(lienSite(''))}" target="_blank" rel="noopener">${ic('site')}<span>Boutique en ligne</span></a>
       ${m('apercu', 'apercu', 'Aperçu du site')}${m('lien', 'lien', 'Copier le lien du site')}
@@ -7909,6 +7947,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (k === 'point') return pointHebdo();
       if (k === 'villes') return statsVilles();
       if (k === 'caisse') return caisseUI();
+      if (k === 'appels') return appelsUI();
       if (k === 'ab') return abTests();
       if (k === 'boutiques') return mesBoutiques();
       if (k === 'vendoo') return vendooAdmin();

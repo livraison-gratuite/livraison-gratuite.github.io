@@ -73,6 +73,14 @@ h2{font-size:17px;margin-bottom:6px}
 .opts button.on::after{content:"✓";font-weight:900}
 .sheet textarea{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;min-height:74px;resize:vertical}
 .plus{display:block;width:100%;margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.rp{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin:6px 6px 0 0;background:#E4EBFF;color:#1736A6}
+.rp.du{background:#FBE3E3;color:var(--err)}
+.rp.es{background:var(--surface);color:var(--soft)}
+.conseil{font-size:13px;margin-top:6px;color:#7A5A00;background:#FFF8E1;border-radius:10px;padding:7px 10px}
+.rph{font-size:15px;margin-top:14px}
+.rph small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.rpc{display:none;margin-top:8px;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit}
+.rpc.on{display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:60;font-size:15px}
 </style>
 </head>
@@ -107,6 +115,21 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
     return true;
   };
   const wa = t => { let d = String(t || '').replace(/\D/g, ''); return d ? 'https://wa.me/' + d : ''; };
+  // Rappels programmés : quand rappeler le client (l'heure choisie déclenche une notification sur ce téléphone)
+  const ST_RAP = ['À rappeler', 'J’arrive', 'Nous revenir demain', 'Ne décroche pas', 'Lui écrire sur WhatsApp'];
+  const p2 = n => String(n).padStart(2, '0');
+  const hh = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+  const jourDe = t => { const d = new Date(t), a = new Date(); a.setHours(0, 0, 0, 0); const j = Math.round((new Date(d).setHours(0, 0, 0, 0) - a) / 864e5);
+    return j === 0 ? 'aujourd’hui' : j === 1 ? 'demain' : j === -1 ? 'hier' : p2(d.getDate()) + '/' + p2(d.getMonth() + 1); };
+  const quandTxt = t => jourDe(t) + ' à ' + hh(t);
+  const aHeure = (j, h) => { const d = new Date(); d.setDate(d.getDate() + j); d.setHours(h, 0, 0, 0); return d.getTime(); };
+  function choixRappel(){
+    const n = Date.now(), L = [['0', 'Pas de rappel', 0], ['30', 'Dans 30 minutes', n + 30 * 6e4], ['60', 'Dans 1 heure', n + 3600e3], ['120', 'Dans 2 heures', n + 7200e3]];
+    if (aHeure(0, 18) - n > 30 * 6e4) L.push(['soir', 'Ce soir à 18 h', aHeure(0, 18)]);
+    L.push(['d9', 'Demain à 9 h', aHeure(1, 9)], ['d14', 'Demain à 14 h', aHeure(1, 14)], ['autre', 'Choisir le jour et l’heure…', 0]);
+    return L;
+  }
+  const defRappel = s => s === 'Ne décroche pas' || s === 'Lui écrire sur WhatsApp' ? '120' : s === 'À rappeler' ? '60' : s === 'Nous revenir demain' ? 'd9' : s === 'J’arrive' ? '30' : '0';
   function carte(c){
     const s = c.statut || 'Nouvelle', w = wa(c.tel);
     return `<div class="cmd"><div class="l1"><b>${esc(c.nom || 'Sans nom')}</b><span class="st ${classeSt(s)}">${esc(s)}</span></div>
@@ -114,12 +137,15 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
       <div class="det"><b>${esc(c.produit)}</b>${c.offre ? ' · ' + esc(c.offre) : ''}${c.total ? ' · ' + esc(c.total) + ' ' + esc(c.devise || '') : ''}</div>
       <div class="det">${esc(c.tel)}${c.adresse ? ' · ' + esc(c.adresse) : ''}${c.quand ? ' · livraison : ' + esc(c.quand) : ''}</div>
       ${c.commentaire ? `<div class="com">${esc(c.commentaire)}</div>` : ''}
+      ${c.rappel ? `<span class="rp${c.rappel <= Date.now() ? ' du' : ''}">${c.rappel <= Date.now() ? 'À rappeler maintenant · prévu ' + (jourDe(c.rappel) === 'aujourd’hui' ? 'à ' + hh(c.rappel) : quandTxt(c.rappel)) : 'Rappel ' + quandTxt(c.rappel)}</span>` : ''}${c.essais ? `<span class="rp es">${c.essais} appel${c.essais > 1 ? 's' : ''} sans réponse</span>` : ''}
+      ${c.essais >= 3 && ST_RAP.indexOf(s) >= 0 ? '<div class="conseil">Déjà 3 appels sans réponse : écris-lui sur WhatsApp. S’il ne répond toujours pas demain, mets « Injoignable ».</div>' : ''}
       <div class="act">${c.tel ? `<a class="a-tel" href="${esc(tel(c.tel))}">Appeler</a>` : ''}${w ? `<a class="a-wa" href="${esc(w)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="a-st" data-st="${esc(c.numero)}">Statut</button></div></div>`;
   }
   function blocCommandes(){
     if (cErr) return `<div class="err">${esc(cErr)}</div>`;
     if (!C) return '<p class="vide">Chargement des commandes…</p>';
-    const L = C.filter(garde);
+    const L = C.filter(garde), now = Date.now(), rang = c => c.rappel && ST_RAP.indexOf(c.statut) >= 0 ? (c.rappel <= now ? 0 : 1) : 2;
+    if (filtre === 'traiter' || filtre === 'rappel') L.sort((a, b) => rang(a) - rang(b) || (rang(a) < 2 ? a.rappel - b.rappel : 0));
     return `<div class="outils"><input id="q" type="search" placeholder="Nom, téléphone, n°…" value="${esc(cherche)}"><select id="f">${FILTRES.map(([k, l]) => `<option value="${k}"${k === filtre ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
       <p class="sub">${L.length} commande${L.length > 1 ? 's' : ''} · 45 derniers jours</p>
       ${L.length ? L.slice(0, nVue).map(carte).join('') : '<p class="vide" style="margin-top:10px">Aucune commande ici.</p>'}
@@ -142,20 +168,41 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
   function feuilleStatut(numero){
     const c = (C || []).find(x => String(x.numero) === String(numero)) || {numero, nom: '', statut: 'Nouvelle', commentaire: ''};
     let choix = c.statut || 'Nouvelle';
+    // Rappel : on garde celui déjà prévu (s'il est à venir), sinon un choix conseillé selon le statut
+    let rap = c.rappel && c.rappel > Date.now() ? 'garder' : null, autre = '';
     const ov = document.createElement('div'); ov.className = 'ov';
     const liste = (STS.length ? STS : ['Nouvelle', 'À rappeler', 'J’arrive', 'Nous revenir demain', 'Ne décroche pas', 'Lui écrire sur WhatsApp', 'Confirmée', 'Expédition : dépôt attendu', 'En livraison', 'Livrée', 'Annulée', 'Injoignable', 'Retournée']);
     const des = () => {
       ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${esc(c.nom || 'Commande')} · n°${esc(c.numero)}</h3><p class="sub">${esc(c.produit || '')}${c.tel ? ' · ' + esc(c.tel) : ''}</p>
         <div class="opts">${liste.map(s => `<button type="button" data-v="${esc(s)}" class="${s === choix ? 'on' : ''}">${esc(s)}</button>`).join('')}</div>
+        ${ST_RAP.indexOf(choix) >= 0 ? (() => { const L = choixRappel(), cur = rap || defRappel(choix);
+          return `<h4 class="rph">Quand dois-tu rappeler ce client ?<small>Ton téléphone te préviendra à cette heure-là.</small></h4>
+          <div class="opts">${c.rappel && c.rappel > Date.now() ? `<button type="button" data-r="garder" class="${cur === 'garder' ? 'on' : ''}">Garder : ${esc(quandTxt(c.rappel))}</button>` : ''}${L.map(([k, l, t]) => `<button type="button" data-r="${k}" class="${k === cur ? 'on' : ''}">${esc(l)}${t ? ' <small style="color:var(--soft);font-weight:400">· ' + esc(hh(t)) + '</small>' : ''}</button>`).join('')}</div>
+          <input type="datetime-local" class="rpc${cur === 'autre' ? ' on' : ''}" id="rpA" value="${esc(autre)}">`; })() : ''}
         <textarea id="com" placeholder="Ce que le client a dit (ex. livrer demain à 10 h, rappeler à 15 h…)">${esc(c.commentaire || '')}</textarea>
+        <p class="sub" id="rpE" style="color:var(--err);font-weight:700;margin-top:6px"></p>
         <button class="btn bleu" id="ok">Enregistrer</button><button class="btn gris" id="non">Annuler</button></div>`;
-      ov.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const t = ov.querySelector('#com').value; choix = b.dataset.v; c.commentaire = t; des(); });
+      const garderTexte = () => { const t = ov.querySelector('#com'); if (t) c.commentaire = t.value; const a = ov.querySelector('#rpA'); if (a) autre = a.value; };
+      ov.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { garderTexte(); choix = b.dataset.v; rap = c.rappel && c.rappel > Date.now() ? 'garder' : null; des(); });
+      ov.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { garderTexte(); rap = b.dataset.r; des(); if (rap === 'autre'){ const a = ov.querySelector('#rpA'); if (a) a.focus(); } });
       ov.querySelector('#non').onclick = () => ov.remove();
       ov.querySelector('#ok').onclick = async e => {
-        const b = e.currentTarget, com = ov.querySelector('#com').value.trim(); b.disabled = true; b.textContent = 'Enregistrement…';
-        try { await appel({action: 'statut', numero: c.numero, statut: choix, commentaire: com});
-          const x = (C || []).find(y => String(y.numero) === String(c.numero)); if (x){ x.statut = choix; x.commentaire = com; }
-          ov.remove(); toast('Statut enregistré'); try { D = await appel(); } catch(e){} dessiner(); }
+        const b = e.currentTarget, com = ov.querySelector('#com').value.trim(), er = ov.querySelector('#rpE');
+        // Heure du rappel (0 = aucun) : seulement pour les statuts « à rappeler »
+        let quand = 0;
+        if (ST_RAP.indexOf(choix) >= 0){
+          const k = rap || defRappel(choix);
+          if (k === 'garder') quand = c.rappel;
+          else if (k === 'autre'){ const v = (ov.querySelector('#rpA') || {}).value || ''; quand = v ? new Date(v).getTime() : 0;
+            if (!quand || isNaN(quand)){ er.textContent = 'Choisis le jour et l’heure du rappel.'; return; }
+            if (quand < Date.now() + 60e3){ er.textContent = 'Choisis une heure dans le futur.'; return; }
+            if (quand > Date.now() + 7 * 864e5){ er.textContent = 'Choisis une heure dans les 7 prochains jours.'; return; } }
+          else { const o = choixRappel().find(x => x[0] === k); quand = o ? o[2] : 0; }
+        }
+        b.disabled = true; b.textContent = 'Enregistrement…'; er.textContent = '';
+        try { const r = await appel({action: 'statut', numero: c.numero, statut: choix, commentaire: com, rappel: quand});
+          const x = (C || []).find(y => String(y.numero) === String(c.numero)); if (x){ x.statut = choix; x.commentaire = com; x.rappel = r.rappel || 0; if (choix === 'Ne décroche pas') x.essais = (x.essais || 0) + 1; }
+          ov.remove(); toast(r.rappel ? 'Enregistré · rappel ' + quandTxt(r.rappel) : 'Statut enregistré'); try { D = await appel(); } catch(e){} dessiner(); }
         catch(x){ b.disabled = false; b.textContent = 'Enregistrer'; alert(x.message || 'Enregistrement impossible. Réessaie.'); }
       };
     };
@@ -167,8 +214,8 @@ const API = "https://script.google.com/macros/s/AKfycbwgdtcXlXB9niD3hactnz4SLIrp
     const liste = (L, vide) => L.length ? L.map(x => `<div class="item" data-st="${esc(x.numero)}"><div><b>${esc(x.nom || 'Sans nom')}${x.relance ? '<span class="tag">Relance</span>' : ''}</b><small>n°${esc(x.numero)} · ${esc(x.produit)}${x.statut ? ' · ' + esc(x.statut) : ''}</small></div>${x.tel ? `<a href="${esc(tel(x.tel))}">Appeler</a>` : ''}</div>`).join('') : `<p class="vide">${vide}</p>`;
     const peut = 'Notification' in window && 'serviceWorker' in navigator;
     app.innerHTML = `<div class="top"><img src="icon-192.png" alt=""><div><h1>Commandes</h1><p class="sub">${esc(D.boutique)} · ${esc(D.pays)}</p></div></div>
-      ${D.actif && osOk ? `<div class="etat ok"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Rappels activés sur ce téléphone</b><span class="sub">Toutes les 30 min : statuts à changer. Chaque heure : clients à rappeler (de 7 h à 21 h).</span></div></div>`
-        : `<div class="etat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>Active les rappels (une seule fois)</b><span class="sub">Tu recevras sur ce téléphone, même verrouillé : toutes les 30 min les commandes dont tu dois changer le statut, et chaque heure les clients à rappeler.</span></div></div>
+      ${D.actif && osOk ? `<div class="etat ok"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Rappels activés sur ce téléphone</b><span class="sub">Toutes les 30 min : statuts à changer. Chaque heure : clients à rappeler (de 7 h à 21 h). Et à l’heure exacte que tu choisis pour rappeler un client.</span></div></div>`
+        : `<div class="etat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>Active les rappels (une seule fois)</b><span class="sub">Tu recevras sur ce téléphone, même verrouillé : toutes les 30 min les commandes dont tu dois changer le statut, chaque heure les clients à rappeler, et à l’heure exacte que tu choisis pour rappeler un client.</span></div></div>
         ${ios && !installe ? `<div class="ios"><b>Sur iPhone, d’abord :</b><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Commandes</b> depuis ton écran d’accueil et touche « Activer les rappels ».</li></ol></div>` : ''}
         ${peut ? `<button class="btn bleu" id="act">Activer les rappels</button>` : `<div class="err">Ce navigateur ne peut pas recevoir de notifications. Ouvre ce lien avec Chrome (Android) ou Safari (iPhone).</div>`}`}
       ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
