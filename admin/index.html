@@ -535,6 +535,47 @@ html.ordi .overlay.plein{padding:0}
 .fbch h3{font-size:18px;margin:2px 0 4px}.fbk{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1877F2}
 .fbens{margin-top:12px;padding-left:12px;border-left:2px solid #D6E4FF}.fbeh{margin-bottom:8px}.fbeh b{font-size:15.5px}
 .promo.coupee{opacity:.62}.st-arret{color:#B45309;font-weight:700;font-size:13px}
+/* Cartes de pubs (promotions TikTok, publicités Facebook) */
+.adsec{display:flex;align-items:baseline;justify-content:flex-start;gap:8px;font-size:17px;letter-spacing:-.1px}.adsec span{font-size:13px;font-weight:600;color:var(--soft)}
+.adsub{margin:-4px 0 12px;max-width:640px}.adsec2{margin:14px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.adgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+html.ordi .adgrid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:start}
+.adcard{display:block;width:100%;text-align:left;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:border-color .15s,box-shadow .15s;content-visibility:auto;contain-intrinsic-size:auto 240px}
+@media (hover:hover){.adcard:hover{border-color:#C8CEDB;box-shadow:0 6px 20px rgba(16,24,40,.07)}}
+.adcard.fin{background:#FBFBFD}
+.adhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.adtt{min-width:0}.adtt>b{display:block;font-size:16.5px;font-weight:700;line-height:1.3;letter-spacing:-.15px}
+.adsb{display:block;margin-top:3px;color:var(--soft);font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 9px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.adv::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pv-bad{background:#FEF0EF;color:#B42318}.pv-mid{background:#FFF3E3;color:#9A4A00}.pv-ok,.pv-top{background:#E9F9EF;color:#067647}.pv-wait{background:#F0F2F5;color:#475467}.pv-up{background:#ECF2FF;color:#1D4ED8}
+.adst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:10px;font-size:13px;color:var(--soft);line-height:1.4}
+.adst .e{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink)}
+.adst .e i{width:7px;height:7px;border-radius:50%;background:#98A2B3;flex:none}
+.adst .e.on i{background:#12B76A;box-shadow:0 0 0 3px rgba(18,183,106,.18)}.adst .e.off{color:#9A4A00}.adst .e.off i{background:#F79009}.adst .e.wait i{background:#98A2B3}
+.adst .live{color:#067647;font-weight:600}
+.adday{margin-top:12px}.adday>div{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--soft)}.adday b{color:var(--ink);font-weight:700}
+.adday>i{display:block;height:5px;border-radius:99px;background:#EDEFF3;margin-top:6px;overflow:hidden}.adday em{display:block;height:100%;border-radius:inherit;background:#1F2937}
+.admh{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.admh span:last-child{text-transform:none;letter-spacing:0;font-weight:600;font-size:12px}
+.admh i,.admx i{font-style:normal;color:var(--soft);font-weight:500;margin-right:2px}
+.admx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.admx.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.admx>div{padding:10px 10px 9px;border-left:1px solid var(--line);min-width:0}.admx>div:first-child{border-left:0}
+.admx b{display:block;font:700 clamp(15px,4.2vw,18px)/1.2 "Bricolage Grotesque",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.admx b.warn{color:#B42318}
+.admx small{display:block;margin-top:2px;color:var(--soft);font-size:11.5px;line-height:1.25}
+.adper{margin-top:8px;font-size:12.5px;color:var(--soft);line-height:1.4}.adper span{font-weight:700;color:var(--ink);margin-right:6px}
+.adres{margin-top:8px;font-size:13px;color:var(--soft);line-height:1.45}
+.adnote{margin-top:12px;padding:11px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;color:var(--ink);background:#F6F7F9;box-shadow:inset 3px 0 0 #98A2B3}
+.adnote>span{display:block}.adper2{margin:16px 2px -2px}.adnote.bad{background:#FEF3F2;box-shadow:inset 3px 0 0 #D92D20}.adnote.mid{background:#FFF8EE;box-shadow:inset 3px 0 0 #F79009}.adnote.ok,.adnote.win{background:#F0FAF4;box-shadow:inset 3px 0 0 #12B76A}.adnote.rel{background:#F1F5FF;box-shadow:inset 3px 0 0 #2563EB}
+.adfa{margin-top:8px}.adfa em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.dec.rel{border-left-color:#2563EB;background:#F1F5FF}.dec.win{border-left-color:#0B6B35;background:#E3F6EA}.dec.wait{border-left-color:#98A2B3}
+.dec .adbk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.dec .adfa{display:block;margin-top:8px;font-size:14px}
+.v-up{background:#ECF2FF;color:#1D4ED8}
+.adjr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field.bad{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.14)}
 html.ordi .fbtop{background:#0A1A3F}
 .ptpubaide{margin:-2px 0 10px;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ptpubaide button{font-weight:800;color:var(--main);font-size:13.5px}
 .apguide{background:var(--surface);border-radius:14px;padding:12px 14px;margin-top:10px}.apguide ol{margin:8px 0 6px 18px;font-size:14.5px;line-height:1.5}.apguide li{margin-bottom:8px}
@@ -920,7 +961,7 @@ html.ordi .detail{border-radius:24px;max-height:90vh}
 html.ordi .tt-top{padding:32px 40px 26px}
 html.ordi .ttsum{grid-template-columns:repeat(4,1fr)}
 html.ordi .ttsum .big{grid-column:span 2}
-html.ordi .tt-top .btn.tt{max-width:340px}
+html.ordi .tt-top .btn.tt,html.ordi .tt-top #ttTrad{max-width:340px}
 html.ordi .sheet .block{max-width:1180px}
 html.ordi .editor{left:236px}
 html.ordi .edbody{max-width:860px;padding:20px 24px 60px}
@@ -1595,8 +1636,8 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
   <button data-v="settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nl">Réglages</span></button>
 </nav>
 <button class="iabtn" id="iaBtn" aria-label="Poser une question à l'assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 10.5h.01M12 10.5h.01M14.5 10.5h.01" stroke-width="3"/></svg></button>
-<div class="vuebar hidden" id="vuebar" role="group" aria-label="Affichage de l'application"><small>Affichage</small><div class="seg"><button data-vue="ordi">🖥 Ordinateur</button><button data-vue="mobile">📱 Mobile</button></div></div>
-<button class="vueflot hidden" id="vueflot" data-vue="ordi">🖥 Vue ordinateur</button>
+<div class="vuebar hidden" id="vuebar" role="group" aria-label="Affichage de l'application"><small>Affichage</small><div class="seg"><button data-vue="ordi">Ordinateur</button><button data-vue="mobile">Mobile</button></div></div>
+<button class="vueflot hidden" id="vueflot" data-vue="ordi">Vue ordinateur</button>
 
 <script>
 /* Mode sombre automatique (comme Shopify) : suit le réglage du téléphone */
@@ -1796,7 +1837,7 @@ window.ICN = (function(){
   document.addEventListener('click', async e => {
     const a = e.target.closest && e.target.closest('a[data-voir]'); if (!a) return;
     e.preventDefault(); e.stopPropagation();
-    const o = await menuListe('', 'Quelle page veux-tu voir ?', [['court', '📣 Page courte : ce que voient les clients venus de tes pubs'], ['complet', '📄 Page complète du produit']]);
+    const o = await menuListe('', 'Quelle page veux-tu voir ?', [['court', 'Page courte : ce que voient les clients venus de tes pubs'], ['complet', 'Page complète du produit']]);
     if (!o) return;
     const ov = a.closest('.overlay'); if (ov && ov.querySelector('.pmsheet')) ov.remove();
     window.open(a.href + (a.href.includes('?') ? '&' : '?') + 'apercu=' + o, '_blank', 'noopener');
@@ -1979,7 +2020,7 @@ function nettoyerHtml(h){
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Mes boutiques"><div class="grab"></div>
         <h2>Mes boutiques</h2><p class="sub">Boutique principale + ${max ? n + ' / ' + max + ' boutiques' : n + ' boutique' + (n > 1 ? 's' : '') + ' · nombre illimité'} · Une boutique = une agence (ses commandes ne se mélangent pas). Une pub sur plusieurs pays peut utiliser la principale : chaque commande part toute seule dans la boutique de son pays.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
-        ${presse ? `<div class="bqclip">📋 ${presse.ids.length} produit${presse.ids.length > 1 ? 's' : ''} copié${presse.ids.length > 1 ? 's' : ''} de « ${esc(presse.nom)} » · ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».</div>` : ''}
+        ${presse ? `<div class="bqclip">${presse.ids.length} produit${presse.ids.length > 1 ? 's' : ''} copié${presse.ids.length > 1 ? 's' : ''} de « ${esc(presse.nom)} » · ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».</div>` : ''}
         ${!BQS ? '<div class="charge"><span class="spin"></span></div>' : l.map(b => `<div class="bqrow ${(b.code || '') === BQ ? 'on' : ''}">
           <div class="bqi"><b>${esc(b.nom)}</b><small>${b.principale ? 'Boutique principale' + (b.pays ? ' · ' + esc(nomsPaysBq(b.pays)) : '') + ' · pubs multi-pays' : esc(nomsPaysBq(b.pays))}${b.agence ? ' · agence : ' + esc(b.agence) : ''}${!b.active ? ' · <span style="color:var(--err)">désactivée</span>' : ''}${(b.code || '') === BQ ? ' · <span class="bqcur">Ouverte</span>' : ''}</small></div>
           <span class="bqgo" data-bm="${esc(b.code || '')}" aria-hidden="true">›</span></div>`).join('')}
@@ -2005,31 +2046,31 @@ function nettoyerHtml(h){
   // Assistant IA : la clé Gemini gratuite de CE compte (toi ou ton abonné), gardée dans son Google Sheets
   async function brancherIA(testerTout){
     const K = 'IA – clé Gemini (gratuite sur aistudio.google.com)';
-    const o = feuille(`<h2>🤖 Assistant IA</h2><div id="iaB"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>Assistant IA</h2><div id="iaB"><div class="charge"><span class="spin"></span></div></div>`);
     let R; try { R = await bqAppel({action: 'reglages', code: ''}); } catch(e){ o.remove(); return alert('Impossible de charger : ' + e.message); }
     if (!o.isConnected) return;
     const ok = !!(R.valeurs || {})[K], KG = 'IA – clé Groq (gratuite sur console.groq.com)', okG = !!(R.valeurs || {})[KG];
     const okE = !!(R.valeurs || {})[KE];
     if (!(R.cles || []).includes(K)){ o.querySelector('#iaB').innerHTML = '<div class="iaerr">Colle d’abord le dernier <b>Code.gs</b> dans Apps Script (Gérer les déploiements → Modifier → Nouvelle version), puis reviens ici.</div><button class="btn ghost" data-x style="margin-top:12px">Fermer</button>'; o.querySelector('[data-x]').onclick = () => o.remove(); return; }
     o.querySelector('#iaB').innerHTML = `
-      <p class="sub">${ok ? '✅ <b>Ton assistant est branché.</b> Tu peux changer la clé ci-dessous.' : 'C’est gratuit et ça prend 1 minute :'}</p>
+      <p class="sub">${ok ? '<b>Ton assistant est branché.</b> Tu peux changer la clé ci-dessous.' : 'C’est gratuit et ça prend 1 minute :'}</p>
       <ol class="iasteps"><li>Ouvre <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/app/apikey</b></a> et connecte-toi avec ton compte Google.</li><li>Appuie sur <b>« Créer une clé »</b>, puis sur <b>« Copier la clé »</b> (elle commence par <b>AIza</b> ou <b>AQ.</b>).</li><li>Colle-la ici et appuie sur Enregistrer.</li></ol>
       <label class="lbl" for="iaK">Clé Gemini</label><input class="field" id="iaK" type="password" autocomplete="off" placeholder="${ok ? 'Déjà enregistrée (colle une autre clé pour la changer)' : 'Colle ta clé ici'}">
       <button class="btn blue" id="iaOk" style="margin-top:14px">Enregistrer</button>
-      ${ok ? '<button class="btn ghost" id="iaTest" style="margin-top:8px">🧪 Tester l’assistant</button><div id="iaRes"></div><button class="btn ghost" id="iaDel" style="margin-top:8px">Retirer la clé</button>' : ''}
+      ${ok ? '<button class="btn ghost" id="iaTest" style="margin-top:8px">Tester l’assistant</button><div id="iaRes"></div><button class="btn ghost" id="iaDel" style="margin-top:8px">Retirer la clé</button>' : ''}
       <button class="btn ghost" data-x style="margin-top:8px">Fermer</button>
-      <div style="border-top:1px solid var(--line);margin:18px 0 6px;padding-top:14px"><b>⚡ IA principale : Groq</b> ${okG ? '<span style="color:#067647;font-weight:700">✅ branchée</span>' : ''}
+      <div style="border-top:1px solid var(--line);margin:18px 0 6px;padding-top:14px"><b>IA principale : Groq</b> ${okG ? '<span style="color:#067647;font-weight:700">branchée</span>' : ''}
         <p class="sub" style="margin:6px 0">Gratuite et très rapide : elle répond en premier (assistant, textes, voix off). Gemini prend le relais si elle ne répond pas, et c’est lui qui lit les photos.</p>
         <ol class="iasteps"><li>Ouvre <a href="https://console.groq.com/keys" target="_blank" rel="noopener"><b>console.groq.com/keys</b></a> et connecte-toi (avec Google, c’est le plus simple).</li><li>Appuie sur <b>« Create API Key »</b>, donne un nom (ex : boutique), puis <b>copie la clé</b> (elle commence par <b>gsk_</b>).</li><li>Colle-la ci-dessous et enregistre.</li></ol>
         <label class="lbl" for="iaG">Clé Groq</label><input class="field" id="iaG" type="password" autocomplete="off" placeholder="${okG ? 'Déjà enregistrée (colle une autre clé pour la changer)' : 'Colle ta clé gsk_… ici'}">
         <button class="btn blue" id="iaGOk" style="margin-top:12px">Enregistrer la clé Groq</button>
-        ${okG ? '<button class="btn ghost" id="iaGTest" style="margin-top:8px">🧪 Tester Groq</button><div id="iaGRes"></div><button class="btn ghost" id="iaGDel" style="margin-top:8px">Retirer la clé Groq</button>' : ''}</div>
-      <div style="border-top:1px solid var(--line);margin:18px 0 6px;padding-top:14px"><b>🎙️ Voix off : ElevenLabs</b> ${okE ? '<span style="color:#067647;font-weight:700">✅ branchée</span>' : ''}
+        ${okG ? '<button class="btn ghost" id="iaGTest" style="margin-top:8px">Tester Groq</button><div id="iaGRes"></div><button class="btn ghost" id="iaGDel" style="margin-top:8px">Retirer la clé Groq</button>' : ''}</div>
+      <div style="border-top:1px solid var(--line);margin:18px 0 6px;padding-top:14px"><b>Voix off : ElevenLabs</b> ${okE ? '<span style="color:#067647;font-weight:700">branchée</span>' : ''}
         <p class="sub" style="margin:6px 0">Transforme tes scripts en voix off MP3, à écouter et télécharger ici pour monter tes vidéos. Utilise les crédits de ton compte ElevenLabs (offre gratuite : environ 10 000 caractères par mois).</p>
         <ol class="iasteps"><li>Ouvre <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener"><b>elevenlabs.io</b></a>, ouvre le menu et appuie sur <b>« MCP et API »</b> (tout en bas), puis <b>« Clés API »</b>.</li><li>Appuie sur <b>« Create API Key »</b>, donne un nom (ex : boutique), autorise <b>Text to Speech</b> et <b>Voices</b> (lecture), puis <b>copie la clé</b> (elle commence par <b>sk_</b>).</li><li>Colle-la ci-dessous et enregistre. Tu choisiras la voix (en l’écoutant) au moment de générer chaque voix off.</li></ol>
         <label class="lbl" for="iaE">Clé ElevenLabs</label><input class="field" id="iaE" type="password" autocomplete="off" placeholder="${okE ? 'Déjà enregistrée (colle une autre clé pour la changer)' : 'Colle ta clé sk_… ici'}">
         <button class="btn blue" id="iaEOk" style="margin-top:12px">Enregistrer la clé ElevenLabs</button>
-        ${okE ? '<button class="btn ghost" id="iaET" style="margin-top:8px">🧪 Tester ElevenLabs</button><div id="iaERes"></div><button class="btn ghost" id="iaEDel" style="margin-top:8px">Retirer la clé ElevenLabs</button>' : ''}</div>
+        ${okE ? '<button class="btn ghost" id="iaET" style="margin-top:8px">Tester ElevenLabs</button><div id="iaERes"></div><button class="btn ghost" id="iaEDel" style="margin-top:8px">Retirer la clé ElevenLabs</button>' : ''}</div>
       <p class="sub" style="margin-top:12px">Les clés restent dans ton Google Sheets. Chaque abonné branche les siennes : tes clés ne servent jamais pour eux.</p>`;
     o.querySelector('[data-x]').onclick = () => o.remove();
     const sauver = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[K]: v}}); o.remove(); if (v) brancherIA(true); else toast('Clé retirée'); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
@@ -2039,9 +2080,9 @@ function nettoyerHtml(h){
       bt.disabled = true; zone.innerHTML = '<div class="iaload"><span class="spin"></span> Test en cours…</div>';
       try {
         const j = await call({type: 'ia', action: 'ia', consigne: 'Réponds seulement par cette phrase : Je suis prêt à t’aider pour tes pages produits.', contexte: ''});
-        zone.innerHTML = j.sansCle ? '<div class="iaerr">❌ Aucune clé trouvée. Colle ta clé et enregistre.</div>'
-          : `<div class="okmsg" style="margin-top:12px">✅ <b>L’assistant est branché et répond :</b><br>« ${esc(String(j.texte || '').slice(0, 200))} »</div>`;
-      } catch(e){ zone.innerHTML = `<div class="iaerr">❌ <b>Ça ne marche pas encore :</b> ${esc(e.message)}</div>`; }
+        zone.innerHTML = j.sansCle ? '<div class="iaerr">Aucune clé trouvée. Colle ta clé et enregistre.</div>'
+          : `<div class="okmsg" style="margin-top:12px"><b>L’assistant est branché et répond :</b><br>« ${esc(String(j.texte || '').slice(0, 200))} »</div>`;
+      } catch(e){ zone.innerHTML = `<div class="iaerr"><b>Ça ne marche pas encore :</b> ${esc(e.message)}</div>`; }
       bt.disabled = false;
     };
     const tb = o.querySelector('#iaTest'); if (tb) tb.onclick = tester;
@@ -2049,24 +2090,24 @@ function nettoyerHtml(h){
     o.querySelector('#iaOk').onclick = e => { const v = o.querySelector('#iaK').value.trim(); if (/\s/.test(v) || v.length < 30 || !/^(AIza|AQ\.)/.test(v)) return alert('Cette clé ne ressemble pas à une clé Gemini (elle commence par « AIza » ou « AQ. »). Recopie-la avec le bouton « Copier la clé » sur aistudio.google.com.'); sauver(v, e.currentTarget); };
     const del = o.querySelector('#iaDel'); if (del) del.onclick = e => sauver('', e.currentTarget);
     // Clé Groq
-    const sauverG = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KG]: v}}); o.remove(); brancherIA(false); toast(v ? '✅ Clé Groq enregistrée' : 'Clé Groq retirée'); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
+    const sauverG = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KG]: v}}); o.remove(); brancherIA(false); toast(v ? 'Clé Groq enregistrée' : 'Clé Groq retirée'); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
     o.querySelector('#iaGOk').onclick = e => { const v = o.querySelector('#iaG').value.trim(); if (/\s/.test(v) || v.length < 30 || !/^gsk_/.test(v)) return alert('Cette clé ne ressemble pas à une clé Groq (elle commence par « gsk_ »). Recopie-la sur console.groq.com/keys.'); sauverG(v, e.currentTarget); };
     const gd = o.querySelector('#iaGDel'); if (gd) gd.onclick = e => sauverG('', e.currentTarget);
     // Clé ElevenLabs
-    const sauverE = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KE]: v}}); o.remove(); toast(v ? '✅ Clé ElevenLabs enregistrée' : 'Clé ElevenLabs retirée'); brancherIA(v ? true : false); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
+    const sauverE = async (v, bt) => { bt.disabled = true; try { await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KE]: v}}); o.remove(); toast(v ? 'Clé ElevenLabs enregistrée' : 'Clé ElevenLabs retirée'); brancherIA(v ? true : false); } catch(e){ bt.disabled = false; alert('Impossible d’enregistrer : ' + e.message); } };
     o.querySelector('#iaEOk').onclick = e => { const v = o.querySelector('#iaE').value.trim(); if (/\s/.test(v) || v.length < 30 || !/^sk_/.test(v)) return alert('Cette clé ne ressemble pas à une clé ElevenLabs (elle commence par « sk_ »). Recopie-la sur elevenlabs.io → MCP et API → Clés API.'); sauverE(v, e.currentTarget); };
     const ed = o.querySelector('#iaEDel'); if (ed) ed.onclick = e => sauverE('', e.currentTarget);
     const et = o.querySelector('#iaET'); if (et) et.onclick = async () => {
       const zone = o.querySelector('#iaERes'); et.disabled = true; zone.innerHTML = '<div class="iaload"><span class="spin"></span> Test d’ElevenLabs…</div>';
       try { const j = await call({type: 'tts', action: 'credits'});
-        zone.innerHTML = j.sansCle ? '<div class="iaerr">❌ Aucune clé trouvée.</div>' : `<div class="okmsg" style="margin-top:12px">✅ <b>ElevenLabs est branché.</b><br>Crédits utilisés ce mois-ci : ${Number(j.utilises).toLocaleString('fr-FR')} sur ${Number(j.limite).toLocaleString('fr-FR')}.</div>`; }
-      catch(e){ zone.innerHTML = `<div class="iaerr">❌ <b>ElevenLabs ne marche pas encore :</b> ${esc(e.message)}</div>`; }
+        zone.innerHTML = j.sansCle ? '<div class="iaerr">Aucune clé trouvée.</div>' : `<div class="okmsg" style="margin-top:12px"><b>ElevenLabs est branché.</b><br>Crédits utilisés ce mois-ci : ${Number(j.utilises).toLocaleString('fr-FR')} sur ${Number(j.limite).toLocaleString('fr-FR')}.</div>`; }
+      catch(e){ zone.innerHTML = `<div class="iaerr"><b>ElevenLabs ne marche pas encore :</b> ${esc(e.message)}</div>`; }
       et.disabled = false; };
     const gt = o.querySelector('#iaGTest'); if (gt) gt.onclick = async () => {
       const zone = o.querySelector('#iaGRes'); gt.disabled = true; zone.innerHTML = '<div class="iaload"><span class="spin"></span> Test de Groq…</div>';
       try { const j = await call({type: 'ia', action: 'ia', forcer: 'groq', consigne: 'Réponds seulement par cette phrase : Groq est prêt à écrire tes voix off.', contexte: ''});
-        zone.innerHTML = `<div class="okmsg" style="margin-top:12px">✅ <b>Groq répond :</b><br>« ${esc(String(j.texte || '').slice(0, 200))} »</div>`; }
-      catch(e){ zone.innerHTML = `<div class="iaerr">❌ <b>Groq ne marche pas encore :</b> ${esc(e.message)}</div>`; }
+        zone.innerHTML = `<div class="okmsg" style="margin-top:12px"><b>Groq répond :</b><br>« ${esc(String(j.texte || '').slice(0, 200))} »</div>`; }
+      catch(e){ zone.innerHTML = `<div class="iaerr"><b>Groq ne marche pas encore :</b> ${esc(e.message)}</div>`; }
       gt.disabled = false; };
   }
   // Feuille par-dessus (sans fermer la liste des boutiques)
@@ -2385,15 +2426,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     m.innerHTML = `<div class="detail pmsheet" role="dialog" aria-modal="true" aria-label="Options de la boutique"><div class="grab"></div>
       <div class="pmtete"><span class="bqav">${esc((b.nom || 'B').slice(0, 2).toUpperCase())}</span><b>${esc(b.nom)}</b></div>
       ${ici ? '' : '<button data-o="ouvrir">↗️ Ouvrir cette boutique</button>'}
-      <button data-o="renommer">✏️ Renommer</button>
-      <button data-o="pays">🌍 Pays de vente</button>
-      <button data-o="reglages">⚙️ Réglages de la boutique (pixels, WhatsApp…)</button>
-      <button data-o="agences">🚚 Agences de livraison</button>
-      <button data-o="copier">📋 Copier les produits</button>
-      ${peutColler ? `<button data-o="coller">📥 Coller les produits (${presse.ids.length} de « ${esc(presse.nom)} »)</button>` : ''}
-      <button data-o="lien">🔗 Copier le lien du site</button>
-      <a href="${esc(b.sheetUrl)}" target="_blank" rel="noopener">📄 Ouvrir le Google Sheets</a>
-      ${b.principale ? '' : '<button data-o="suppr" class="danger">🗑 Supprimer la boutique</button>'}
+      <button data-o="renommer">Renommer</button>
+      <button data-o="pays">Pays de vente</button>
+      <button data-o="reglages">Réglages de la boutique (pixels, WhatsApp…)</button>
+      <button data-o="agences">Agences de livraison</button>
+      <button data-o="copier">Copier les produits</button>
+      ${peutColler ? `<button data-o="coller">Coller les produits (${presse.ids.length} de « ${esc(presse.nom)} »)</button>` : ''}
+      <button data-o="lien">Copier le lien du site</button>
+      <a href="${esc(b.sheetUrl)}" target="_blank" rel="noopener">Ouvrir le Google Sheets</a>
+      ${b.principale ? '' : '<button data-o="suppr" class="danger">Supprimer la boutique</button>'}
       <button data-o="x" class="annul">Annuler</button></div>`;
     m.onclick = async e => {
       if (e.target === m) return m.remove();
@@ -2401,7 +2442,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const o = t.dataset.o; m.remove();
       if (o === 'ouvrir') return ouvrirBoutique(code);
       if (o === 'agences') return agences(ov, code, b.nom, retour);
-      if (o === 'lien'){ const u = siteDe(code); try { await navigator.clipboard.writeText(u); toast('🔗 Lien du site copié'); } catch(x){ prompt('Lien du site :', u); } return; }
+      if (o === 'lien'){ const u = siteDe(code); try { await navigator.clipboard.writeText(u); toast('Lien du site copié'); } catch(x){ prompt('Lien du site :', u); } return; }
       if (o === 'renommer') return renommerBq(b, retour);
       if (o === 'pays') return paysBq(b, retour);
       if (o === 'reglages') return reglagesBq(b);
@@ -2420,7 +2461,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const j = await bqAppel({action: 'renommer', code, nom});
       b.nom = j.nom || nom; try { localStorage.setItem(K_BQS, JSON.stringify(BQS)); } catch(e){}
       if (code === BQ && D) { D.boutique = b.nom; try { if (view === 'home' || view === 'settings') render(); } catch(e){} }
-      retour('✅ Boutique renommée : « ' + esc(b.nom) + ' ». Le site affiche le nouveau nom d’ici quelques minutes.');
+      retour('Boutique renommée : « ' + esc(b.nom) + ' ». Le site affiche le nouveau nom d’ici quelques minutes.');
     } catch(e){ alert('Impossible de renommer : ' + e.message); }
   }
 
@@ -2434,7 +2475,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (BQS) BQS.boutiques = BQS.boutiques.filter(x => x.code !== code);
       try { localStorage.setItem(K_BQS, JSON.stringify(BQS)); Object.keys(localStorage).filter(k => k.indexOf('adm_' + code + '_') === 0).forEach(k => localStorage.removeItem(k)); } catch(e){}
       if (code === BQ) { ouvrirBoutique(''); return; }
-      retour('🗑 Boutique supprimée.');
+      retour('Boutique supprimée.');
     } catch(e){ alert('Suppression impossible : ' + e.message); }
   }
 
@@ -2449,14 +2490,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     try {
       const k = await bqAppel({action: 'paysSauver', code, pays: c.join(',')});
       b.pays = k.pays.filter(p => p.actif).map(p => p.code).join(', '); try { localStorage.setItem(K_BQS, JSON.stringify(BQS)); } catch(e){}
-      retour('✅ Pays de vente de « ' + esc(b.nom) + ' » : ' + esc(nomsPaysBq(b.pays)) + '. Le site se met à jour d’ici quelques minutes.');
+      retour('Pays de vente de « ' + esc(b.nom) + ' » : ' + esc(nomsPaysBq(b.pays)) + '. Le site se met à jour d’ici quelques minutes.');
     } catch(e){ alert('Impossible d’enregistrer : ' + e.message); }
   }
 
   // Copier les produits : tous cochés, on décoche ceux qu'on ne veut pas
   async function copierBq(b, retour){
     const code = b.code || '';
-    const o = feuille(`<h2>📋 Copier les produits</h2><p class="sub">De « ${esc(b.nom)} ». Décoche ceux que tu ne veux pas copier.</p><div id="cpP"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>Copier les produits</h2><p class="sub">De « ${esc(b.nom)} ». Décoche ceux que tu ne veux pas copier.</p><div id="cpP"><div class="charge"><span class="spin"></span></div></div>`);
     let j; try { j = await bqAppel({action: 'produitsListe', code}); } catch(e){ o.remove(); return alert('Impossible de charger les produits : ' + e.message); }
     if (!o.isConnected) return;
     const P = j.produits, sel = new Set(P.map(p => p.id)), box = o.querySelector('#cpP');
@@ -2472,7 +2513,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       box.querySelector('#cpGo').onclick = () => {
         const ids = P.map(p => p.id).filter(id => sel.has(id));
         try { localStorage.setItem(K_PP, JSON.stringify({source: code, nom: b.nom, ids, quand: Date.now()})); } catch(e){}
-        o.remove(); retour(`📋 ${ids.length} produit${ids.length > 1 ? 's' : ''} copié${ids.length > 1 ? 's' : ''}. Ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».`);
+        o.remove(); retour(`${ids.length} produit${ids.length > 1 ? 's' : ''} copié${ids.length > 1 ? 's' : ''}. Ouvre l’autre boutique, puis ≡ → Paramètres → « Produits entre boutiques ».`);
       };
     };
     dess();
@@ -2482,19 +2523,19 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   async function collerBq(b, retour){
     const code = b.code || '', pp = pressePapier(); if (!pp || !pp.ids || !pp.ids.length) return alert('Aucun produit copié.');
     if (!(await confirmer({titre: 'Coller les produits ?', texte: `<b>${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''}</b> de « ${esc(pp.nom)} » vont être ajoutés à <b>« ${esc(b.nom)} »</b>, avec leurs prix et leurs avis.<br><br>Après ça, pour coller encore, il faudra recopier.`, ok: 'Coller', danger: false, icone: '📥'}))) return;
-    const att = feuille(`<h2>📥 Collage en cours…</h2><p class="sub">${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} vers « ${esc(b.nom)} ». Ne ferme pas l’application.</p><div class="empty"><span class="spin"></span></div>`);
+    const att = feuille(`<h2>Collage en cours…</h2><p class="sub">${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} vers « ${esc(b.nom)} ». Ne ferme pas l’application.</p><div class="empty"><span class="spin"></span></div>`);
     try {
       const j = await bqAppel({action: 'coller', source: pp.source || '', code, ids: pp.ids});
       try { localStorage.removeItem(K_PP); } catch(e){}
       att.remove(); if (code === BQ) { try { PR = null; } catch(e){} }
-      retour(`✅ ${j.colles} produit${j.colles > 1 ? 's' : ''} collé${j.colles > 1 ? 's' : ''} dans « ${esc(b.nom)} ». Ils sont sur son site d’ici quelques minutes.`);
+      retour(`${j.colles} produit${j.colles > 1 ? 's' : ''} collé${j.colles > 1 ? 's' : ''} dans « ${esc(b.nom)} ». Ils sont sur son site d’ici quelques minutes.`);
     } catch(e){ att.remove(); alert('Collage impossible : ' + e.message); }
   }
 
   // Réglages d'une boutique depuis l'application (le Google Sheets reste à jour)
   async function reglagesBq(b){
     const code = b.code || '';
-    const o = feuille(`<h2>⚙️ Réglages</h2><p class="sub">« ${esc(b.nom)} » · aussi modifiables dans son Google Sheets, onglet Réglages.</p><div id="rgB"><div class="charge"><span class="spin"></span></div></div>`);
+    const o = feuille(`<h2>Réglages</h2><p class="sub">« ${esc(b.nom)} » · aussi modifiables dans son Google Sheets, onglet Réglages.</p><div id="rgB"><div class="charge"><span class="spin"></span></div></div>`);
     let R, PX = null; try { R = await bqAppel({action: 'reglages', code}); } catch(e){ o.remove(); return alert('Impossible de charger les réglages : ' + e.message); }
     if (!o.isConnected) return;
     const V = Object.assign({}, R.valeurs), H = R.herite || {}, sub = !R.principale;
@@ -2523,17 +2564,17 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <input class="field rgnouv ${mode === 'nouveau' ? '' : 'hidden'}" data-pxn="${k}" ${k === 'fb' ? 'inputmode="numeric"' : ''} placeholder="ID du pixel" value="${esc(v)}"></div></div>`; };
     const UTM_META = 'utm_source=facebook&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}';
     const UTM_TT = 'utm_source=tiktok&utm_campaign=__CAMPAIGN_NAME__&utm_term=__AID_NAME__&utm_content=__CID_NAME__';
-    const utmBloc = (nom, aide, v) => `<div class="rgc"><label>Paramètres de l’URL (${nom})<small>${aide}. Chaque commande affichera alors sa campagne, son ensemble de pub et sa pub.</small></label><div class="utmbox"><code>${esc(v)}</code><button type="button" data-utm="${esc(v)}">📋 Copier</button></div></div>`;
+    const utmBloc = (nom, aide, v) => `<div class="rgc"><label>Paramètres de l’URL (${nom})<small>${aide}. Chaque commande affichera alors sa campagne, son ensemble de pub et sa pub.</small></label><div class="utmbox"><code>${esc(v)}</code><button type="button" data-utm="${esc(v)}">Copier</button></div></div>`;
     o.querySelector('#rgB').innerHTML = `
-      <h3 class="rgt">📣 Publicité : Meta (Facebook, Instagram)</h3>
+      <h3 class="rgt">Publicité : Meta (Facebook, Instagram)</h3>
       ${utmBloc('Meta', 'À coller dans ta pub Meta, case « Paramètres de l’URL » (pas dans le lien du site)', UTM_META)}
       <button type="button" class="prow" id="rgPx" style="margin:6px 0 10px"><span class="pic">${ic('pixels')}</span><span class="ptx"><b>Pixels Meta</b><small>Plusieurs pixels, communs ou par pays, actif / en pause</small></span><span class="pch">${ic('chevron')}</span></button>
       ${champ('fbt', 'Code test des événements', 'Facultatif : seulement pendant un test dans le Gestionnaire d’événements')}
-      <h3 class="rgt">🎵 Publicité : TikTok</h3>
+      <h3 class="rgt">Publicité : TikTok</h3>
       ${utmBloc('TikTok', 'À coller dans ta pub TikTok, case « Paramètres d’URL » (ou à la fin du lien après un ?)', UTM_TT)}
       ${pixelBloc('tt', 'Pixel TikTok')}
       ${champ('ttj', 'Jeton Events API TikTok', 'Facultatif', 'password')}
-      <h3 class="rgt">🛒 Commandes</h3>
+      <h3 class="rgt">Commandes</h3>
       ${champ('wa', 'WhatsApp des commandes', 'Avec l’indicatif, sans + ni espace')}
       <div class="rgc"><label>Après la commande</label><select class="field" data-k="${esc(K.apres)}">${sub ? `<option value="" ${!V[K.apres] ? 'selected' : ''}>Comme la principale</option>` : ''}<option value="MERCI" ${/MERCI/i.test(V[K.apres]) ? 'selected' : ''}>Page de remerciement</option><option value="WHATSAPP" ${/WHATSAPP/i.test(V[K.apres]) ? 'selected' : ''}>Le client envoie sa commande sur WhatsApp</option></select></div>
       ${champ('mail', 'E-mail qui reçoit les commandes', '', 'email')}
@@ -2559,26 +2600,26 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       <p class="rgaide">Appuie d’abord sur « Enregistrer » en bas, rouvre les Réglages, puis utilise le bouton ci-dessous.</p>
       <div class="rgwa"><button class="btn ghost" type="button" id="waMod">Créer et vérifier les modèles de message</button><div id="waEtat"></div>
         <div class="rgwat"><input class="field" id="waTel" inputmode="tel" placeholder="Ton numéro avec l’indicatif"><button class="btn ghost" type="button" id="waTest">Envoyer un essai</button></div></div>`}
-      <h3 class="rgt">⏰ Relance des abandons</h3>
+      <h3 class="rgt">Relance des abandons</h3>
       ${champ('rel', 'Alerte de relance des abandons après (minutes)', '0 = jamais')}
-      <h3 class="rgt">🎨 Apparence du site</h3>
+      <h3 class="rgt">Apparence du site</h3>
       ${champ('band', 'Bandeau défilant du haut')}
       ${champ('coul', 'Couleur principale', 'Ex : #1736A6')}
       ${champ('logo', 'Logo (lien d’une image)', 'Facultatif')}
       ${ouiNon('preuves', 'Notifications de ventes sur le site', '« Awa K. vient de commander… »')}
       ${ouiNon('fetes', 'Animations des fêtes', 'Noël, Nouvel An, Pâques, Tabaski… : couleurs et animation de la fête, et « Offre de Noël » à la place de « Aujourd’hui seulement ». Vide = Oui')}
-      ${sub ? '' : `<h3 class="rgt">🤖 Assistant IA (pages produits)</h3>
+      ${sub ? '' : `<h3 class="rgt">Assistant IA (pages produits)</h3>
       ${champ('iak', 'Clé Gemini (gratuite)', 'Crée-la en 1 minute sur aistudio.google.com/app/apikey (bouton « Create API key »), puis colle-la ici. Elle sert à toutes tes boutiques et reste dans ton Google Sheets.', 'password')}`}
-      <h3 class="rgt">📌 Bloc NB en bas du site</h3>
+      <h3 class="rgt">Bloc NB en bas du site</h3>
       ${(() => { const v = String(V[K.nb] || '').toUpperCase(), def = VENDOO ? 'NON' : 'OUI', cur = v || (sub ? '' : def);
         return `<div class="rgc"><label>Afficher le bloc NB<small>Jours de livraison, contact WhatsApp, conditions pour l’intérieur du pays</small></label><select class="field" data-k="${esc(K.nb)}">${sub ? `<option value="" ${!cur ? 'selected' : ''}>Comme la principale</option>` : ''}<option value="OUI" ${cur === 'OUI' ? 'selected' : ''}>Oui</option><option value="NON" ${cur === 'NON' ? 'selected' : ''}>Non</option></select></div>`; })()}
       ${champ('nbwa', 'Numéro WhatsApp affiché dans le NB', VENDOO ? 'Avec l’indicatif. Vide = le WhatsApp des commandes' : 'Avec l’indicatif. Vide = 2290150420757')}
       ${champ('nbmail', 'E-mail affiché dans le NB', VENDOO ? 'Facultatif. Vide = aucun e-mail affiché' : 'Vide = contact@abromarket.com')}
-      <h3 class="rgt">🛒 Offre après commande</h3>
+      <h3 class="rgt">Offre après commande</h3>
       <div class="rgc"><label for="rg_upp">Produit proposé après la commande<small>Choisis le produit. Le client l’ajoute en un clic sur la page de remerciement, livré avec sa commande (commande séparée). « Aucune offre » = rien n’est proposé.</small></label>
         <select class="field" id="rg_upp" data-k="${esc(K.upp)}"><option value="">Aucune offre</option>${V[K.upp] ? `<option value="${esc(V[K.upp])}" selected>${esc(V[K.upp])}</option>` : ''}</select></div>
       ${champ('upr', 'Réduction sur ce produit', 'Montant retiré du prix de sa 1re offre (ex. 2000). Vide ou 0 = prix normal.')}
-      <h3 class="rgt">✅ Garanties affichées</h3>
+      <h3 class="rgt">Garanties affichées</h3>
       ${[1, 2, 3, 4].map(n => `<div class="rggar"><b>Garantie ${n}</b>${champ('Garantie ' + n + ' – emoji', 'Emoji')}${champ('Garantie ' + n + ' – titre', 'Titre')}${champ('Garantie ' + n + ' – texte', 'Texte')}</div>`).join('')}
       <button class="btn blue" id="rgOk" style="margin-top:14px">Enregistrer</button>
       <button class="btn ghost" id="rgX" style="margin-top:8px">Fermer</button>`;
@@ -2617,7 +2658,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       waBt.disabled = false; waBt.textContent = 'Créer et vérifier les modèles de message'; };
     const waTs = B.querySelector('#waTest'); if (waTs) waTs.onclick = async () => { const t = B.querySelector('#waTel').value.replace(/\D/g, ''); if (t.length < 8) return alert('Écris ton numéro avec l’indicatif.');
       waTs.disabled = true; try { await call({type: 'waModeles', action: 'test', tel: t}); toast('Message d’essai envoyé sur WhatsApp'); } catch(e){ alert('Échec de l’essai : ' + e.message); } waTs.disabled = false; };
-    B.querySelectorAll('[data-utm]').forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.utm); x.textContent = '✓ Copié'; setTimeout(() => x.textContent = '📋 Copier', 1500); } catch(e){ prompt('Copie ce texte :', x.dataset.utm); } });
+    B.querySelectorAll('[data-utm]').forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.utm); x.textContent = '✓ Copié'; setTimeout(() => x.textContent = 'Copier', 1500); } catch(e){ prompt('Copie ce texte :', x.dataset.utm); } });
     const chargerPixels = async () => { if (PX) return PX; try { PX = (await bqAppel({action: 'pixels'})).pixels; } catch(e){ PX = []; } return PX; };
     B.querySelectorAll('.rgpx').forEach(bl => {
       const k = bl.dataset.px, sa = bl.querySelector('[data-pxa]'), ni = bl.querySelector('[data-pxn]');
@@ -2638,7 +2679,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         else val[K[k]] = '';
       }
       bt.disabled = true; bt.textContent = 'Enregistrement…';
-      try { await bqAppel({action: 'reglagesSauver', code, valeurs: val}); o.remove(); toast('✅ Réglages enregistrés'); }
+      try { await bqAppel({action: 'reglagesSauver', code, valeurs: val}); o.remove(); toast('Réglages enregistrés'); }
       catch(x){ bt.disabled = false; bt.textContent = 'Enregistrer'; alert('Impossible d’enregistrer : ' + x.message); }
     };
   }
@@ -2822,9 +2863,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
             <div class="l"><b>${esc(p.nom || p.email)}</b><b>${fmt(p.montant)} F</b></div>
             <div class="sub" style="margin:2px 0">${esc(p.email)} · ${p.formule === 'an' ? '1 an' : p.formule === 'six' ? '6 mois' : '1 mois'}${p.code ? ' · code ' + esc(p.code) : ''} · ${esc(p.date)}</div>
             <div class="sub">MoMo : <b>${esc(p.numero)}</b>${p.transaction ? ` · ID <span class="tx">${esc(p.transaction)}</span>` : ''}</div>
-            ${p.capture ? `<a class="btn ghost" href="${esc(p.capture)}" target="_blank" rel="noopener" style="margin:8px 0 4px">🧾 Voir la capture du paiement</a>` : ''}
+            ${p.capture ? `<a class="btn ghost" href="${esc(p.capture)}" target="_blank" rel="noopener" style="margin:8px 0 4px">Voir la capture du paiement</a>` : ''}
             ${/valider/i.test(p.statut) ? `<div class="act"><button style="background:var(--okbg);color:var(--ok)" data-vv="${p.ligne}">✓ Valider</button><button style="background:var(--errbg);color:var(--err)" data-vr="${p.ligne}">✕ Refuser</button></div>`
-              : `<div class="sub" style="margin-top:4px">${/refus/i.test(p.statut) ? '❌ Refusé' : '✅ Validé'}</div>`}</div>`).join('') : '<div class="empty">Aucun paiement pour le moment.</div>') : ''}
+              : `<div class="sub" style="margin-top:4px">${/refus/i.test(p.statut) ? 'Refusé' : 'Validé'}</div>`}</div>`).join('') : '<div class="empty">Aucun paiement pour le moment.</div>') : ''}
         ${onglet === 'abos' ? (V.comptes.length ? V.comptes.map(c => `<div class="vpay">
             <div class="l"><b>${esc(c.nom)}</b><span class="vbadge vb-${c.statut}">${LIB[c.statut] || c.statut}</span></div>
             <div class="sub">${esc(c.email)}${c.tel ? ' · ' + esc(c.tel) : ''}</div>
@@ -2842,7 +2883,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const act = async (b, o, ok) => { b.disabled = true; const t = b.textContent; b.innerHTML = '<span class="spin spin-s"></span>'; try { await appel(o); dessiner(ok); } catch(e){ b.disabled = false; b.textContent = t; alert(e.message); } };
       ov.querySelectorAll('[data-vv]').forEach(b => b.onclick = async () => {
         if (!(await confirmer({titre: 'Valider ce paiement ?', texte: 'Vérifie d’abord dans tes SMS MoMo que tu as bien reçu l’argent avec cet ID de transaction.', ok: 'Oui, valider', danger: false, icone: '💳'}))) return;
-        act(b, {op: 'valider', ligne: b.dataset.vv}, '✅ Paiement validé : abonnement activé et e-mail envoyé.'); });
+        act(b, {op: 'valider', ligne: b.dataset.vv}, 'Paiement validé : abonnement activé et e-mail envoyé.'); });
       ov.querySelectorAll('[data-vr]').forEach(b => b.onclick = () => { const raison = prompt('Raison du refus (envoyée par e-mail) :', 'Paiement introuvable avec cet ID de transaction'); if (raison === null) return; act(b, {op: 'refuser', ligne: b.dataset.vr, raison}, 'Paiement refusé.'); });
       ov.querySelectorAll('[data-vp]').forEach(b => b.onclick = () => { const j = prompt('Combien de jours ajouter ? (ex : 30, ou -5 pour retirer)', '30'); if (!j) return; act(b, {op: 'prolonger', email: b.dataset.vp, jours: j}, 'Abonnement prolongé.'); });
       ov.querySelectorAll('[data-vb]').forEach(b => b.onclick = async () => { if (!(await confirmer({titre: 'Suspendre ' + b.dataset.vn + ' ?', texte: 'Ses boutiques et son application seront coupées jusqu’à ce que tu le réactives.', ok: 'Suspendre'}))) return; act(b, {op: 'bloquer', email: b.dataset.vb}, 'Compte suspendu.'); });
@@ -2860,14 +2901,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const appel = async o => { const r = await fetch(API, {method: 'POST', body: JSON.stringify(Object.assign({type: 'boutiques', key, v: VID, code}, o))}); const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur'); L = j.pays; return j; };
     const dess = msg => {
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Agences"><div class="grab"></div>
-        <h2>🚚 Agences – ${esc(nom)}</h2><p class="sub">Facultatif. Tu peux mettre <b>une ou plusieurs agences par pays</b> (ex. l’agence et son collaborateur) : elles reçoivent toutes les commandes de ce pays dans le même fichier. Une agence retirée perd l’accès à toutes les commandes.</p><p class="sub">🔔 <b>Rien à installer pour elles :</b> chaque agence reçoit un e-mail pour <b>chaque nouvelle commande</b> et <b>chaque client à relancer</b> (notification de l’appli Gmail, même téléphone verrouillé, iPhone compris). Les relances sont aussi dans l’onglet « Abandons » de leur fichier, juste après « Commandes ». Elles n’ont accès qu’à ce fichier, jamais à ton Google Sheets.</p>
+        <h2>Agences – ${esc(nom)}</h2><p class="sub">Facultatif. Tu peux mettre <b>une ou plusieurs agences par pays</b> (ex. l’agence et son collaborateur) : elles reçoivent toutes les commandes de ce pays dans le même fichier. Une agence retirée perd l’accès à toutes les commandes.</p><p class="sub"><b>Rien à installer pour elles :</b> chaque agence reçoit un e-mail pour <b>chaque nouvelle commande</b> et <b>chaque client à relancer</b> (notification de l’appli Gmail, même téléphone verrouillé, iPhone compris). Les relances sont aussi dans l’onglet « Abandons » de leur fichier, juste après « Commandes ». Elles n’ont accès qu’à ce fichier, jamais à ton Google Sheets.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}
         ${!L ? '<div class="charge"><span class="spin"></span></div>' : !L.length ? '<div class="empty">Aucun pays actif dans cette boutique.</div>' : L.map(p => { const A = p.agences || (p.agence ? p.agence.split(/\s*,\s*/) : []); return `<div class="bqrow agbloc" style="grid-template-columns:1fr">
-          <div class="bqi"><b>${esc(p.nom)}</b><small>${A.length ? A.length + ' agence' + (A.length > 1 ? 's' : '') + ' reçoi' + (A.length > 1 ? 'vent' : 't') + ' les commandes' : 'Pas d’agence (tu livres toi-même)'}${p.fichier ? ` · <a href="${esc(p.fichier)}" target="_blank" rel="noopener">📄 Fichier des commandes</a>` : ''}</small></div>
-          ${A.map(e => { const rp = (p.rappels || []).find(r => r.email.toLowerCase() === e.toLowerCase()); return `<div class="agrow"><span>📧 ${esc(e)}${rp ? `<small class="agrap ${rp.actif ? 'on' : ''}">${rp.actif ? '🔔 Rappels activés' : '🔕 Rappels pas encore activés'}</small>` : ''}</span>${rp ? `<button class="bqdel aglien" data-agl="${esc(rp.lien)}" data-age="${esc(e)}">🔔 Lien</button>` : ''}<button class="bqdel" data-agx="${esc(p.code)}" data-agn="${esc(e)}">Retirer</button></div>`; }).join('')}
-          ${p.closeuse ? `<div class="agrow"><span>👩‍💼 Lien de la closeuse<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Commandes du pays + statuts'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cpn="${esc(p.nom)}" data-cpc="${esc(p.code)}">🔗 Lien</button></div>` : ''}
+          <div class="bqi"><b>${esc(p.nom)}</b><small>${A.length ? A.length + ' agence' + (A.length > 1 ? 's' : '') + ' reçoi' + (A.length > 1 ? 'vent' : 't') + ' les commandes' : 'Pas d’agence (tu livres toi-même)'}${p.fichier ? ` · <a href="${esc(p.fichier)}" target="_blank" rel="noopener">Fichier des commandes</a>` : ''}</small></div>
+          ${A.map(e => { const rp = (p.rappels || []).find(r => r.email.toLowerCase() === e.toLowerCase()); return `<div class="agrow"><span>${esc(e)}${rp ? `<small class="agrap ${rp.actif ? 'on' : ''}">${rp.actif ? 'Rappels activés' : 'Rappels pas encore activés'}</small>` : ''}</span>${rp ? `<button class="bqdel aglien" data-agl="${esc(rp.lien)}" data-age="${esc(e)}">Lien</button>` : ''}<button class="bqdel" data-agx="${esc(p.code)}" data-agn="${esc(e)}">Retirer</button></div>`; }).join('')}
+          ${p.closeuse ? `<div class="agrow"><span>👩‍💼 Lien de la closeuse<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? 'Rappels activés' : 'Commandes du pays + statuts'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cpn="${esc(p.nom)}" data-cpc="${esc(p.code)}">Lien</button></div>` : ''}
           <div class="agrow"><span>Frais de retour de l’agence<small class="agrap ${p.fraisRetour ? 'on' : ''}">${p.fraisRetour ? 'Oui : le client envoie 2 000 F par Mobile Money avant le départ du livreur' : 'Non : le client paie tout à la livraison'}</small></span><button class="bqdel aglien" data-frt="${esc(p.code)}" data-frn="${esc(p.nom)}">${p.fraisRetour ? 'Oui' : 'Non'} ▾</button></div>
-          <div class="agadd"><input class="field" data-agm="${esc(p.code)}" type="email" placeholder="E-mail Google de l’agence à ajouter"><button data-ags="${esc(p.code)}">➕ Ajouter</button></div></div>`; }).join('')}
+          <div class="agadd"><input class="field" data-agm="${esc(p.code)}" type="email" placeholder="E-mail Google de l’agence à ajouter"><button data-ags="${esc(p.code)}">Ajouter</button></div></div>`; }).join('')}
         <button class="btn ghost" id="agR" style="margin-top:12px">← Retour</button></div>`;
       ov.querySelector('#agR').onclick = () => retour();
       const liste = code => { const p = L.find(x => x.code === code); return p.agences || (p.agence ? p.agence.split(/\s*,\s*/).filter(Boolean) : []); };
@@ -2876,15 +2917,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         const code = b.dataset.ags, email = ov.querySelector(`[data-agm="${code}"]`).value.trim(), A = liste(code);
         if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)) return alert('Écris une adresse e-mail valide (ex. agence@gmail.com).');
         if (A.some(e => e.toLowerCase() === email.toLowerCase())) return alert('Cette agence est déjà ajoutée.');
-        go(b, code, A.concat([email]), '✅ Agence ajoutée : ' + esc(email) + ' a reçu l’accès au fichier des commandes.');
+        go(b, code, A.concat([email]), 'Agence ajoutée : ' + esc(email) + ' a reçu l’accès au fichier des commandes.');
       });
       ov.querySelectorAll('[data-agm]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') ov.querySelector(`[data-ags="${i.dataset.agm}"]`).click(); });
       // Lien personnel de l'agence pour activer ses rappels (notifications toutes les 30 min / chaque heure)
       ov.querySelectorAll('[data-agl]').forEach(b => b.onclick = async () => {
         const lien = b.dataset.agl, txt = 'Bonjour 👋 Pour recevoir sur ton téléphone les rappels des commandes (statuts à changer, clients à rappeler), ouvre ce lien et touche « Activer les rappels » : ' + lien;
-        const o = await menuListe('', 'Rappels de ' + b.dataset.age, [['wa', '📤 Envoyer le lien par WhatsApp'], ['cp', '🔗 Copier le lien'], ['ou', '👁 Ouvrir la page des rappels']]);
+        const o = await menuListe('', 'Rappels de ' + b.dataset.age, [['wa', 'Envoyer le lien par WhatsApp'], ['cp', 'Copier le lien'], ['ou', 'Ouvrir la page des rappels']]);
         if (o === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-        if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('🔗 Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
+        if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
         if (o === 'ou') window.open(lien, '_blank');
       });
       // Agence qui fait payer chaque retour (client injoignable, refus) : acompte de 2 000 F avant le départ du livreur
@@ -2892,14 +2933,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         const o = await menuListe('', 'Frais de retour · ' + b.dataset.frn, [['non', 'Non (par défaut) : le client paie tout à la livraison'], ['oui', 'Oui : acompte de 2 000 F par Mobile Money avant le départ du livreur, déduit du prix']]);
         if (!o) return;
         b.disabled = true; b.innerHTML = '<span class="spin spin-s"></span>';
-        try { await appel({action: 'fraisRetour', pays: b.dataset.frt, oui: o === 'oui'}); dess(o === 'oui' ? '✅ ' + esc(b.dataset.frn) + ' : le client envoie un acompte de 2 000 F avant le départ du livreur. Le site, la vidéo et les messages l’expliquent.' : '✅ ' + esc(b.dataset.frn) + ' : pas de frais de retour, le client paie tout à la livraison.'); }
+        try { await appel({action: 'fraisRetour', pays: b.dataset.frt, oui: o === 'oui'}); dess(o === 'oui' ? '' + esc(b.dataset.frn) + ' : le client envoie un acompte de 2 000 F avant le départ du livreur. Le site, la vidéo et les messages l’expliquent.' : '' + esc(b.dataset.frn) + ' : pas de frais de retour, le client paie tout à la livraison.'); }
         catch(e){ alert(e.message); dess(); }
       });
-      ov.querySelectorAll('[data-clo]').forEach(b => b.onclick = async () => { const r = await lienCloseuse(code, nom, b.dataset.cpc, b.dataset.cpn, b.dataset.clo); if (r){ L = r; dess('🔗 Nouveau lien créé : l’ancien ne marche plus.'); } });
+      ov.querySelectorAll('[data-clo]').forEach(b => b.onclick = async () => { const r = await lienCloseuse(code, nom, b.dataset.cpc, b.dataset.cpn, b.dataset.clo); if (r){ L = r; dess('Nouveau lien créé : l’ancien ne marche plus.'); } });
       ov.querySelectorAll('[data-agx]').forEach(b => b.onclick = async () => {
         const code = b.dataset.agx, em = b.dataset.agn, reste = liste(code).filter(e => e.toLowerCase() !== em.toLowerCase());
         if (!(await confirmer({titre: 'Retirer cette agence ?', texte: `<b>${esc(em)}</b> va perdre l'accès à toutes les commandes de cette boutique.${reste.length ? ' Les autres agences de ce pays gardent leur accès.' : ' C’était la dernière agence de ce pays : son fichier part à la corbeille.'} Tes commandes restent dans ton Google Sheets.`, ok: 'Retirer'}))) return;
-        go(b, code, reste, '🗑 ' + esc(em) + ' n’a plus accès aux commandes.');
+        go(b, code, reste, '' + esc(em) + ' n’a plus accès aux commandes.');
       });
     };
     dess();
@@ -2908,9 +2949,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   // Lien de la closeuse d'un pays : elle voit les commandes de ce pays et met leur statut (sans compte Google)
   async function lienCloseuse(code, nomB, pays, paysNom, lien){
     const txt = 'Bonjour 👋 Voici ton lien pour voir les commandes ' + nomB + ' (' + paysNom + ') et mettre leur statut après chaque appel : ' + lien + '\n\nOuvre-le sur ton téléphone, puis touche « Activer les rappels » pour être prévenue des commandes à traiter.';
-    const o = await menuListe('', 'Closeuse · ' + paysNom + ' · ' + nomB, [['wa', '📤 Envoyer le lien par WhatsApp'], ['cp', '🔗 Copier le lien'], ['ou', '👁 Ouvrir la page'], ['nv', '♻️ Nouveau lien (l’ancien ne marchera plus)']]);
+    const o = await menuListe('', 'Closeuse · ' + paysNom + ' · ' + nomB, [['wa', 'Envoyer le lien par WhatsApp'], ['cp', 'Copier le lien'], ['ou', 'Ouvrir la page'], ['nv', 'Nouveau lien (l’ancien ne marchera plus)']]);
     if (o === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-    if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('🔗 Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
+    if (o === 'cp'){ try { await navigator.clipboard.writeText(lien); toast('Lien copié'); } catch(e){ prompt('Copie ce lien :', lien); } }
     if (o === 'ou') window.open(lien, '_blank');
     if (o === 'nv'){
       if (!(await confirmer({titre: 'Créer un nouveau lien ?', texte: 'L’ancien lien de la closeuse (' + esc(paysNom) + ') ne marchera plus. Envoie ensuite le nouveau lien à la bonne personne.', ok: 'Nouveau lien'}))) return null;
@@ -2962,7 +3003,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           await bqAppel({action: 'reglagesSauver', code: '', valeurs: {[KW]: nouveau}});
           const anc = {}; avant.split(/[,;\s]+/).map(x => x.replace(/\D/g, '')).filter(x => x.length >= 8).forEach(n => { const i = (IND.find(([k]) => n.indexOf(k) === 0) || [n.slice(0, 3)])[0]; (anc[i] = anc[i] || []).push(n); });
           const chg = vus.filter(k => String((anc[k] || [])[0] || '') !== String(L.find(x => x.indexOf(k) === 0) || ''));
-          dess(`✅ Enregistré${chg.length ? ' : nouvelle conseillère pour ' + chg.map(k => esc(info(k)[1])).join(', ') + '. Ses commandes et son numéro affiché au client changent tout de suite.' : '.'}${chg.length ? '<br><br>Pense à lui donner <b>son propre lien des commandes</b> : Liens des closeuses → le pays → <b>Nouveau lien</b>. L’ancien lien ne marchera plus pour l’ancienne conseillère.<br><button class="btn ghost" id="cnLiens" style="margin-top:10px">Ouvrir les liens des closeuses</button>' : ''}`);
+          dess(`Enregistré${chg.length ? ' : nouvelle conseillère pour ' + chg.map(k => esc(info(k)[1])).join(', ') + '. Ses commandes et son numéro affiché au client changent tout de suite.' : '.'}${chg.length ? '<br><br>Pense à lui donner <b>son propre lien des commandes</b> : Liens des closeuses → le pays → <b>Nouveau lien</b>. L’ancien lien ne marchera plus pour l’ancienne conseillère.<br><button class="btn ghost" id="cnLiens" style="margin-top:10px">Ouvrir les liens des closeuses</button>' : ''}`);
           const lb = ov.querySelector('#cnLiens'); if (lb) lb.onclick = () => { ov.remove(); liensCloseuses(); };
         } catch(x){ bt.disabled = false; bt.textContent = 'Enregistrer'; dess('', 'Impossible d’enregistrer : ' + x.message); }
       };
@@ -2977,12 +3018,12 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <h2>Liens des closeuses</h2><p class="sub">Un lien par pays et par boutique. La closeuse l’ouvre sur son téléphone : elle voit <b>les commandes de ce pays</b>, appelle le client et <b>met le statut</b> avec ce qu’il a dit. Tout arrive dans ton application. Elle ne voit jamais les autres pays ni tes chiffres.</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${err ? `<div class="iaerr">${esc(err)}</div>` : ''}
         ${!R ? '<div class="charge"><span class="spin"></span></div>' : R.map(b => `<div class="bqrow agbloc" style="grid-template-columns:1fr"><div class="bqi"><b>${esc(b.nom)}</b><small>${b.err ? esc(b.err) : b.pays.length + ' pays actif' + (b.pays.length > 1 ? 's' : '')}</small></div>
-          ${(b.pays || []).filter(p => p.closeuse).map(p => `<div class="agrow"><span>${esc(p.nom)}<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? '🔔 Rappels activés' : 'Pas encore ouvert avec les rappels'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cb="${esc(b.code)}" data-cbn="${esc(b.nom)}" data-cpc="${esc(p.code)}" data-cpn="${esc(p.nom)}">🔗 Lien</button></div>`).join('')}</div>`).join('')}
+          ${(b.pays || []).filter(p => p.closeuse).map(p => `<div class="agrow"><span>${esc(p.nom)}<small class="agrap ${p.closeuse.actif ? 'on' : ''}">${p.closeuse.actif ? 'Rappels activés' : 'Pas encore ouvert avec les rappels'}</small></span><button class="bqdel aglien" data-clo="${esc(p.closeuse.lien)}" data-cb="${esc(b.code)}" data-cbn="${esc(b.nom)}" data-cpc="${esc(p.code)}" data-cpn="${esc(p.nom)}">Lien</button></div>`).join('')}</div>`).join('')}
         <button class="btn ghost" id="clR" style="margin-top:12px">Fermer</button></div>`;
       ov.querySelector('#clR').onclick = () => ov.remove();
       ov.querySelectorAll('[data-clo]').forEach(x => x.onclick = async () => {
         const r = await lienCloseuse(x.dataset.cb, x.dataset.cbn, x.dataset.cpc, x.dataset.cpn, x.dataset.clo);
-        if (r){ const b = R.find(y => y.code === x.dataset.cb); if (b) b.pays = r; msg = '🔗 Nouveau lien créé pour ' + esc(x.dataset.cpn) + ' : l’ancien ne marche plus.'; dess(); }
+        if (r){ const b = R.find(y => y.code === x.dataset.cb); if (b) b.pays = r; msg = 'Nouveau lien créé pour ' + esc(x.dataset.cpn) + ' : l’ancien ne marche plus.'; dess(); }
       });
     };
     dess();
@@ -3057,7 +3098,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const champsP = champsJ.map(([k, l, a]) => per ? (k === 'ca' ? [k, 'Chiffre d’affaires de la période', 'Ce que l’agence te verse pour toute la période, tout retiré'] : k === 'livres' ? [k, 'Produits livrés sur la période', 'Le total de tous ces jours'] : k === 'achat' ? [k, 'Coût d’achat des produits livrés', 'Pour toute la période'] : k === 'pub' ? [k, 'Dépense pub de la période', 'Additionne tes pubs de tous ces jours (dans Meta : choisis les mêmes dates)'] : [k, 'Abonnements par jour', 'Multiplié par ' + nbJ + ' jour' + (nbJ > 1 ? 's' : '') + ' de travail = <b id="pjAboT"></b>']) : [k, l, a]);
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Point du jour"><div class="grab"></div>
         <button class="lnk ptback" id="ptDash">← Tableau de bord</button>
-        <h2>${pt.date ? '✏️ Modifier le point' : per ? '🗓️ Point sur plusieurs jours' : '🗓️ Point du jour'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
+        <h2>${pt.date ? 'Modifier le point' : per ? 'Point sur plusieurs jours' : 'Point du jour'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
         ${errBloc()}
         <div class="seg ptmode" role="radiogroup" aria-label="Type de point"><button class="${per ? '' : 'on'}" data-jm="jour">Un seul jour</button><button class="${per ? 'on' : ''}" data-jm="periode">Plusieurs jours</button></div>
         ${per ? `<p class="sub" style="margin:8px 0 0">Ton agence t’envoie un point « du … au … » ? Mets ses dates et ses totaux.</p>
@@ -3066,8 +3107,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         : `<label class="lbl" for="pj_date">Date du point (le jour des livraisons)</label>
         <input class="field" type="date" id="pj_date" value="${esc(jsel)}" max="${esc(isoJ(new Date()))}">
         <p class="sub" style="margin:6px 0 0">${esc(libJour(jsel))}${dim ? ' · <b style="color:var(--err)">dimanche : jour sans travail</b>' : ''}</p>`}
-        ${pt.date ? '<div class="ptaide" style="margin-top:10px">✏️ Ce point est déjà enregistré. Change les montants puis « Enregistrer les modifications ».</div>' : ''}
-        ${stJ.length ? `<div class="ptstk"><b>📦 Produits livrés par stock</b><small>Mets combien de produits de chaque stock ont été livrés : le nombre livré et le coût d’achat se calculent tout seuls.</small>
+        ${pt.date ? '<div class="ptaide" style="margin-top:10px">Ce point est déjà enregistré. Change les montants puis « Enregistrer les modifications ».</div>' : ''}
+        ${stJ.length ? `<div class="ptstk"><b>Produits livrés par stock</b><small>Mets combien de produits de chaque stock ont été livrés : le nombre livré et le coût d’achat se calculent tout seuls.</small>
           ${stJ.map(x => `<div class="ptin"><label for="pk_${x.id}">${esc(x.produit)}${x.pays ? ' · ' + esc(x.pays) : ''}<small>Reste ${x.reste != null ? x.reste + ((pt.stocks || {})[x.id] || 0) : '?'} · ${esc(fmt(x.cout, dev))} par produit</small></label><input class="field" id="pk_${x.id}" data-sk="${x.id}" inputmode="numeric" placeholder="0" value="${(pt.stocks || {})[x.id] || ''}"></div>`).join('')}</div>` : ''}
         ${champsP.map(([k, l, a]) => `<div class="ptin"><label for="pj_${k}">${l}<small>${a}</small></label><input class="field" id="pj_${k}" inputmode="numeric" placeholder="0" value="${pt[k] ? esc(String(pt[k])) : ''}"></div>${k === 'pub' ? '<div class="ptpubaide" id="pjPubAide"></div>' : ''}`).join('')}
         <input class="field" id="pj_note" placeholder="Note (facultatif)" value="${esc(pt.note || '')}" style="margin-top:10px">
@@ -3087,7 +3128,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       // Ce que tes promotions TikTok et tes pubs Facebook ont dépensé d'après l'application (ajouts enregistrés ces jours-là)
       if (/FCFA|XOF/i.test(dev)){ const pa = ov.querySelector('#pjPubAide'), du = jsel, au = per ? jfin : jsel;
         call({type: 'analysePub', action: 'depJour', du, au}).then(r => { if (!pa.isConnected || !r || !(r.tiktok + r.facebook > 0)) return; const tot = r.tiktok + r.facebook;
-          pa.innerHTML = `<span>📣 Dépenses pub enregistrées dans l’application : <b>${esc(fmt(tot, dev))}</b> (TikTok ${esc(fmt(r.tiktok, dev))} · Facebook ${esc(fmt(r.facebook, dev))})</span><button type="button" id="pjPubOk">Mettre ce montant</button>`;
+          pa.innerHTML = `<span>Dépenses pub enregistrées dans l’application : <b>${esc(fmt(tot, dev))}</b> (TikTok ${esc(fmt(r.tiktok, dev))} · Facebook ${esc(fmt(r.facebook, dev))})</span><button type="button" id="pjPubOk">Mettre ce montant</button>`;
           pa.querySelector('#pjPubOk').onclick = () => { ov.querySelector('#pj_pub').value = tot; calc(); }; }).catch(() => {}); }
       ov.querySelector('#ptX').onclick = () => ov.remove();
       ov.querySelector('#ptDash').onclick = () => { vue = 'dash'; msg = ''; dess(); };
@@ -3106,7 +3147,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         const b = e.currentTarget, modif = !!pt.date, lib = per ? libPer({date: jsel, fin: jfin}) : libJour(jsel); b.disabled = true; b.textContent = 'Enregistrement…';
         if (per && jfin <= jsel){ b.disabled = false; b.textContent = 'Enregistrer'; return alert('Choisis une date « Au » après la date « Du » (sinon, prends « Un seul jour »).'); }
         try { await appel({action: 'jourSauver', date: jsel, fin: per ? jfin : '', ancien: pt.date || '', stocks: parStock(), ca: nb('ca'), livres: nb('livres'), achat: nb('achat'), pub: nb('pub'), abonnements: aboTot(), note: ov.querySelector('#pj_note').value});
-          msg = (modif ? '✅ Point ' + esc(lib) + ' modifié' : '✅ Point ' + esc(lib) + ' enregistré · ta semaine est calculée toute seule'); vue = 'dash'; jchoix = jsel; jedit = null; dess(); try { refresh(); } catch(x){} }
+          msg = (modif ? 'Point ' + esc(lib) + ' modifié' : 'Point ' + esc(lib) + ' enregistré · ta semaine est calculée toute seule'); vue = 'dash'; jchoix = jsel; jedit = null; dess(); try { refresh(); } catch(x){} }
         catch(x){ b.disabled = false; b.textContent = modif ? 'Enregistrer les modifications' : 'Enregistrer'; alert(/inconnu|introuvable/i.test(x.message) ? 'Mets à jour le code Apps Script (Code.gs).' : x.message); }
       };
       const del = ov.querySelector('#pjDel'); if (del) del.onclick = async () => { const lib = libPer(pt); if (!(await confirmer({titre: 'Effacer ce point ?', texte: 'Le point ' + esc(lib) + ' sera effacé.', ok: 'Effacer'}))) return; try { await appel({action: 'jourSupprimer', date: pt.date}); msg = 'Point effacé.'; vue = 'dash'; jedit = null; dess(); } catch(e){ alert(e.message); } };
@@ -3129,7 +3170,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const nbJ = per ? joursTravail(oDate, oFin).length : 1;
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Journée non tournée"><div class="grab"></div>
         <button class="lnk ptback" id="ptDash">← Tableau de bord</button>
-        <h2>${oEdit ? '✏️ Journée non tournée' : '⏸ Journée non tournée'}</h2><p class="sub">${esc(nomB)} · ces jours ne comptent pas dans tes moyennes ni tes statistiques</p>
+        <h2>${oEdit ? 'Journée non tournée' : 'Journée non tournée'}</h2><p class="sub">${esc(nomB)} · ces jours ne comptent pas dans tes moyennes ni tes statistiques</p>
         ${errBloc()}
         <div class="seg ptmode" role="radiogroup" aria-label="Durée"><button class="${per ? '' : 'on'}" data-om="jour">Un seul jour</button><button class="${per ? 'on' : ''}" data-om="periode">Plusieurs jours</button></div>
         ${per ? `<div class="g2 ptdates"><label class="lbl">Du<input class="field" type="date" id="po_date" value="${esc(oDate)}" max="${esc(auj)}"></label><label class="lbl">Au<input class="field" type="date" id="po_fin" value="${esc(oFin)}" min="${esc(oDate)}" max="${esc(auj)}"></label></div>
@@ -3155,7 +3196,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         if (per && oFin <= oDate) return alert('Choisis une date « Au » après la date « Du » (sinon, prends « Un seul jour »).');
         const b = e.currentTarget; b.disabled = true; b.textContent = 'Enregistrement…';
         try { await appel({action: 'jourSauver', date: oDate, fin: per ? oFin : '', ancien: oEdit || '', off: motif});
-          msg = '⏸ ' + esc(per ? libPer({date: oDate, fin: oFin}) : libJour(oDate)) + ' : non tourné' + (per ? 's' : '') + ' · ne compte pas dans tes statistiques'; vue = 'dash'; oEdit = null; dess(); try { refresh(); } catch(x){} }
+          msg = '' + esc(per ? libPer({date: oDate, fin: oFin}) : libJour(oDate)) + ' : non tourné' + (per ? 's' : '') + ' · ne compte pas dans tes statistiques'; vue = 'dash'; oEdit = null; dess(); try { refresh(); } catch(x){} }
         catch(x){ b.disabled = false; b.textContent = 'Enregistrer'; alert(/inconnu|introuvable/i.test(x.message) ? 'Mets à jour le code Apps Script (Code.gs).' : x.message); }
       };
       const del = ov.querySelector('#poDel'); if (del) del.onclick = async () => { if (!(await confirmer({titre: 'Effacer ?', texte: esc(libPer({date: oEdit, fin: oFin})) + ' redeviendra un jour à saisir.', ok: 'Effacer'}))) return; try { await appel({action: 'jourSupprimer', date: oEdit}); msg = 'Effacé.'; vue = 'dash'; oEdit = null; dess(); } catch(e){ alert(e.message); } };
@@ -3168,11 +3209,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const fait = new Set(fusion().map(x => x.semaine));
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Point hebdomadaire"><div class="grab"></div>
         <button class="lnk ptback" id="ptDash">← Tableau de bord</button>
-        <h2>${pt.semaine ? '✏️ Modifier le point de la semaine' : '📝 Point de la semaine'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
+        <h2>${pt.semaine ? 'Modifier le point de la semaine' : 'Point de la semaine'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${errBloc()}
         <div class="ptsem">${semaines.map(w => `<button data-sem="${w}" class="${w === sem ? 'on' : ''} ${fait.has(w) ? 'fait' : ''}">${w === semaines[0] ? 'Cette semaine' : w === semaines[1] ? 'Semaine dernière' : libSem(w)}</button>`).join('')}</div>
         <p class="sub" style="margin:-4px 0 8px">Du ${libSem(sem)} (lundi → samedi)</p>
-        ${auto ? `<div class="ptaide">🗓️ Cette semaine est calculée toute seule avec tes <b>${auto.nbJours} point${auto.nbJours > 1 ? 's' : ''} du jour</b> : CA ${esc(fmt(auto.ca, dev))} · ${auto.livres} livré${auto.livres > 1 ? 's' : ''} · pub ${esc(fmt(auto.pub, dev))} · achats ${esc(fmt(auto.achat, dev))}.${auto.abonnements ? ` · abonnements ${esc(fmt(auto.abonnements, dev))} (saisis par jour)` : '<br>Tu n’as pas mis d’abonnements dans tes points du jour : ajoute ceux de la semaine ici.'}</div>`
+        ${auto ? `<div class="ptaide">Cette semaine est calculée toute seule avec tes <b>${auto.nbJours} point${auto.nbJours > 1 ? 's' : ''} du jour</b> : CA ${esc(fmt(auto.ca, dev))} · ${auto.livres} livré${auto.livres > 1 ? 's' : ''} · pub ${esc(fmt(auto.pub, dev))} · achats ${esc(fmt(auto.achat, dev))}.${auto.abonnements ? ` · abonnements ${esc(fmt(auto.abonnements, dev))} (saisis par jour)` : '<br>Tu n’as pas mis d’abonnements dans tes points du jour : ajoute ceux de la semaine ici.'}</div>`
           : aide ? `<div class="ptaide">D’après l’application : <b>${aide.commandes}</b> commande${aide.commandes > 1 ? 's' : ''} (${esc(fmt(aide.commande, dev))}), dont <b>${aide.livrees}</b> livrée${aide.livrees > 1 ? 's' : ''} (${esc(fmt(aide.livre, dev))}).</div>` : !P && !err ? '<div class="charge"><span class="spin"></span></div>' : ''}
         ${(auto ? (auto.abonnements ? [] : champs.filter(c => c[0] === 'abonnements')) : champs).map(([k, l, a]) => `<div class="ptin"><label for="pt_${k}">${l}<small>${a}</small></label><input class="field" id="pt_${k}" inputmode="numeric" placeholder="0" value="${pt[k] ? esc(String(pt[k])) : ''}"></div>`).join('')}
         <input class="field" id="pt_note" placeholder="Note (facultatif)" value="${esc(pt.note || '')}" style="margin-top:10px">
@@ -3188,7 +3229,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ov.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { sem = b.dataset.sem; msg = ''; aide = null; dess(); charger(); }); brancherRe();
       ov.querySelector('#ptSave').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Enregistrement…';
         const modif = !!((P || []).find(x => x.semaine === sem));
-        try { await appel({action: 'sauver', ca: nb('ca'), pub: nb('pub'), abonnements: nb('abonnements'), achat: nb('achat'), note: ov.querySelector('#pt_note').value}); msg = modif ? '✅ Point modifié.' : '✅ Point enregistré (aussi dans ton Google Sheets, onglet « 💰 Point hebdo »).'; vue = 'dash'; dess(); }
+        try { await appel({action: 'sauver', ca: nb('ca'), pub: nb('pub'), abonnements: nb('abonnements'), achat: nb('achat'), note: ov.querySelector('#pt_note').value}); msg = modif ? 'Point modifié.' : 'Point enregistré (aussi dans ton Google Sheets, onglet « 💰 Point hebdo »).'; vue = 'dash'; dess(); }
         catch(x){ b.disabled = false; b.textContent = modif ? 'Enregistrer les modifications' : 'Enregistrer le point'; alert(/inconnu|introuvable/i.test(x.message) ? 'Mets à jour le code Apps Script (Code.gs).' : x.message); } };
       const del = ov.querySelector('#ptDel'); if (del) del.onclick = async () => { if (!(await confirmer({titre: 'Effacer ce point ?', texte: 'Le point de la semaine du ' + esc(libSem(sem)) + ' sera effacé.', ok: 'Effacer'}))) return; try { await appel({action: 'supprimer'}); msg = 'Point effacé.'; dess(); } catch(e){ alert(e.message); } };
     };
@@ -3212,14 +3253,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const L4 = tous.slice(-4), som = (l, k) => l.reduce((t, x) => t + (x[k] || 0), 0);
       const ben = som(L4, 'benefice'), depSem = L4.length ? (som(L4, 'pub') + som(L4, 'achat')) / L4.length : 0, reserve = Math.round(depSem * 2 / 1000) * 1000;
       const m = k => Math.round(Math.max(0, ben) * PART[k] / 100 / 100) * 100;
-      const lignes = [['r', '📈 Réinvestir', 'Nouveaux produits, plus de pub sur ce qui marche, stock', '#2a78d6'], ['v', '🏠 Te verser (vivre)', 'Ton salaire du mois : un montant fixe', '#1baf7a'], ['e', '🔒 Économiser', 'Épargne que tu ne touches pas', '#eda100']];
-      return `<div class="ptcard ptpart"><h3>💸 Partage de ton bénéfice</h3>
+      const lignes = [['r', 'Réinvestir', 'Nouveaux produits, plus de pub sur ce qui marche, stock', '#2a78d6'], ['v', 'Te verser (vivre)', 'Ton salaire du mois : un montant fixe', '#1baf7a'], ['e', 'Économiser', 'Épargne que tu ne touches pas', '#eda100']];
+      return `<div class="ptcard ptpart"><h3>Partage de ton bénéfice</h3>
         <p class="sub">Bénéfice net des ${L4.length} dernière${L4.length > 1 ? 's' : ''} semaine${L4.length > 1 ? 's' : ''} : <b class="${ben < 0 ? 'n' : 'p'}">${esc(fmt(ben, dev))}</b></p>
-        ${reserve ? `<div class="ptaide">🛟 Garde toujours une <b>réserve d’environ ${esc(fmt(reserve, dev))}</b> pour le business (2 semaines de pub + achats), avant de partager.</div>` : ''}
+        ${reserve ? `<div class="ptaide">Garde toujours une <b>réserve d’environ ${esc(fmt(reserve, dev))}</b> pour le business (2 semaines de pub + achats), avant de partager.</div>` : ''}
         ${ben <= 0 ? `<div class="pterr">Pas de partage pour l’instant : ces semaines sont en perte. Tu vis sur ton épargne, et le business se refait avec sa réserve.</div>` : `
         <div class="ptstack">${lignes.map(l => `<i style="width:${PART[l[0]]}%;background:${l[3]}"></i>`).join('')}</div>
         ${lignes.map(l => `<div class="ptleg"><span><i style="background:${l[3]}"></i><span class="pplib">${l[1]}<small>${l[2]}</small></span></span><b>${esc(fmt(m(l[0]), dev))}</b><em>${PART[l[0]]} %</em></div>`).join('')}`}
-        ${partEdit ? `<div class="ptpedit">${lignes.map(l => `<label>${l[1]}<input class="field" type="number" min="0" max="100" data-pp="${l[0]}" value="${PART[l[0]]}"></label>`).join('')}<button class="btn blue" id="ppOk">Enregistrer</button></div>` : `<button class="lnk ptedit" id="ppEd">⚙️ Changer les pourcentages</button>`}
+        ${partEdit ? `<div class="ptpedit">${lignes.map(l => `<label>${l[1]}<input class="field" type="number" min="0" max="100" data-pp="${l[0]}" value="${PART[l[0]]}"></label>`).join('')}<button class="btn blue" id="ppOk">Enregistrer</button></div>` : `<button class="lnk ptedit" id="ppEd">Changer les pourcentages</button>`}
         <p class="sub" style="margin-top:8px">Conseil : partage une fois par mois. Si un produit est rentable plusieurs semaines de suite, monte « Réinvestir » à 60–70 % pour accélérer.</p></div>`;
     };
     const dessDash = () => {
@@ -3239,23 +3280,23 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const JT = etaler(tourne(J)), lim30 = (() => { const x = new Date(); x.setDate(x.getDate() - 30); return isoJ(x); })(), J30 = JT.filter(x => x.date >= lim30), nOff30 = etaler((J || []).filter(x => x.off)).filter(x => x.date >= lim30).length;
       const moyJ = J30.length ? som(J30, 'benefice') / J30.length : 0, livJ = J30.length ? som(J30, 'livres') / J30.length : 0;
       ov.innerHTML = `<div class="detail bqsheet ptwide" role="dialog" aria-modal="true" aria-label="Point hebdomadaire"><div class="grab"></div>
-        <h2>💰 Point hebdomadaire</h2><p class="sub">${esc(nomB)} · en ${esc(dev)} · semaine du lundi au samedi</p>
+        <h2>Point hebdomadaire</h2><p class="sub">${esc(nomB)} · en ${esc(dev)} · semaine du lundi au samedi</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${errBloc()}
-        <div class="ptacts"><button class="btn blue" id="pjFaire">🗓️ Faire le point du jour</button>
-        <button class="btn blue2" id="pjPer">📅 Point sur plusieurs jours (du … au …)</button>
-        <button class="btn blue2" id="poOuv">⏸ Journée non tournée</button>
-        <button class="btn blue2" id="stOuv">📦 Mes stocks${STK && STK.filter(x => x.statut === 'vente').length ? ' (' + STK.filter(x => x.statut === 'vente').length + ' en vente)' : ''}</button>
-        <button class="btn ghost" id="ptFaire">📝 Point de la semaine (saisie à la main)</button></div>
+        <div class="ptacts"><button class="btn blue" id="pjFaire">Faire le point du jour</button>
+        <button class="btn blue2" id="pjPer">Point sur plusieurs jours (du … au …)</button>
+        <button class="btn blue2" id="poOuv">Journée non tournée</button>
+        <button class="btn blue2" id="stOuv">Mes stocks${STK && STK.filter(x => x.statut === 'vente').length ? ' (' + STK.filter(x => x.statut === 'vente').length + ' en vente)' : ''}</button>
+        <button class="btn ghost" id="ptFaire">Point de la semaine (saisie à la main)</button></div>
         ${!P ? (err ? '' : '<div class="charge"><span class="spin"></span></div>') : `<div class="ptcols"><div class="ptcolA">
-        <div class="ptcard" style="margin-top:0"><h3>🗓️ Revenus réels par jour</h3>
+        <div class="ptcard" style="margin-top:0"><h3>Revenus réels par jour</h3>
           ${(J || []).length ? `<p class="sub">Cette semaine : <b>${nbSem}</b> jour${nbSem > 1 ? 's' : ''} tourné${nbSem > 1 ? 's' : ''}${offSem ? ' (' + offSem + ' non tourné' + (offSem > 1 ? 's' : '') + ')' : ' sur 6'} · CA ${esc(fmt(som(jSem, 'ca'), dev))} · ${livSem} livré${livSem > 1 ? 's' : ''} · bénéfice <b class="${som(jSem, 'benefice') < 0 ? 'n' : 'p'}">${esc(fmt(som(jSem, 'benefice'), dev))}</b></p>
           ${J30.length ? `<div class="ptk ptmoy"><div><small>Bénéfice moyen / jour tourné</small><b class="${moyJ < 0 ? 'n' : ''}">${esc(fmt(Math.round(moyJ), dev))}</b></div><div><small>Livrés / jour tourné</small><b>${Math.round(livJ * 10) / 10}</b></div></div>
           <p class="sub" style="margin:0 0 6px">30 derniers jours : ${J30.length} jour${J30.length > 1 ? 's' : ''} tourné${J30.length > 1 ? 's' : ''}${nOff30 ? ', ' + nOff30 + ' non tourné' + (nOff30 > 1 ? 's' : '') + ' exclu' + (nOff30 > 1 ? 's' : '') : ''}</p>` : ''}
-          ${js ? `<div class="pttip"><b>${esc(libPer(js))}</b> : <span class="${js.benefice < 0 ? 'n' : 'p'}">${esc(fmt(js.benefice, dev))}</span><small>CA ${esc(fmt(js.ca, dev))} · ${js.livres} livré${js.livres > 1 ? 's' : ''} − achats ${esc(fmt(js.achat, dev))} − pub ${esc(fmt(js.pub, dev))} − abonnements ${esc(fmt(js.abonnements || 0, dev))}</small><button class="lnk ptedit" data-oj="${js.date}">✏️ Modifier ce ${js.fin ? 'point' : 'jour'}</button></div>` : ''}
+          ${js ? `<div class="pttip"><b>${esc(libPer(js))}</b> : <span class="${js.benefice < 0 ? 'n' : 'p'}">${esc(fmt(js.benefice, dev))}</span><small>CA ${esc(fmt(js.ca, dev))} · ${js.livres} livré${js.livres > 1 ? 's' : ''} − achats ${esc(fmt(js.achat, dev))} − pub ${esc(fmt(js.pub, dev))} − abonnements ${esc(fmt(js.abonnements || 0, dev))}</small><button class="lnk ptedit" data-oj="${js.date}">Modifier ce ${js.fin ? 'point' : 'jour'}</button></div>` : ''}
           ${barres(JL, 'benefice', js && js.date, 'date')}
           <div class="ptax">${JL.map(x => `<span>${isoJ2(x.date).getDate()}${x.fin ? '–' + isoJ2(x.fin).getDate() : ''}/${isoJ2(x.fin || x.date).getMonth() + 1}</span>`).join('')}</div>
           <p class="sub" style="margin-top:6px">Touche une barre pour voir le détail.</p>
-          <div class="pthist" style="margin-top:10px"><h3>Mes points</h3>${(J || []).slice(0, 30).map(x => x.off ? `<button class="pth ptoff" data-oj="${x.date}"><span>${esc(libPer(x))} <em class="ptmod">✏️ Modifier</em><small>⏸ Non tourné · ${esc(x.off)}</small></span><b>–</b></button>` : `<button class="pth" data-oj="${x.date}"><span>${esc(libPer(x))} <em class="ptmod">✏️ Modifier</em><small>CA ${esc(fmt(x.ca, dev))} · ${x.livres} livré${x.livres > 1 ? 's' : ''} · pub ${esc(fmt(x.pub, dev))}</small></span><b class="${x.benefice < 0 ? 'n' : 'p'}">${esc(fmt(x.benefice, dev))}</b></button>`).join('')}</div>`
+          <div class="pthist" style="margin-top:10px"><h3>Mes points</h3>${(J || []).slice(0, 30).map(x => x.off ? `<button class="pth ptoff" data-oj="${x.date}"><span>${esc(libPer(x))} <em class="ptmod">Modifier</em><small>Non tourné · ${esc(x.off)}</small></span><b>–</b></button>` : `<button class="pth" data-oj="${x.date}"><span>${esc(libPer(x))} <em class="ptmod">Modifier</em><small>CA ${esc(fmt(x.ca, dev))} · ${x.livres} livré${x.livres > 1 ? 's' : ''} · pub ${esc(fmt(x.pub, dev))}</small></span><b class="${x.benefice < 0 ? 'n' : 'p'}">${esc(fmt(x.benefice, dev))}</b></button>`).join('')}</div>`
           : '<div class="empty">Aucun point du jour pour le moment.<br>Dès que ton agence t’envoie son point, appuie sur « 🗓️ Faire le point du jour ».</div>'}</div>
         </div><div class="ptcolB">
         ${!tous.length ? '<div class="empty">Tes semaines apparaîtront ici.</div>' : `
@@ -3264,7 +3305,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <span>${evo === null ? '' : `<em class="${evo < 0 ? 'bas' : 'haut'}">${evo < 0 ? '▼' : '▲'} ${Math.abs(evo)} %</em> vs les ${per} semaines d’avant · `}moyenne ${esc(fmt(moy, dev))} / semaine</span></div>
         <div class="ptk"><div><small>Chiffre d’affaires réel</small><b>${esc(fmt(ca, dev))}</b></div><div><small>Produits livrés</small><b>${liv}</b><small>marge ${PCT(ben, ca)} %</small></div><div><small>Meilleure semaine</small><b>${meil ? esc(fmt(meil.benefice, dev)) : '–'}</b><small>${meil ? libSem(meil.semaine) : ''}</small></div></div>
         <div class="ptcard"><h3>Bénéfice net par semaine</h3>
-          ${sel ? `<div class="pttip"><b>${libSem(sel.semaine)}</b> : <span class="${sel.benefice < 0 ? 'n' : 'p'}">${esc(fmt(sel.benefice, dev))}</span><small>CA ${esc(fmt(sel.ca, dev))}${sel.livres != null ? ' · ' + sel.livres + ' livrés' : ''} − achats ${esc(fmt(sel.achat, dev))} − pub ${esc(fmt(sel.pub, dev))} − abonnements ${esc(fmt(sel.abonnements, dev))}${sel.auto ? ' · 🗓️ calculée avec ' + sel.nbJours + ' jour' + (sel.nbJours > 1 ? 's' : '') : ''}</small><button class="lnk ptedit" data-ouv="${sel.semaine}">✏️ ${sel.auto ? 'Ajouter / modifier les abonnements' : 'Modifier cette semaine'}</button></div>` : ''}
+          ${sel ? `<div class="pttip"><b>${libSem(sel.semaine)}</b> : <span class="${sel.benefice < 0 ? 'n' : 'p'}">${esc(fmt(sel.benefice, dev))}</span><small>CA ${esc(fmt(sel.ca, dev))}${sel.livres != null ? ' · ' + sel.livres + ' livrés' : ''} − achats ${esc(fmt(sel.achat, dev))} − pub ${esc(fmt(sel.pub, dev))} − abonnements ${esc(fmt(sel.abonnements, dev))}${sel.auto ? ' · 🗓️ calculée avec ' + sel.nbJours + ' jour' + (sel.nbJours > 1 ? 's' : '') : ''}</small><button class="lnk ptedit" data-ouv="${sel.semaine}">${sel.auto ? 'Ajouter / modifier les abonnements' : 'Modifier cette semaine'}</button></div>` : ''}
           ${barres(L, 'benefice', sel && sel.semaine, 'semaine')}
           <div class="ptax">${L.map(x => `<span>${isoJ2(x.semaine).getDate()}/${isoJ2(x.semaine).getMonth() + 1}</span>`).join('')}</div>
           <p class="sub" style="margin-top:6px">Touche une barre pour voir le détail de la semaine.</p></div>
@@ -3272,9 +3313,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           ${ben < 0 ? `<div class="pterr">Tes dépenses dépassent ton chiffre d’affaires de ${esc(fmt(-ben, dev))} sur cette période.</div>` : ''}
           <div class="ptstack">${parts.filter(p => p[2] > 0).map(p => `<i style="width:${p[2] / totParts * 100}%;background:${COUL[p[0]]}" title="${esc(p[1])}"></i>`).join('')}</div>
           ${parts.map(p => `<div class="ptleg"><span><i style="background:${COUL[p[0]]}"></i>${esc(p[1])}</span><b>${esc(fmt(p[0] === 'benefice' ? ben : p[2], dev))}</b><em>${PCT(p[0] === 'benefice' ? ben : p[2], ca)} %</em></div>`).join('')}
-          <p class="sub" style="margin-top:8px">${(() => { const c = parts.slice(1).sort((a, b) => b[2] - a[2])[0]; return c && c[2] ? `👉 Ta plus grosse dépense : <b>${esc(c[1].toLowerCase())}</b> (${PCT(c[2], ca)} % de ton chiffre d’affaires).` : ''; })()}</p></div>
+          <p class="sub" style="margin-top:8px">${(() => { const c = parts.slice(1).sort((a, b) => b[2] - a[2])[0]; return c && c[2] ? `Ta plus grosse dépense : <b>${esc(c[1].toLowerCase())}</b> (${PCT(c[2], ca)} % de ton chiffre d’affaires).` : ''; })()}</p></div>
         ${partageBloc(tous)}
-        <div class="pthist"><h3>Toutes mes semaines</h3>${tous.slice().reverse().map(x => `<button class="pth" data-ouv="${x.semaine}"><span>${libSem(x.semaine)} <em class="ptmod">${x.auto ? '🗓️ auto' : '✏️ Modifier'}</em><small>CA ${esc(fmt(x.ca, dev))}${x.livres != null ? ' · ' + x.livres + ' livrés' : ''} · marge ${PCT(x.benefice, x.ca)} %</small></span><b class="${x.benefice < 0 ? 'n' : 'p'}">${esc(fmt(x.benefice, dev))}</b></button>`).join('')}</div>`}</div></div>`}
+        <div class="pthist"><h3>Toutes mes semaines</h3>${tous.slice().reverse().map(x => `<button class="pth" data-ouv="${x.semaine}"><span>${libSem(x.semaine)} <em class="ptmod">${x.auto ? 'auto' : 'Modifier'}</em><small>CA ${esc(fmt(x.ca, dev))}${x.livres != null ? ' · ' + x.livres + ' livrés' : ''} · marge ${PCT(x.benefice, x.ca)} %</small></span><b class="${x.benefice < 0 ? 'n' : 'p'}">${esc(fmt(x.benefice, dev))}</b></button>`).join('')}</div>`}</div></div>`}
         <button class="btn ghost" id="ptX" style="margin-top:12px">Fermer</button></div>`;
       ov.querySelector('#ptX').onclick = () => ov.remove();
       const ouvrirForm = w => { vue = 'form'; msg = ''; sem = w; aide = null; dess(); charger(); };
@@ -3294,7 +3335,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ov.querySelectorAll('.pthist [data-ouv], .ptedit[data-ouv]').forEach(b => b.onclick = () => ouvrirForm(b.dataset.ouv)); brancherRe();
     };
     // ---------- 📦 Stocks ----------
-    const STATUT = {route: ['🚚 En route', 'route'], vente: ['🟢 En vente', 'vente'], epuise: ['✅ Épuisé', 'epuise']};
+    const STATUT = {route: ['En route', 'route'], vente: ['En vente', 'vente'], epuise: ['Épuisé', 'epuise']};
     const libD = iso => iso ? libJour(iso) : '–';
     const carteStock = x => {
       const pc = x.recu ? Math.min(100, Math.round(x.vendus / x.recu * 100)) : 0, ok = x.gainReel > 0;
@@ -3303,7 +3344,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         ${x.recu ? `<div class="stbar"><i style="width:${pc}%"></i></div><p class="stl"><b>${x.vendus}</b> vendu${x.vendus > 1 ? 's' : ''} sur ${x.recu} reçus · reste <b>${Math.max(0, x.reste)}</b></p>`
           : `<p class="stl">${x.commande} commandé${x.commande > 1 ? 's' : ''} · pas encore arrivé. Touche ⋮ → Modifier quand il arrive.</p>`}
         <div class="stk2"><div><small>Coût par produit${x.coutProvisoire ? ' (provisoire)' : ''}</small><b>${esc(fmt(x.cout, dev))}</b></div><div><small>Stock payé</small><b>${esc(fmt(x.coutTotal, dev))}</b></div></div>
-        ${x.statut === 'epuise' ? `<div class="stbilan ${ok ? 'ok' : 'ko'}"><b>${ok ? '✅ Rentable' : '❌ Pas rentable'}</b>
+        ${x.statut === 'epuise' ? `<div class="stbilan ${ok ? 'ok' : 'ko'}"><b>${ok ? 'Rentable' : 'Pas rentable'}</b>
             <p>Écoulé en <b>${x.jours} jour${x.jours > 1 ? 's' : ''}</b> (${esc(libD(x.arriveLe))} → ${esc(libD(x.dernier))})</p>
             <p>Chiffre d’affaires réel <b>${esc(fmt(x.ca, dev))}</b><br>− stock payé ${esc(fmt(x.coutTotal, dev))}<br>− pub ${esc(fmt(x.pub, dev))}<br>− abonnements ${esc(fmt(x.abonnements, dev))}</p>
             <p class="stgain">Gain réel : <b>${esc(fmt(x.gainReel, dev))}</b>${x.ca ? ' (' + Math.round(x.gainReel / x.ca * 100) + ' %)' : ''}</p></div>`
@@ -3315,7 +3356,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const L = (STK || []).slice().sort((a, b) => ({vente: 0, route: 1, epuise: 2}[a.statut] - {vente: 0, route: 1, epuise: 2}[b.statut]) || (a.commandeLe < b.commandeLe ? 1 : -1));
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Stocks"><div class="grab"></div>
         <button class="lnk ptback" id="ptDash">← Tableau de bord</button>
-        <h2>📦 Mes stocks</h2><p class="sub">${esc(nomB)} · chaque commande chez ton fournisseur, pour cette boutique</p>
+        <h2>Mes stocks</h2><p class="sub">${esc(nomB)} · chaque commande chez ton fournisseur, pour cette boutique</p>
         ${msg ? `<div class="okmsg">${msg}</div>` : ''}${errBloc()}
         <button class="btn blue" id="stNew">＋ Nouveau stock</button>
         ${!STK ? '<div class="charge"><span class="spin"></span></div>' : L.length ? L.map(carteStock).join('') : '<div class="empty">Aucun stock pour le moment.<br>Ajoute ta dernière commande chez ton fournisseur : l’appli calcule ce que te coûte chaque produit.</div>'}
@@ -3326,7 +3367,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ov.querySelector('#stNew').onclick = () => { sedit = null; vue = 'stockForm'; msg = ''; dess(); };
       ov.querySelectorAll('[data-sm]').forEach(b => b.onclick = async () => {
         const x = STK.find(y => y.id === b.dataset.sm); if (!x) return;
-        const o = await menuListe('', x.produit + (x.pays ? ' · ' + x.pays : ''), [['mod', x.recu ? '✏️ Modifier' : '📥 Le stock est arrivé / Modifier'], ['sup', '🗑 Supprimer ce stock', 'danger']]);
+        const o = await menuListe('', x.produit + (x.pays ? ' · ' + x.pays : ''), [['mod', x.recu ? 'Modifier' : 'Le stock est arrivé / Modifier'], ['sup', 'Supprimer ce stock', 'danger']]);
         if (o === 'mod'){ sedit = x.id; vue = 'stockForm'; msg = ''; dess(); }
         if (o === 'sup'){ if (!(await confirmer({titre: 'Supprimer ce stock ?', texte: 'Le stock « ' + esc(x.produit) + ' » sera supprimé. Tes points restent, mais ne seront plus rattachés à ce stock.', ok: 'Supprimer'}))) return;
           try { await appel({action: 'stockSupprimer', id: x.id}); msg = 'Stock supprimé.'; dess(); } catch(e){ alert(e.message); } }
@@ -3338,7 +3379,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const x = Object.assign({}, (STK || []).find(y => y.id === sedit) || {});
       ov.innerHTML = `<div class="detail bqsheet" role="dialog" aria-modal="true" aria-label="Stock"><div class="grab"></div>
         <button class="lnk ptback" id="stBack">← Mes stocks</button>
-        <h2>${x.id ? '✏️ Modifier le stock' : '📦 Nouveau stock'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
+        <h2>${x.id ? 'Modifier le stock' : 'Nouveau stock'}</h2><p class="sub">${esc(nomB)} · en ${esc(dev)}</p>
         <div class="ptcard" style="margin-top:6px"><h3>La commande</h3>
           <label class="lbl" for="sk_prod">Nom du produit<small style="display:block;font-weight:500;color:var(--soft)">Écris-le comme tu veux (ex : Montre connectée X8)</small></label><input class="field" id="sk_prod" value="${esc(x.produit || '')}" placeholder="Ex : Montre connectée X8">
           <label class="lbl">Pages produits de ce stock <small style="font-weight:500;color:var(--soft)">(facultatif, coche toutes celles qui vendent ce produit)</small></label>
@@ -3369,7 +3410,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         b.disabled = true; b.textContent = 'Enregistrement…';
         try { await appel({action: 'stockSauver', stock: {id: x.id || '', produit: prod, produitId: pages, pays: x.pays || '', commandeLe: ov.querySelector('#sk_cd').value,
             commande: n('sk_qc'), montant: n('sk_mt'), frais: n('sk_fr'), arriveLe: ov.querySelector('#sk_ad').value, recu: n('sk_qr'), note: ov.querySelector('#sk_note').value}});
-          msg = x.id ? '✅ Stock modifié' : '✅ Stock enregistré'; vue = 'stocks'; dess(); }
+          msg = x.id ? 'Stock modifié' : 'Stock enregistré'; vue = 'stocks'; dess(); }
         catch(err2){ b.disabled = false; b.textContent = x.id ? 'Enregistrer les modifications' : 'Enregistrer le stock'; alert(/inconnu|introuvable/i.test(err2.message) ? 'Mets à jour le code Apps Script (Code.gs).' : err2.message); }
       };
       if (!PRD) call({type: 'produits'}).then(j => { PRD = {produits: j.produits || [], pays: j.pays || []}; if (ov.isConnected && vue === 'stockForm'){ const g = {}; ['sk_prod', 'sk_cd', 'sk_qc', 'sk_mt', 'sk_fr', 'sk_ad', 'sk_qr', 'sk_note'].forEach(k => g[k] = ov.querySelector('#' + k).value); dess(); Object.keys(g).forEach(k => ov.querySelector('#' + k).value = g[k]); ov.querySelector('#sk_qc').dispatchEvent(new Event('input')); } }).catch(() => {});
@@ -3413,10 +3454,10 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           whatsapp: ov.querySelector('#nbWa').value.trim(), email: ov.querySelector('#nbMail').value.trim(), prefixe: ov.querySelector('#nbPre').value.trim(), copier: ov.querySelector('#nbCop').checked})});
         const j = await r.json(); if (!j.ok) throw new Error(frErr(j.erreur) || 'Erreur');
         BQS = null; try { localStorage.removeItem(K_BQS); } catch(x){}
-        ov.innerHTML = `<div class="detail bqsheet"><div class="grab"></div><h2>✅ Boutique créée</h2>
+        ov.innerHTML = `<div class="detail bqsheet"><div class="grab"></div><h2>Boutique créée</h2>
           <p class="sub"><b>${esc(j.nom)}</b> est prête. Son site sera en ligne dans 10 minutes environ.</p>
           <div class="linkbox">${esc(siteDe(j.code))}</div>
-          <div class="addrow"><button id="nbCp">🔗 Copier le lien du site</button><a href="${esc(j.sheetUrl)}" target="_blank" rel="noopener">📄 Ouvrir son Google Sheets</a></div>
+          <div class="addrow"><button id="nbCp">Copier le lien du site</button><a href="${esc(j.sheetUrl)}" target="_blank" rel="noopener">Ouvrir son Google Sheets</a></div>
           <button class="btn blue" id="nbGo" style="margin-top:14px">Ouvrir cette boutique dans l'application</button>
           <button class="btn ghost" id="nbF" style="margin-top:10px">Fermer</button></div>`;
         ov.querySelector('#nbCp').onclick = async ev => { try { await navigator.clipboard.writeText(siteDe(j.code)); ev.target.textContent = '✓ Copié'; } catch(x){ prompt('Lien du site :', siteDe(j.code)); } };
@@ -4528,7 +4569,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         D.commandes = D.commandes.filter(x => x.numero !== o.numero);
         if (D.dernier && D.dernier.numero === o.numero){ const n = D.commandes[0]; D.dernier = n || null; lastNum = n ? n.numero : ''; S.set('adm_last', lastNum); }
         try { S.set('adm_dash_' + periode, JSON.stringify(D)); } catch(x){}
-        toast(j.corbeille ? 'Commande n°' + o.numero + ' mise à la corbeille' : (j.recule ? '🗑 Commande supprimée · la prochaine reprendra le n°' + o.numero : '🗑 Commande supprimée'));
+        toast(j.corbeille ? 'Commande n°' + o.numero + ' mise à la corbeille' : (j.recule ? 'Commande supprimée · la prochaine reprendra le n°' + o.numero : 'Commande supprimée'));
         close(); refresh();
       } catch(err){ b.disabled = false; b.innerHTML = txtB; alert('Suppression impossible : ' + (/inconnu|introuvable|^Erreur/i.test(err.message) && !/commande/i.test(err.message) ? 'ton serveur n’a pas encore la mise à jour. Colle le dernier Code.gs dans Apps Script puis « Nouvelle version ». Rien n’a été modifié.' : err.message)); }
     };
@@ -4804,7 +4845,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       document.body.appendChild(ov);
       const lecteur = new Audio(); let bt0 = null;
       const stop = () => { lecteur.pause(); if (bt0) bt0.textContent = bt0.dataset.lib; bt0 = null; };
-      const jouer = (src, bt) => { if (bt0 === bt) return stop(); stop(); bt.dataset.lib = bt.dataset.lib || bt.textContent; bt0 = bt; bt.textContent = '⏸ Pause'; lecteur.src = src; lecteur.play().catch(() => stop()); };
+      const jouer = (src, bt) => { if (bt0 === bt) return stop(); stop(); bt.dataset.lib = bt.dataset.lib || bt.textContent; bt0 = bt; bt.textContent = 'Pause'; lecteur.src = src; lecteur.play().catch(() => stop()); };
       lecteur.onended = stop;
       const fermer = id => { stop(); ov.remove(); fin(id); };
       const essais = {};
@@ -4832,7 +4873,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   // Zone sous un script : bouton « Générer la voix off », puis lecteur + téléchargement du MP3
   function zoneVoixEL(Z, texte, titre){
     const n = String(texte || '').length;
-    Z.innerHTML = `<button class="btn blue" data-g="1" style="margin-top:8px">🎙️ Générer la voix off (MP3)</button><small class="elinfo">Tu écoutes et choisis la voix, puis la voix off est créée · environ ${n} crédits</small>`;
+    Z.innerHTML = `<button class="btn blue" data-g="1" style="margin-top:8px">Générer la voix off (MP3)</button><small class="elinfo">Tu écoutes et choisis la voix, puis la voix off est créée · environ ${n} crédits</small>`;
     Z.querySelector('[data-g]').onclick = () => generer(Z.querySelector('[data-g]'));
     async function generer(bt){
       if (bt) bt.disabled = true;
@@ -4871,9 +4912,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       z.innerHTML = keys.length ? keys.map(k => { const P = PR && PR.produits ? PR.produits.find(p => p.id === k) : null;
         return `<details class="vsg" ${keys.length === 1 || qq ? 'open' : ''}><summary>${P && P.photos && P.photos[0] ? `<img src="${esc(vignette(P.photos[0], 120))}" alt="" loading="lazy">` : `<span class="vsico">${ic('micro')}</span>`}<span class="vsn"><b>${esc(G[k].nom)}</b><small>${G[k].l.length} voix off${P ? '' : ' · page supprimée ou renommée'}</small></span></summary>
           ${G[k].l.map(v => `<div class="vsit"><div class="vsh"><b>${esc(v.titre || 'Voix off')}</b><button class="pmenu" data-vm="${esc(v.id)}" aria-label="Options">⋮</button></div><small>${esc(v.type)}${v.sec ? ' · ≈ ' + v.sec + ' s' : ''} · ${esc(quand(v.le))}</small>
-            <div class="vot">${esc(v.texte)}</div><button class="btn blue2" data-vc="${esc(v.id)}" style="margin-top:8px">📋 Copier</button><div class="elz" data-ve="${esc(v.id)}"></div></div>`).join('')}</details>`; }).join('')
+            <div class="vot">${esc(v.texte)}</div><button class="btn blue2" data-vc="${esc(v.id)}" style="margin-top:8px">Copier</button><div class="elz" data-ve="${esc(v.id)}"></div></div>`).join('')}</details>`; }).join('')
         : `<div class="cbvide">${ic('micro')}<b>${q ? 'Aucun résultat' : 'Aucune voix off enregistrée'}</b><small>${q ? '' : 'Génère des voix off depuis un produit, puis appuie sur « Enregistrer ».'}</small></div>`;
-      const copier = async t => { try { await navigator.clipboard.writeText(t); toast('📋 Copié'); } catch(x){ prompt('Copie ce texte :', t); } };
+      const copier = async t => { try { await navigator.clipboard.writeText(t); toast('Copié'); } catch(x){ prompt('Copie ce texte :', t); } };
       z.querySelectorAll('[data-vc]').forEach(b => b.onclick = () => copier(L.find(v => v.id === b.dataset.vc).texte));
       z.querySelectorAll('[data-ve]').forEach(e => { const v = L.find(x => x.id === e.dataset.ve); if (v) zoneVoixEL(e, v.texte, (v.nom || '') + ' ' + (v.titre || '')); });
       z.querySelectorAll('[data-vm]').forEach(b => b.onclick = () => { const v = L.find(x => x.id === b.dataset.vm); if (!v) return;
@@ -5067,7 +5108,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     let b = document.getElementById('savebadge');
     if (!FILE.length){ if (b) b.remove(); return; }
     if (!b){ b = document.createElement('div'); b.id = 'savebadge'; b.className = 'savebadge'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
-    b.textContent = erreur ? '⚠️ Pas de connexion : nouvel essai automatique…' : '⏳ Enregistrement dans le Google Sheets…';
+    b.textContent = erreur ? 'Pas de connexion : nouvel essai automatique…' : 'Enregistrement dans le Google Sheets…';
     b.classList.toggle('err', !!erreur);
   }
   function enfiler(op){ FILE.push(op); memoFile(); syncBadge(); traiterFile(); }
@@ -5172,7 +5213,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const sel = prSel, pp = pressePapier();
     app.innerHTML = `<div class="page"><div class="prhead"><h1>Produits</h1>${sel ? '' : `<span style="display:flex;gap:8px">${liste && liste.length ? '<button class="btn ghost small" id="prSel">Sélectionner</button>' : ''}<button class="btn blue small" id="prNew">+ Ajouter</button></span>`}</div>
       ${sel ? `<div class="selbar"><button id="selX" aria-label="Annuler la sélection">✕</button><b>${sel.size} sélectionné${sel.size > 1 ? 's' : ''}</b><button id="selAll">${vis.length && vis.every(p => sel.has(p.id)) ? 'Tout désélectionner' : 'Tout sélectionner'}</button></div>` : ''}
-      ${!sel && pp && pp.ids && pp.ids.length && (pp.source || '') !== (BQ || '') ? `<div class="ppban"><span>📋 ${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} copié${pp.ids.length > 1 ? 's' : ''} de « ${esc(pp.nom)} »</span><button id="ppCol">📥 Coller ici</button></div>` : ''}
+      ${!sel && pp && pp.ids && pp.ids.length && (pp.source || '') !== (BQ || '') ? `<div class="ppban"><span>${pp.ids.length} produit${pp.ids.length > 1 ? 's' : ''} copié${pp.ids.length > 1 ? 's' : ''} de « ${esc(pp.nom)} »</span><button id="ppCol">Coller ici</button></div>` : ''}
       <div class="filters">${[['tous', 'Tous'], ['top', 'Meilleures ventes'], ['ligne', 'En ligne'], ['brouillon', 'Brouillons' + (nbB ? ' (' + nbB + ')' : '')]].map(([k, l]) => `<button class="${k === prFiltre ? 'on' : ''}" data-pf="${k}">${l}</button>`).join('')}</div>
       <div id="pl">${!liste ? '<div class="charge"><span class="spin"></span></div>' : vis.length ? vis.map(p => `<div class="prod ${sel && sel.has(p.id) ? 'sel' : ''}" data-row="${esc(p.id)}">
           ${sel ? `<span class="pck" aria-hidden="true">${sel.has(p.id) ? '✓' : ''}</span>` : ''}
@@ -5211,7 +5252,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (sa === 'copier'){
         try { localStorage.setItem(K_PP, JSON.stringify({source: BQ || '', nom: (D && D.boutique) || 'cette boutique', ids, quand: Date.now()})); } catch(e){}
         prSel = null; drawProducts();
-        return toast(`📋 ${ids.length} produit${ids.length > 1 ? 's' : ''} copié${ids.length > 1 ? 's' : ''} : va dans une autre boutique pour coller`);
+        return toast(`${ids.length} produit${ids.length > 1 ? 's' : ''} copié${ids.length > 1 ? 's' : ''} : va dans une autre boutique pour coller`);
       }
       if (sa === 'suppr'){
         if (!(await confirmer({titre: 'Supprimer ' + ids.length + ' produit' + (ids.length > 1 ? 's' : '') + ' ?', texte: `${ps2.slice(0, 5).map(p => '• ' + esc(p.nom)).join('<br>')}${ps2.length > 5 ? '<br>…' : ''}<br><br><b>Irréversible :</b> ils disparaissent du site et du Google Sheets, avec leurs photos, prix et avis. Leurs liens ne marcheront plus.`, ok: 'Oui, supprimer'}))) return;
@@ -5229,11 +5270,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const m = document.createElement('div'); m.className = 'overlay';
       m.innerHTML = `<div class="detail pmsheet" role="dialog" aria-modal="true" aria-label="Options de la sélection"><div class="grab"></div>
         <div class="pmtete"><b>${n} produit${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}</b></div>
-        <button data-sa="copier">📋 Copier (pour les coller dans une autre boutique)</button>
+        <button data-sa="copier">Copier (pour les coller dans une autre boutique)</button>
         <button data-sa="etat">◐ Changer l’état (actif, en pause, désactivé)</button>
         ${ps2.some(p => !p.enLigne) ? '<button data-sa="ligne">● Mettre en ligne</button>' : ''}
-        ${ps2.some(p => p.enLigne) ? '<button data-sa="brouillon">⏸ Passer en brouillon</button>' : ''}
-        <button data-sa="suppr" class="danger">🗑 Supprimer</button>
+        ${ps2.some(p => p.enLigne) ? '<button data-sa="brouillon">Passer en brouillon</button>' : ''}
+        <button data-sa="suppr" class="danger">Supprimer</button>
         <button data-sa="x" class="annul">Annuler</button></div>`;
       m.onclick = e => { if (e.target === m) return m.remove(); const b = e.target.closest('[data-sa]'); if (!b) return; m.remove(); if (b.dataset.sa !== 'x') actionSel(b.dataset.sa); };
       document.body.appendChild(m);
@@ -5246,16 +5287,16 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       try {
         const j = await bqAppel({action: 'coller', source: pp.source || '', code: BQ || '', ids: pp.ids});
         try { localStorage.removeItem(K_PP); } catch(e){}
-        toast(`✅ ${j.colles} produit${j.colles > 1 ? 's' : ''} collé${j.colles > 1 ? 's' : ''}`);
+        toast(`${j.colles} produit${j.colles > 1 ? 's' : ''} collé${j.colles > 1 ? 's' : ''}`);
         await loadPR(); drawProducts();
-      } catch(e){ if (b){ b.disabled = false; b.textContent = '📥 Coller ici'; } alert('Collage impossible : ' + e.message); }
+      } catch(e){ if (b){ b.disabled = false; b.textContent = 'Coller ici'; } alert('Collage impossible : ' + e.message); }
     }
     const pn = document.getElementById('prNew'); if (pn) pn.onclick = async () => { if (!pret()) return; const t = await choisirTypeProduit(); if (t) editer(null, '', t); };
   }
   function supprimerProduits(ids){
     PR.produits = PR.produits.filter(p => !ids.includes(p.id)); memoPR();
     ids.forEach(id => enfiler({action: 'supprimer', id}));
-    toast('🗑 ' + (ids.length > 1 ? ids.length + ' produits supprimés' : 'Produit supprimé'));
+    toast('' + (ids.length > 1 ? ids.length + ' produits supprimés' : 'Produit supprimé'));
   }
   // Menu « ⋮ » d'un produit
   function menuProduit(id){
@@ -5264,16 +5305,16 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const ov = document.createElement('div'); ov.className = 'overlay';
     ov.innerHTML = `<div class="detail pmsheet" role="dialog" aria-modal="true" aria-label="Options du produit"><div class="grab"></div>
       <div class="pmtete"><img src="${esc(vignette(p.photos[0]))}" alt=""><b>${esc(p.nom)}</b></div>
-      <button data-o="edit">✏️ Modifier</button>
+      <button data-o="edit">Modifier</button>
       <button data-o="dup">⧉ Dupliquer</button>
-      <button data-o="voix">🎙️ Générer des voix off</button>
-      <button data-o="lien">🔗 Copier le lien</button>
-      <a href="${esc(url)}" data-voir target="_blank" rel="noopener">👁 Voir sur le site</a>
+      <button data-o="voix">Générer des voix off</button>
+      <button data-o="lien">Copier le lien</button>
+      <a href="${esc(url)}" data-voir target="_blank" rel="noopener">Voir sur le site</a>
       ${PR ? `<button data-o="etat">◐ État : ${ETATS_P[etatP(id)][0]}</button>` : ''}
-      ${PR ? `<button data-o="agences">🚚 Agences : ${esc(libAgences(id))}</button>` : ''}
-      ${PR && etatP(id) !== 'off' ? `<button data-o="statut">${p.enLigne ? '⏸ Passer en brouillon' : '● Mettre en ligne'}</button>` : ''}
-      <button data-o="sel">☑️ Sélectionner</button>
-      <button data-o="suppr" class="danger">🗑 Supprimer</button>
+      ${PR ? `<button data-o="agences">Agences : ${esc(libAgences(id))}</button>` : ''}
+      ${PR && etatP(id) !== 'off' ? `<button data-o="statut">${p.enLigne ? 'Passer en brouillon' : '● Mettre en ligne'}</button>` : ''}
+      <button data-o="sel">Sélectionner</button>
+      <button data-o="suppr" class="danger">Supprimer</button>
       <button data-o="x" class="annul">Annuler</button></div>`;
     const fermerM = () => ov.remove();
     ov.onclick = async e => {
@@ -5281,7 +5322,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const b = e.target.closest('[data-o]'); if (!b) return;
       const o = b.dataset.o;
       if (o === 'x') return fermerM();
-      if (o === 'lien'){ try { await navigator.clipboard.writeText(url); toast('🔗 Lien copié'); } catch(x){ prompt('Copie ce lien :', url); } return fermerM(); }
+      if (o === 'lien'){ try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch(x){ prompt('Copie ce lien :', url); } return fermerM(); }
       if (!PR){ alert('Encore une seconde, les détails des produits arrivent…'); return; }
       const P = PR.produits.find(x => x.id === id);
       fermerM();
@@ -5318,13 +5359,13 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' + (n ? `<span class="nfbadge">${compteBadge(n)}</span>` : ''); }
   const K_NF = 'adm_nfcache' + (VID ? '_v' + VID : '');
   async function ouvrirNotifs(){
-    const o = feuille(`<div class="nfhead"><h2>🔔 Notifications</h2><button class="iconbtn2" id="nfMenu" aria-label="Options">⋮</button></div><div id="nfL"><div class="charge"><span class="spin"></span></div></div><button class="btn ghost" data-x style="margin-top:14px">Fermer</button>`);
+    const o = feuille(`<div class="nfhead"><h2>Notifications</h2><button class="iconbtn2" id="nfMenu" aria-label="Options">⋮</button></div><div id="nfL"><div class="charge"><span class="spin"></span></div></div><button class="btn ghost" data-x style="margin-top:14px">Fermer</button>`);
     o.querySelector('[data-x]').onclick = () => o.remove();
     let L = [];
     const nomsB = c => { const b = ((typeof BQS !== 'undefined' && BQS && BQS.boutiques) || []).find(x => x.code === c); return b ? b.nom : c; };
     const dess = () => {
       const z = o.querySelector('#nfL'); if (!z) return;
-      z.innerHTML = L.length ? L.map((n, i) => `<button class="nfit ${n.lu ? 'nflu' : 'nfnl'}" data-i="${i}"><span class="nfdot"></span><span style="min-width:0;flex:1"><small>${esc(nfDate(n.ts))}</small><b>${esc(n.titre)}</b>${n.texte ? `<p>${esc(n.texte)}</p>` : ''}${n.boutique ? `<span class="nfbq">🏪 ${esc(nomsB(n.boutique))}</span>` : ''}</span></button>`).join('')
+      z.innerHTML = L.length ? L.map((n, i) => `<button class="nfit ${n.lu ? 'nflu' : 'nfnl'}" data-i="${i}"><span class="nfdot"></span><span style="min-width:0;flex:1"><small>${esc(nfDate(n.ts))}</small><b>${esc(n.titre)}</b>${n.texte ? `<p>${esc(n.texte)}</p>` : ''}${n.boutique ? `<span class="nfbq">${esc(nomsB(n.boutique))}</span>` : ''}</span></button>`).join('')
         : '<div class="empty">Aucune notification pour le moment.</div>';
       z.querySelectorAll('[data-i]').forEach(b => b.onclick = () => ouvrir(L[+b.dataset.i]));
     };
@@ -5345,7 +5386,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       d.querySelector('[data-x]').onclick = () => d.remove();
     };
     o.querySelector('#nfMenu').onclick = async () => {
-      const c = await menuListe('', 'Notifications', [['tout', '✓ Tout marquer comme lu'], ['son', sound ? '🔕 Couper le son des commandes' : '🔔 Activer le son des commandes']]);
+      const c = await menuListe('', 'Notifications', [['tout', '✓ Tout marquer comme lu'], ['son', sound ? 'Couper le son des commandes' : 'Activer le son des commandes']]);
       if (c === 'tout'){ L.forEach(n => n.lu = true); dess(); majCloche(0); charger({action: 'toutLu'}); }
       if (c === 'son'){ sound = !sound; S.set('adm_sound', sound ? '1' : '0'); if (sound) chime(); toast(sound ? 'Son des commandes activé' : 'Son des commandes coupé'); }
     };
@@ -5782,7 +5823,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <div class="rzone"><img id="rtImg" alt=""></div>
         <div class="rbas">
           <div class="rrow"><button data-r="NaN" class="on">Libre</button><button data-r="1">Carré</button><button data-r="0.8">4:5</button><button data-r="1.7778">16:9</button><button data-r="0.5625">9:16</button></div>
-          <div class="rrow"><button id="rtG">↺ Tourner</button><button id="rtD">↻ Tourner</button><button id="rtM">⇋ Miroir</button><button id="rtF">✨ Effacer le fond</button></div>
+          <div class="rrow"><button id="rtG">↺ Tourner</button><button id="rtD">↻ Tourner</button><button id="rtM">⇋ Miroir</button><button id="rtF">Effacer le fond</button></div>
           <p class="rinfo" id="rtInfo">Glisse les coins pour recadrer.</p></div>`;
       document.body.appendChild(ov);
       const im = ov.querySelector('#rtImg'); let url = URL.createObjectURL(blob), cr = null, sx = 1;
@@ -5916,7 +5957,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       <div class="edbody">
         ${message ? `<div class="okmsg">${esc(message)}</div>` : ''}
         <div class="card"><div class="seg" role="radiogroup" aria-label="Statut">
-          <button class="${P.enLigne ? 'on' : ''}" data-st="1">🟢 En ligne</button><button class="${!P.enLigne ? 'on' : ''}" data-st="0">📝 Brouillon</button></div>
+          <button class="${P.enLigne ? 'on' : ''}" data-st="1">En ligne</button><button class="${!P.enLigne ? 'on' : ''}" data-st="0">Brouillon</button></div>
           <p class="tag" style="margin-top:8px">${P.enLigne ? 'Visible sur le site par tes clients.' : 'Caché du site. Tu recevras un rappel chaque matin pour le mettre en ligne.'}</p></div>
 
         <div class="card"><label class="lbl" for="eType">Type de produit</label><select class="field" id="eType">
@@ -6010,9 +6051,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <div class="addrow"><button id="aAdd">+ Ajouter un avis</button></div></div>
 
         <div class="card"><h3>Lien du produit</h3><label class="lbl" for="eId">Fin du lien (sans espace ni accent)</label><input class="field" id="eId" value="${esc(P.id)}" placeholder="automatique d'après le titre">
-          ${P.id ? `<div class="linkbox">${esc(lienProduit(P.id))}</div><div class="addrow"><button data-copy="${esc(lienProduit(P.id))}">🔗 Copier le lien</button><a href="${esc(lienProduit(P.id))}" data-voir target="_blank" rel="noopener">Voir sur le site</a></div>` : ''}</div>
+          ${P.id ? `<div class="linkbox">${esc(lienProduit(P.id))}</div><div class="addrow"><button data-copy="${esc(lienProduit(P.id))}">Copier le lien</button><a href="${esc(lienProduit(P.id))}" data-voir target="_blank" rel="noopener">Voir sur le site</a></div>` : ''}</div>
 
-        ${neuf ? '' : `<div class="card"><div class="addrow"><button id="eDup">⧉ Dupliquer ce produit</button><button id="eDel" class="danger">🗑 Supprimer</button></div></div>`}
+        ${neuf ? '' : `<div class="card"><div class="addrow"><button id="eDup">⧉ Dupliquer ce produit</button><button id="eDel" class="danger">Supprimer</button></div></div>`}
         <div class="edacts edbas${base != null && base !== sigCourante ? '' : ' off'}"><button class="btn ghost" data-ann="1">Annuler les modifications</button><button class="btn blue" id="edSave2">Enregistrer</button></div>
       </div>`;
       // Même endroit après la mise à jour : la hauteur est gardée le temps que les photos se rechargent (sinon la page saute)
@@ -6125,12 +6166,12 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     async function optionsImgDesc(cible){
       const src = cible.dataset.src || cible.getAttribute('src') || '';
       const gif = /#gif$|\.gif(\?|$)|^data:image\/gif/i.test(src) || /^data:image\/gif/.test(cible.src);
-      const o = await menuListe(cible.src, gif ? 'GIF animé' : 'Image de la description', gif ? [['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', '🗑 Retirer le GIF', 'danger']] : [['ret', '✂️ Retoucher (recadrer, tourner, effacer le fond)'], ['ia', '✨ Modifier avec l’IA (ChatGPT ou assistant)'], ['rem', '📷 Remplacer par une photo du téléphone'], ['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', '🗑 Retirer l’image', 'danger']]);
+      const o = await menuListe(cible.src, gif ? 'GIF animé' : 'Image de la description', gif ? [['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', 'Retirer le GIF', 'danger']] : [['ret', 'Retoucher (recadrer, tourner, effacer le fond)'], ['ia', 'Modifier avec l’IA (ChatGPT ou assistant)'], ['rem', 'Remplacer par une photo du téléphone'], ['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', 'Retirer l’image', 'danger']]);
       if (o === 'ia') return iaPanneau('photo', {el: cible});
-      if (o === 'rem'){ const fs = await choisirPhotos(false); if (fs[0]){ await remplacerImgDesc(cible, fs[0]); toast('✅ Image remplacée (pense à Enregistrer)'); } return; }
+      if (o === 'rem'){ const fs = await choisirPhotos(false); if (fs[0]){ await remplacerImgDesc(cible, fs[0]); toast('Image remplacée (pense à Enregistrer)'); } return; }
       if (o === 'tel') return telechargerPhoto(src, (P.nom || 'image') + '-description');
       if (o === 'sup'){ if (!(await confirmer({titre: 'Retirer cette image ?', texte: 'Elle sera retirée de la description quand tu enregistreras.', ok: 'Retirer l’image'}))) return; const p = cible.parentNode; cible.remove(); if (p && p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img')) p.remove(); sale = true; return; }
-      if (o === 'ret'){ const f = await retoucher(cible.src); if (f){ await remplacerImgDesc(cible, f); toast('✅ Image retouchée (pense à Enregistrer)'); } }
+      if (o === 'ret'){ const f = await retoucher(cible.src); if (f){ await remplacerImgDesc(cible, f); toast('Image retouchée (pense à Enregistrer)'); } }
     }
     async function remplacerPhoto(i, file){
       lire(); const tok = await photoInstantanee(file, P.nom || 'produit');
@@ -6184,15 +6225,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (el) consigne = 'Modifie cette image de ma page produit pour qu’elle soit plus belle et plus professionnelle. Garde le même sujet, le même style et les mêmes couleurs. Si l’image contient du texte, garde exactement le même texte en français (corrige seulement les fautes) et rends-le bien lisible. Améliore la netteté et la lumière. Format carré 1080 × 1080. Ne mets aucun pays, aucune ville, aucun logo de marque.';
       const ov = document.createElement('div'); ov.className = 'overlay'; ov.style.zIndex = 280;
       ov.innerHTML = `<div class="detail bqsheet iasheet" role="dialog" aria-modal="true"><div class="grab"></div>
-        <h2>✨ ${esc(el ? 'Image de la description' : T.lib)}</h2>
+        <h2>${esc(el ? 'Image de la description' : T.lib)}</h2>
         ${cle === 'photo' && srcPh ? `<img class="iaimg" src="${esc(el ? el.src : img(srcPh))}" alt="">` : ''}
         ${cle === 'photo' && !aPhotos ? '<p class="sub">Pas encore de photo : décris l’image que tu veux, l’IA la crée.</p>' : ''}
         <label class="lbl" for="iaQ">Ta demande <small>(tu peux la changer ou ajouter des détails)</small></label>
         <textarea class="field" id="iaQ" rows="5">${esc(cle === 'photo' && !aPhotos ? 'Crée une belle photo de ce produit pour une boutique en ligne, sur fond clair, sans texte.' : consigne)}</textarea>
         <div class="pmsheet iaacts">
-          <button data-a="ici">✨ Générer ici, dans l’application</button>
-          <button data-a="gpt">🤖 Ouvrir dans mon ChatGPT</button>
-          <button data-a="coller">${T.type === 'image' ? '📷 Mettre la photo faite par ChatGPT' : '📋 Coller la réponse de ChatGPT'}</button>
+          <button data-a="ici">Générer ici, dans l’application</button>
+          <button data-a="gpt">Ouvrir dans mon ChatGPT</button>
+          <button data-a="coller">${T.type === 'image' ? 'Mettre la photo faite par ChatGPT' : 'Coller la réponse de ChatGPT'}</button>
         </div>
         <div id="iaR"></div>
         <button class="btn ghost" id="iaX" style="margin-top:10px">Fermer</button></div>`;
@@ -6200,36 +6241,36 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const R = ov.querySelector('#iaR'), Q = ov.querySelector('#iaQ'), fermerIA = () => ov.remove();
       ov.onclick = e => { if (e.target === ov) fermerIA(); };
       ov.querySelector('#iaX').onclick = fermerIA;
-      const fini = msg => { fermerIA(); toast(msg || '✅ Ajouté au produit (pense à Enregistrer)'); };
+      const fini = msg => { fermerIA(); toast(msg || 'Ajouté au produit (pense à Enregistrer)'); };
       const montrer = t => {
         t = String(t || '').trim(); if (!t) { R.innerHTML = '<div class="iaerr">Réponse vide.</div>'; return; }
-        const copier = `<button class="lnk" data-c="1">📋 Copier le texte</button>`;
+        const copier = `<button class="lnk" data-c="1">Copier le texte</button>`;
         if (T.type === 'liste'){
           const L = lignesPropres(t).slice(0, 12);
           R.innerHTML = `<p class="iat">Touche celle que tu veux :</p>${L.map((l, k) => `<button class="iarow" data-u="${k}"><span>${esc(l)}</span><b>Utiliser</b></button>`).join('')}`;
           R.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { lire(); T.mettre(L[+b.dataset.u]); sale = true; dessiner(); fini(); });
         } else if (T.type === 'html'){
           const h = enHtml(t);
-          R.innerHTML = `<div class="iaprev rtezone">${h}</div><div class="pmsheet iaacts"><button data-m="rem">✅ Remplacer la description</button><button data-m="aj">➕ Ajouter à la fin</button></div>${copier}`;
+          R.innerHTML = `<div class="iaprev rtezone">${h}</div><div class="pmsheet iaacts"><button data-m="rem">Remplacer la description</button><button data-m="aj">Ajouter à la fin</button></div>${copier}`;
           R.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { lire(); descHtml = b.dataset.m === 'rem' ? h : (descVide(descHtml) ? '' : descHtml) + h; sale = true; dessiner(); fini(); });
         } else if (T.type === 'lignes'){
           const L = lignesPropres(t);
-          R.innerHTML = `<ul class="iaprev">${L.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="pmsheet iaacts"><button data-m="rem">✅ Remplacer</button><button data-m="aj">➕ Ajouter à la suite</button></div>${copier}`;
+          R.innerHTML = `<ul class="iaprev">${L.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="pmsheet iaacts"><button data-m="rem">Remplacer</button><button data-m="aj">Ajouter à la suite</button></div>${copier}`;
           R.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { lire(); const v = L.join('\n'); P[T.champ] = b.dataset.m === 'rem' || !String(P[T.champ] || '').trim() ? v : String(P[T.champ]).trim() + '\n' + v; sale = true; dessiner(); fini(); });
         } else if (T.type === 'faq'){
           const F = enFaq(t);
           if (!F.length){ R.innerHTML = `<div class="iaerr">Je n’ai pas trouvé de questions dans cette réponse. Demande le format « Question ? >> Réponse ».</div>${copier}`; }
           else {
-            R.innerHTML = `<div class="iaprev">${F.map(f => `<p><b>${esc(f.q)}</b><br>${esc(f.r)}</p>`).join('')}</div><div class="pmsheet iaacts"><button data-m="rem">✅ Remplacer les questions</button><button data-m="aj">➕ Ajouter aux questions</button></div>${copier}`;
+            R.innerHTML = `<div class="iaprev">${F.map(f => `<p><b>${esc(f.q)}</b><br>${esc(f.r)}</p>`).join('')}</div><div class="pmsheet iaacts"><button data-m="rem">Remplacer les questions</button><button data-m="aj">Ajouter aux questions</button></div>${copier}`;
             R.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { lire(); const garde = faq.filter(f => f.q.trim()); faq.length = 0; (b.dataset.m === 'rem' ? F : garde.concat(F)).forEach(f => faq.push(f)); sale = true; dessiner(); fini(); });
           }
         } else if (T.type === 'texte'){
-          R.innerHTML = `<div class="iaprev">${esc(t).replace(/\n/g, '<br>')}</div><div class="pmsheet iaacts"><button data-m="rem">✅ Remplacer le texte de l’avis</button></div>${copier}`;
+          R.innerHTML = `<div class="iaprev">${esc(t).replace(/\n/g, '<br>')}</div><div class="pmsheet iaacts"><button data-m="rem">Remplacer le texte de l’avis</button></div>${copier}`;
           R.querySelector('[data-m]').onclick = () => { lire(); P.avis[x.avis].texte = t; sale = true; dessiner(); fini(); };
         } else {
           R.innerHTML = `<div class="iaprev iabilan">${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>${copier}`;
         }
-        const c = R.querySelector('[data-c]'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(t); toast('📋 Copié'); } catch(e){ prompt('Copie ce texte :', t); } };
+        const c = R.querySelector('[data-c]'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(t); toast('Copié'); } catch(e){ prompt('Copie ce texte :', t); } };
       };
       ov.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
         const a = b.dataset.a, demande = Q.value.trim(); if (!demande && a !== 'coller') return Q.focus();
@@ -6241,7 +6282,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           return;
         }
         if (a === 'coller'){
-          if (T.type === 'image'){ const fs = await choisirPhotos(false); if (!fs[0]) return; fermerIA(); poser(fs[0], !aPhotos); toast('✅ Photo mise (pense à Enregistrer)'); return; }
+          if (T.type === 'image'){ const fs = await choisirPhotos(false); if (!fs[0]) return; fermerIA(); poser(fs[0], !aPhotos); toast('Photo mise (pense à Enregistrer)'); return; }
           let t = ''; try { t = await navigator.clipboard.readText(); } catch(e){}
           if (!t) t = prompt('Colle ici la réponse de ChatGPT :') || '';
           if (t.trim()) montrer(t); return;
@@ -6252,12 +6293,12 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         try {
           const ph = srcPh ? await iaPhoto(srcPh) : null;
           const j = await callIA({type: 'ia', action: 'ia', mode: T.type === 'image' ? 'image' : 'texte', consigne: demande, contexte: T.type === 'image' ? 'Nom : ' + P.nom : iaContexte(), image: ph ? {b64: ph.b64, mime: ph.mime} : null});
-          if (j.sansCle){ R.innerHTML = `<div class="iaerr"><b>L’assistant intégré n’est pas encore branché.</b><br>Il est gratuit : crée ta clé sur <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> (bouton « Create API key »), puis colle-la dans <b>Réglages (⚙️ en bas) → 🤖 Assistant IA → Brancher</b>.<br><br>En attendant, utilise « Ouvrir dans mon ChatGPT ».</div>`; }
+          if (j.sansCle){ R.innerHTML = `<div class="iaerr"><b>L’assistant intégré n’est pas encore branché.</b><br>Il est gratuit : crée ta clé sur <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a> (bouton « Create API key »), puis colle-la dans <b>Réglages (en bas) → 🤖 Assistant IA → Brancher</b>.<br><br>En attendant, utilise « Ouvrir dans mon ChatGPT ».</div>`; }
           else if (T.type === 'image'){
             const bin = atob(j.image.b64), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
             const f = new File([u8], 'photo-ia.' + (/png/.test(j.image.mime) ? 'png' : 'jpg'), {type: j.image.mime}), url = URL.createObjectURL(f);
-            R.innerHTML = `<img class="iaimg" src="${url}" alt=""><div class="pmsheet iaacts">${aPhotos ? `<button data-m="rem">✅ Remplacer ${el ? 'l’image de la description' : 'la photo'}</button>` : ''}${el ? '' : '<button data-m="aj">➕ Ajouter comme nouvelle photo</button>'}</div>`;
-            R.querySelectorAll('[data-m]').forEach(b2 => b2.onclick = () => { fermerIA(); poser(f, b2.dataset.m !== 'rem'); toast('✅ Image mise (pense à Enregistrer)'); });
+            R.innerHTML = `<img class="iaimg" src="${url}" alt=""><div class="pmsheet iaacts">${aPhotos ? `<button data-m="rem">Remplacer ${el ? 'l’image de la description' : 'la photo'}</button>` : ''}${el ? '' : '<button data-m="aj">Ajouter comme nouvelle photo</button>'}</div>`;
+            R.querySelectorAll('[data-m]').forEach(b2 => b2.onclick = () => { fermerIA(); poser(f, b2.dataset.m !== 'rem'); toast('Image mise (pense à Enregistrer)'); });
           } else montrer(j.texte);
         } catch(e){ R.innerHTML = `<div class="iaerr">${esc(e.message)}</div>`; }
         ov.querySelectorAll('[data-a]').forEach(z => z.disabled = false);
@@ -6275,7 +6316,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ed.querySelectorAll('[data-ia]').forEach(b => b.onclick = e => { e.preventDefault(); iaPanneau(b.dataset.ia, b.dataset.iai != null ? {avis: +b.dataset.iai} : {}); });
       ed.querySelectorAll('[data-pe]').forEach(b => b.onclick = async () => {
         const i = +b.dataset.pe;
-        const o = await menuListe(img(P.photos[i]), 'Photo ' + (i + 1), [['ret', '✂️ Retoucher (recadrer, tourner, effacer le fond)'], ['ia', '✨ Modifier avec l’IA (ChatGPT ou assistant)'], ['rem', '📷 Remplacer par une photo du téléphone'], ['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', '🗑 Retirer la photo', 'danger']]);
+        const o = await menuListe(img(P.photos[i]), 'Photo ' + (i + 1), [['ret', 'Retoucher (recadrer, tourner, effacer le fond)'], ['ia', 'Modifier avec l’IA (ChatGPT ou assistant)'], ['rem', 'Remplacer par une photo du téléphone'], ['tel', '⬇️ Télécharger sur mon téléphone'], ['sup', 'Retirer la photo', 'danger']]);
         if (o === 'ia') return iaPanneau('photo', {photo: i});
         if (o === 'rem'){ const fs = await choisirPhotos(false); if (fs[0]) remplacerPhoto(i, fs[0]); return; }
         if (o === 'tel') return telechargerPhoto(P.photos[i], (P.nom || 'photo') + '-' + (i + 1));
@@ -6323,7 +6364,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         if (!(await confirmer({titre: 'Supprimer ce produit ?', texte: `Tu es sur le point de supprimer <b>« ${esc(P.nom)} »</b> avec ses photos, ses prix et ses avis.<br><br><b>Cette action est irréversible :</b> le produit disparaîtra du site et du Google Sheets, et son lien ne marchera plus.`, ok: 'Oui, supprimer définitivement'}))) return;
         PR.produits = PR.produits.filter(p => p.id !== src.id); memoPR();
         enfiler({action: 'supprimer', id: src.id});
-        fermer(true); toast('🗑 Produit supprimé');
+        fermer(true); toast('Produit supprimé');
       };
     }
     // ---------- Éditeur de description ----------
@@ -6388,7 +6429,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       // GIF animé : envoyé tel quel (jamais recompressé, sinon il ne bouge plus)
       ed.querySelector('#rteGif').onclick = async () => {
         garder();
-        const o = await menuListe('', 'Ajouter un GIF animé', [['tel', '📁 Choisir un GIF dans mon téléphone'], ['lien', '🔗 Coller le lien d’un GIF (Giphy, Tenor…)']]);
+        const o = await menuListe('', 'Ajouter un GIF animé', [['tel', 'Choisir un GIF dans mon téléphone'], ['lien', 'Coller le lien d’un GIF (Giphy, Tenor…)']]);
         if (o === 'lien'){
           const u = (prompt('Colle le lien du GIF (il doit finir par .gif, ou venir de Giphy / Tenor) :') || '').trim(); if (!/^https?:\/\//.test(u)) return;
           const g = u.match(/giphy\.com\/(?:gifs|embed)\/(?:[\w-]*-)?(\w+)$/);
@@ -6536,7 +6577,6 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   const FD = n => F(n);
   const ratio = (a, b) => b ? a / b : 0;
   const nomsPays = p => { const l = p.pays || []; if (!l.length) return ''; const n = l.map(c => { const x = pubData && pubData.pays.find(q => q.code === c); return x ? x.nom : c; }); return ' · ' + esc(n.length > 3 ? n.slice(0, 3).join(', ') + ' +' + (n.length - 3) : n.join(', ')); };
-  const ttDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, TT && TT.cible, FD);
   function ttTop(){
     const all = TT ? TT.promos.concat(TT.autres) : [];
     const dep = all.reduce((s, p) => s + p.depense, 0), cmd = all.reduce((s, p) => s + p.commandes, 0);
@@ -6545,7 +6585,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     return `<div class="tt-top">${pubTabs()}
       <h1><span class="tt-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/></svg></span>Promotions TikTok</h1>
       <p class="sub">Combien chaque promotion t'a rapporté de commandes.</p>
-      <div class="periods"><button class="chip on" id="ttPd">${CAL} ${esc(libelle(ttPer))} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
+      <div class="periods"><button class="chip on" id="ttPd">${CAL} ${esc(libelle(ttPer))} ▾</button><button class="chip on" id="ttDv">${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
       <div class="ttsum">
         <div><small>Dépensé</small><b>${FD(dep)}</b></div>
         <div><small>Commandes</small><b>${cmd}</b></div>
@@ -6559,15 +6599,32 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       <button class="btn ghost" id="ttTrad" style="margin-top:8px">Traduire des commentaires</button>
     </div>`;
   }
-  const promoCard = (p, i, autre) => `<button class="promo" data-tt="${i}" data-autre="${autre ? 1 : ''}">
-      <div class="h"><div><b>${esc(p.nom)}</b><div class="meta">${autre ? '<span class="ml1">Commandes TikTok sans lien de promo</span>' : `<span class="ml1">${p.statut === 'Active' ? etatHtml(diffusion(p)) + (diffusion(p).k === 'off' ? '' : finTT(p)) : p.statut === 'En attente' ? '<span class="st-wait">● En cours · pas encore de visite</span>' : '<span class="st-off">● Terminée</span>'}${p.live ? ` · <span class="live">${p.live} en direct</span>` : ''}</span>${p.journee ? `<span class="ml1 jr">Journée ${p.journee.n}${p.journee.sur > 1 ? ' sur ' + p.journee.sur : ''} : <b>${p.journee.estimee ? '≈ ' : ''}${FD(p.journee.depenseF)}</b> dépensés sur ${FD(p.journee.budgetF)}</span>` : ''}<span class="ml2">n°${esc(p.code)}${nomsPays(p)} · ${esc(p.produit || 'Boutique')}</span>`}</div></div>${autre || p.statut === 'En attente' ? '' : decBadge(ttDec(p))}</div>
-      <div class="pm">
-        <div><small>Commandes</small><b>${p.commandes}</b></div>
-        <div><small>Coût par achat</small><b class="${!autre && TT && TT.cible && p.commandes && p.depense / p.commandes > TT.cible ? 'warn' : ''}">${!autre && p.commandes && p.depense ? (p.estimee ? '<i>≈</i>' : '') + FD(p.depense / p.commandes) : '–'}</b></div>
-        <div><small>Dépensé${p.estimee ? ' (auto)' : ''}</small><b>${autre ? '–' : (p.estimee ? '<i>≈</i>' : '') + FD(p.depense)}</b></div>
-        <div><small>Visiteurs</small><b>${autre ? '–' : p.visites}</b></div>
-        <div><small>Taux</small><b>${autre ? '–' : tauxTxt(p.commandes, p.visites)}</b></div>
-      </div>${!autre && p.statut === 'Active' ? (diffusion(p).k === 'off' ? `<p class="decl mid">⏸ ${esc(ARRET_TXT)}</p>` : '') + (d => `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`)(ttDec(p)) : ''}</button>`;
+  const ttVie = p => ({v: p.visTot != null ? p.visTot : p.visites, c: p.cmdTot != null ? p.cmdTot : p.commandes, dep: p.depenseTotalF || p.depense || 0, est: !!p.estimee});
+  const ttPerChiffres = p => ttPer === 'tout' ? null : {v: p.visites, c: p.commandes, dep: p.depense};
+  const ttAvis = p => deciderPub(ttVie(p), ttPerChiffres(p), TT && TT.cible, FD, libelle(ttPer));
+  const ttBilan = p => bilanPub(ttVie(p), TT && TT.cible, FD);
+  function promoCard(p, i, autre){
+    const ouvre = `class="adcard" data-tt="${i}" data-autre="${autre ? 1 : ''}"`;
+    const tete = (droite, sous) => `<div class="adhd"><div class="adtt"><b>${esc(p.nom)}</b><span class="adsb">${sous}</span></div>${droite || ''}</div>`;
+    const sous = `n°${esc(p.code)}${nomsPays(p)} · ${esc(p.produit || 'Boutique')}`;
+    if (autre) return `<button ${ouvre}>${tete('', 'Commandes venues de TikTok sans lien de promotion')}
+      <div class="admx three"><div><b>${p.commandes}</b><small>Commandes</small></div><div><b>${p.livrees}</b><small>Livrées</small></div><div><b>${F(p.caLivre)}</b><small>Encaissé</small></div></div></button>`;
+    if (p.statut === 'En attente') return `<button ${ouvre}>${tete('<span class="adv pv-wait">En cours</span>', sous)}
+      <div class="adst"><span class="e wait"><i></i>TikTok examine la promotion · pas encore de visiteur</span></div></button>`;
+    const L = ttVie(p);
+    if (p.statut !== 'Active'){ const B = ttBilan(p);
+      return `<button ${ouvre.replace('adcard', 'adcard fin')}>${tete(`<span class="adv pv-${B.k}">${esc(B.titre)}</span>`, sous)}
+        <p class="adres">Arrêtée · ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.c && L.dep ? ' · ' + FD(L.dep / L.c) + ' par commande' : ''}</p>
+        <div class="adnote ${kc(B.k)}"><span>${nbsp(B.pourquoi)}</span><span class="adfa"><em>Ce qu’il fallait faire</em>${nbsp(B.fallait)}</span></div></button>`; }
+    const d = diffusion(p), on = d.k !== 'off', av = on ? ttAvis(p) : null, J = p.journee;
+    const ft = on ? finTT(p).replace(/^ · /, '') : '', extra = (ft ? `<span>${esc(ft)}</span>` : '') + (p.live ? `<span class="live">${p.live} en direct</span>` : '');
+    return `<button ${ouvre}>${tete(av ? decBadge(av) : '<span class="adv pv-wait">À l’arrêt</span>', sous)}
+      ${etatPub(d, extra)}
+      ${J && on ? `<div class="adday"><div><span>Journée ${J.n}${J.sur > 1 ? ' sur ' + J.sur : ''}</span><span><b>${J.estimee ? '≈ ' : ''}${FD(J.depenseF)}</b> sur ${FD(J.budgetF)}</span></div><i><em style="width:${Math.min(100, Math.round(J.budgetF ? J.depenseF / J.budgetF * 100 : 0))}%"></em></i></div>` : ''}
+      ${chiffresHtml(L, FD, TT && TT.cible)}
+      ${on ? periodeHtml(L, ttPerChiffres(p), libelle(ttPer), FD) : ''}
+      ${av ? `<div class="adnote ${kc(av.k)}">${nbsp(av.action)}</div>` : `<div class="adnote wait">${esc(ARRET_TXT)}</div>`}</button>`;
+  }
   let ttFiltre = SS.get('adm_ttfil') || 'tous';
   function drawTT(){
     if (view !== 'tiktok') return;
@@ -6584,12 +6641,12 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <li>Copie le lien qu'on te donne.</li>
         <li>Dans TikTok : <b>Promouvoir</b> → objectif <b>Plus de visites sur le site web</b> → colle ce lien.</li>
         <li>Chaque visite et chaque commande venant de cette promotion est comptée ici. Mets à jour le montant dépensé pour voir le coût par commande.</li></ol></div>` : ''}
-      ${voir('cours') && attente.length ? `<div class="block"><h3>En cours</h3><p class="tag" style="margin:-4px 0 10px">TikTok examine la promotion. Elle passe toute seule en « Active », et le décompte commence, à la première visite d’un vrai client par son lien. Tes propres visites de vérification ne comptent pas.</p>${attente.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+      ${voir('cours') && attente.length ? `<div class="block"><h3 class="adsec">En cours <span>${attente.length}</span></h3><p class="tag adsub">TikTok examine la promotion. Elle passe toute seule en « Active », et le décompte commence, à la première visite d’un vrai client par son lien. Tes propres visites de vérification ne comptent pas.</p><div class="adgrid">${attente.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''}
       ${voir('actif') && actives.length ? (() => { const on = actives.filter(p => diffusion(p).k !== 'off'), off = actives.filter(p => diffusion(p).k === 'off');
-        return (on.length ? `<div class="block"><h3>En diffusion</h3>${on.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : '')
-          + (off.length ? `<div class="block"><h3>À l’arrêt (plus de visiteurs)</h3><p class="tag" style="margin:-4px 0 10px">Ces promotions ne reçoivent plus de visiteurs depuis plus de 6 h : elles sont sûrement arrêtées dans TikTok. Coupe-les ici en mettant leur dépense, pour que tes chiffres restent justes.</p>${off.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''); })() : ''}
-      ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3>Autres commandes venues de TikTok</h3>${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div>` : ''}
-      ${fT === 'tous' && finies.length ? `<div class="block"><h3>Promotions terminées</h3>${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div>` : ''}
+        return (on.length ? `<div class="block"><h3 class="adsec">En diffusion <span>${on.length}</span></h3><div class="adgrid">${on.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : '')
+          + (off.length ? `<div class="block"><h3 class="adsec">À l’arrêt <span>${off.length}</span></h3><p class="tag adsub">Plus aucun visiteur depuis 6 h : elles sont sûrement arrêtées dans TikTok. Coupe-les ici en mettant leur dépense, pour que tes chiffres restent justes.</p><div class="adgrid">${off.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''); })() : ''}
+      ${fT === 'tous' && TT.autres.length ? `<div class="block"><h3 class="adsec">Autres commandes venues de TikTok</h3><div class="adgrid">${TT.autres.map((p, i) => promoCard(p, i, true)).join('')}</div></div>` : ''}
+      ${fT === 'tous' && finies.length ? `<div class="block"><h3 class="adsec">Terminées <span>${finies.length}</span></h3><p class="tag adsub">Le bilan de chaque promotion arrêtée : était-ce la bonne décision, et ce qu’il fallait faire.</p><div class="adgrid">${finies.map(p => promoCard(p, TT.promos.indexOf(p))).join('')}</div></div>` : ''}
       <div class="block"><button class="lnk" id="ttParam">Coût maximum par commande et taux du dollar : Paramètres → Publicités</button></div></div>`;
     bindTT();
   }
@@ -6640,7 +6697,6 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (p.vuJour) return {k: 'off', txt: 'À l’arrêt · aucun visiteur depuis le ' + p.vuJour.slice(0, 5)};
     return {k: 'off', txt: 'À l’arrêt · aucun visiteur pour l’instant'};
   }
-  const etatHtml = d => `<span class="st-${d.k === 'on' ? 'on' : d.k === 'off' ? 'arret' : 'wait'}">${d.k === 'on' ? '●' : d.k === 'off' ? '⏸' : '●'} ${esc(d.txt)}</span>`;
   const ARRET_TXT = 'Elle ne reçoit plus aucun visiteur : si tu l’as arrêtée, coupe-la ici en mettant sa dépense.';
   const tauxTxt = (c, v) => v ? (Math.round(c / v * 1000) / 10).toString().replace('.', ',') + ' %' : '–';
   function jugerPub(v, c, depF, cibleF, argent){
@@ -6669,9 +6725,59 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (!depF) r.action += ' Mets sa dépense pour connaître ton coût par commande.';
     return r;
   }
-  const DEC_IC = {bad: '✂️', mid: '⚠️', ok: '✅', top: '🏆', wait: '⏳'}, DEC_VD = {bad: 'v-bad', mid: 'v-mid', ok: 'v-ok', top: 'v-ok', wait: 'v-wait'};
-  const decBadge = d => `<span class="vd ${DEC_VD[d.k]}">${esc(d.titre)}</span>`;
-  const decHtml = (d, pied) => `<div class="dec ${d.k}"><b>${DEC_IC[d.k]} ${esc(d.titre)}</b><span>${esc(d.action)}</span>${pied ? `<small>${pied}</small>` : ''}</div>`;
+  // L'avis est recalculé à chaque mise à jour des chiffres (toutes les 15 s) : il part de tous les résultats depuis le lancement,
+  // puis tient compte de la tendance de la période affichée (une pub qui repart n'est plus « à couper », une gagnante qui s'essouffle est signalée)
+  function deciderPub(L, Rp, cibleF, argent, perLib){
+    const d = jugerPub(L.v, L.c, L.dep, cibleF, argent);
+    if (!Rp || (Rp.v === L.v && Rp.c === L.c)) return d;
+    const rt = Rp.v ? Rp.c / Rp.v * 100 : 0, rcpa = Rp.c && Rp.dep ? Rp.dep / Rp.c : 0, s = n => n > 1 ? 's' : '', sur = 'sur « ' + perLib + ' »';
+    if ((d.k === 'bad' || d.k === 'mid') && Rp.v >= 40 && Rp.c >= 2 && rt >= 2 && !(cibleF && rcpa > cibleF))
+      return {k: 'up', titre: 'En reprise : garde-la', action: `Depuis le lancement, ${tauxTxt(L.c, L.v)} des visiteurs commandent. Mais ${sur}, c’est ${tauxTxt(Rp.c, Rp.v)} : ${Rp.c} commandes pour ${Rp.v} visiteurs${rcpa ? ', ' + argent(rcpa) + ' par commande' : ''}. Ne la coupe pas : laisse-la finir sa journée et regarde de nouveau demain.`};
+    if ((d.k === 'ok' || d.k === 'top') && Rp.v >= 150 && rt < 1)
+      return {k: 'mid', titre: 'En baisse : surveille', action: `Elle était bonne (${tauxTxt(L.c, L.v)} depuis le lancement), mais ${sur} : ${Rp.c} commande${s(Rp.c)} pour ${Rp.v} visiteurs (${tauxTxt(Rp.c, Rp.v)}). N’augmente pas son budget et prépare une nouvelle vidéo.`};
+    return d;
+  }
+  // Bilan d'une pub arrêtée : était-ce la bonne décision, et que fallait-il faire
+  function bilanPub(L, cibleF, argent){
+    const v = L.v, c = L.c, t = v ? c / v * 100 : 0, cpa = c && L.dep ? L.dep / c : 0, tx = tauxTxt(c, v), s = n => n > 1 ? 's' : '';
+    const B = (k, titre, pourquoi, fallait) => ({k, titre, pourquoi, fallait});
+    if (!v) return B('wait', 'Aucun visiteur', 'Elle n’a envoyé aucun visiteur sur ta boutique.', 'Avant de relancer, vérifie que le lien de la promotion ouvre bien ta page produit.');
+    if (!c){
+      if (v < 100) return B('mid', 'Arrêtée trop tôt', `${v} visiteur${s(v)} seulement : trop peu pour savoir si la vidéo vend.`, 'Il fallait attendre au moins 100 visiteurs, et ne couper qu’à 150 visiteurs sans commande.');
+      if (v < 150) return B('mid', 'Arrêt un peu rapide', `${v} visiteurs sans commande : elle était mal partie, mais pas encore jugée.`, 'La règle est de couper à 150 visiteurs sans commande. Ici, la couper était probablement juste.');
+      return B('ok', 'Bon arrêt', `${v} visiteurs et aucune commande : la vidéo ne vendait pas.`, 'Tu as bien fait. Ne réutilise pas cette vidéo et teste un nouvel angle.');
+    }
+    if (cibleF && cpa > cibleF * 1.5) return B('ok', 'Bon arrêt : trop chère', `Une commande coûtait ${argent(cpa)}, bien plus que ton maximum (${argent(cibleF)}).`, 'Tu as bien fait. Si son taux était bon, garde l’idée et refais la vidéo autrement.');
+    if (v < 300){
+      if (t >= 2 && !(cibleF && cpa > cibleF)) return B('up', 'Rentable : arrêtée trop tôt', `${tx} des visiteurs commandaient${cpa ? ', pour ' + argent(cpa) + ' par commande' : ''} : elle marchait.`, 'Il fallait la laisser tourner, ou la prolonger. Relance la même vidéo.');
+      return B('mid', 'Arrêtée avant d’être jugée', `${c} commande${s(c)} pour ${v} visiteurs : il en faut 300 pour juger une pub qui vend.`, 'Il fallait attendre 300 visiteurs avant de décider.');
+    }
+    if (t < 1) return B('ok', 'Bon arrêt', `Moins de 1 % des visiteurs commandaient (${tx}).`, 'Tu as bien fait. Ne réutilise pas cette vidéo.');
+    if (cibleF && cpa > cibleF) return B('mid', 'Il fallait baisser le budget', `Elle vendait (${tx}), mais une commande coûtait ${argent(cpa)} (ton maximum : ${argent(cibleF)}).`, 'Au lieu de la couper, il fallait baisser son budget et la garder.');
+    if (t < 2) return B('mid', 'Moyenne', `Elle vendait un peu : ${tx} des visiteurs commandaient.`, 'Tu pouvais aussi la garder en secours, sans augmenter son budget.');
+    return B('up', t >= 3 ? 'Gagnante : à relancer' : 'Bonne : à relancer', `${tx} des visiteurs commandaient${cpa ? ', pour ' + argent(cpa) + ' par commande' : ''}.`, 'Relance la même vidéo et augmente son budget petit à petit.');
+  }
+  const kc = k => k === 'top' ? 'win' : k === 'up' ? 'rel' : k;   // « top » et « up » sont déjà pris ailleurs (en-tête, flèches)
+  const nbsp = t => esc(t).replace(/ (\$|€|FCFA|%)/g, '\u00a0$1');
+  const DEC_VD = {bad: 'v-bad', mid: 'v-mid', ok: 'v-ok', top: 'v-ok', wait: 'v-wait', up: 'v-up'};
+  const decBadge = d => `<span class="adv pv-${d.k}">${esc(d.titre)}</span>`;
+  const decHtml = (d, pied) => `<div class="dec ${kc(d.k)}"><b>${esc(d.titre)}</b><span>${nbsp(d.action)}</span>${pied ? `<small>${pied}</small>` : ''}</div>`;
+  const bilanHtml = (B, res) => `<div class="dec ${kc(B.k)} bil"><span class="adbk">Bilan</span><b>${esc(B.titre)}</b><span>${nbsp(B.pourquoi)}</span><span class="adfa"><em>Ce qu’il fallait faire</em>${nbsp(B.fallait)}</span>${res ? `<small>${res}</small>` : ''}</div>`;
+  // Carte d'une pub (promotion TikTok ou publicité Facebook) : mêmes règles d'affichage partout
+  const nb = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
+  function chiffresHtml(L, argent, cibleF){
+    const cpa = L.c && L.dep ? L.dep / L.c : 0, ap = L.est ? '<i>≈</i>' : '';
+    return `<div class="admh"><span>Depuis le lancement</span><span>${L.dep ? ap + argent(L.dep) + ' dépensés' : 'dépense à saisir'}</span></div>
+      <div class="admx"><div><b>${L.c}</b><small>Commandes</small></div><div><b>${L.v}</b><small>Visiteurs</small></div><div><b>${tauxTxt(L.c, L.v)}</b><small>Taux</small></div><div><b class="${cibleF && cpa > cibleF ? 'warn' : ''}">${cpa ? ap + argent(cpa) : '–'}</b><small>Coût par achat</small></div></div>`;
+  }
+  function periodeHtml(L, Rp, perLib, argent){
+    if (!Rp || (Rp.v === L.v && Rp.c === L.c)) return '';
+    return `<p class="adper"><span>${esc(perLib)}</span>${nb(Rp.c, 'commande')} · ${nb(Rp.v, 'visiteur')} · ${tauxTxt(Rp.c, Rp.v)}${Rp.dep ? ' · ' + argent(Rp.dep) : ''}</p>`;
+  }
+  function etatPub(d, extra){
+    const k = d.k === 'on' ? 'on' : d.k === 'off' ? 'off' : 'on';
+    return `<div class="adst"><span class="e ${k}"><i></i>${esc(d.k === 'off' ? d.txt : d.k === 'doute' ? 'En diffusion · ' + d.txt.toLowerCase() : d.txt)}</span>${extra || ''}</div>`;
+  }
   // Couper une pub : le montant dépensé est obligatoire (sinon le point du jour et la rentabilité seraient faux)
   function demanderDepense({titre, texte, dernier, devise}){
     return new Promise(res => {
@@ -6680,7 +6786,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <div class="frow"><input class="field" id="ddM" type="number" inputmode="decimal" step="0.01" min="0" value="" placeholder="Montant à jour"><select class="field" id="ddD" aria-label="Devise">${['USD', 'EUR', 'FCFA'].map(d => `<option ${d === (devise || 'USD') ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
         ${dernier ? `<p class="tag" style="margin-top:6px">Dernier montant noté : ${esc(dernier)}. Remets le montant à jour, même s’il n’a pas changé.</p>` : ''}
         <p class="pterr" id="ddE" hidden>Mets d’abord le montant dépensé : sans lui, tu ne peux pas couper cette pub.</p>
-        <button class="btn red" id="ddOk" style="margin-top:14px">✂️ Enregistrer la dépense et couper</button>
+        <button class="btn red" id="ddOk" style="margin-top:14px">Enregistrer la dépense et couper</button>
         <button class="btn ghost" id="ddX" style="margin-top:8px">Annuler</button>`);
       const fin = v => { o.remove(); res(v); };
       o.onclick = e => { if (e.target === o) fin(null); };
@@ -6719,7 +6825,10 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const [ya, ma, da] = P.debut.split('-').map(Number), [yb, mb, db] = P.fin.split('-').map(Number);
     const fin = new Date(yb, mb - 1, db, 23, 59);
     return [loc(new Date(ya, ma - 1, da, 0, 0)), loc(fin > maint ? maint : fin)]; };
-  const fbDec = p => jugerPub(p.visTot != null ? p.visTot : p.visites, p.cmdTot != null ? p.cmdTot : p.commandes, p.depenseTotalF || 0, FB && FB.cible, FBM);
+  const fbVie = p => ({v: p.visTot != null ? p.visTot : p.visites, c: p.cmdTot != null ? p.cmdTot : p.commandes, dep: p.depenseTotalF || p.depense || 0, est: false});
+  const fbPerCh = p => fbPer === 'tout' ? null : {v: p.visites, c: p.commandes, dep: p.depense};
+  const fbDec = p => deciderPub(fbVie(p), fbPerCh(p), FB && FB.cible, FBM, libelle(fbPer));
+  const fbBilan = p => bilanPub(fbVie(p), FB && FB.cible, FBM);
   async function loadFB(force){
     if (fbBusy && !force) return; fbBusy = true; fbT = Date.now();
     const per = fbPer, [du, au] = fbPlage();
@@ -6734,7 +6843,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     finally { fbBusy = false; }
   }
   const fbGuideHtml = () => `<div class="apguide"><h3>Comment suivre tes publicités Facebook</h3>
-    <ol><li>Dans <b>Meta (Gestionnaire de publicités)</b>, ouvre chaque <b>publicité</b>, descends jusqu’à <b>« Paramètres de l’URL »</b> et colle ceci :<div class="utmbox"><code>${esc(FB_UTM)}</code><button type="button" id="fbCopy">📋 Copier</button></div></li>
+    <ol><li>Dans <b>Meta (Gestionnaire de publicités)</b>, ouvre chaque <b>publicité</b>, descends jusqu’à <b>« Paramètres de l’URL »</b> et colle ceci :<div class="utmbox"><code>${esc(FB_UTM)}</code><button type="button" id="fbCopy">Copier</button></div></li>
     <li><b>Donne des noms clairs</b> à la campagne, à l’ensemble et à la publicité (ex : « Vidéo 3 – témoignage »). Ce sont ces noms qui s’affichent ici.</li>
     <li>Chaque visiteur et chaque commande venant d’une pub est compté tout seul. Toi, tu mets seulement <b>ce que chaque pub a dépensé</b> (dans Meta : colonne « Montant dépensé »).</li></ol>
     <p class="sub">Une pub sans ces paramètres d’URL ne peut pas être suivie. Tes propres visites de vérification ne sont pas comptées.</p></div>`;
@@ -6744,7 +6853,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     return `<div class="tt-top fbtop">${pubTabs()}
       <h1><span class="tt-logo fb-logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V21H14v-9.3h2.7l.4-3.2z"/></svg></span>Campagnes Facebook</h1>
       <p class="sub">Chaque publicité : ses visiteurs, ses commandes, ce qu’elle t’a coûté, et ce que tu dois faire.</p>
-      <div class="periods"><button class="chip on" id="fbPd">${CAL} ${esc(libelle(fbPer))} ▾</button><button class="chip on" id="ttDv">💱 ${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
+      <div class="periods"><button class="chip on" id="fbPd">${CAL} ${esc(libelle(fbPer))} ▾</button><button class="chip on" id="ttDv">${ttDev === 'USD' ? 'Dollar $' : ttDev === 'EUR' ? 'Euro €' : 'FCFA'} ▾</button></div>
       <div class="ttsum">
         <div><small>Dépensé</small><b>${FBM(dep)}</b></div>
         <div><small>Commandes</small><b>${cmd}</b></div>
@@ -6755,16 +6864,21 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <div class="big"><span><small>Visiteurs venus des pubs Facebook</small><b>${vis}</b></span><span style="text-align:right"><small>Rentabilité</small><b>${dep ? 'x' + ratio(som('caLivre'), dep).toFixed(1).replace('.', ',') : '–'}</b></span></div>
       </div></div>`;
   }
-  const fbCarte = (p, i) => { const d = fbDec(p), coupee = p.statut === 'Coupée';
-    return `<button class="promo fbpub${coupee ? ' coupee' : ''}" data-fb="${i}">
-      <div class="h"><div><b>${esc(p.pub || 'Pub sans nom')}</b><div class="meta"><span class="ml1">${coupee ? '<span class="st-off">✂️ Coupée' + (p.coupeLe ? ' le ' + esc(p.coupeLe) : '') + '</span>' : etatHtml(diffusion(p))}</span>${FB && FB.boutiques > 1 && p.boutiques.length ? '<span class="ml2">' + esc(p.boutiques.join(', ')) + '</span>' : ''}</div></div>${coupee ? '' : decBadge(d)}</div>
-      <div class="pm">
-        <div><small>Commandes</small><b>${p.commandes}</b></div>
-        <div><small>Coût par achat</small><b class="${FB && FB.cible && p.commandes && p.depense / p.commandes > FB.cible ? 'warn' : ''}">${p.commandes && p.depense ? FBM(p.depense / p.commandes) : '–'}</b></div>
-        <div><small>Dépensé</small><b>${p.depense ? FBM(p.depense) : '–'}</b></div>
-        <div><small>Visiteurs</small><b>${p.visites}</b></div>
-        <div><small>Taux</small><b>${tauxTxt(p.commandes, p.visites)}</b></div>
-      </div>${coupee ? '' : (diffusion(p).k === 'off' ? `<p class="decl mid">⏸ ${esc(ARRET_TXT)}</p>` : '') + `<p class="decl ${d.k}">${DEC_IC[d.k]} ${esc(d.action)}</p>`}</button>`; };
+  function fbCarte(p, i){
+    const coupee = p.statut === 'Coupée', L = fbVie(p);
+    const sous = esc(FB && FB.boutiques > 1 && p.boutiques.length ? p.boutiques.join(', ') : (p.ensemble || ''));
+    const tete = droite => `<div class="adhd"><div class="adtt"><b>${esc(p.pub || 'Pub sans nom')}</b>${FB && FB.boutiques > 1 && p.boutiques.length ? `<span class="adsb">${sous}</span>` : ''}</div>${droite}</div>`;
+    if (coupee){ const B = fbBilan(p);
+      return `<button class="adcard fin" data-fb="${i}">${tete(`<span class="adv pv-${B.k}">${esc(B.titre)}</span>`)}
+        <p class="adres">Coupée${p.coupeLe ? ' le ' + esc(p.coupeLe) : ''} · ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.c && L.dep ? ' · ' + FBM(L.dep / L.c) + ' par commande' : ''}</p>
+        <div class="adnote ${kc(B.k)}"><span>${nbsp(B.pourquoi)}</span><span class="adfa"><em>Ce qu’il fallait faire</em>${nbsp(B.fallait)}</span></div></button>`; }
+    const d = diffusion(p), on = d.k !== 'off', av = on ? fbDec(p) : null;
+    return `<button class="adcard" data-fb="${i}">${tete(av ? decBadge(av) : '<span class="adv pv-wait">À l’arrêt</span>')}
+      ${etatPub(d)}
+      ${chiffresHtml(L, FBM, FB && FB.cible)}
+      ${on ? periodeHtml(L, fbPerCh(p), libelle(fbPer), FBM) : ''}
+      ${av ? `<div class="adnote ${kc(av.k)}">${nbsp(av.action)}</div>` : `<div class="adnote wait">${esc(ARRET_TXT)}</div>`}</button>`;
+  }
   function drawFB(){
     if (view !== 'tiktok' || pubTab !== 'facebook') return;
     const L = (FB && FB.pubs) || [];
@@ -6776,9 +6890,10 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const camp = {}; L.forEach((p, i) => { const c = camp[p.campagne || 'Sans nom'] = camp[p.campagne || 'Sans nom'] || {}; (c[p.ensemble || 'Sans nom'] = c[p.ensemble || 'Sans nom'] || []).push(i); });
       corps = Object.keys(camp).map(c => { const E = camp[c], ids = Object.values(E).flat(), sc = k => ids.reduce((t, i) => t + (L[i][k] || 0), 0);
         return `<div class="block fbcamp"><div class="fbch"><span class="fbk">Campagne</span><h3>${esc(c)}</h3>
-          <p class="tag">${ids.some(i => L[i].statut !== 'Coupée' && diffusion(L[i]).k !== 'off') ? '<span class="st-on">● En diffusion</span>' : '<span class="st-arret">⏸ À l’arrêt</span>'} · ${sc('visites')} visiteurs · ${sc('commandes')} commande${sc('commandes') > 1 ? 's' : ''} · ${tauxTxt(sc('commandes'), sc('visites'))} · ${sc('depense') ? FBM(sc('depense')) + ' dépensés' : 'dépense à saisir'}</p></div>
-          ${Object.keys(E).map(e => `<div class="fbens"><div class="fbeh"><span class="fbk">Ensemble de publicités</span><b>${esc(e)}</b></div>${E[e].map(i => fbCarte(L[i], i)).join('')}</div>`).join('')}</div>`; }).join('')
-        + `<div class="block"><button class="btn blue2" id="fbIA">✨ Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
+          <p class="tag">${ids.some(i => L[i].statut !== 'Coupée' && diffusion(L[i]).k !== 'off') ? '<span class="st-on">● En diffusion</span>' : '<span class="st-arret">À l’arrêt</span>'} · ${sc('visites')} visiteurs · ${sc('commandes')} commande${sc('commandes') > 1 ? 's' : ''} · ${tauxTxt(sc('commandes'), sc('visites'))} · ${sc('depense') ? FBM(sc('depense')) + ' dépensés' : 'dépense à saisir'}</p></div>
+          ${Object.keys(E).map(e => { const act = E[e].filter(i => L[i].statut !== 'Coupée'), fin = E[e].filter(i => L[i].statut === 'Coupée');
+            return `<div class="fbens"><div class="fbeh"><span class="fbk">Ensemble de publicités</span><b>${esc(e)}</b></div>${act.length ? `<div class="adgrid">${act.map(i => fbCarte(L[i], i)).join('')}</div>` : ''}${fin.length ? `<p class="adsec2">Coupées · bilan</p><div class="adgrid">${fin.map(i => fbCarte(L[i], i)).join('')}</div>` : ''}</div>`; }).join('')}</div>`; }).join('')
+        + `<div class="block"><button class="btn blue2" id="fbIA">Demander l’avis de l’IA sur mes pubs</button><div id="fbIARes">${fbIA}</div></div>`;
     }
     app.innerHTML = fbTop() + `<div class="sheet">${fbErr && FB ? `<p class="pterr">${esc(fbErr)}</p>` : ''}${FB && FB.active !== false ? metaHtml() : ''}${corps}
 </div>`;
@@ -6802,7 +6917,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const ok = ov.querySelector('#metaOk'), msg = ov.querySelector('#metaMsg');
     ok.onclick = async () => { const j = ov.querySelector('#metaJ').value.trim(); if (!j) return;
       ok.disabled = true; ok.textContent = 'Vérification chez Meta…'; msg.textContent = '';
-      try { const r = await call({type: 'analysePub', action: 'metaJeton', jeton: j}); ov.remove(); toast('✅ Meta connecté : dépenses lues automatiquement'); if (FB) FB.meta = r.meta; FB = null; if (fini) fini(); loadFB(true); }
+      try { const r = await call({type: 'analysePub', action: 'metaJeton', jeton: j}); ov.remove(); toast('Meta connecté : dépenses lues automatiquement'); if (FB) FB.meta = r.meta; FB = null; if (fini) fini(); loadFB(true); }
       catch(e){ ok.disabled = false; ok.textContent = 'Vérifier et connecter'; msg.innerHTML = '<span class="metaerr">' + esc(e.message) + '</span>'; } };
   }
   function lierFB(){
@@ -6813,14 +6928,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const pd = document.getElementById('fbPd'); if (pd) pd.onclick = () => choisirPeriode(fbPer, true, o => {
       if (!o || o === fbPer) return; fbPer = o; S.set('adm_fbper', o); try { FB = JSON.parse(S.get('adm_fb_' + o) || 'null'); } catch(e){ FB = null; } drawFB(); loadFB(true); });
     const cp = document.getElementById('fbCopy'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(FB_UTM); cp.textContent = '✓ Copié'; } catch(e){ prompt('Copie ce texte :', FB_UTM); } };
-    const on = document.getElementById('fbOn'); if (on) on.onclick = async () => { on.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); toast('✅ Suivi des pubs Facebook activé'); FB = null; drawFB(); loadFB(true); } catch(x){ on.disabled = false; alert(x.message); } };
+    const on = document.getElementById('fbOn'); if (on) on.onclick = async () => { on.disabled = true; try { await call({type: 'analysePub', action: 'activer', oui: true}); toast('Suivi des pubs Facebook activé'); FB = null; drawFB(); loadFB(true); } catch(x){ on.disabled = false; alert(x.message); } };
     app.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => fbDetail(FB.pubs[+b.dataset.fb]));
     const bia = document.getElementById('fbIA'); if (bia) bia.onclick = async () => {
       const z = document.getElementById('fbIARes'), L = FB.pubs; bia.disabled = true; z.innerHTML = '<div class="iaload"><span class="spin"></span> <span id="fbIAt">L’IA analyse tes publicités…</span></div>';
       const lent = setTimeout(() => { const t = document.getElementById('fbIAt'); if (t) t.textContent = 'L’IA réfléchit encore… (ça peut prendre jusqu’à 1 minute)'; }, 15000);
       const lignes = L.slice(0, 60).map(p => { const d = fbDec(p); return '- Campagne « ' + p.campagne + ' » / Ensemble « ' + p.ensemble + ' » / Pub « ' + p.pub + ' » : ' + p.visites + ' visiteurs, ' + p.commandes + ' commandes (' + tauxTxt(p.commandes, p.visites) + '), ' + p.livrees + ' livrées, dépensé ' + (p.depense ? FBM(p.depense) : 'non saisi') + (p.statut === 'Coupée' ? ', coupée' : ', décision : ' + d.titre); }).join('\n');
       try { const j = await callIA({type: 'ia', action: 'ia', consigne: 'Tu es expert en publicité Facebook/Instagram pour une boutique en paiement à la livraison. Voici les résultats de mes publicités (' + libelle(fbPer) + '). Dis-moi simplement : 1) les publicités à refaire en priorité et pourquoi ; 2) celles à couper ; 3) ce que les meilleures ont en commun (d’après leurs noms) et 2 idées de nouvelles vidéos à tester. Réponds en français très simple, avec des tirets, sans parler de pays ni de ville.', contexte: lignes});
-        fbIA = j.sansCle ? '<div class="iaerr">Branche d’abord ton assistant IA gratuit : Réglages → 🤖 Assistant IA.</div>' : `<div class="iaprev iabilan">${esc(j.texte || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>`; }
+        fbIA = j.sansCle ? '<div class="iaerr">Branche d’abord ton assistant IA gratuit : Réglages → Assistant IA.</div>' : `<div class="iaprev iabilan">${esc(j.texte || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>`; }
       catch(e){ fbIA = `<div class="iaerr">${esc(e.message)}</div>`; }
       clearTimeout(lent); if (z.isConnected){ z.innerHTML = fbIA; bia.disabled = false; }
     };
@@ -6831,22 +6946,22 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const t = (l, v, cls) => `<div class="tile ${cls || ''}"><small>${l}</small><b>${v}</b></div>`;
     const ov = feuille(`<h2>${esc(p.pub || 'Pub sans nom')}</h2>
       <p class="sub">Ensemble « ${esc(p.ensemble || 'Sans nom')} » · Campagne « ${esc(p.campagne || 'Sans nom')} »</p>
-      ${coupee ? '' : `<p class="tag" style="margin:6px 0 0">${etatHtml(diffusion(p))}</p>` + (diffusion(p).k === 'off' ? `<div class="dec mid"><b>⏸ À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : '')}
-      ${coupee ? `<div class="dec wait"><b>✂️ Pub coupée${p.coupeLe ? ' le ' + esc(p.coupeLe) : ''}</b><span>Elle a dépensé ${esc(FBM(p.depenseTotalF || 0))} au total.</span></div>`
-        : decHtml(d, `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + esc(FBM(p.depenseTotalF)) + ' dépensés' : ''}`)}
+      ${(() => { const L = fbVie(p), res = `Depuis le lancement : ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.dep ? ' · ' + esc(FBM(L.dep)) + ' dépensés' : ''}`;
+        if (coupee) return bilanHtml(fbBilan(p), 'Coupée' + (p.coupeLe ? ' le ' + esc(p.coupeLe) : '') + ' · ' + res.replace('Depuis le lancement : ', ''));
+        const d = diffusion(p); return etatPub(d) + (d.k === 'off' ? `<div class="dec wait"><b>À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : decHtml(fbDec(p), res)); })()}
+      <div class="admh adper2"><span>Sur « ${esc(libelle(fbPer))} »</span></div>
       <div class="mgrid">
         ${t('Visiteurs', p.visites)}${t('Commandes', p.commandes)}${t('Taux de commande', tauxTxt(p.commandes, p.visites))}
         ${t('Dépensé', p.depense ? FBM(p.depense) : '–')}${t('Coût par achat', p.commandes && p.depense ? FBM(p.depense / p.commandes) : '–', FB.cible && p.commandes && p.depense / p.commandes > FB.cible ? 'warn' : '')}${t('Coût par livraison', p.livrees && p.depense ? FBM(p.depense / p.livrees) : '–')}
         ${t('Livrées', p.livrees, 'yes')}${t('En cours', p.enCours)}${t('Annulées / injoignables', p.perdues, p.perdues ? 'warn' : '')}
         ${t('Encaissé (livré)', fmt(p.caLivre, FB.devise || 'FCFA'), 'yes')}${t('Rentabilité', p.depense ? 'x' + ratio(p.caLivre, p.depense).toFixed(1).replace('.', ',') : '–')}${t('Coût par visiteur', p.visites && p.depense ? FBM(p.depense / p.visites) : '–')}
       </div>
-      <p class="tag" style="margin-top:8px">Chiffres de la période « ${esc(libelle(fbPer))} ». La décision se base sur tous les résultats depuis le début de la pub.</p>
       <div class="card" style="margin-top:12px"><h3>Dépense de cette pub</h3>
         <p class="tag">Dans Meta : <b>Gestionnaire de publicités → Publicités</b> → cette pub → colonne <b>« Montant dépensé »</b> (choisis « Depuis le début »). Recopie le total ici.</p>
         <div class="frow" style="margin-top:10px"><input class="field" id="fdM" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.depenseTotal || '')}" placeholder="Ex : 3,20" aria-label="Montant dépensé"><select class="field" id="fdD" aria-label="Devise">${['USD', 'EUR', 'FCFA'].map(x => `<option ${x === (p.deviseDep || 'USD') ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
         <button class="btn blue" id="fdSave" style="margin-top:10px">Enregistrer la dépense</button></div>
       ${coupee ? '<button class="btn ghost" id="fdRep" style="margin-top:10px">Elle tourne de nouveau : la réactiver ici</button>'
-        : '<button class="btn red" id="fdCut" style="margin-top:10px">✂️ Couper cette pub</button><p class="tag" style="margin-top:6px">Dans Meta, mets d’abord la pub sur « Désactivée », puis coupe-la ici : on te demande ce qu’elle a dépensé.</p>'}
+        : '<button class="btn red" id="fdCut" style="margin-top:10px">Couper cette pub</button><p class="tag" style="margin-top:6px">Dans Meta, mets d’abord la pub sur « Désactivée », puis coupe-la ici : on te demande ce qu’elle a dépensé.</p>'}
       <button class="btn ghost" id="fdX" style="margin-top:10px">Fermer</button>`);
     const cle = {campagne: p.campagne, ensemble: p.ensemble, pub: p.pub}, fermer = () => { ov.remove(); drawFB(); };
     ov.querySelector('#fdX').onclick = fermer;
@@ -6854,10 +6969,10 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       try { await call(Object.assign({type: 'analysePub', action: 'depense', total: n, devise: ov.querySelector('#fdD').value}, cle)); b.textContent = 'Dépense enregistrée ✓'; await loadFB(true); setTimeout(fermer, 500); }
       catch(x){ b.disabled = false; b.textContent = 'Échec : réessayer'; alert('Raison : ' + x.message); } };
     const cut = ov.querySelector('#fdCut'); if (cut) cut.onclick = async () => {
-      const r = await demanderDepense({titre: '✂️ Couper « ' + esc(p.pub || 'cette pub') + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (Meta → colonne « Montant dépensé », depuis le début). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.', dernier: p.depenseTotal ? FBM(p.depenseTotalF) : '', devise: p.deviseDep || 'USD'});
+      const r = await demanderDepense({titre: 'Couper « ' + esc(p.pub || 'cette pub') + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (Meta → colonne « Montant dépensé », depuis le début). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.', dernier: p.depenseTotal ? FBM(p.depenseTotalF) : '', devise: p.deviseDep || 'USD'});
       if (!r) return; cut.disabled = true; cut.innerHTML = '<span class="spin spin-s"></span>';
-      try { await call(Object.assign({type: 'analysePub', action: 'couper', total: r.total, devise: r.devise}, cle)); toast('✂️ Pub coupée · dépense enregistrée'); await loadFB(true); fermer(); }
-      catch(x){ cut.disabled = false; cut.textContent = '✂️ Couper cette pub'; alert('Raison : ' + x.message); } };
+      try { await call(Object.assign({type: 'analysePub', action: 'couper', total: r.total, devise: r.devise}, cle)); toast('Pub coupée · dépense enregistrée'); await loadFB(true); fermer(); }
+      catch(x){ cut.disabled = false; cut.textContent = 'Couper cette pub'; alert('Raison : ' + x.message); } };
     const rep = ov.querySelector('#fdRep'); if (rep) rep.onclick = async () => { rep.disabled = true;
       try { await call(Object.assign({type: 'analysePub', action: 'reprendre', total: p.depenseTotal || 0, devise: p.deviseDep || 'USD'}, cle)); await loadFB(true); fermer(); }
       catch(x){ rep.disabled = false; alert('Raison : ' + x.message); } };
@@ -6933,7 +7048,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         ov.remove(); try { localStorage.removeItem('adm_ipt'); } catch(e){} monIP();
         sheet(`<h2>Lien prêt ✓</h2><p class="sub">Promotion n°${esc(r.code)} · ${esc(nom)}</p>
           <div class="linkbox">${esc(r.lien)}</div>
-          <button class="btn tt" data-copy="${esc(r.lien)}">📋 Copier le lien</button>
+          <button class="btn tt" data-copy="${esc(r.lien)}">Copier le lien</button>
           <ol class="steps" style="margin-top:14px"><li>Ouvre TikTok → ta vidéo → <b>Promouvoir</b>.</li><li>Objectif : <b>Plus de visites sur le site web</b>.</li><li>Colle ce lien, choisis ton budget et lance.</li><li>Reviens ici : la promotion reste « En attente » et passe en « Active » seulement quand TikTok l’a approuvée et envoie son premier vrai visiteur. Tes clics sur « Aperçu » ne comptent jamais.</li></ol>
           <button class="btn ghost" data-close style="margin-top:12px">Terminé</button>`);
         loadTT(true);
@@ -6947,8 +7062,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const t = (l, v, cls) => `<div class="tile ${cls || ''}"><small>${l}</small><b>${v}</b></div>`;
     const {ov} = sheet(`<h2>${esc(p.nom)}</h2>
       <p class="sub">${autre ? 'Commandes venues de TikTok sans lien de promotion' : `n°${esc(p.code)} · ${esc(p.produit || 'Boutique')}${nomsPays(p)} · créée le ${esc(p.cree)} · ${esc(libelle(ttPer))}`}</p>
-      ${autre || p.statut === 'En attente' ? '' : (() => { const vT = p.visTot != null ? p.visTot : p.visites, cT = p.cmdTot != null ? p.cmdTot : p.commandes;
-        return (p.statut === 'Active' ? `<p class="tag" style="margin:6px 0 0">${etatHtml(diffusion(p))}</p>` + (diffusion(p).k === 'off' ? `<div class="dec mid"><b>⏸ À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : '') : '') + decHtml(ttDec(p), `Depuis le début : ${vT} visiteur${vT > 1 ? 's' : ''} · ${cT} commande${cT > 1 ? 's' : ''} · ${tauxTxt(cT, vT)}${p.depenseTotalF ? ' · ' + (p.estimee ? '≈ ' : '') + esc(FD(p.depenseTotalF)) + ' dépensés' : ''}`); })()}
+      ${autre || p.statut === 'En attente' ? '' : (() => { const L = ttVie(p), res = `Depuis le lancement : ${nb(L.v, 'visiteur')} · ${nb(L.c, 'commande')} · ${tauxTxt(L.c, L.v)}${L.dep ? ' · ' + (L.est ? '≈ ' : '') + esc(FD(L.dep)) + ' dépensés' : ''}`;
+        if (p.statut !== 'Active') return bilanHtml(ttBilan(p), 'Arrêtée · ' + res.replace('Depuis le lancement : ', ''));
+        const d = diffusion(p), ft = d.k !== 'off' ? finTT(p).replace(/^ · /, '') : '';
+        return etatPub(d, ft ? `<span>${esc(ft)}</span>` : '') + (d.k === 'off' ? `<div class="dec wait"><b>À l’arrêt</b><span>${esc(ARRET_TXT)}</span></div>` : decHtml(ttAvis(p), res)); })()}
+      ${autre ? '' : `<div class="admh adper2"><span>Sur « ${esc(libelle(ttPer))} »</span></div>`}
       <div class="mgrid">
         ${autre ? '' : t(p.estimee ? 'Dépensé (calculé)' : 'Dépensé', (p.estimee ? '≈ ' : '') + FD(p.depense))}
         ${autre ? '' : t('Visites', p.visites)}
@@ -6993,23 +7111,25 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           </div>`; })() : ''}
         <label class="lbl">Lien de la promotion</label>
         <div class="linkbox">${esc(p.lien)}</div>
-        <button class="copy" data-copy="${esc(p.lien)}">📋 Copier le lien</button>`}
+        <button class="copy" data-copy="${esc(p.lien)}">Copier le lien</button>`}
       <div class="block" style="margin-top:6px"><h3>Commandes (${p.liste.length})</h3>
         ${p.liste.length ? p.liste.map(o => `<button class="order" data-onum="${esc(o.numero)}"><div class="l1"><b>#${esc(o.numero)}</b><span>${esc(fmt(o.total, o.devise))}</span></div><div class="l2">${esc(o.nom || 'Sans nom')} · ${esc(dayName(o.date))} ${esc(o.heure)}</div><div class="l3">${badge(o.statut)}<span class="tag">${esc(o.pays)}</span></div></button>`).join('') : '<div class="empty">Aucune commande sur cette période.</div>'}
       </div>
-      ${autre ? '' : `<div class="card" style="margin:6px 0 12px"><h3>⏱ Prolonger la promotion</h3>
+      ${autre ? '' : `<div class="card" style="margin:6px 0 12px"><h3>Prolonger la promotion</h3>
         <p class="tag">Elle marche bien ? Dans TikTok : <b>Promouvoir → Tableau de bord</b> → cette promotion → <b>Prolonger</b>. Mets ici les mêmes chiffres, pour que tes calculs restent justes.</p>
         ${p.fin ? `<p class="tag" style="margin-top:6px">Fin prévue : <b>${esc(new Date(p.fin).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))}</b>${p.fin < Date.now() ? ' (passée)' : ''}</p>` : ''}
         <div class="pdmode" role="radiogroup" aria-label="Dans TikTok">
           <label class="pdopt"><input type="radio" name="pxMode" value="meme" checked><span>J’ai prolongé la même commande</span></label>
           <label class="pdopt"><input type="radio" name="pxMode" value="nouv"><span>J’ai relancé une nouvelle commande (l’ancienne s’était arrêtée)</span></label></div>
         <div id="pxNouv" hidden><label class="lbl" for="pxD">Heure de la nouvelle commande (TikTok : « Heure de la commande »)</label><input class="field" id="pxD" type="datetime-local"></div>
-        <label class="lbl" for="pxJ">Jours en plus</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="1">
-        <label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')}, facultatif)</label><input class="field" id="pxB" type="number" inputmode="decimal" step="0.01" placeholder="Ex : 5">
+        <div class="adjr"><div><label class="lbl" for="pxJ">Jours ajoutés</label><input class="field" id="pxJ" type="number" inputmode="numeric" min="1" step="1" value="" placeholder="Ex : 2" required></div>
+        <div><label class="lbl" for="pxB">Budget ajouté (${esc(p.devise || 'USD')})</label><input class="field" id="pxB" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex : 10" required></div></div>
+        <p class="tag" style="margin-top:6px">Les deux sont obligatoires : le budget ajouté et le nombre de jours sur lesquels TikTok le dépense.</p>
+        <p class="pterr" id="pxE" hidden></p>
         <button class="btn blue" id="pxOk" style="margin-top:10px">Prolonger la promotion</button></div>
-      ${p.statut === 'Active' ? '<button class="btn red" id="pdCut">✂️ Couper la promotion</button><p class="tag" style="margin:6px 0 4px">Dans TikTok, arrête d’abord la promotion, puis coupe-la ici : on te demande ce qu’elle a dépensé.</p><button class="btn ghost" id="pdAtt" style="margin-top:8px">↩️ Remettre en attente (TikTok ne l’a pas encore lancée)</button>'
+      ${p.statut === 'Active' ? '<button class="btn red" id="pdCut">Couper la promotion</button><p class="tag" style="margin:6px 0 4px">Dans TikTok, arrête d’abord la promotion, puis coupe-la ici : on te demande ce qu’elle a dépensé.</p><button class="btn ghost" id="pdAtt" style="margin-top:8px">Remettre en attente (TikTok ne l’a pas encore lancée)</button>'
         : `<button class="btn ghost" id="pdStat">${p.statut === 'En attente' ? 'Passer en active maintenant' : 'Réactiver la promotion'}</button>`}
-        <button class="btn red" id="pdDel" style="margin-top:10px">🗑 Supprimer cette promotion</button>`}
+        <button class="btn red" id="pdDel" style="margin-top:10px">Supprimer cette promotion</button>`}
       <button class="btn ghost" data-close style="margin-top:10px">Fermer</button>`);
     ov.querySelectorAll('[data-onum]').forEach(b => b.onclick = () => { if (D && D.commandes.some(o => o.numero === b.dataset.onum)){ ov.remove(); detail(b.dataset.onum); } });
     const sv = ov.querySelector('#pdSave');
@@ -7046,12 +7166,16 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (n && !ov.querySelector('#pxD').value){ const t = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4); ov.querySelector('#pxD').value = t.toISOString().slice(0, 16); } });
     if (px) px.onclick = async () => {
       const j = +ov.querySelector('#pxJ').value || 0, bu = ov.querySelector('#pxB').value, nouv = ov.querySelector('input[name=pxMode]:checked').value === 'nouv', dv = ov.querySelector('#pxD').value;
-      if (!(j > 0) && !(+bu > 0)){ toast('Indique les jours en plus'); return; }
-      if (nouv && (!dv || !(j > 0) || !(+bu > 0))){ alert('Pour une nouvelle commande TikTok, mets son heure, ses jours et son budget.'); return; }
+      const pe = ov.querySelector('#pxE'), err = (m, id) => { pe.textContent = m; pe.hidden = false; const x = ov.querySelector(id); if (x){ x.focus(); x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 1600); } };
+      const bn = Number(String(bu).replace(',', '.'));
+      if (!(j > 0) || j !== Math.floor(j)) return err('Mets le nombre de jours ajoutés (un nombre entier, au moins 1).', '#pxJ');
+      if (!(bn > 0)) return err('Mets le budget que tu as ajouté dans TikTok : sans lui, la dépense et le coût par commande seraient faux.', '#pxB');
+      if (nouv && !dv) return err('Mets l’heure de la nouvelle commande TikTok.', '#pxD');
+      pe.hidden = true;
       px.innerHTML = '<span class="spin spin-s"></span>'; px.disabled = true;
-      try { const r = await call(Object.assign({type: 'tiktok', action: 'prolonger', code: p.code, jours: j, budget: bu || 0, devise: p.devise || ''}, nouv ? {debut: new Date(dv).getTime()} : {}));
+      try { const r = await call(Object.assign({type: 'tiktok', action: 'prolonger', code: p.code, jours: j, budget: bn, devise: p.devise || ''}, nouv ? {debut: new Date(dv).getTime()} : {}));
         await loadTT(true); ov.remove(); drawTT();
-        toast('⏱ Prolongée' + (j ? ' de ' + j + (j > 1 ? ' jours' : ' jour') : '') + (r && r.fin ? ' · fin ' + new Date(r.fin).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : '')); }
+        toast('Prolongée de ' + j + (j > 1 ? ' jours' : ' jour') + ' · ' + bn.toLocaleString('fr-FR') + ' ' + (p.devise || 'USD') + ' ajoutés' + (r && r.fin ? ' · fin ' + new Date(r.fin).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : '')); }
       catch(e){ px.disabled = false; px.textContent = 'Échec : réessayer'; alert('Raison : ' + e.message); }
     };
     const st = ov.querySelector('#pdStat');
@@ -7064,23 +7188,23 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (att) att.onclick = async () => {
       if (!(await confirmer({titre: 'Remettre en attente ?', texte: `« ${esc(p.nom)} » repasse <b>En attente</b> et ses visites sont effacées (c’étaient des vérifications, pas des clients). Elle passera en « Active » toute seule au premier vrai visiteur envoyé par TikTok.`, ok: 'Oui, remettre en attente'}))) return;
       att.disabled = true; att.innerHTML = '<span class="spin spin-s"></span>';
-      try { await call({type: 'tiktok', action: 'attente', code: p.code}); toast('↩️ Promotion remise en attente'); await loadTT(true); ov.remove(); drawTT(); }
-      catch(e){ att.disabled = false; att.textContent = '↩️ Remettre en attente'; alert('Raison : ' + e.message); }
+      try { await call({type: 'tiktok', action: 'attente', code: p.code}); toast('Promotion remise en attente'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ att.disabled = false; att.textContent = 'Remettre en attente'; alert('Raison : ' + e.message); }
     };
     const cut = ov.querySelector('#pdCut');
     if (cut) cut.onclick = async () => {
-      const r = await demanderDepense({titre: '✂️ Couper « ' + esc(p.nom) + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (TikTok → Promouvoir → Tableau de bord → cette promotion → <b>Coût des annonces</b>). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.',
+      const r = await demanderDepense({titre: 'Couper « ' + esc(p.nom) + ' »', texte: 'Avant de la couper, mets ce qu’elle a dépensé au total (TikTok → Promouvoir → Tableau de bord → cette promotion → <b>Coût des annonces</b>). C’est obligatoire : sans ça, ton point du jour et ta rentabilité seraient faux.',
         dernier: p.estimee || !p.depenseTotal ? '' : FD(p.depenseTotalF), devise: p.estimee || !p.depenseTotal ? 'USD' : p.devise});
       if (!r) return; cut.disabled = true; cut.innerHTML = '<span class="spin spin-s"></span>';
-      try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: 'Terminée', depense: r.total, devise: r.devise}); toast('✂️ Promotion coupée · dépense enregistrée'); await loadTT(true); ov.remove(); drawTT(); }
-      catch(e){ cut.disabled = false; cut.textContent = '✂️ Couper la promotion'; alert('Raison : ' + e.message); }
+      try { await call({type: 'tiktok', action: 'statut', code: p.code, statut: 'Terminée', depense: r.total, devise: r.devise}); toast('Promotion coupée · dépense enregistrée'); await loadTT(true); ov.remove(); drawTT(); }
+      catch(e){ cut.disabled = false; cut.textContent = 'Couper la promotion'; alert('Raison : ' + e.message); }
     };
     const del = ov.querySelector('#pdDel');
     if (del) del.onclick = async () => {
       if (!(await confirmer({titre: 'Supprimer cette promotion ?', texte: `Tu es sur le point de supprimer <b>« ${esc(p.nom)} »</b> (n°${esc(p.code)}) avec ses visites et ses dépenses.<br><br><b>Cette action est irréversible.</b>` + (p.commandes ? `<br>Ses ${p.commandes} commande(s) resteront dans tes commandes.` : ''), ok: 'Oui, supprimer définitivement'}))) return;
       // Disparaît tout de suite ; l'effacement dans le Google Sheets continue en arrière-plan, avec nouveaux essais
       TT.promos = TT.promos.filter(x => x.code !== p.code); try { S.set('adm_tt_' + ttPer, JSON.stringify(TT)); } catch(e){}
-      ov.remove(); drawTT(); toast('🗑 Promotion supprimée');
+      ov.remove(); drawTT(); toast('Promotion supprimée');
       let err = null;
       for (let i = 0; i < 4; i++){
         try { await call({type: 'tiktok', action: 'supprimer', code: p.code}); err = null; break; }
@@ -7097,7 +7221,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const prods = PR ? PR.produits.filter(p => p.enLigne) : pubData ? pubData.produits : [];
     const lien = apProd ? lienProduit(apProd) : lienSite('');
     app.innerHTML = `<div class="page apage"><div class="aphead"><h1>Aperçu du site</h1>
-        <div class="seg apseg" role="radiogroup" aria-label="Voir comme"><button data-av="ordi" class="${apVue === 'ordi' ? 'on' : ''}">🖥 Ordinateur</button><button data-av="mobile" class="${apVue === 'mobile' ? 'on' : ''}">📱 Mobile</button></div></div>
+        <div class="seg apseg" role="radiogroup" aria-label="Voir comme"><button data-av="ordi" class="${apVue === 'ordi' ? 'on' : ''}">Ordinateur</button><button data-av="mobile" class="${apVue === 'mobile' ? 'on' : ''}">Mobile</button></div></div>
       <div class="aptools"><select class="field" id="apP" aria-label="Page à afficher"><option value="">Page d'accueil</option>${prods.map(p => `<option value="${esc(p.id)}" ${p.id === apProd ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select>
         <button class="btn ghost small" id="apR">↻ Recharger</button><a class="btn ghost small" href="${esc(lien)}" target="_blank" rel="noopener">Ouvrir ↗</a></div>
       <p class="tag" style="margin:2px 0 10px">L'aperçu ne compte ni visite ni pixel.</p>
@@ -7160,7 +7284,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '226';
+  const VERSION_APP = '227';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
@@ -7407,7 +7531,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const q = id => z.querySelector('#' + id);
       if (q('ppCo')) q('ppCo').onclick = () => metaConnecter(() => { const f = pan.__redessiner; if (f) f(); });
       if (q('ppMaj')) q('ppMaj').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.innerHTML = '<span class="spin spin-s"></span>';
-        try { await call({type: 'analysePub', action: 'metaSync'}); toast('✅ Dépenses Facebook mises à jour'); FB = null; pubParam(); } catch(x){ b.disabled = false; b.textContent = 'Mettre à jour'; alert('Raison : ' + x.message); } };
+        try { await call({type: 'analysePub', action: 'metaSync'}); toast('Dépenses Facebook mises à jour'); FB = null; pubParam(); } catch(x){ b.disabled = false; b.textContent = 'Mettre à jour'; alert('Raison : ' + x.message); } };
       if (q('ppOff')) q('ppOff').onclick = async () => {
         if (!(await confirmer({titre: 'Déconnecter Meta ?', texte: 'Les dépenses Facebook ne seront plus lues automatiquement : il faudra les saisir à la main.', ok: 'Déconnecter'}))) return;
         try { await call({type: 'analysePub', action: 'metaJeton', jeton: ''}); toast('Meta déconnecté'); FB = null; pubParam(); } catch(x){ alert('Raison : ' + x.message); } };
