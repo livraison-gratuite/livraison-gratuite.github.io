@@ -41,6 +41,7 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
 .charge{padding:40px 0;color:var(--soft);font-size:15px;text-align:center}
 .spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--main);border-radius:50%;animation:t .8s linear infinite}
 @keyframes t{to{transform:rotate(360deg)}}
+.voir{display:block;margin:12px 0 2px;font-size:14.5px;font-weight:600;color:var(--main);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -62,6 +63,7 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
   function formulaire(){
     var off = R.offres || [];
     z.innerHTML = '<div class="prod">' + (R.photo ? '<img alt="" src="' + esc(photo(R.photo)) + '">' : '') + '<div><span>Votre commande</span><b>' + esc(R.produit) + '</b></div></div>'
+      + (/^https:\/\//.test(R.page || '') ? '<a class="voir" href="' + esc(R.page) + '">Revoir la page du produit (photos, vidéo, avis)</a>' : '')
       + '<h1>' + (R.nom ? esc(R.nom.split(/\s+/)[0]) + ', on' : 'On') + ' vous la livre ?</h1>'
       + '<p class="sous">Vérifiez vos informations puis validez : notre équipe vous appelle pour fixer l’heure de livraison.</p>'
       + (off.length > 1 ? '<div class="bloc"><div class="lib">Votre offre</div><div class="offres">' + off.map(function(o){ return '<button type="button" data-k="' + esc(o.key) + '"><span>' + esc(o.label) + '</span><b>' + money(o.prix, R.devise) + '</b></button>'; }).join('') + '</div></div>'
