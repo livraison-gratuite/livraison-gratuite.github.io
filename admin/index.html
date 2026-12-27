@@ -1980,7 +1980,7 @@ function nettoyerHtml(h){
       if ('Notification' in window && Notification.permission === 'granted'){
         const reg = await navigator.serviceWorker?.getRegistration();
         // Si les notifications push sont actives, c'est le serveur qui envoie LA notification : on n'en crée pas une 2e ici (doublon)
-        if (document.visibilityState !== 'visible' && !pushOn){
+        if (document.visibilityState !== 'visible' && !pushActif()){
           const nA = Math.max(1, parseInt(o.qte, 10) || parseInt(String(o.offre || ''), 10) || 1);
           const opts = { body: `${fmt(o.total, o.devise)}, ${nA} article${nA > 1 ? 's' : ''} • ${(D && D.boutique) || 'Ma boutique'}`, icon: 'icon-commande-v5.png', badge: 'badge-commande-v2-96.png', tag: 'cmd-' + o.numero, vibrate: [70, 80, 200] };
           if (reg) reg.showNotification('Commande #' + o.numero, opts); else new Notification('Commande #' + o.numero, opts);
@@ -5026,9 +5026,14 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (!pushOn && 'Notification' in window && Notification.permission === 'denied') alert("Les notifications sont bloquées pour ce site. Dans Chrome : ⋮ → Paramètres → Paramètres des sites → Notifications → autorise " + location.host + ".");
     render();
   }
+  // État réel lu au moment de l'affichage (évite un bouton « Activer » resté affiché alors que le téléphone est déjà abonné)
+  function pushActif(){
+    try { if (window.OneSignal && OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn && 'Notification' in window && Notification.permission === 'granted') pushOn = true; } catch(x){}
+    return pushOn;
+  }
   function pushBanner(){
     const accorde = 'Notification' in window && Notification.permission === 'granted';
-    if (!D || !D.onesignal || pushOn || (accorde && !osFini)) return '';
+    if (!D || !D.onesignal || pushActif() || (accorde && !osFini)) return '';
     return `<button class="pushban" id="pushban"><div class="pbic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><div><b>Active les notifications</b><span>Pour recevoir chaque commande même téléphone verrouillé.</span></div></button>`;
   }
   document.addEventListener('click', e => { if (e.target.closest('#pushban') || e.target.closest('#notifOS')) askPush(); });
@@ -7462,7 +7467,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '228';
+  const VERSION_APP = '229';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';
@@ -7581,7 +7586,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const b = bqCourante(), pp = pressePapier(), abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
       return `<div class="pgsrch">${ic('loupe')}<input id="pgQ" type="search" placeholder="Rechercher dans les paramètres" aria-label="Rechercher dans les paramètres"></div>
         <section class="psec"><h3>Paramètres de l’appli</h3>
-          ${L('notifs', 'cloche', 'Notifications push', pushOn ? 'Activées sur ce téléphone' : 'Commandes même téléphone verrouillé')}
+          ${L('notifs', 'cloche', 'Notifications push', pushActif() ? 'Activées sur ce téléphone' : 'Commandes même téléphone verrouillé')}
           ${L('sons', 'son', 'Sons', sound ? 'Son des commandes activé' : 'Son des commandes coupé')}
           ${L('installer', 'installer', 'Installer l’application')}
           ${L('tutos', 'formation', 'Tutoriels vidéo', 'Chaque fonction expliquée en 1 minute')}
@@ -7608,7 +7613,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     }
     function sousPage(id){
       if (id === 'publicites') return `<div id="pgPub"><div class="charge"><span class="spin"></span></div></div>`;
-      if (id === 'notifs') return `<div class="set"><div><b>Notifications (même application fermée)</b><p>${!D.onesignal ? 'À configurer : ajoute l’App ID OneSignal dans ton Google Sheets.' : pushOn ? 'Activées sur ce téléphone.' : ('Notification' in window && Notification.permission === 'denied') ? 'Bloquées : autorise les notifications pour ce site dans les réglages de Chrome.' : 'Reçois chaque commande même téléphone verrouillé.'}</p></div>${D.onesignal && !pushOn && !('Notification' in window && Notification.permission === 'denied') ? '<button class="chip" style="background:var(--main);border-color:var(--main)" id="notifOS">Activer</button>' : ''}</div>
+      if (id === 'notifs') return `<div class="set"><div><b>Notifications (même application fermée)</b><p>${!D.onesignal ? 'À configurer : ajoute l’App ID OneSignal dans ton Google Sheets.' : pushActif() ? 'Activées sur ce téléphone.' : ('Notification' in window && Notification.permission === 'denied') ? 'Bloquées : autorise les notifications pour ce site dans les réglages de Chrome.' : 'Reçois chaque commande même téléphone verrouillé.'}</p></div>${D.onesignal && !pushActif() && !('Notification' in window && Notification.permission === 'denied') ? '<button class="chip" style="background:var(--main);border-color:var(--main)" id="notifOS">Activer</button>' : ''}</div>
         <div class="set"><div><b>Tester les notifications</b><p>Envoie une notification de test à l’application. Verrouille ton téléphone juste après avoir appuyé.</p></div><button class="chip" style="background:var(--main);border-color:var(--main)" id="testPush">Tester</button></div>
         <div class="help" id="diag" style="margin-top:6px;font-size:13px;word-break:break-word">Diagnostic : appuie sur « Tester ».</div>`;
       if (id === 'sons') return `<div class="set"><div><b>Son des nouvelles commandes</b><p>Un « ding » à chaque commande, quand l’application est ouverte.</p></div><button class="switch ${sound ? 'on' : ''}" id="sw" role="switch" aria-checked="${sound}" aria-label="Son des nouvelles commandes"></button></div>
