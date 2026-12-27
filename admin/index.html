@@ -1627,6 +1627,52 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .pccmd .pccl{margin-bottom:12px}
 .pccmd .pcbtn.wa{background:var(--pccard,var(--card))!important;color:var(--wa)!important;border:1px solid var(--line)!important}
 .pccmd #dsup{color:var(--ink)!important}
+/* Thèmes de la page (galerie comme Shopify) */
+.thlab{margin-top:14px}
+.thcur{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:10px 12px;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--ink);cursor:pointer}
+.thcur .thci{flex:1;min-width:0;display:flex;flex-direction:column}
+.thcur .thci b{font-size:15px}
+.thcur .thci small{color:var(--soft);font-size:12.5px}
+.thcur .thch{color:var(--main);font-weight:800;font-size:13.5px}
+.thmini{position:relative;flex:0 0 auto;display:block;width:54px;height:72px;border-radius:9px;background:#fff;border:1px solid #E3E6EF;overflow:hidden;box-shadow:0 2px 8px rgba(16,24,40,.08)}
+.thmini i,.thmini b{position:absolute;left:6px;right:6px;display:block}
+.thmini .thm-h{top:0;left:0;right:0;height:7px;background:var(--tc)}
+.thmini .thm-p{top:11px;height:22px;border-radius:5px;background:var(--tf)}
+.thmini .thm-t{top:34px;font-size:11px;line-height:1;color:#141A2E;font-weight:700}
+.thmini .thm-l{top:47px;height:3px;border-radius:2px;background:#D9DDE7;right:14px}
+.thmini .thm-l.c{top:53px;right:22px;background:var(--ta)}
+.thmini .thm-b{top:60px;height:7px;border-radius:var(--tr);background:var(--tc)}
+.overlay.thov{z-index:60}
+.detail.thsheet{display:flex;flex-direction:column;max-width:none;height:100%;max-height:none;overflow:hidden}
+.detail.page.thsheet{padding:0 0 calc(12px + env(safe-area-inset-bottom));overflow:hidden}
+.detail.page.thsheet>.pgbar{margin:0 0 10px}
+.thcorps{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.thliste{display:flex;gap:10px;overflow-x:auto;padding:2px 18px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.thit{flex:0 0 210px;scroll-snap-align:start;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer}
+.thit.on{border-color:var(--main);box-shadow:0 0 0 3px rgba(23,54,166,.14)}
+.thit span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.thit b{font-size:14px;line-height:1.25}
+.thit small{font-size:12px;color:var(--soft);line-height:1.35}
+.thap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 18px}
+.thseg{align-self:center}
+.thstage{flex:1;min-width:0;min-height:0;background:var(--surface);border-radius:16px;padding:10px;display:flex;justify-content:center}
+.thframe{position:relative;overflow:hidden;background:#fff}
+.thframe iframe{border:0;display:block;transform-origin:0 0;width:100%;height:100%}
+.thstage.mobile .thframe{width:min(360px,100%);height:100%;border:8px solid #111;border-radius:34px}
+.thstage.ordi .thframe{width:100%;height:100%;border-radius:10px;border:1px solid var(--line)}
+.thstage.ordi .thframe iframe{position:absolute;left:0;top:0}
+.thap .tag{text-align:center;margin:0}
+.thvide{margin:auto;max-width:360px;text-align:center;color:var(--soft);font-size:14.5px}
+.thpied{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px 0;border-top:1px solid var(--line)}
+.thpied .btn{width:auto;flex:0 0 auto}
+.thpied .btn.blue{flex:1 1 auto;max-width:360px}
+html.ordi .thcorps{flex-direction:row;gap:0}
+html.ordi .thliste{flex-direction:column;flex:0 0 330px;overflow-x:hidden;overflow-y:auto;padding:2px 14px 6px 26px;scroll-snap-type:none}
+html.ordi .thit{flex:0 0 auto}
+html.ordi .thap{padding:0 26px 0 14px}
+html.ordi .thpied{padding:14px 26px 0}
+html.ordi .detail.page.thsheet{padding:0 0 18px}
+html.ordi .detail.page.thsheet>.pgbar{margin:0 0 14px}
 
 </style>
 </head>
@@ -2551,7 +2597,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const V = Object.assign({}, R.valeurs), H = R.herite || {}, sub = !R.principale;
     const K = {wa: 'WhatsApp des commandes', apres: 'Après la commande (MERCI = page de remerciement / WHATSAPP = le client envoie sur WhatsApp)', mail: 'Email qui reçoit les commandes (vide = ton Gmail)',
       pre: 'Préfixe n° commande (optionnel)', reco: 'Nouvelle commande permise si la précédente est livrée (OUI/NON)', test: 'Numéros de test (jamais bloqués, séparés par des virgules)', preuves: 'Notifications de ventes sur le site (OUI/NON)',
-      coul: 'Couleur principale', logo: 'Logo (lien image, optionnel)', band: 'Bandeau du haut', fb: 'Pixel Facebook (ID)', fbj: 'Jeton API Conversions Meta (optionnel)', fbt: 'Code test événements Meta (optionnel)',
+      coul: 'Couleur principale', theme: 'Thème de la boutique', logo: 'Logo (lien image, optionnel)', band: 'Bandeau du haut', fb: 'Pixel Facebook (ID)', fbj: 'Jeton API Conversions Meta (optionnel)', fbt: 'Code test événements Meta (optionnel)',
       iak: 'IA – clé Gemini (gratuite sur aistudio.google.com)', nb: 'Bloc NB en bas du site (OUI/NON)', nbwa: 'WhatsApp affiché dans le NB', nbmail: 'E-mail affiché dans le NB', fetes: 'Animations des fêtes (OUI/NON)', upp: 'Offre après commande – produit (identifiant)', upr: 'Offre après commande – réduction (montant)', tt: 'Pixel TikTok (ID)', ttj: 'Jeton Events API TikTok (optionnel)', rel: 'Alerte de relance des abandons après (minutes, 0 = jamais)',
       waw: 'WhatsApp API – identifiant du compte (WABA ID)', wap: 'WhatsApp API – identifiant du numéro (Phone number ID)', waj: 'WhatsApp API – jeton d’accès permanent',
       waa: 'WhatsApp API – numéros des agences (reçoivent les commandes)', wax: 'WhatsApp API – envoi automatique (OUI/NON)', wapin: 'WhatsApp API – code PIN à 6 chiffres',
@@ -2613,6 +2659,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       <h3 class="rgt">Relance des abandons</h3>
       ${champ('rel', 'Alerte de relance des abandons après (minutes)', '0 = jamais')}
       <h3 class="rgt">Apparence du site</h3>
+      <div class="rgc"><label>Thème de la boutique<small>Comme les thèmes Shopify : couleurs, titres et ordre des sections adaptés au produit. « Automatique » donne à chaque produit le thème de son type. Un produit peut aussi avoir son propre thème (fiche produit). La couleur principale ci-dessous ne sert qu’au thème Classique.</small></label>
+        <input type="hidden" id="rg_theme" data-k="${esc(K.theme)}" value="${esc(V[K.theme] || '')}"><div id="rgThB"></div></div>
       ${champ('band', 'Bandeau défilant du haut')}
       ${champ('coul', 'Couleur principale', 'Ex : #1736A6')}
       ${champ('logo', 'Logo (lien d’une image)', 'Facultatif')}
@@ -2679,6 +2727,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           sa.innerHTML = L.length ? '<option value="">Choisis la boutique</option>' + L.map(p => `<option value="${esc(p[k])}">${esc(p.nom)} · ${esc(p[k])}</option>`).join('') : '<option value="">Aucune autre boutique n’a encore de pixel</option>'; }
       });
     });
+    { const h = B.querySelector('#rg_theme'), z = B.querySelector('#rgThB');
+      const peint = () => { thPolices(); const k = h.value.trim().toLowerCase(), eff = k === 'auto' ? 'classique' : (thDef(k) ? k : 'classique');
+        z.innerHTML = `<button type="button" class="thcur" id="rgTh">${thMini(eff)}<span class="thci"><b>${esc(k === 'auto' ? 'Automatique selon le produit' : thNom(eff))}</b><small>${sub && !k ? 'Comme la principale' : 'Appliqué à toute la boutique'}</small></span><span class="thch">Changer</span></button>`;
+        z.querySelector('#rgTh').onclick = async () => { const t = await galerieThemes({cible: 'boutique', actuel: h.value.trim().toLowerCase()}); if (t !== null){ h.value = t; peint(); } }; };
+      if (h && z) peint(); }
     B.querySelector('#rgOk').onclick = async e => {
       const bt = e.currentTarget, val = {};
       B.querySelectorAll('[data-k]').forEach(i => val[i.dataset.k] = i.value.trim());
@@ -2689,7 +2742,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         else val[K[k]] = '';
       }
       bt.disabled = true; bt.textContent = 'Enregistrement…';
-      try { await bqAppel({action: 'reglagesSauver', code, valeurs: val}); o.remove(); toast('Réglages enregistrés'); }
+      try { await bqAppel({action: 'reglagesSauver', code, valeurs: val}); o.remove(); toast('Réglages enregistrés'); if (code === (BQ || '') && K.theme in val) window.REG_THEME = val[K.theme]; }
       catch(x){ bt.disabled = false; bt.textContent = 'Enregistrer'; alert('Impossible d’enregistrer : ' + x.message); }
     };
   }
@@ -5895,7 +5948,100 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     ['beaute', 'Beauté et soins', 'Crèmes, cheveux, maquillage, parfums'],
     ['maison', 'Maison et cuisine', 'Ustensiles, électroménager, rangement'],
     ['mode', 'Mode et accessoires', 'Vêtements, chaussures, montres, sacs'],
+    ['tech', 'Gadgets et tech', 'Écouteurs, montres connectées, accessoires téléphone, petits appareils'],
+    ['bebe', 'Bébé et enfants', 'Soins, jouets, accessoires pour bébé et enfants'],
     ['autre', 'Autre produit', 'Tout le reste']];
+  /* Thèmes de la page (comme les thèmes Shopify) : couleurs, titres, formes et ordre des sections selon le type de produit.
+     [clé, nom, ce qui change, couleur, fond, accent, police des titres, forme des boutons (px)] */
+  const THEMES_SITE = [
+    ['classique', 'Classique', 'La page actuelle de ta boutique, avec ta couleur principale.', '', '#F3F5FB', '#FFC93C', 'Inter', 14],
+    ['sante', 'Santé et bien-être', 'Sobre et rassurant. L’avis du professionnel passe en premier, puis les avis clients.', '#0E7C66', '#EEF7F4', '#F2B84B', 'Plus Jakarta Sans', 12],
+    ['beaute', 'Beauté et soins', 'Doux et élégant. Les photos des clientes et leurs avis passent en premier.', '#A23E62', '#FBF2EF', '#E7B49E', 'Playfair Display', 999],
+    ['maison', 'Maison et cuisine', 'Chaleureux. La description et l’utilisation du produit passent en premier.', '#B4532A', '#F7F1EA', '#F2C14E', 'Outfit', 10],
+    ['tech', 'Gadgets et tech', 'Net et précis. La démonstration et la description passent en premier.', '#2347E8', '#F1F4FA', '#00B8A0', 'Space Grotesk', 8],
+    ['mode', 'Mode et accessoires', 'Noir et or. Les photos portées par les clients passent en premier.', '#151515', '#F5F3EF', '#C9A227', 'DM Serif Display', 4],
+    ['bebe', 'Bébé et enfants', 'Tendre et rassurant pour les parents. Les avis des mamans passent en premier.', '#2F7BD8', '#F1F6FD', '#FFC94D', 'Nunito', 18]];
+  const thDef = k => THEMES_SITE.find(t => t[0] === k);
+  const thNom = k => (thDef(k) || [])[1] || 'Classique';
+  // Thème réellement affiché pour un produit : le sien, sinon celui de la boutique (« auto » = selon le type)
+  function thEffectif(theme, type){
+    if (thDef(theme)) return theme;
+    const b = String(window.REG_THEME != null ? window.REG_THEME : ((pubData && pubData.reglages) || {})['Thème de la boutique'] || '').trim().toLowerCase();
+    if (b === 'auto') return thDef(type) && type !== 'classique' ? type : 'classique';
+    return thDef(b) ? b : 'classique';
+  }
+  let thPolicesOk = false;
+  function thPolices(){
+    if (thPolicesOk) return; thPolicesOk = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Playfair+Display:wght@700&family=Outfit:wght@700&family=Space+Grotesk:wght@700&family=DM+Serif+Display&family=Nunito:wght@800&display=swap';
+    document.head.appendChild(l);
+  }
+  // Miniature d'une page dans le thème : bandeau, photo, titre dans la police du thème, prix, bouton
+  function thMini(k){
+    const t = thDef(k) || thDef('classique');
+    const coulSite = () => { const i = document.querySelector('[data-k="Couleur principale"]'), v = String((i && i.value) || ((pubData && pubData.reglages) || {})['Couleur principale'] || '').trim(); return /^#[0-9a-f]{3,8}$/i.test(v) ? v : '#1736A6'; };
+    const c = t[3] || coulSite();
+    // Couleurs en ligne : la miniature reste une page claire, même en mode sombre
+    return `<span class="thmini" style="--tc:${c};--tf:${t[4]};--ta:${t[5]};--tr:${Math.min(t[7], 99)}px;background-image:linear-gradient(#fff,#fff);border-color:#E3E6EF" aria-hidden="true"><i class="thm-h"></i><i class="thm-p"></i><b class="thm-t" style="font-family:'${t[6]}',Inter,sans-serif;color:#141A2E!important;-webkit-text-fill-color:#141A2E">Aa</b><i class="thm-l" style="background-image:linear-gradient(#D9DDE7,#D9DDE7)"></i><i class="thm-l c"></i><i class="thm-b"></i></span>`;
+  }
+  function thCarteChoix(theme, type, id){
+    thPolices();
+    const eff = thEffectif(theme, type), propre = !!thDef(theme);
+    return `<button type="button" class="thcur" id="${id}">${thMini(eff)}<span class="thci"><b>${esc(thNom(eff))}</b><small>${propre ? 'Choisi pour ce produit' : 'Thème de la boutique'}</small></span><span class="thch">Changer</span></button>`;
+  }
+  /* Galerie des thèmes : choisir, voir la vraie page en aperçu (mobile ou ordinateur), appliquer.
+     cible « produit » : rend la clé choisie ('' = thème de la boutique) ; « boutique » : rend la clé de la boutique. null = annulé. */
+  function galerieThemes(o){
+    thPolices();
+    return new Promise(ok => {
+      let sel = o.actuel || '', vue = 'mobile';
+      const ov = document.createElement('div'); ov.className = 'overlay thov';
+      const choix = o.cible === 'produit'
+        ? [['', 'Thème de la boutique', 'Suit le thème choisi dans Réglages → Apparence du site.']].concat(THEMES_SITE.map(t => [t[0], t[1], t[2]]))
+        : [['', 'Classique', 'La page actuelle de ta boutique, avec ta couleur principale.'], ['auto', 'Automatique selon le produit', 'Chaque produit prend le thème de son type (santé, beauté, maison…).']].concat(THEMES_SITE.filter(t => t[0] !== 'classique').map(t => [t[0], t[1], t[2]]));
+      const apercuDe = k => o.cible === 'produit' ? thEffectif(k, o.type) : (k === 'auto' ? 'classique' : (k || 'classique'));
+      const lien = () => (o.id ? lienProduit(o.id) : lienSite('')) + ((o.id ? lienProduit(o.id) : lienSite('')).includes('?') ? '&' : '?') + 'apercu=1&th=' + apercuDe(sel);
+      const peindre = () => {
+        ov.innerHTML = `<div class="detail thsheet" role="dialog" aria-modal="true" aria-label="Thèmes"><div class="grab"></div>
+          <h2>${o.cible === 'produit' ? 'Thème de cette page' : 'Thème de la boutique'}</h2>
+          <div class="thcorps"><div class="thliste">${choix.map(([k, n, d]) => `<button type="button" class="thit${k === sel ? ' on' : ''}" data-th="${esc(k)}">${thMini(apercuDe(k))}<span><b>${esc(n)}</b><small>${esc(d)}</small></span></button>`).join('')}</div>
+          <div class="thap">${o.id || o.cible === 'boutique' ? `<div class="seg thseg" role="radiogroup" aria-label="Voir comme"><button data-tv="mobile" class="${vue === 'mobile' ? 'on' : ''}">Mobile</button><button data-tv="ordi" class="${vue === 'ordi' ? 'on' : ''}">Ordinateur</button></div>
+            <div class="thstage ${vue}"><div class="thframe"><iframe title="Aperçu du thème" src="${esc(lien())}"></iframe></div></div>
+            <p class="tag">Aperçu réel de ${o.id ? 'la page' : 'la boutique'} dans ce thème. Rien n’est changé tant que tu n’appliques pas.</p>`
+            : `<p class="thvide">Enregistre d’abord la fiche une fois pour voir l’aperçu réel de la page dans chaque thème.</p>`}</div></div>
+          <div class="thpied"><button class="btn ghost" data-x data-thx>Annuler</button><button class="btn blue" data-thok>Appliquer ${esc((choix.find(c => c[0] === sel) || choix[0])[1])}</button></div></div>`;
+        ajuster(); requestAnimationFrame(ajuster);
+      };
+      const ajuster = () => { const f = ov.querySelector('.thframe'), i = f && f.querySelector('iframe'); if (!i) return;
+        if (vue === 'ordi'){ const W = 1280, k = Math.min(1, f.clientWidth / W); i.style.width = W + 'px'; i.style.height = (f.clientHeight / k) + 'px'; i.style.transform = `scale(${k})`; }
+        else { i.style.width = ''; i.style.height = ''; i.style.transform = ''; } };
+      const fin = v => { ov.remove(); removeEventListener('resize', ajuster); ok(v); };
+      ov.onclick = e => {
+        if (e.target === ov || e.target.closest('[data-thx]')) return fin(null);
+        if (e.target.closest('[data-thok]')) return fin(sel);
+        const it = e.target.closest('[data-th]'); if (it){ sel = it.dataset.th; peindre(); const n = ov.querySelector('.thit.on'); if (n && n.scrollIntoView) n.scrollIntoView({block: 'nearest', inline: 'nearest'}); return; }
+        const tv = e.target.closest('[data-tv]'); if (tv){ vue = tv.dataset.tv; peindre(); }
+      };
+      addEventListener('resize', ajuster);
+      document.body.appendChild(ov); peindre();
+      requestAnimationFrame(() => { const n = ov.querySelector('.thit.on'); if (n && n.scrollIntoView) n.scrollIntoView({block: 'nearest', inline: 'center'}); ajuster(); });
+    });
+  }
+  // L'IA lit le produit et choisit le thème qui fera le plus vendre (Groq d'abord, Gemini en secours : choix du serveur)
+  async function thIA(P){
+    const tx = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const consigne = 'Tu es un e-commerçant expert du paiement à la livraison en Afrique de l’Ouest. Choisis le thème de page qui fera le plus vendre ce produit. '
+      + 'Thèmes possibles : ' + THEMES_SITE.filter(t => t[0] !== 'classique').map(t => t[0] + ' (' + t[1] + ')').join(', ') + '. '
+      + 'Réponds seulement en JSON : {"theme":"clé"}.';
+    const contexte = 'Titre : ' + tx(P.nom) + '\nAccroche : ' + tx(P.accroche) + '\nDescription : ' + tx(P.description).slice(0, 1200);
+    const r = await callIA({type: 'ia', action: 'ia', mode: 'texte', rapide: true, contexte, consigne}, 90000);
+    if (r && r.sansCle) throw new Error('Branche d’abord ton assistant IA gratuit : Réglages → Assistant IA.');
+    if (r && r.ok === false) throw new Error(r.erreur || 'L’IA ne répond pas pour le moment.');
+    const J = voJSON(r && r.texte), k = String((J && J.theme) || (String(r && r.texte || '').match(/sante|beaute|maison|tech|mode|bebe/) || [])[0] || '').toLowerCase().trim();
+    if (!thDef(k) || k === 'classique') throw new Error('L’IA a mal répondu. Réessaie.');
+    return k;
+  }
   const PRUDENCE_DEF = 'Demandez l’avis de votre médecin ou pharmacien avant de commencer si vous :\n• êtes enceinte ou allaitez ;\n• suivez un traitement médical ;\n• avez une maladie des reins, du foie ou du cœur.\nNe pas dépasser la dose indiquée sur la boîte.';
   // Pages reliées (« même produit ») : même règle que le serveur (lien « base » ou même « groupe »)
   function memesPages(id){
@@ -6063,7 +6209,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       };
     });
   }
-  function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: ''}; }
+  function optionsVides(t){ return {type: t || '', theme: '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
       const ov = document.createElement('div'); ov.className = 'overlay';
@@ -6115,7 +6261,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
 
         <div class="card"><label class="lbl" for="eType">Type de produit</label><select class="field" id="eType">
           <option value="" ${P.options.type ? '' : 'selected'}>Non précisé</option>${TYPES_PRODUIT.map(([k, n]) => `<option value="${k}" ${P.options.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
-          <p class="tag" style="margin-top:6px">${P.options.type === 'sante' ? 'Produit de santé : la fiche affiche l’avis d’un professionnel et un conseil de prudence (plus bas).' : 'Choisis « Santé et bien-être » pour ajouter l’avis d’un professionnel et un conseil de prudence.'}</p></div>
+          <p class="tag" style="margin-top:6px">${P.options.type === 'sante' ? 'Produit de santé : la fiche affiche l’avis d’un professionnel et un conseil de prudence (plus bas).' : 'Choisis « Santé et bien-être » pour ajouter l’avis d’un professionnel et un conseil de prudence.'}</p>
+          <div class="iah thlab"><label class="lbl">Thème de la page</label><button class="iab" data-thia="1">L’IA choisit</button></div>
+          ${thCarteChoix(P.options.theme, P.options.type, 'eTheme')}</div>
 
         <div class="card iacard"><button class="ianote" data-ia="note"><span>${ICN.loupe}</span><div><b>Un client achèterait-il ?</b><small>Une note sur 10 et la liste de ce qu’il faut améliorer avant de publier</small></div></button></div>
 
@@ -6514,6 +6662,13 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
             dessiner(); } catch(e){ alert('Photo illisible : ' + e.message); } }; }
       { const b = ed.querySelector('#auPhU'); if (b) b.onclick = () => { const u = prompt('Colle le lien de la photo :'); if (u && /^https?:\/\//.test(u.trim())) maj(() => P.options.autorite.photo = u.trim())(); }; }
       { const b = ed.querySelector('#auPhX'); if (b) b.onclick = maj(() => P.options.autorite.photo = ''); }
+      { const b = ed.querySelector('#eTheme'); if (b) b.onclick = async () => { lire(); const t = await galerieThemes({cible: 'produit', actuel: P.options.theme || '', type: P.options.type, id: P.id, nom: P.nom}); if (t !== null) maj(() => { P.options.theme = t; })(); }; }
+      { const b = ed.querySelector('[data-thia]'); if (b) b.onclick = async () => { lire();
+        if (!String(P.nom || '').trim()){ toast('Écris d’abord le titre du produit'); return; }
+        b.disabled = true; b.textContent = 'L’IA réfléchit…';
+        try { const t = await thIA(P); if (t){ maj(() => { P.options.theme = t; })(); toast('Thème choisi par l’IA : ' + thNom(t) + '. Enregistre la fiche pour le mettre en ligne.'); } }
+        catch(e){ toast(e.message || 'L’IA ne répond pas pour le moment. Réessaie dans une minute.'); }
+        finally { if (b.isConnected){ b.disabled = false; b.textContent = 'L’IA choisit'; } } }; }
       { const b = ed.querySelector('#v3Add'); if (b) b.onclick = async () => { lire(); const V = await v3Atelier(P); if (V){ P.options.vue360 = V; sale = true; dessiner(); toast('Vue 360° prête : enregistre la fiche pour la mettre en ligne'); } }; }
       { const b = ed.querySelector('#v3Del'); if (b) b.onclick = async () => { if (await confirmer({titre: 'Retirer la vue 360° ?', texte: 'Elle disparaîtra de la page produit quand tu enregistreras la fiche.', ok: 'Retirer'})) maj(() => { delete P.options.vue360; })(); }; }
       { const pv = ed.querySelector('#v3Prev'); if (pv) v3Animer(pv, pv.querySelector('.v3psp')); }
@@ -7467,7 +7622,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '229';
+  const VERSION_APP = '230';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';

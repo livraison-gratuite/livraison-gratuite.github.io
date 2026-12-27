@@ -806,6 +806,42 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
 @keyframes okFond{to{opacity:1;transform:none}}
 @keyframes okTxt{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.okv .cr,.okv .ck{stroke-dashoffset:0;animation:none}.okv .fd,.okv h2,.okv p{opacity:1;transform:none;animation:none}}
+/* Thèmes par type de produit (choisis dans l'application) : couleurs, titres, formes et ordre des sections.
+   « classique » = aucun attribut : la page reste exactement comme avant. */
+body[data-th]{--rad:14px;--fh:"Inter",sans-serif;--fw:800}
+body[data-th] h1,body[data-th] section h2{font-family:var(--fh);font-weight:var(--fw)}
+body[data-th] .cta{border-radius:var(--rad)}
+body[data-th] .choice label{border-radius:min(var(--rad),14px)}
+body[data-th] header{box-shadow:0 2px 14px rgba(var(--mrgb),.07)}
+body[data-th] .valider{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,var(--main),var(--sun),var(--main),var(--sun)) border-box;background-size:100% 100%,300% 100%;box-shadow:0 8px 24px rgba(var(--mrgb),.12)}
+body[data-th] .valider .vdot,body[data-th] .valider .vprog i{background:var(--main)}
+body[data-th] .valider .vlab{color:var(--main)}
+body[data-th] .valider .vfl svg{stroke:var(--main)}
+body[data-th] .attn{animation-name:attnT}
+@keyframes attnT{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--mrgb),.45)}45%{transform:scale(1.035);box-shadow:0 0 0 10px rgba(var(--mrgb),0)}70%{transform:scale(1)}}
+body[data-th] .pbelow{display:flex;flex-direction:column}
+body[data-th] .pbelow>*{order:20}
+body[data-th] .pbelow>.strust{order:90}
+body[data-th] .pbelow>.nbz{order:95}
+/* Santé et bien-être : sobre et rassurant, l'avis du professionnel d'abord */
+body[data-th="sante"]{--main:#0E7C66;--mrgb:14,124,102;--sun:#F2B84B;--surface:#EEF7F4;--line:#DAE9E3;--ink:#10241F;--soft:#4D6962;--rad:12px;--fh:"Plus Jakarta Sans","Inter",sans-serif;--fw:800}
+body[data-th="sante"] .pbelow>.auto{order:1}body[data-th="sante"] .pbelow>.savis{order:2}body[data-th="sante"] .pbelow>.pcli{order:3}body[data-th="sante"] .pbelow>.sdesc{order:4}body[data-th="sante"] .pbelow>.sfaq{order:5}
+/* Beauté et soins : doux et élégant, les résultats des clientes d'abord */
+body[data-th="beaute"]{--main:#A23E62;--mrgb:162,62,98;--sun:#E7B49E;--surface:#FBF2EF;--line:#F0DED8;--ink:#2A1A20;--soft:#7A5F67;--rad:999px;--fh:"Playfair Display",Georgia,serif;--fw:700}
+body[data-th="beaute"] .pbelow>.pcli{order:1}body[data-th="beaute"] .pbelow>.savis{order:2}body[data-th="beaute"] .pbelow>.sdesc{order:3}body[data-th="beaute"] .pbelow>.sfaq{order:4}
+/* Maison et cuisine : chaleureux, l'utilisation du produit d'abord */
+body[data-th="maison"]{--main:#B4532A;--mrgb:180,83,42;--sun:#F2C14E;--surface:#F7F1EA;--line:#EADFD3;--ink:#2B211B;--soft:#6F6157;--rad:10px;--fh:"Outfit","Inter",sans-serif;--fw:700}
+body[data-th="maison"] .pbelow>.sdesc{order:1}body[data-th="maison"] .pbelow>.pcli{order:2}body[data-th="maison"] .pbelow>.savis{order:3}body[data-th="maison"] .pbelow>.sfaq{order:4}
+/* Gadgets et tech : net et précis, la démonstration d'abord */
+body[data-th="tech"]{--main:#2347E8;--mrgb:35,71,232;--sun:#00B8A0;--surface:#F1F4FA;--line:#DCE2EE;--ink:#0B1020;--soft:#56607A;--rad:8px;--fh:"Space Grotesk","Inter",sans-serif;--fw:700}
+body[data-th="tech"] .pbelow>.sdesc{order:1}body[data-th="tech"] .pbelow>.savis{order:2}body[data-th="tech"] .pbelow>.sfaq{order:3}body[data-th="tech"] .pbelow>.pcli{order:4}
+/* Mode et accessoires : noir et or, les photos portées d'abord */
+body[data-th="mode"]{--main:#151515;--mrgb:21,21,21;--sun:#C9A227;--surface:#F5F3EF;--line:#E6E1D8;--ink:#151515;--soft:#625D55;--rad:4px;--fh:"DM Serif Display",Georgia,serif;--fw:400}
+body[data-th="mode"] section h2{letter-spacing:.01em}
+body[data-th="mode"] .pbelow>.pcli{order:1}body[data-th="mode"] .pbelow>.savis{order:2}body[data-th="mode"] .pbelow>.sdesc{order:3}body[data-th="mode"] .pbelow>.sfaq{order:4}
+/* Bébé et enfants : tendre et rassurant pour les parents, l'avis des mamans d'abord */
+body[data-th="bebe"]{--main:#2F7BD8;--mrgb:47,123,216;--sun:#FFC94D;--surface:#F1F6FD;--line:#DCE7F6;--ink:#16243A;--soft:#5B6B82;--rad:18px;--fh:"Nunito","Inter",sans-serif;--fw:800}
+body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{order:2}body[data-th="bebe"] .pbelow>.pcli{order:3}body[data-th="bebe"] .pbelow>.sdesc{order:4}body[data-th="bebe"] .pbelow>.sfaq{order:5}
 </style>
 </head>
 <body>
@@ -998,6 +1034,26 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     }).join('');
   }
   const R = k => (D && D.reglages && D.reglages[k]) || '';
+  /* Thèmes : un produit peut avoir son thème ; sinon celui de la boutique (« auto » = selon le type du produit).
+     Vide ou « classique » = la page d'origine, inchangée. ?th=… sert à l'aperçu depuis l'application. */
+  const THEMES = {sante: 'Plus+Jakarta+Sans:wght@700;800', beaute: 'Playfair+Display:wght@600;700', maison: 'Outfit:wght@600;700',
+    tech: 'Space+Grotesk:wght@600;700', mode: 'DM+Serif+Display', bebe: 'Nunito:wght@700;800'};
+  const TH_APERCU = (new URLSearchParams(location.search).get('th') || '').toLowerCase();
+  function themeDe(P){
+    const ok = t => t === 'classique' || !!THEMES[t];
+    if (ok(TH_APERCU)) return TH_APERCU;
+    const p = String((P && P.theme) || '').toLowerCase(); if (ok(p)) return p;
+    const b = String(R('Thème de la boutique') || '').trim().toLowerCase();
+    if (b === 'auto') return P && THEMES[P.type] ? P.type : 'classique';
+    return ok(b) ? b : 'classique';
+  }
+  const thPolices = {};
+  function appliquerTheme(t){
+    if (!THEMES[t]){ delete document.body.dataset.th; return; }
+    document.body.dataset.th = t;
+    if (thPolices[t]) return; thPolices[t] = 1;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + THEMES[t] + '&display=swap'; document.head.appendChild(l);
+  }
   // Nom affiché : celui de la boutique du pays du client (pub multi-pays sur la boutique principale)
   let T_FORM = Date.now();   // anti-robot : un humain met plus de 3 secondes à remplir le formulaire
   const LEGAL = () => { const q = PV + 'n=' + encodeURIComponent(NOM()); return `<div class="fbadges"><span>${ico('camion')}Livraison gratuite</span><span>${ico('billet')}${ACOMPTE() ? 'Reste payé à la livraison' : 'Paiement à la livraison'}</span><span>${ico('cadenas')}Aucun paiement en ligne</span></div><nav class="legal"><a href="conditions.html?${q}">Conditions de vente</a><a href="confidentialite.html?${q}">Confidentialité et cookies</a></nav>`; };
@@ -1309,7 +1365,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       const tx = ACOMPTE() && /paiement|payer|payez/i.test(t) ? 'Une avance de ' + money(ACOMPTE(), (((D && D.pays) || []).find(x => x.code === country) || {}).devise || 'FCFA') + ', déduite de votre prix, puis le reste au livreur, produit en main.' : R(`Garantie ${i} – texte`);
       h += `<div>${n ? `<div class="e ic">${ico(n)}</div>` : `<div class="e">${esc(R(`Garantie ${i} – emoji`))}</div>`}<b>${esc(t)}</b><small>${esc(tx)}</small></div>`;
     }
-    return (h ? `<section><h2>Nos garanties</h2><div class="trust">${h}</div></section>` : '') + nb();
+    return (h ? `<section class="strust"><h2>Nos garanties</h2><div class="trust">${h}</div></section>` : '') + nb();
   }
   // Note importante (boutiques ABROMARKET) : jours de livraison, contact WhatsApp, conditions pour l'intérieur du pays
   const WA_NB = '2290150420757';
@@ -1346,6 +1402,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   /* ---------- Accueil ---------- */
   function renderHome(){
     document.body.className = 'home';
+    appliquerTheme(themeDe(null));
     const avail = D.pays.filter(p => D.produits.some(x => x.prix[p.code]));
     if (!country || !avail.some(p => p.code === country)) country = pickCountry(avail);
     const prods = D.produits.filter(x => x.prix[country]);
@@ -1446,6 +1503,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
   /* ---------- Page produit ---------- */
   function renderProduct(P){
     document.body.className = 'prod has-sticky' + (pageCourte() ? ' lp' : '');
+    appliquerTheme(themeDe(P));
     const avail = D.pays.filter(p => P.prix[p.code]);
     if (!country || !avail.some(p => p.code === country)) country = pickCountry(avail);
     const pays = D.pays.find(p => p.code === country);
@@ -1552,12 +1610,12 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
       <button type="button" class="lpmore" id="lpMore">En savoir plus sur ce produit</button>
       </div></div><div class="pbelow">
       ${autorite}
-      ${desc ? `<section><h2>Description</h2><div class="rich">${rich(P.description)}</div>
+      ${desc ? `<section class="sdesc"><h2>Description</h2><div class="rich">${rich(P.description)}</div>
         ${P.boite.length ? `<div class="box"><h3>Dans la boîte</h3><ul>${P.boite.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}</section>` : ''}
-      ${nAvis ? `<section><h2>Ils l'ont déjà reçu</h2><div class="reviews" id="revs" tabindex="0" aria-label="Avis des clients">${P.avis.map(a=>`<div class="review"><div class="rhead">${a.avatar?`<img class="rav" src="${esc(img(a.avatar))}" alt="" loading="lazy">`:`<span class="rav rini">${esc((a.nom||'C').trim().charAt(0).toUpperCase())}</span>`}<div><div class="who">${esc(a.nom)}${a.age?`<span class="rage">, ${esc(/an/i.test(a.age)?a.age:a.age+' ans')}</span>`:''}</div><div class="rs">${'★'.repeat(a.note)}${'☆'.repeat(5-a.note)}${a.verifie?' <span class="rok">' + ico('coche') + 'Achat vérifié</span>':''}</div></div></div>${(a.lieu||a.date)?`<div class="rlieu">${esc([a.lieu, a.date && 'commandé le ' + a.date].filter(Boolean).join(' · '))}</div>`:''}${a.texte?`<p>${esc(a.texte)}</p>`:''}${String(a.audio||'').split(/\s+/).filter(Boolean).map(audioAvis).join('')}${String(a.photo||'').split(/\s+/).filter(Boolean).length>1?`<div class="rphotos">${String(a.photo).split(/\s+/).filter(Boolean).map(u=>`<img src="${esc(img(u))}" alt="" loading="lazy">`).join('')}</div>`:a.photo?`<img src="${esc(img(a.photo))}" alt="" loading="lazy">`:''}${String(a.video||'').split(/\s+/).filter(Boolean).map(video).join('')}</div>`).join('')}</div>
+      ${nAvis ? `<section class="savis"><h2>Ils l'ont déjà reçu</h2><div class="reviews" id="revs" tabindex="0" aria-label="Avis des clients">${P.avis.map(a=>`<div class="review"><div class="rhead">${a.avatar?`<img class="rav" src="${esc(img(a.avatar))}" alt="" loading="lazy">`:`<span class="rav rini">${esc((a.nom||'C').trim().charAt(0).toUpperCase())}</span>`}<div><div class="who">${esc(a.nom)}${a.age?`<span class="rage">, ${esc(/an/i.test(a.age)?a.age:a.age+' ans')}</span>`:''}</div><div class="rs">${'★'.repeat(a.note)}${'☆'.repeat(5-a.note)}${a.verifie?' <span class="rok">' + ico('coche') + 'Achat vérifié</span>':''}</div></div></div>${(a.lieu||a.date)?`<div class="rlieu">${esc([a.lieu, a.date && 'commandé le ' + a.date].filter(Boolean).join(' · '))}</div>`:''}${a.texte?`<p>${esc(a.texte)}</p>`:''}${String(a.audio||'').split(/\s+/).filter(Boolean).map(audioAvis).join('')}${String(a.photo||'').split(/\s+/).filter(Boolean).length>1?`<div class="rphotos">${String(a.photo).split(/\s+/).filter(Boolean).map(u=>`<img src="${esc(img(u))}" alt="" loading="lazy">`).join('')}</div>`:a.photo?`<img src="${esc(img(a.photo))}" alt="" loading="lazy">`:''}${String(a.video||'').split(/\s+/).filter(Boolean).map(video).join('')}</div>`).join('')}</div>
         ${nAvis > 1 ? `<div class="rdots" id="rdots">${P.avis.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div>` : ''}</section>` : ''}
       ${photosClients(P)}
-      ${P.faq.length ? `<section><h2>Questions fréquentes</h2>${P.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(ACOMPTE() && /pa(ie|y)\w*\b.*avant/i.test(f.q) ? 'Seulement une avance de ' + money(ACOMPTE(), pays.devise) + ' par Mobile Money, avant le départ du livreur. Elle est déduite de votre prix : le reste se paie au livreur, quand il vous remet le produit.' : f.r)}</p></details>`).join('')}</section>` : ''}
+      ${P.faq.length ? `<section class="sfaq"><h2>Questions fréquentes</h2>${P.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(ACOMPTE() && /pa(ie|y)\w*\b.*avant/i.test(f.q) ? 'Seulement une avance de ' + money(ACOMPTE(), pays.devise) + ' par Mobile Money, avant le départ du livreur. Elle est déduite de votre prix : le reste se paie au livreur, quand il vous remet le produit.' : f.r)}</p></details>`).join('')}</section>` : ''}
       ${trust()}
       </div>
       <footer><a href="${ACCUEIL}">← Voir tous nos produits</a><br>${LEGAL()}© ${new Date().getFullYear()} ${esc(NOM())}</footer></div>
