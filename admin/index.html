@@ -576,6 +576,16 @@ html.ordi .adgrid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:
 .v-up{background:#ECF2FF;color:#1D4ED8}
 .adjr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field.bad{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.14)}
+/* Vue 360° dans la fiche produit */
+.v3guide{margin:10px 0 2px 18px;font-size:14px;line-height:1.5;color:var(--ink)}.v3guide li{margin:4px 0}
+.v3ok{background:var(--okbg);color:#0B6B35;padding:3px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.v3prev{margin-top:12px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(110% 85% at 50% 22%,#FFFFFF 0%,#F2F4F9 58%,#E4E8F0 100%);display:grid;place-items:center;aspect-ratio:1/1;max-height:340px;overflow:hidden}
+.v3psp{height:82%;max-width:80%;background-repeat:no-repeat;opacity:0;transition:opacity .5s}.v3prev.pret .v3psp{opacity:1}
+.v3vid{border-radius:14px;overflow:hidden;background:#000;margin-top:10px;max-height:46vh;display:grid;place-items:center}.v3vid video{max-width:100%;max-height:46vh;display:block}
+.v3rg{width:100%;margin:6px 0 2px;accent-color:var(--main)}
+.v3chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px}.v3chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--main)}.v3chk b{display:block;font-size:15px}.v3chk small{display:block;color:var(--soft);font-size:13px;margin-top:2px;line-height:1.4}
+.v3prog{margin-top:12px;padding:12px;border-radius:14px;background:var(--surface)}.v3prog b{display:block;font-size:14px}.v3prog i{display:block;height:6px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}.v3prog em{display:block;height:100%;background:var(--main);border-radius:inherit;transition:width .3s}.v3prog small{color:var(--soft);font-size:12.5px}
+
 html.ordi .fbtop{background:#0A1A3F}
 .ptpubaide{margin:-2px 0 10px;font-size:13.5px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ptpubaide button{font-weight:800;color:var(--main);font-size:13.5px}
 .apguide{background:var(--surface);border-radius:14px;padding:12px 14px;margin-top:10px}.apguide ol{margin:8px 0 6px 18px;font-size:14.5px;line-height:1.5}.apguide li{margin-bottom:8px}
@@ -5910,6 +5920,144 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       fini([...m.querySelectorAll('.mmliste input:checked')].map(i => i.value)); fermer(); };
     document.body.appendChild(m);
   }
+  /* ---------- Vue 360° : vidéo du produit → 24 images détourées → une planche (comme un GIF qui tourne) ---------- */
+  const V3_N = 24, V3_COLS = 6, V3_H = 540;
+  const V3_DONNEES = ['https://staticimgly.com/@imgly/background-removal-data/1.4.5/dist/', 'https://unpkg.com/@imgly/background-removal-data@1.4.5/dist/'];
+  const v3Lien = u => { const m = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return m ? 'https://lh3.googleusercontent.com/d/' + (m[1] || m[2]) : String(u || ''); };
+  // Aperçu qui tourne (même rendu que sur la page produit)
+  function v3Animer(boite, sp){
+    const n = +boite.dataset.n, c = +boite.dataset.c, r = Math.ceil(n / c); let i = 0, t0 = 0;
+    sp.style.aspectRatio = boite.dataset.w + '/' + boite.dataset.h;
+    const im = new Image(); im.onload = () => { sp.style.backgroundImage = `url("${boite.dataset.u}")`; sp.style.backgroundSize = (c * 100) + '% ' + (r * 100) + '%'; boite.classList.add('pret');
+      const tour = t => { if (!sp.isConnected) return; requestAnimationFrame(tour); if (t - t0 < 1000 / 7) return; t0 = t; i = (i + 1) % n;
+        sp.style.backgroundPosition = (c > 1 ? (i % c) / (c - 1) * 100 : 0) + '% ' + (r > 1 ? Math.floor(i / c) / (r - 1) * 100 : 0) + '%'; };
+      requestAnimationFrame(tour); };
+    im.onerror = () => { boite.innerHTML = '<p class="tag">Aperçu indisponible pour le moment (la photo met parfois quelques minutes à être disponible chez Google).</p>'; };
+    im.src = boite.dataset.u;
+  }
+  let v3Lib = null;
+  async function v3Detourer(blob, progres){
+    if (!v3Lib) v3Lib = await import('./lib/bgr.min.mjs');
+    let derniere = null;
+    for (const pp of V3_DONNEES){
+      try { return await v3Lib.removeBackground(blob, {publicPath: pp, model: 'small', output: {format: 'image/png'},
+        progress: (k, a, b) => { if (/fetch/.test(k) && b) progres && progres('Téléchargement de l’outil de détourage (une seule fois) : ' + Math.round(a / b * 100) + ' %'); }}); }
+      catch(e){ derniere = e; }
+    }
+    throw derniere || new Error('Détourage impossible');
+  }
+  // Détourage propre : on garde le produit (la plus grande forme), on bouche ses trous (étiquette blanche…) avec les vrais pixels,
+  // on efface les petites taches du fond, et on garde un bord doux de 2 px
+  function v3Nettoyer(px, A, w, h){
+    const N = w * h, pile = new Int32Array(N);
+    // Érosion / dilatation rapides (fenêtre carrée de rayon r)
+    const morph = (M, r, dil) => { const T = new Uint8Array(N), R = new Uint8Array(N), lim = dil ? 0 : 2 * r + 1;
+      for (let y = 0; y < h; y++){ let c = 0; const o = y * w; for (let x = -r; x < w; x++){ if (x + r < w) c += M[o + x + r]; if (x - r - 1 >= 0) c -= M[o + x - r - 1]; if (x >= 0){ const n = Math.min(w - 1, x + r) - Math.max(0, x - r) + 1; T[o + x] = dil ? (c > 0 ? 1 : 0) : (c === n ? 1 : 0); } } }
+      for (let x = 0; x < w; x++){ let c = 0; for (let y = -r; y < h; y++){ if (y + r < h) c += T[(y + r) * w + x]; if (y - r - 1 >= 0) c -= T[(y - r - 1) * w + x]; if (y >= 0){ const n = Math.min(h - 1, y + r) - Math.max(0, y - r) + 1; R[y * w + x] = dil ? (c > 0 ? 1 : 0) : (c === n ? 1 : 0); } } }
+      return R; };
+    let M = new Uint8Array(N); for (let i = 0; i < N; i++) M[i] = A[i * 4 + 3] > 128 ? 1 : 0;
+    M = morph(morph(M, 3, false), 3, true);   // coupe les fils et les taches qui touchent le produit
+    // On ne garde que la plus grande forme : le produit
+    const lab = new Int32Array(N).fill(-1); let meilleur = -1, taille = 0, id = 0;
+    for (let i = 0; i < N; i++){ if (!M[i] || lab[i] >= 0) continue; let n = 0, sp = 0; pile[sp++] = i; lab[i] = id;
+      while (sp){ const p = pile[--sp]; n++; const x = p % w, y = (p / w) | 0;
+        if (x > 0 && M[p - 1] && lab[p - 1] < 0){ lab[p - 1] = id; pile[sp++] = p - 1; } if (x < w - 1 && M[p + 1] && lab[p + 1] < 0){ lab[p + 1] = id; pile[sp++] = p + 1; }
+        if (y > 0 && M[p - w] && lab[p - w] < 0){ lab[p - w] = id; pile[sp++] = p - w; } if (y < h - 1 && M[p + w] && lab[p + w] < 0){ lab[p + w] = id; pile[sp++] = p + w; } }
+      if (n > taille){ taille = n; meilleur = id; } id++; }
+    for (let i = 0; i < N; i++) M[i] = lab[i] === meilleur ? 1 : 0;
+    const F = morph(morph(M, 5, true), 5, false);   // referme les petites ouvertures du contour
+    // Fond extérieur = ce qui touche le bord ; tout ce qui est entouré par le produit en fait partie (étiquette blanche, reflets…)
+    const ext = new Uint8Array(N); let sp = 0;
+    const pousse = p => { if (!F[p] && !ext[p]){ ext[p] = 1; pile[sp++] = p; } };
+    for (let x = 0; x < w; x++){ pousse(x); pousse((h - 1) * w + x); } for (let y = 0; y < h; y++){ pousse(y * w); pousse(y * w + w - 1); }
+    while (sp){ const p = pile[--sp], x = p % w, y = (p / w) | 0; if (x > 0) pousse(p - 1); if (x < w - 1) pousse(p + 1); if (y > 0) pousse(p - w); if (y < h - 1) pousse(p + w); }
+    const dedans = new Uint8Array(N); for (let i = 0; i < N; i++) dedans[i] = ext[i] ? 0 : 1;
+    const bord = morph(dedans, 2, true);   // bande douce de 2 px autour, avec la transparence d'origine
+    for (let i = 0; i < N; i++){ const a = A[i * 4 + 3]; px[i * 4 + 3] = dedans[i] ? 255 : (bord[i] && a > 40 ? a : 0); }
+  }
+  const v3Bloc = (cv, type, q) => new Promise(ok => cv.toBlob(ok, type, q));
+  async function v3Fabriquer(video, deb, fin, detourer, progres){
+    const vw = video.videoWidth, vh = video.videoHeight; if (!vw || !vh) throw new Error('Vidéo illisible sur ce téléphone');
+    const ech = Math.min(1, 640 / Math.max(vw, vh)), w = Math.round(vw * ech), h = Math.round(vh * ech);
+    const c0 = document.createElement('canvas'); c0.width = w; c0.height = h; const g0 = c0.getContext('2d', {willReadFrequently: true});
+    const aller = t => new Promise((ok, ko) => { const to = setTimeout(() => ko(new Error('La vidéo ne répond pas')), 8000); video.onseeked = () => { clearTimeout(to); ok(); }; video.currentTime = Math.min(t, video.duration - .05); });
+    const images = [], boites = [];
+    for (let k = 0; k < V3_N; k++){
+      progres(`Image ${k + 1} sur ${V3_N}` + (detourer ? ' : détourage du produit…' : '…'), k / V3_N);
+      await aller(deb + (fin - deb) * k / V3_N);
+      g0.clearRect(0, 0, w, h); g0.drawImage(video, 0, 0, w, h);
+      let bm;
+      if (detourer){ const orig = g0.getImageData(0, 0, w, h); const sortie = await v3Detourer(await v3Bloc(c0, 'image/png'), m => progres(m, k / V3_N));
+        const sb = await createImageBitmap(sortie); g0.clearRect(0, 0, w, h); g0.drawImage(sb, 0, 0, w, h); sb.close && sb.close();
+        const A = g0.getImageData(0, 0, w, h).data; v3Nettoyer(orig.data, A, w, h); g0.putImageData(orig, 0, 0); bm = await createImageBitmap(c0); }
+      else bm = await createImageBitmap(c0);
+      // Contour réel du produit (pixels visibles) pour le recadrer pareil sur toutes les images
+      let bx = {x0: 0, y0: 0, x1: w, y1: h};
+      if (detourer){ const d = g0.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = 0, y1 = 0;
+        for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 40){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 > x0) bx = {x0, y0, x1, y1}; }
+      images.push(bm); boites.push(bx);
+    }
+    progres('Assemblage de la vue 360°…', .97);
+    const U = boites.reduce((a, b) => ({x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1)}));
+    const pad = Math.round(Math.max(U.x1 - U.x0, U.y1 - U.y0) * .05);
+    const X0 = Math.max(0, U.x0 - pad), Y0 = Math.max(0, U.y0 - pad), X1 = Math.min(w, U.x1 + pad), Y1 = Math.min(h, U.y1 + pad), bw = X1 - X0, bh = Y1 - Y0;
+    let fh = Math.min(V3_H, Math.round(bh * 1.6)), fw = Math.round(bw * fh / bh); if (fw > 640){ fw = 640; fh = Math.round(bh * fw / bw); }
+    const rows = Math.ceil(V3_N / V3_COLS), pl = document.createElement('canvas'); pl.width = fw * V3_COLS; pl.height = fh * rows;
+    const g = pl.getContext('2d'); g.imageSmoothingQuality = 'high';
+    images.forEach((bm, k) => { g.drawImage(bm, X0 * bm.width / w, Y0 * bm.height / h, bw * bm.width / w, bh * bm.height / h, (k % V3_COLS) * fw, Math.floor(k / V3_COLS) * fh, fw, fh); bm.close && bm.close(); });
+    let blob = await v3Bloc(pl, 'image/webp', .8); if (!blob || blob.type !== 'image/webp') blob = await v3Bloc(pl, 'image/png');
+    return {blob, n: V3_N, cols: V3_COLS, fw, fh};
+  }
+  // Atelier : choisir la vidéo, régler le tour, détourer, vérifier, puis envoyer
+  function v3Atelier(P){
+    return new Promise(async fini => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*';
+      const fichier = await new Promise(ok => { inp.onchange = () => ok(inp.files[0] || null); inp.click(); setTimeout(() => { if (!inp.files.length) document.addEventListener('focus', () => setTimeout(() => ok(inp.files[0] || null), 600), {once: true, capture: true}); }, 400); });
+      if (!fichier) return fini(null);
+      const url = URL.createObjectURL(fichier);
+      const o = feuille(`<h2>Vue 360° du produit</h2><p class="sub">Règle le début et la fin pour garder <b>exactement un tour</b> du produit.</p>
+        <div class="v3vid"><video id="v3V" src="${url}" muted playsinline preload="auto"></video></div>
+        <label class="lbl" for="v3D">Début du tour : <b id="v3Dt">0 s</b></label><input type="range" id="v3D" min="0" max="1" step="0.05" value="0" class="v3rg">
+        <label class="lbl" for="v3F">Fin du tour : <b id="v3Ft">–</b></label><input type="range" id="v3F" min="0" max="1" step="0.05" value="1" class="v3rg">
+        <label class="v3chk"><input type="checkbox" id="v3Det" checked><span><b>Détourer le produit</b><small>Enlève le fond pour garder le produit seul. La première fois, l’outil se télécharge (environ 55 Mo, en Wi-Fi si possible).</small></span></label>
+        <div id="v3Zone"></div>
+        <button class="btn blue" id="v3Go" style="margin-top:12px">Préparer la vue 360°</button>
+        <button class="btn ghost" id="v3X" style="margin-top:8px">Annuler</button>`);
+      o.style.zIndex = 60;   // au-dessus de la fiche produit
+      const v = o.querySelector('#v3V'), D = o.querySelector('#v3D'), F = o.querySelector('#v3F'), zone = o.querySelector('#v3Zone'), go = o.querySelector('#v3Go');
+      const quitter = val => { URL.revokeObjectURL(url); o.remove(); fini(val); };
+      o.onclick = e => { if (e.target === o) quitter(null); }; o.querySelector('#v3X').onclick = () => quitter(null);
+      const sec = x => (Math.round(x * 10) / 10).toString().replace('.', ',') + ' s';
+      v.addEventListener('loadedmetadata', () => { const d = v.duration || 1; D.max = F.max = d.toFixed(2); F.value = d.toFixed(2); o.querySelector('#v3Ft').textContent = sec(d); v.currentTime = 0; });
+      const regle = (el, lab) => { el.oninput = () => { if (+D.value >= +F.value - .5){ if (el === D) D.value = Math.max(0, +F.value - .5); else F.value = Math.min(+F.max, +D.value + .5); }
+        o.querySelector(lab).textContent = sec(+el.value); v.currentTime = +el.value; }; };
+      regle(D, '#v3Dt'); regle(F, '#v3Ft');
+      go.onclick = async () => {
+        go.disabled = true; D.disabled = F.disabled = true;
+        zone.innerHTML = '<div class="v3prog"><b id="v3Pm">Préparation…</b><i><em id="v3Pb" style="width:0%"></em></i><small>Garde l’application ouverte pendant la préparation (environ 1 minute).</small></div>';
+        const pm = o.querySelector('#v3Pm'), pb = o.querySelector('#v3Pb');
+        const progres = (m, x) => { if (m) pm.textContent = m; if (x != null) pb.style.width = Math.round(x * 100) + '%'; };
+        try {
+          const R = await v3Fabriquer(v, +D.value, +F.value, o.querySelector('#v3Det').checked, progres);
+          const apercu = URL.createObjectURL(R.blob); progres('Voici ta vue 360°. Elle te plaît ?', 1);
+          zone.innerHTML = `<div class="v3prev" id="v3Res" data-u="${apercu}" data-n="${R.n}" data-c="${R.cols}" data-w="${R.fw}" data-h="${R.fh}"><div class="v3psp"></div></div>
+            <p class="tag" style="margin-top:6px">Le fond doit avoir disparu et le produit doit tourner sans sauter. Sinon, refais une vidéo en suivant les conseils (fond uni, téléphone posé, produit non caché).</p>`;
+          v3Animer(zone.querySelector('#v3Res'), zone.querySelector('.v3psp'));
+          go.disabled = false; go.textContent = 'Utiliser cette vue 360°';
+          go.onclick = async () => {
+            go.disabled = true; go.innerHTML = '<span class="spin spin-s"></span> Envoi…';
+            try {
+              const b64 = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = ko; fr.readAsDataURL(R.blob); });
+              let lien = null;
+              for (let e = 0; e < 4 && !lien; e++){ try { lien = (await call({type: 'produits', action: 'image', b64, mime: R.blob.type, nom: (P.nom || 'produit') + ' vue 360'})).url; } catch(x){ if (e === 3) throw x; await new Promise(r => setTimeout(r, 3000)); } }
+              URL.revokeObjectURL(apercu); quitter({url: lien, n: R.n, cols: R.cols, fw: R.fw, fh: R.fh});
+            } catch(x){ go.disabled = false; go.textContent = 'Échec de l’envoi : réessayer'; alert('Raison : ' + x.message); }
+          };
+        } catch(e){ zone.innerHTML = `<p class="pterr">${esc(/memory|mémoire/i.test(e.message) ? 'Le téléphone manque de mémoire : ferme les autres applications et réessaie.' : 'Préparation impossible : ' + e.message)}</p>`; go.disabled = false; D.disabled = F.disabled = false; go.textContent = 'Réessayer'; }
+      };
+    });
+  }
   function optionsVides(t){ return {type: t || '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
@@ -6019,6 +6167,13 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         <div class="card"><div class="iah"><h3>Avantages</h3><button class="iab" data-ia="avantages">Rédiger</button></div><textarea class="field" id="eAv" rows="4" placeholder="Un avantage par ligne">${esc(P.avantages)}</textarea>
           <div class="iah"><label class="lbl" for="eBo">Dans la boîte</label><button class="iab" data-ia="boite">Rédiger</button></div><textarea class="field" id="eBo" rows="2" placeholder="Un élément par ligne">${esc(P.boite)}</textarea>
           <label class="lbl" for="eSt">Compteur « Plus que 3 → 2 → 1 en stock »</label><select class="field" id="eSt">${/^(non|0|cach)/i.test(String(P.stock || '').trim()) ? '<option value="">Afficher sur ce produit</option><option value="NON" selected>Cacher sur ce produit</option>' : `<option value="${esc(P.stock || '')}" selected>Afficher sur ce produit</option><option value="NON">Cacher sur ce produit</option>`}</select></div>
+
+        <div class="card v3card"><div class="iah"><h3>Vue 360° du produit</h3>${P.options.vue360 && P.options.vue360.url ? '<span class="tag v3ok">Ajoutée</span>' : ''}</div>
+          <p class="tag">Sur la page produit, juste sous le bouton de commande : ton produit seul, détouré, qui tourne sur lui-même, avec ses avantages qui apparaissent autour. Le client voit exactement ce qu’il va recevoir.</p>
+          ${P.options.vue360 && P.options.vue360.url ? `<div class="v3prev" id="v3Prev" data-u="${esc(v3Lien(P.options.vue360.url))}" data-n="${P.options.vue360.n}" data-c="${P.options.vue360.cols}" data-w="${P.options.vue360.fw}" data-h="${P.options.vue360.fh}"><div class="v3psp"></div></div>
+          <div class="addrow"><button id="v3Add">Refaire avec une autre vidéo</button><button id="v3Del" class="danger">Retirer</button></div>`
+          : `<ol class="v3guide"><li>Pose le produit sur une table, devant un mur ou un drap <b>uni</b>, d’une couleur <b>différente du produit</b> (fond foncé pour un produit clair, fond clair pour un produit foncé).</li><li>Pose ton téléphone (ne le tiens pas) et filme <b>5 à 15 secondes</b> pendant que le produit fait <b>un tour complet</b>. Le mieux : pose-le sur une assiette que tu fais tourner doucement, sans le cacher avec la main.</li><li>Choisis la vidéo ici : l’application détoure le produit et prépare la vue 360° toute seule.</li></ol>
+          <div class="addrow"><button id="v3Add">+ Choisir la vidéo du produit</button></div>`}</div>
 
         <div class="card"><div class="iah"><h3>Questions fréquentes</h3><button class="iab" data-ia="faq">Rédiger</button></div>
           ${faq.map((f, i) => `<div class="blk"><div class="blkh"><span>Question ${i + 1}</span><button data-fx="${i}" aria-label="Supprimer">✕</button></div><input class="field" data-fq="${i}" value="${esc(f.q)}" placeholder="Question"><textarea class="field" data-fr="${i}" rows="2" placeholder="Réponse" style="margin-top:6px">${esc(f.r)}</textarea></div>`).join('')}
@@ -6354,6 +6509,9 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
             dessiner(); } catch(e){ alert('Photo illisible : ' + e.message); } }; }
       { const b = ed.querySelector('#auPhU'); if (b) b.onclick = () => { const u = prompt('Colle le lien de la photo :'); if (u && /^https?:\/\//.test(u.trim())) maj(() => P.options.autorite.photo = u.trim())(); }; }
       { const b = ed.querySelector('#auPhX'); if (b) b.onclick = maj(() => P.options.autorite.photo = ''); }
+      { const b = ed.querySelector('#v3Add'); if (b) b.onclick = async () => { lire(); const V = await v3Atelier(P); if (V){ P.options.vue360 = V; sale = true; dessiner(); toast('Vue 360° prête : enregistre la fiche pour la mettre en ligne'); } }; }
+      { const b = ed.querySelector('#v3Del'); if (b) b.onclick = async () => { if (await confirmer({titre: 'Retirer la vue 360° ?', texte: 'Elle disparaîtra de la page produit quand tu enregistreras la fiche.', ok: 'Retirer'})) maj(() => { delete P.options.vue360; })(); }; }
+      { const pv = ed.querySelector('#v3Prev'); if (pv) v3Animer(pv, pv.querySelector('.v3psp')); }
       ed.querySelectorAll('[data-amx]').forEach(b => b.onclick = maj(() => { const [i, c] = b.dataset.amx.split('|'); P.avis[+i][c] = ''; }));
       ed.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '✓ Lien copié'; } catch(e){ prompt('Copie ce lien :', b.dataset.copy); } });
       ed.querySelectorAll('input, textarea, select').forEach(i => i.addEventListener('input', () => sale = true));
@@ -7304,7 +7462,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '227';
+  const VERSION_APP = '228';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   function statsVilles(){
     let per = 30, axe = 'ville';

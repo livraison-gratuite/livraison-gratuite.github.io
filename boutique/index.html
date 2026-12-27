@@ -102,33 +102,34 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .slides img{flex:0 0 100%;width:100%;height:auto;max-height:82vh;object-fit:contain;scroll-snap-align:center;background:#fff}
 /* Toutes les photos dans le même cadre carré : plus de bandes blanches au-dessus et au-dessous */
 .slides img{aspect-ratio:1/1;height:auto}
-.v3d{flex:0 0 100%;width:100%;aspect-ratio:1/1;max-height:82vh;position:relative;overflow:hidden;scroll-snap-align:center;background:radial-gradient(120% 90% at 50% 18%,#FFFFFF 0%,#F3F5FA 55%,#E6EAF2 100%);isolation:isolate}
-.v3d-halo{position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--main) 22%,transparent) 0%,transparent 68%);filter:blur(6px);z-index:-1;animation:v3dHalo 9s ease-in-out infinite}
-.v3d-scene{position:absolute;inset:0;display:grid;place-items:center;perspective:1000px;perspective-origin:50% 40%}
-.v3d-obj{position:relative;width:60%;transform-style:preserve-3d;animation:v3dTour 9s ease-in-out infinite;will-change:transform}
-.v3d-obj::before{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,#C9CED9,#9EA5B4);transform:translateZ(-12px)}
-.v3d-obj img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -18px rgba(20,26,46,.35),0 12px 24px -12px rgba(20,26,46,.25);transform:translateZ(0)}
-.v3d-reflet{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 60%);background-size:260% 100%;mix-blend-mode:soft-light;animation:v3dReflet 9s ease-in-out infinite;transform:translateZ(1px)}
-.v3d-sol{position:absolute;left:50%;bottom:9%;width:50%;height:6%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,26,46,.28),transparent);animation:v3dSol 9s ease-in-out infinite}
-@keyframes v3dTour{0%,100%{transform:rotateY(-24deg) rotateX(7deg) translateY(0)}25%{transform:rotateY(0) rotateX(4deg) translateY(-7px)}50%{transform:rotateY(24deg) rotateX(7deg) translateY(0)}75%{transform:rotateY(0) rotateX(4deg) translateY(-7px)}}
-@keyframes v3dSol{0%,50%,100%{transform:translateX(-50%) scale(1);opacity:1}25%,75%{transform:translateX(-50%) scale(.88);opacity:.75}}
-@keyframes v3dReflet{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
-@keyframes v3dHalo{0%,100%{opacity:.85}50%{opacity:1}}
-.v3d-tags{list-style:none;margin:0;padding:0}
-.v3d-tags li{position:absolute;display:none;align-items:center;gap:8px;max-width:47%;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(255,255,255,.93);border:1px solid rgba(20,26,46,.07);box-shadow:0 10px 28px -10px rgba(20,26,46,.28),0 2px 6px rgba(20,26,46,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 13px/1.25 "Inter",sans-serif;color:var(--ink);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-.v3d-tags li i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--main);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--main) 40%,transparent)}
-.v3d-tags li i svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.v3d-tags li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.v3d-tags li.s0,.v3d-tags li.s1,.v3d-tags li.s2,.v3d-tags li.s3{display:flex}
-.v3d-tags li.s0{left:4%;top:7%}.v3d-tags li.s1{right:4%;top:24%}.v3d-tags li.s2{left:4%;bottom:22%}.v3d-tags li.s3{right:4%;bottom:7%}
-.v3d-tags li.in{opacity:1;transform:none;animation:v3dFlotte 5s ease-in-out infinite}
-.v3d-tags li.s1.in,.v3d-tags li.s3.in{animation-delay:-2.5s!important}
-.v3d-tags li.out{opacity:0;transform:translateY(-8px) scale(.96)}
-@keyframes v3dFlotte{0%,100%{translate:0 0}50%{translate:0 -4px}}
-.thumbs .v3dth{position:relative}.thumbs .v3dth b{position:absolute;right:3px;bottom:3px;padding:1px 5px;border-radius:6px;background:rgba(20,26,46,.82);color:#fff;font:700 10px/1.4 "Inter",sans-serif;letter-spacing:.04em}
-body.lp.v3d-on .perks.top{display:none}
-@media (min-width:1000px){.v3d-tags li{font-size:14px;padding:10px 14px 10px 10px}.v3d-tags li i{flex-basis:24px;width:24px;height:24px}}
-@media (prefers-reduced-motion:reduce){.v3d-obj,.v3d-reflet,.v3d-sol,.v3d-halo,.v3d-tags li.in{animation:none}.v3d-obj{transform:rotateY(-12deg) rotateX(5deg)}}
+/* Vue 360° du produit (sous le bouton de commande) */
+.v3s{margin:26px 18px 6px}
+.v3h{text-align:center;margin-bottom:12px}
+.v3k{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--main) 10%,#fff);color:var(--main);font:700 12px/1.2 "Inter",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.v3k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v3h h2{font-size:21px;font-weight:800;margin-top:8px;letter-spacing:-.01em}
+.v3stage{position:relative;aspect-ratio:1/1;max-height:560px;margin:0 auto;border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(110% 85% at 50% 22%,#FFFFFF 0%,#F2F4F9 58%,#E4E8F0 100%);border:1px solid var(--line);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.v3halo{position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--main) 20%,transparent),transparent 68%);z-index:-1}
+.v3sol{position:absolute;left:50%;bottom:10%;width:46%;height:5.5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,26,46,.26),transparent);z-index:-1}
+.v3sp{position:relative;z-index:1;background-repeat:no-repeat;cursor:grab;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none;filter:drop-shadow(0 18px 22px rgba(20,26,46,.16))}
+.v3stage.pret .v3sp{opacity:1;transform:none}
+.v3stage.touche .v3sp{cursor:grabbing}
+.v3t{list-style:none;margin:0;padding:0}
+.v3t li{position:absolute;display:none;align-items:center;gap:8px;max-width:42%;padding:7px 11px 7px 7px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid rgba(20,26,46,.07);box-shadow:0 10px 26px -10px rgba(20,26,46,.3),0 2px 6px rgba(20,26,46,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12.5px/1.25 "Inter",sans-serif;color:var(--ink);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);z-index:2}
+.v3t li i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--main);display:grid;place-items:center;box-shadow:0 3px 8px color-mix(in srgb,var(--main) 40%,transparent)}
+.v3t li i svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.v3t li span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.v3t li.s0,.v3t li.s1,.v3t li.s2,.v3t li.s3{display:flex}
+.v3t li.s0{left:3%;top:5%}.v3t li.s1{right:3%;top:27%}.v3t li.s2{left:3%;bottom:30%}.v3t li.s3{right:3%;bottom:12%}
+.v3t li.in{opacity:1;transform:none}
+.v3t li.out{opacity:0;transform:translateY(-8px) scale(.96)}
+.v3main{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;font:600 12px/1 "Inter",sans-serif;color:var(--soft);opacity:.9;white-space:nowrap;z-index:1;transition:opacity .4s}
+.v3main svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:v3Doigt 2.4s ease-in-out infinite}
+.v3stage.touche .v3main{opacity:0}
+@keyframes v3Doigt{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@media (max-width:520px){.v3t li{font-size:12px;max-width:44%;gap:7px}.v3t li i{flex-basis:20px;width:20px;height:20px}}
+@media (min-width:1000px){.v3s{margin:30px 0 8px}.v3t li{font-size:14px;padding:10px 14px 10px 10px}}
+@media (prefers-reduced-motion:reduce){.v3main svg{animation:none}.v3sp,.v3t li{transition:none}}
 .dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
 .dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s}
 .dots span.on{background:var(--main)}
@@ -1279,7 +1280,9 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     micro: '<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/>',
     colis: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
     telephone: '<path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/>',
-    coche: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+    coche: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    rotation: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+    main: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4a1.5 1.5 0 0 1 3 0v7.5"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/>'
   };
   const ico = (n, cls) => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${ICO[n] || ''}</svg>`;
   // L'icône d'une garantie est choisie selon son titre (l'emoji du Sheet reste en secours)
@@ -1536,16 +1539,16 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
           <div><b>${esc(A.qualite ? (A.titre || A.qualite) : 'L’équipe ' + NOM())}</b>${A.qualite && A.titre ? `<span>${esc(A.qualite)}</span>` : (A.qualite ? '' : '<span>Service client</span>')}</div></div></div></div></section>` : '';
     app.innerHTML = `<div class="wrap">${header(avail)}
       <div class="ptop"><div class="pgal">
-      <div class="gallery"><div class="slides" id="slides" tabindex="0" aria-label="Photos du produit">${vitrine3d(P, photos[0])}${photos.map((s,i)=>`<img ${i > 1 ? srcset(s).replace(/(^|\s)(src|srcset)=/g, '$1data-$2=') : srcset(s)} alt="${esc(P.nom)} photo ${i+1}" width="600" height="600" decoding="async" loading="lazy">`).join('')}</div></div>
-      <div class="dots" id="dots"><span class="on"></span>${photos.map(() => '<span></span>').join('')}</div>
-        <div class="thumbs" id="thumbs"><button type="button" data-i="0" class="on v3dth" aria-label="Vue 3D du produit"><img src="${esc(imgM(photos[0]))}" alt="" loading="lazy"><b>3D</b></button>${photos.map((s,i)=>`<button type="button" data-i="${i + 1}" aria-label="Photo ${i+1}"><img src="${esc(imgM(s))}" alt="" loading="lazy"></button>`).join('')}</div>
+      <div class="gallery"><div class="slides" id="slides" tabindex="0" aria-label="Photos du produit">${photos.map((s,i)=>`<img ${i > 1 ? srcset(s).replace(/(^|\s)(src|srcset)=/g, '$1data-$2=') : srcset(s)} alt="${esc(P.nom)} photo ${i+1}" width="600" height="600" ${i?'decoding="async" loading="lazy"':'fetchpriority="high"'}>`).join('')}</div></div>
+      ${photos.length > 1 ? `<div class="dots" id="dots">${photos.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div>
+        <div class="thumbs" id="thumbs">${photos.map((s,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}" aria-label="Photo ${i+1}"><img src="${esc(imgM(s))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div><div class="pinfo">
       <div class="intro"><h1>${esc(titre(P.nom).t)}</h1>${titre(P.nom).s ? `<p class="psub">Avec ${esc(titre(P.nom).s)}</p>` : ''}${P.accroche?`<p>${esc(P.accroche)}</p>`:''}
         ${nAvis ? (() => { const m = P.avis.reduce((x, a) => x + (Number(a.note) || 5), 0) / nAvis, e = Math.round(m);
           return `<a class="stars" href="#revs" aria-label="Note moyenne ${m.toFixed(1).replace('.', ',')} sur 5, ${nAvis} avis">${'★'.repeat(e)}${'☆'.repeat(5 - e)}<small>${m.toFixed(1).replace('.', ',')}/5 · ${nAvis} avis client${nAvis > 1 ? 's' : ''} vérifié${nAvis > 1 ? 's' : ''}</small></a>`; })() : ''}
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
-      ${form}${prudence}
+      ${form}${vue360(P)}${prudence}
       <button type="button" class="lpmore" id="lpMore">En savoir plus sur ce produit</button>
       </div></div><div class="pbelow">
       ${autorite}
@@ -1564,7 +1567,7 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     const lm = $('lpMore'); if (lm) lm.onclick = () => { try { sessionStorage.setItem('lpx', '1'); } catch(e){} document.body.classList.remove('lp');
       const pb = document.querySelector('.pbelow'); if (pb) requestAnimationFrame(() => pb.scrollIntoView({behavior: 'smooth', block: 'start'})); };
     slider($('slides'), $('dots'), false);
-    vitrineAnim();
+    v3Lancer();
     const th = $('thumbs'), sl = $('slides');
     if (th && sl){
       th.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; sl.scrollTo({left: sl.children[i].offsetLeft - sl.children[0].offsetLeft, behavior: 'smooth'}); };
@@ -1590,36 +1593,68 @@ input[type=tel],input[type=text],textarea,select.in,.country select{border-width
     let x0 = null; o.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
     o.addEventListener('pointerup', ev => { if (x0 !== null && Math.abs(ev.clientX - x0) > 50){ i = (i + (ev.clientX < x0 ? 1 : -1) + PHOTOS_CLIENTS.length) % PHOTOS_CLIENTS.length; peindre(); } else if (ev.target === o || ev.target.classList.contains('pcx')) o.remove(); x0 = null; });
   });
-  /* Vitrine 3D : le produit tourne doucement sur lui-même, ses bienfaits apparaissent tour à tour autour de lui.
-     Pour tous les produits, automatiquement (photo principale + « Avantages » de la fiche). */
-  function vitrine3d(P, src){
+  /* Vue 360° : la vidéo du produit (fiche produit de l'application) devient une planche d'images détourées.
+     Le produit seul tourne sur lui-même, on peut le faire tourner du doigt, et ses avantages apparaissent autour. */
+  const v3Url = u => { const m = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return m ? 'https://lh3.googleusercontent.com/d/' + (m[1] || m[2]) : String(u || ''); };
+  function vue360(P){
+    const V = P.vue360; if (!V || !V.url || !(V.n > 1)) return '';
     const av = (P.avantages || []).map(a => String(a).trim()).filter(Boolean).slice(0, 10);
-    document.body.classList.toggle('v3d-on', av.length > 0);
-    return `<div class="v3d" aria-label="${esc(P.nom)}, vue en relief">
-      <i class="v3d-halo" aria-hidden="true"></i>
-      <div class="v3d-scene"><div class="v3d-obj"><img ${srcset(src)} alt="${esc(P.nom)}" width="600" height="600" fetchpriority="high"><i class="v3d-reflet" aria-hidden="true"></i></div></div>
-      <i class="v3d-sol" aria-hidden="true"></i>
-      ${av.length ? `<ul class="v3d-tags">${av.map(a => `<li><i>${ico('coche')}</i><span>${esc(a)}</span></li>`).join('')}</ul>` : ''}
-    </div>`;
+    return `<section class="v3s" aria-label="${esc(P.nom)} en 360°">
+      <div class="v3h"><span class="v3k">${ico('rotation')}Vue 360°</span><h2>Voici exactement ce que vous recevez</h2></div>
+      <div class="v3stage" id="v3st" data-u="${esc(v3Url(V.url))}" data-n="${V.n}" data-c="${V.cols}" data-w="${V.fw}" data-h="${V.fh}">
+        <i class="v3halo" aria-hidden="true"></i><i class="v3sol" aria-hidden="true"></i>
+        <div class="v3sp" role="img" aria-label="${esc(P.nom)} qui tourne sur lui-même"></div>
+        ${av.length ? `<ul class="v3t">${av.map(a => `<li><i>${ico('coche')}</i><span>${esc(a)}</span></li>`).join('')}</ul>` : ''}
+        <span class="v3main" aria-hidden="true">${ico('main')}Faites-le tourner</span>
+      </div></section>`;
   }
-  let v3dMinuteur = 0;
-  function vitrineAnim(){
-    clearInterval(v3dMinuteur);
-    const ul = document.querySelector('.v3d-tags'); if (!ul) return;
-    const L = [...ul.children], places = Math.min(L.length, innerWidth < 380 ? 3 : 4), occupe = [];
+  let v3Fin = null;
+  function v3Lancer(){
+    if (v3Fin){ v3Fin(); v3Fin = null; }
+    const st = document.getElementById('v3st'); if (!st) return;
+    const sp = st.querySelector('.v3sp'), n = +st.dataset.n, c = +st.dataset.c, r = Math.ceil(n / c), ar = (+st.dataset.w || 1) / (+st.dataset.h || 1);
+    // Taille du produit : 74 % de la hauteur, sans dépasser 62 % de la largeur (garde la place des avantages)
+    const taille = () => { const W = st.clientWidth, H = st.clientHeight; let h = H * (W < 520 ? .66 : .74), w = h * ar; if (w > W * .56){ w = W * .56; h = w / ar; } sp.style.width = Math.round(w) + 'px'; sp.style.height = Math.round(h) + 'px'; };
+    taille(); addEventListener('resize', taille);
     let calme = false; try { calme = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-    const montrer = (li, k, d) => { li.className = 's' + k; li.style.animationDelay = (d || 0) + 's'; requestAnimationFrame(() => li.classList.add('in')); occupe[k] = li; };
-    L.slice(0, places).forEach((li, k) => montrer(li, k, calme ? 0 : .5 + k * .45));
-    if (calme || L.length <= places) return;
-    let suivant = places, place = 0;
-    v3dMinuteur = setInterval(() => {
-      if (!ul.isConnected){ clearInterval(v3dMinuteur); return; }
-      if (document.hidden) return;
-      const vieux = occupe[place], neuf = L[suivant % L.length], k = place;
-      if (vieux){ vieux.classList.remove('in'); vieux.classList.add('out'); setTimeout(() => { vieux.className = ''; }, 450); }
-      setTimeout(() => montrer(neuf, k, 0), 480);
-      suivant++; place = (place + 1) % places;
-    }, 3200);
+    let i = 0, vu = false, pret = false, raf = 0, der = 0, pause = 0, glisse = null, tags = null;
+    const montre = k => { i = ((Math.round(k) % n) + n) % n; const x = i % c, y = Math.floor(i / c);
+      sp.style.backgroundPosition = (c > 1 ? x / (c - 1) * 100 : 0) + '% ' + (r > 1 ? y / (r - 1) * 100 : 0) + '%'; };
+    const charger = () => { if (pret || sp.dataset.l) return; sp.dataset.l = 1; const im = new Image(); im.decoding = 'async';
+      im.onload = () => { sp.style.backgroundImage = `url("${st.dataset.u}")`; sp.style.backgroundSize = (c * 100) + '% ' + (r * 100) + '%'; montre(0); pret = true; st.classList.add('pret'); demarrerTags(); };
+      im.onerror = () => { st.closest('.v3s').remove(); };
+      im.src = st.dataset.u; };
+    const tour = t => { raf = requestAnimationFrame(tour); if (!pret || !vu || glisse || calme) return;
+      if (t < pause) return; if (t - der > 1000 / 7){ der = t; montre(i + 1); } };
+    // Glisser du doigt : 1 image tous les 10 px
+    const xDe = e => (e.touches ? e.touches[0].clientX : e.clientX);
+    const deb = e => { glisse = {x: xDe(e), i}; st.classList.add('touche'); };
+    const bouge = e => { if (!glisse) return; const dx = xDe(e) - glisse.x; if (Math.abs(dx) > 4 && e.cancelable) e.preventDefault(); montre(glisse.i - dx / 10); };
+    const fin = () => { if (!glisse) return; glisse = null; pause = performance.now() + 2200; };
+    sp.addEventListener('pointerdown', deb); addEventListener('pointermove', bouge, {passive: false}); addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+    sp.addEventListener('touchmove', e => { if (glisse && e.cancelable) e.preventDefault(); }, {passive: false});
+    // Avantages : 4 places autour du produit, ils se relaient
+    function demarrerTags(){
+      const ul = st.querySelector('.v3t'); if (!ul) return;
+      const L = [...ul.children], places = Math.min(L.length, 4), occupe = [];
+      const montrer = (li, k, d) => { li.className = 's' + k; li.style.transitionDelay = (d || 0) + 's'; requestAnimationFrame(() => requestAnimationFrame(() => li.classList.add('in'))); occupe[k] = li; };
+      L.slice(0, places).forEach((li, k) => montrer(li, k, calme ? 0 : .3 + k * .5));
+      if (calme || L.length <= places) return;
+      let suivant = places, place = 0;
+      tags = setInterval(() => { if (!ul.isConnected){ clearInterval(tags); return; } if (document.hidden || !vu) return;
+        const vieux = occupe[place], neuf = L[suivant % L.length], k = place;
+        if (vieux){ vieux.style.transitionDelay = '0s'; vieux.classList.remove('in'); vieux.classList.add('out'); setTimeout(() => { if (!vieux.classList.contains('in')) vieux.className = ''; }, 450); }
+        setTimeout(() => montrer(neuf, k, 0), 480); suivant++; place = (place + 1) % places; }, 3200);
+    }
+    let io = null;
+    if ('IntersectionObserver' in window){
+      io = new IntersectionObserver(E => E.forEach(x => { if (x.isIntersecting) charger(); }), {rootMargin: '600px 0px 600px 0px'});
+      io.observe(st);
+      const io2 = new IntersectionObserver(E => E.forEach(x => { vu = x.isIntersecting; }), {rootMargin: '0px'}); io2.observe(st);
+      v3Fin = () => { io.disconnect(); io2.disconnect(); };
+    } else { charger(); vu = true; }
+    raf = requestAnimationFrame(tour);
+    const f0 = v3Fin; v3Fin = () => { if (f0) f0(); removeEventListener('resize', taille); cancelAnimationFrame(raf); clearInterval(tags); removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); };
   }
 
   function slider(el, dots, auto){
