@@ -1589,6 +1589,15 @@ html.ordi .ab .row .a-call{background:var(--pccard)!important;border-color:var(-
 .svbar i{display:block;height:100%;background:var(--soft)}.svbar i.ok{background:var(--ok)}.svbar i.ko{background:var(--err)}.svbar i.moy{background:#E8A33B}
 .svtx{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
 .svtx.ok{color:var(--ok)}.svtx.ko{color:var(--err)}
+.svb{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);text-align:left;font:inherit;cursor:pointer;align-items:flex-start}
+.svb .svtx{padding-top:2px}
+.svm{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
+.svm b{display:inline;font-size:inherit;color:var(--ink);font-weight:800}
+.svm.n,.svm.n b{color:var(--err)}
+.svd{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:8px;padding:10px 12px;background:var(--surface);border-radius:12px;font-size:13px}
+.svd em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.svwarn{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#FFF4D6;color:#8A5A00;font-size:13px;font-weight:600}
+@media (prefers-color-scheme:dark){.svwarn{background:#33270f;color:#f0c77a}}
 
 /* Activité (journal) */
 .ocjlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -7681,33 +7690,43 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '232';
+  const VERSION_APP = '233';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
+  /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
+     Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */
   function statsVilles(){
-    let per = 30, axe = 'ville';
-    const o = feuille(`<h2>Livraisons par ville</h2><p class="sub">Le taux de livraison compte les colis livrés parmi les commandes terminées (livrées ou refusées). En dessous de 50 %, chaque commande de cette zone te coûte plus qu’elle ne rapporte.</p>
+    let per = 30, axe = 'ville', R = null, err = '', ouvert = '';
+    const o = feuille(`<h2>Livraisons et rentabilité</h2><p class="sub">Pour chaque ville, produit ou pays : le taux de livraison, ce qui te reste après l’achat et les frais de l’agence, et <b>la pub maximum que tu peux payer par commande</b> sans perdre d’argent.</p>
       <div class="svseg" id="svAxe"><button data-a="ville" class="on">Villes</button><button data-a="produit">Produits</button><button data-a="pays">Pays</button></div>
       <div class="svseg sm" id="svPer"><button data-p="7">7 jours</button><button data-p="30" class="on">30 jours</button><button data-p="90">90 jours</button><button data-p="0">Tout</button></div>
-      <div id="svL"></div><button class="btn ghost" id="svX" style="margin-top:14px">Fermer</button>`);
+      <div id="svL"></div>
+      <p class="tag" style="margin-top:12px">Taux de livraison = colis livrés parmi les commandes terminées (livrées, annulées ou retournées). Si ton coût par commande dans le gestionnaire de pub dépasse la « pub maximum », cette zone te fait perdre de l’argent.</p>
+      <button class="btn ghost" id="svX" style="margin-top:10px">Fermer</button>`);
     o.querySelector('#svX').onclick = () => o.remove();
-    const jour = t => { const m = String(t || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0; };
-    const ville = a => { const v = String(a || '').split(/\s+[–-]\s+|,/)[0].trim().replace(/\s+/g, ' '); return v ? v.charAt(0).toUpperCase() + v.slice(1) : 'Non précisée'; };
+    const Z = () => o.querySelector('#svL');
     const dessiner = () => {
-      const lim = per ? Date.now() - per * 864e5 : 0, G = {};
-      (D.commandes || []).forEach(c => { if (/^TEST/i.test(String(c.numero)) || c.statut === 'Test') return; if (lim && jour(c.date) < lim) return;
-        const k = axe === 'ville' ? ville(c.adresse) + (c.pays ? ' · ' + c.pays : '') : axe === 'produit' ? (c.produit || '—') : (c.pays || '—');
-        const g = G[k] = G[k] || {n: 0, liv: 0, ref: 0, ca: 0, dev: c.devise || 'FCFA'}; g.n++;
-        if (c.statut === 'Livrée') { g.liv++; g.ca += Number(c.total) || 0; } else if (REFUS.test(String(c.statut || ''))) g.ref++; });
-      const L = Object.entries(G).sort((a, b) => b[1].n - a[1].n);
-      o.querySelector('#svL').innerHTML = L.length ? L.map(([k, g]) => { const fin = g.liv + g.ref, tx = fin ? Math.round(g.liv / fin * 100) : null;
-        const ton = tx == null ? '' : tx < 50 ? 'ko' : tx >= 75 ? 'ok' : 'moy';
-        return `<div class="svrow"><div class="svn"><b>${esc(k)}</b><small>${g.n} commande${g.n > 1 ? 's' : ''} · ${g.liv} livrée${g.liv > 1 ? 's' : ''} · ${g.ref} refusée${g.ref > 1 ? 's' : ''}${g.ca ? ' · ' + esc(fmt(g.ca, g.dev)) + ' encaissés' : ''}</small>
-          <span class="svbar"><i style="width:${tx || 0}%" class="${ton}"></i></span></div><span class="svtx ${ton}">${tx == null ? '—' : tx + ' %'}</span></div>`; }).join('')
-        : '<div class="empty">Aucune commande sur cette période.</div>';
+      if (err) { Z().innerHTML = `<div class="pterr">${esc(err)}</div>`; return; }
+      if (!R) { Z().innerHTML = '<div class="charge"><span class="spin"></span></div>'; return; }
+      const L = R.groupes || [];
+      const manqueCout = L.some(g => g.sansCout), manqueFrais = L.some(g => g.sansFrais);
+      Z().innerHTML = (manqueCout || manqueFrais ? `<div class="svwarn">${manqueCout ? 'Certains produits n’ont pas de coût d’achat : ajoute-le dans leur fiche produit (ou dans « Mes stocks »), sinon leur marge paraît plus grande qu’elle n’est. ' : ''}${manqueFrais ? 'Les frais de l’agence d’un pays ne sont pas encore réglés : commence son suivi dans « Argent des agences ».' : ''}</div>` : '')
+        + (L.length ? L.map((g, i) => { const fin = g.liv + g.ref, tx = fin ? Math.round(g.liv / fin * 100) : null;
+          const ton = tx == null ? '' : tx < 50 ? 'ko' : tx >= 75 ? 'ok' : 'moy', k = g.nom + '¤' + g.devise, ouv = ouvert === k;
+          return `<button type="button" class="svrow svb${ouv ? ' ouv' : ''}" data-k="${esc(k)}"><div class="svn"><b>${esc(g.nom)}</b><small>${g.n} commande${g.n > 1 ? 's' : ''} · ${g.liv} livrée${g.liv > 1 ? 's' : ''} · ${g.ref} refusée${g.ref > 1 ? 's' : ''}${g.ca ? ' · ' + esc(fmt(g.ca, g.devise)) + ' encaissés' : ''}</small>
+            <span class="svbar"><i style="width:${tx || 0}%" class="${ton}"></i></span>
+            <span class="svm ${g.marge < 0 ? 'n' : ''}">Marge avant pub ${esc(fmt(g.marge, g.devise))} · <b>pub max ${g.parCommande > 0 ? esc(fmt(g.parCommande, g.devise)) : '0'} par commande</b>${g.sansCout || g.sansFrais ? ' · chiffres incomplets' : ''}</span>
+            ${ouv ? `<span class="svd"><span>Encaissé sur ${g.liv} colis livré${g.liv > 1 ? 's' : ''}</span><em>${esc(fmt(g.ca, g.devise))}</em><span>− Coût d’achat${g.sansCout ? ` (${g.sansCout} colis sans coût)` : ''}</span><em>${esc(fmt(g.achat, g.devise))}</em><span>− Frais de l’agence${g.ret ? ` (dont ${g.ret} retour${g.ret > 1 ? 's' : ''})` : ''}${g.sansFrais ? ' (frais non réglés)' : ''}</span><em>${esc(fmt(g.frais, g.devise))}</em><span><b>= Marge avant pub</b></span><em><b>${esc(fmt(g.marge, g.devise))}</b></em><span>Pub max par commande (÷ ${g.n} commande${g.n > 1 ? 's' : ''} reçue${g.n > 1 ? 's' : ''})</span><em><b>${esc(fmt(Math.max(0, g.parCommande), g.devise))}</b></em></span>` : ''}
+            </div><span class="svtx ${ton}">${tx == null ? '—' : tx + ' %'}</span></button>`; }).join('')
+        : '<div class="empty">Aucune commande sur cette période.</div>');
+      Z().querySelectorAll('[data-k]').forEach(b => b.onclick = () => { ouvert = ouvert === b.dataset.k ? '' : b.dataset.k; dessiner(); });
     };
-    o.querySelectorAll('#svAxe button').forEach(b => b.onclick = () => { axe = b.dataset.a; o.querySelectorAll('#svAxe button').forEach(x => x.classList.toggle('on', x === b)); o.querySelector('h2').textContent = 'Livraisons par ' + {ville: 'ville', produit: 'produit', pays: 'pays'}[axe]; dessiner(); });
-    o.querySelectorAll('#svPer button').forEach(b => b.onclick = () => { per = +b.dataset.p; o.querySelectorAll('#svPer button').forEach(x => x.classList.toggle('on', x === b)); dessiner(); });
-    dessiner();
+    const charger = async () => { R = null; err = ''; ouvert = ''; dessiner();
+      try { const j = await call({type: 'rentab', axe, jours: per}); if (j.axe === axe && j.jours === per) R = j; }
+      catch(e){ err = 'Impossible de charger les chiffres : ' + e.message; }
+      if (o.isConnected) dessiner(); };
+    o.querySelectorAll('#svAxe button').forEach(b => b.onclick = () => { axe = b.dataset.a; o.querySelectorAll('#svAxe button').forEach(x => x.classList.toggle('on', x === b)); charger(); });
+    o.querySelectorAll('#svPer button').forEach(b => b.onclick = () => { per = +b.dataset.p; o.querySelectorAll('#svPer button').forEach(x => x.classList.toggle('on', x === b)); charger(); });
+    charger();
   }
   /* ---------- Tests A/B : un lien, deux pages, on garde celle qui fait le plus de commandes livrées ---------- */
   function abTests(){
@@ -7924,7 +7943,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
     app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
-      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('appels', 'relances', 'Appels de confirmation')}${m('villes', 'point', 'Livraisons par ville et par produit')}${m('ab', 'point', 'Tests A/B des pages')}
+      ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('appels', 'relances', 'Appels de confirmation')}${m('villes', 'point', 'Livraisons et rentabilité')}${m('ab', 'point', 'Tests A/B des pages')}
       <h3 class="mhd">Canaux de vente</h3>
       <a class="mrow" href="${esc(lienSite(''))}" target="_blank" rel="noopener">${ic('site')}<span>Boutique en ligne</span></a>
       ${m('apercu', 'apercu', 'Aperçu du site')}${m('lien', 'lien', 'Copier le lien du site')}
