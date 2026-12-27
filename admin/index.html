@@ -983,6 +983,7 @@ html.ordi .apstage.ordi .apframe{height:calc(100vh - 230px)}
 .ptmod{font-style:normal;font-size:12px;font-weight:700;color:var(--main);margin-left:4px}
 .ptedit{display:block;margin-top:6px;font-weight:700;color:var(--main);padding:4px 0}
 .refbtn svg{width:20px;height:20px}
+.bar .rsgo{margin-left:auto}.bar .rsgo svg{width:20px;height:20px}
 @media (hover: none) and (pointer: coarse){.refbtn{display:none}}
 /* Mes boutiques : ⋮, cadran des pays, copier/coller, réglages */
 .bqdots{width:40px;height:40px;border-radius:12px;font-size:22px;font-weight:900;line-height:1;color:var(--ink);background:var(--surface);display:grid;place-items:center}
@@ -1753,6 +1754,48 @@ html.ordi .thap{padding:0 26px 0 14px}
 html.ordi .thpied{padding:14px 26px 0}
 html.ordi .detail.page.thsheet{padding:0 0 18px}
 html.ordi .detail.page.thsheet>.pgbar{margin:0 0 14px}
+
+/* Recherche rapide */
+.rsbtn{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 16px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soft);font:500 15px inherit;font-family:inherit;text-align:left;cursor:pointer}
+.rsbtn svg{width:19px;height:19px;flex:0 0 auto}
+.rsbtn span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rsbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;margin:4px 0 6px;border:1.5px solid var(--main);border-radius:12px;background:var(--card)}
+.rsbar>svg{width:19px;height:19px;color:var(--soft);flex:0 0 auto}
+.rsbar input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px inherit;font-family:inherit;color:var(--ink);padding:0}
+.rsbar input::-webkit-search-cancel-button{display:none}
+.rsbar button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--soft);background:none;border:0}
+.rsbar button svg{width:18px;height:18px}
+.rslist{display:flex;flex-direction:column;gap:6px}
+.rsit{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.rsit.on{border-color:var(--main);box-shadow:inset 3px 0 0 var(--main)}
+@media (hover:hover){.rsit:hover{border-color:var(--main)}}
+.rsbar button[hidden]{display:none}
+.rsit>div{flex:1;min-width:0}
+.rsit b{display:block;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rsit small{display:block;color:var(--soft);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rsic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface);color:var(--soft);overflow:hidden}
+.rsic svg{width:19px;height:19px}
+.rsic.rsav{border-radius:50%;font-weight:800;font-size:15px;color:var(--ink)}
+.rsic.rsimg img{width:100%;height:100%;object-fit:cover}
+.rsend{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
+.rsend em{font-style:normal;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.rsch svg{width:18px;height:18px;color:var(--soft)}
+.rsko{color:#B42318;font-weight:700}
+.rsrec{display:flex;flex-wrap:wrap;gap:8px}
+.rsrec .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.rsplus{margin-top:8px;width:100%}
+.rstip{margin-top:16px}
+.rsspin{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-left:6px}
+.rsacts{display:flex;gap:8px;margin:6px 0 12px}
+.rsacts .btn{width:auto;flex:1;text-align:center}
+.rsavis{padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.rsavis.ko{background:#FEE9E8;color:#8E1F0B}
+.rsavis.ok{background:#CDFEE1;color:#0C5132}
+.rskpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px}
+.rskpi>div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.rskpi small{display:block;color:var(--soft);font-size:12.5px}
+.rskpi b{font-size:18px;font-variant-numeric:tabular-nums}
+html.ordi .rskpi{grid-template-columns:repeat(4,1fr)}
 
 </style>
 </head>
@@ -4005,6 +4048,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <div class="avatar" aria-hidden="true">${nomVisible ? esc((D.boutique || 'AB').slice(0,2).toUpperCase()) : '<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 19.5c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6c.1.5-.3.9-.8.9H5.3c-.5 0-.9-.4-.8-.9z"/></svg>'}</div>
           <div class="stwrap"><button class="store" id="bqBtn" aria-label="Changer de boutique"><span class="stico" aria-hidden="true">${ICO_BOUTIQUE}</span><span class="stn">${nomVisible ? '<span class="stnom">' + esc(D.boutique || 'Ma boutique') + '</span>' : '<span class="stmask" aria-label="Nom masqué"><i></i><i></i><i></i></span>'}</span></button>
           <button class="eyebtn" id="eyeBtn" aria-label="${nomVisible ? 'Masquer' : 'Afficher'} le nom de la boutique" aria-pressed="${nomVisible}">${nomVisible ? ICO_OEIL_BARRE : ICO_OEIL}</button></div>
+          <button class="iconbtn rsgo" id="rsBtn" aria-label="Rechercher" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
           <button class="iconbtn refbtn" id="refBtn" aria-label="Actualiser" title="Actualiser (F5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
           <button class="iconbtn nfbtn" id="nfBtn" aria-label="Notifications${D.notifs ? ' : ' + D.notifs + ' non lue' + (D.notifs > 1 ? 's' : '') : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${D.notifs ? `<span class="nfbadge">${compteBadge(D.notifs)}</span>` : ''}</button>
         </div>
@@ -4063,6 +4107,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     bindOrders();
     document.getElementById('bqBtn').onclick = () => mesBoutiques();
     document.getElementById('refBtn').onclick = actualiser;
+    document.getElementById('rsBtn').onclick = () => rechercheUI();
     document.getElementById('nfBtn').onclick = () => ouvrirNotifs();
   }
 
@@ -4424,7 +4469,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (motsNom.some(w => w.startsWith(m))) continue;              // début d'un nom ou d'un prénom : le plus pertinent
       if (nom.includes(m) || num.includes(m)){ s = Math.min(s, 2); continue; }
       if (/\d/.test(m) && td.includes(m.replace(/\D/g, ''))){ s = Math.min(s, 2); continue; }
-      if (sansAcc(o.produit + ' ' + o.pays).includes(m)){ s = Math.min(s, 1); continue; }
+      if (sansAcc(o.produit + ' ' + o.pays + ' ' + (o.adresse || '')).includes(m)){ s = Math.min(s, 1); continue; }
       return 0;
     }
     return s;
@@ -4502,7 +4547,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
   document.addEventListener('keydown', e => {
     if (view !== 'orders' || document.querySelector('.overlay,.detail')) return;
     const t = e.target, ecrit = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if ((e.key === '/' && !ecrit) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){ const qi = document.getElementById('q'); if (qi){ e.preventDefault(); qi.focus(); qi.select(); } }
+    if (e.key === '/' && !ecrit){ const qi = document.getElementById('q'); if (qi){ e.preventDefault(); qi.focus(); qi.select(); } }
   });
   function dayName(s){
     const [d, m, y] = s.split('/').map(Number); const dt = new Date(y, m-1, d), t = new Date(); t.setHours(0,0,0,0);
@@ -7707,7 +7752,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '234';
+  const VERSION_APP = '235';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */
@@ -7994,10 +8039,161 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     charger();
   }
 
+  /* ---------- Recherche rapide partout (comme la barre de recherche de Shopify) ----------
+     Commandes (les 200 récentes tout de suite, puis toutes celles de la feuille), clients, produits, écrans et réglages. */
+  const RS_ECRANS = [
+    ['m:home', 'accueil', 'Accueil', 'tableau de bord chiffre ventes'], ['m:orders', 'commandes', 'Commandes', 'liste'], ['m:prep', 'preparer', 'Clients à préparer', 'livraison demain colis expedition'],
+    ['m:avis', 'etoile', 'Avis clients', 'photo colis note'], ['m:abandons', 'relances', 'Relances (paniers abandonnés)', 'abandon panier'], ['m:products', 'produits', 'Produits', 'page article'],
+    ['m:direct', 'direct', 'Vue en direct', 'visiteurs live'], ['m:tiktok', 'tiktok', 'Promotions TikTok', 'pub publicite'], ['m:pubs', 'pubs', 'Campagnes Facebook', 'meta pub publicite'],
+    ['m:point', 'point', 'Point du jour et de la semaine', 'bilan resume'], ['m:caisse', 'argent', 'Argent des agences', 'versement encaisse livreur caisse'], ['m:appels', 'relances', 'Appels de confirmation', 'rappel closeuse decroche'],
+    ['m:journal', 'abonnes', 'Équipe et journal', 'historique qui a fait modification'], ['m:villes', 'point', 'Livraisons et rentabilité', 'marge benefice ville pays cout'], ['m:ab', 'point', 'Tests A/B des pages', 'test ab'],
+    ['m:apercu', 'apercu', 'Aperçu du site', 'site boutique'], ['m:lien', 'lien', 'Copier le lien du site', 'url'], ['m:boutiques', 'boutiques', 'Mes boutiques', 'changer boutique'],
+    ['m:tuto', 'formation', 'Tutoriels vidéo', 'aide video'], ['m:form', 'formation', 'Formations', 'cours'],
+    ['p:', 'reglages', 'Paramètres', 'reglages configuration'], ['p:notifs', 'cloche', 'Notifications push', 'parametres alerte son'], ['p:sons', 'son', 'Sons', 'parametres'], ['p:general', 'general', 'Général', 'parametres nom lien google sheets'],
+    ['p:pays', 'pays', 'Pays de vente', 'parametres pays'], ['p:pixelsMeta', 'pixels', 'Pixels Meta', 'parametres facebook pixel'], ['p:reglages', 'reglages', 'Réglages de la boutique', 'parametres whatsapp tiktok apparence theme couleur'],
+    ['p:publicites', 'pubs', 'Publicités (paramètres)', 'connexion meta cout maximum dollar'], ['p:agences', 'agences', 'Agences de livraison', 'parametres email agence livreur'],
+    ['p:conseilleres', 'agences', 'Conseillères dédiées', 'parametres numero'], ['p:closeuses', 'agences', 'Liens des closeuses', 'parametres closeuse lien'], ['p:corbeille', 'corbeille', 'Corbeille des commandes', 'restaurer supprimer'],
+    ['p:tests', 'test', 'Commandes de test', 'numero test'], ['p:voix', 'micro', 'Voix off enregistrées', 'audio'], ['p:ia', 'ia', 'Rédaction automatique', 'ia gemini groq cle'], ['p:sheets', 'sheets', 'Google Sheets', 'fichier tableur']];
+  const RS_FIN = /^(Livrée)$/, RS_REFUS = /^(Annulée|Retournée|Injoignable)$/;
+  const rsCle = t => { const d = String(t || '').replace(/\D/g, ''); return d.length >= 8 ? d.slice(-8) : ''; };
+  function rsClients(cmds){
+    const M = new Map();
+    cmds.forEach(o => { const k = rsCle(o.tel); if (!k) return; let c = M.get(k);
+      if (!c){ c = {cle: k, nom: o.nom, tel: o.tel, cmds: [], livrees: 0, refus: 0, enc: 0, dev: o.devise}; M.set(k, c); }
+      if (c.cmds.some(x => x.numero === o.numero)) return;
+      c.cmds.push(o); if (RS_FIN.test(o.statut)){ c.livrees++; if (o.devise === c.dev) c.enc += Number(o.total) || 0; } if (RS_REFUS.test(o.statut)) c.refus++; });
+    return [...M.values()];
+  }
+  const rsMemo = () => { try { return JSON.parse(localStorage.getItem('adm_rech') || '[]') || []; } catch(e){ return []; } };
+  const rsNoter = t => { t = String(t || '').trim(); if (t.length < 2) return; try { localStorage.setItem('adm_rech', JSON.stringify([t].concat(rsMemo().filter(x => x.toLowerCase() !== t.toLowerCase())).slice(0, 6))); } catch(e){} };
+  // Ajoute à la liste en mémoire une commande ancienne trouvée par le serveur, pour pouvoir l'ouvrir et la modifier
+  function rsOuvrirCommande(o, liste){
+    if (!D) return;
+    if (!D.commandes.some(x => x.numero === o.numero)) D.commandes.push(Object.assign({}, o));
+    listeDetail = (liste || [o]).map(x => x.numero).filter(n => D.commandes.some(x => x.numero === n));
+    detail(o.numero);
+  }
+  const rsLigneCmd = o => `<button type="button" class="rsit" data-r="c:${esc(o.numero)}"><span class="rsic">${ic('commandes')}</span><div><b>#${esc(o.numero)} · ${esc(o.nom || 'Sans nom')}</b><small>${esc(telJoli(o.tel))} · ${esc(o.produit)} · ${esc(o.date)}</small></div><span class="rsend">${badge(o.statut)}<em>${esc(fmt(o.total, o.devise))}</em></span></button>`;
+  const rsLigneClient = c => `<button type="button" class="rsit" data-r="k:${esc(c.cle)}"><span class="rsic rsav">${esc((String(c.nom || '?').trim()[0] || '?').toUpperCase())}</span><div><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(telJoli(c.tel))} · ${c.cmds.length} commande${c.cmds.length > 1 ? 's' : ''}${c.livrees ? ' · ' + c.livrees + ' livrée' + (c.livrees > 1 ? 's' : '') : ''}${c.refus ? ' · <span class="rsko">' + c.refus + ' refus ou injoignable</span>' : ''}</small></div><span class="rsch">${ic('chevron')}</span></button>`;
+  function rsClientUI(c0){
+    let c = c0, charge = true;
+    const o = feuille(`<h2>Client</h2><div id="rkB"></div>`);
+    const Z = () => o.querySelector('.detail');
+    const dessin = () => {
+      const tri = c.cmds.slice().sort((a, b) => { const t = x => { const [d, m, y] = String(x.date).split('/').map(Number); return (y || 0) * 1e4 + (m || 0) * 100 + (d || 0); }; return t(b) - t(a) || String(b.heure).localeCompare(String(a.heure)); });
+      const fin = c.livrees + c.refus, taux = fin ? Math.round(c.livrees / fin * 100) : null, wa = String(c.tel || '').replace(/\D/g, '');
+      const avis = c.refus >= 2 && c.refus >= c.livrees ? ['ko', 'Prudence : ce client a souvent refusé ou été injoignable. Confirme bien avant d’expédier.'] : c.livrees >= 2 && !c.refus ? ['ok', 'Client fidèle : déjà ' + c.livrees + ' commandes livrées.'] : null;
+      Z().innerHTML = `<h2>${esc(c.nom || 'Client')}</h2><p class="sub">${esc(telJoli(c.tel))}</p>
+        <div class="rsacts"><a class="btn ghost small" href="tel:+${esc(wa)}">Appeler</a><a class="btn ghost small" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></div>
+        ${avis ? `<div class="rsavis ${avis[0]}">${esc(avis[1])}</div>` : ''}
+        <div class="rskpi"><div><small>Commandes</small><b>${c.cmds.length}</b></div><div><small>Livrées</small><b>${c.livrees}</b></div><div><small>Taux de livraison</small><b>${taux == null ? '–' : taux + ' %'}</b></div><div><small>Encaissé</small><b>${esc(fmt(c.enc, c.dev))}</b></div></div>
+        <h3 class="casec">Historique des commandes${charge ? ' <span class="spin rsspin"></span>' : ''}</h3>
+        <div class="rslist">${tri.map(rsLigneCmd).join('')}</div>
+        <button data-x class="hidden" aria-hidden="true" tabindex="-1"></button>`;
+      Z().querySelector('[data-x]').onclick = () => o.remove();
+      Z().querySelectorAll('[data-r^="c:"]').forEach(b => b.onclick = () => { const x = tri.find(y => 'c:' + y.numero === b.dataset.r); if (x) rsOuvrirCommande(x, tri); });
+    };
+    dessin();
+    // Tout l'historique du client, même les commandes plus anciennes que les 200 récentes
+    call({type: 'recherche', q: String(c.tel || '').replace(/\D/g, '').slice(-8)}).then(j => {
+      const tout = c.cmds.concat((j.commandes || []).filter(x => rsCle(x.tel) === c.cle));
+      c = rsClients(tout)[0] || c; }).catch(() => {}).finally(() => { charge = false; if (o.isConnected) dessin(); });
+  }
+  function rechercheUI(depart){
+    if (document.querySelector('.overlay.rsov')) return;
+    let txt = depart || '', srv = null, srvQ = '', srvErr = '', tq = null, ts = null, actif = 0, toutVoir = false;
+    const cache = new Map();
+    const o = feuille(`<h2>Rechercher</h2><div class="rsbar">${ic('loupe')}<input id="rsQ" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Téléphone, nom, n° de commande, produit, écran…" aria-label="Rechercher"><button type="button" id="rsX" aria-label="Effacer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="rsB"></div><button data-x class="hidden" aria-hidden="true" tabindex="-1"></button>`);
+    o.classList.add('rsov');
+    const Z = () => o.querySelector('.detail'), B = () => o.querySelector('#rsB'), inp = o.querySelector('#rsQ'), bx = o.querySelector('#rsX');
+    o.querySelector('[data-x]').onclick = () => o.remove();
+    const fermerPuis = f => { o.remove(); setTimeout(f, 30); };
+    const produits = () => (PR && PR.produits) || (pubData && pubData.produits) || [];
+    let actions = {};
+    function resultats(){
+      const qq = sansAcc(txt).trim(); actions = {};
+      if (!qq){
+        const R = rsMemo();
+        actions['m:orders/Nouvelle'] = () => { filtre = 'Nouvelle'; q = ''; go('orders'); };
+        actions['m:prep'] = () => ouvrirMenu('prep'); actions['m:appels'] = () => ouvrirMenu('appels'); actions['m:caisse'] = () => ouvrirMenu('caisse');
+        actions['m:new'] = () => { go('products'); setTimeout(async () => { const t = await choisirTypeProduit(); if (t) editer(null, '', t); }, 60); };
+        const raccourci = (id, icone, t) => `<button type="button" class="rsit" data-r="${id}"><span class="rsic">${ic(icone)}</span><div><b>${t}</b></div><span class="rsch">${ic('chevron')}</span></button>`;
+        return `${R.length ? `<h3 class="casec">Recherches récentes</h3><div class="rsrec">${R.map(t => `<button type="button" class="chip" data-rec="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+          <h3 class="casec">Raccourcis</h3><div class="rslist">${raccourci('m:orders/Nouvelle', 'commandes', 'Commandes à traiter')}${raccourci('m:prep', 'preparer', 'Clients à préparer')}${raccourci('m:appels', 'relances', 'Appels de confirmation')}${raccourci('m:caisse', 'argent', 'Argent des agences')}${raccourci('m:new', 'produits', 'Ajouter un produit')}</div>
+          <p class="tag rstip">Astuce : tape une partie du numéro (avec ou sans indicatif), du nom du client, le n° de commande, un produit ou une ville. ${document.documentElement.classList.contains('ordi') ? 'Raccourci clavier : Ctrl + K.' : ''}</p>`;
+      }
+      // Commandes : récentes en mémoire + toutes celles trouvées dans la feuille
+      const loc = (D ? D.commandes : []).map((x, i) => [scoreRecherche(x, qq), i, x]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+      const vus = new Set(loc.map(x => x.numero)), extra = srv && srvQ === qq ? srv.commandes.filter(x => !vus.has(x.numero)) : [];
+      const cmds = loc.concat(extra), total = srv && srvQ === qq ? Math.max(srv.total, cmds.length) : cmds.length;
+      cmds.forEach(x => actions['c:' + x.numero] = () => { rsNoter(txt); rsOuvrirCommande(x, cmds); });
+      const clients = rsClients(cmds).sort((a, b) => b.cmds.length - a.cmds.length);
+      clients.forEach(c => actions['k:' + c.cle] = () => { rsNoter(txt); rsClientUI(c); });
+      const P = produits().filter(p => { const n = sansAcc(p.nom + ' ' + (p.id || '')); return qq.split(/\s+/).every(m => n.includes(m)); }).slice(0, 6);
+      P.forEach(p => actions['p:' + p.id] = () => { rsNoter(txt); fermerPuis(() => { go('products'); const f = () => { const x = PR && PR.produits.find(y => y.id === p.id); if (x) editer(x); else if (!PR){ loadPR().then(() => { const y = PR && PR.produits.find(z => z.id === p.id); if (y) editer(y); }); } }; setTimeout(f, 60); }); });
+      const E = RS_ECRANS.filter(e => { const n = sansAcc(e[2] + ' ' + e[3]); return qq.split(/\s+/).every(m => n.includes(m)); }).slice(0, 6);
+      E.forEach(e => actions[e[0]] = () => { const [t, id] = e[0].split(':'); if (t === 'm') fermerPuis(() => ouvrirMenu(id)); else fermerPuis(() => { parametres(); if (id) setTimeout(() => { const r = document.querySelector('#pgp [data-p="' + id + '"]'); if (r) r.click(); }, 60); }); });
+      const nC = toutVoir ? cmds.length : 6;
+      const enCours = qq.replace(/\s/g, '').length >= 2 && srvQ !== qq && !srvErr;
+      let h = '';
+      if (cmds.length || enCours) h += `<h3 class="casec">Commandes${total ? ' · ' + total : ''}${enCours ? ' <span class="spin rsspin"></span>' : ''}</h3><div class="rslist">${cmds.slice(0, nC).map(rsLigneCmd).join('')}</div>
+        ${cmds.length > nC ? `<button type="button" class="btn ghost small rsplus" id="rsPlus">Voir les ${cmds.length} commandes</button>` : ''}${total > cmds.length && toutVoir ? `<p class="tag">Les ${cmds.length} plus pertinentes sur ${total}. Précise ta recherche pour voir les autres.</p>` : ''}`;
+      if (clients.length) h += `<h3 class="casec">Clients · ${clients.length}</h3><div class="rslist">${clients.slice(0, toutVoir ? 30 : 4).map(rsLigneClient).join('')}</div>`;
+      if (P.length) h += `<h3 class="casec">Produits</h3><div class="rslist">${P.map(p => `<button type="button" class="rsit" data-r="p:${esc(p.id)}"><span class="rsic rsimg">${p.photos && p.photos[0] ? `<img src="${esc(vignette(p.photos[0]))}" alt="" loading="lazy">` : ic('produits')}</span><div><b>${esc(p.nom)}</b><small>${p.enLigne === false ? 'Brouillon' : 'En ligne'}</small></div><span class="rsch">${ic('chevron')}</span></button>`).join('')}</div>`;
+      if (E.length) h += `<h3 class="casec">Écrans et réglages</h3><div class="rslist">${E.map(e => `<button type="button" class="rsit" data-r="${e[0]}"><span class="rsic">${ic(e[1])}</span><div><b>${esc(e[2])}</b>${e[0][0] === 'p' && e[0] !== 'p:' ? '<small>Paramètres</small>' : ''}</div><span class="rsch">${ic('chevron')}</span></button>`).join('')}</div>`;
+      if (srvErr) h += `<div class="pterr">${esc(srvErr)}</div>`;
+      if (!h) h = `<div class="empty">Rien trouvé pour « ${esc(txt.trim())} ».<br><small>Essaie seulement une partie du numéro ou du nom.</small></div>`;
+      return h;
+    }
+    function dessin(){
+      B().innerHTML = resultats();
+      const items = [...B().querySelectorAll('[data-r]')];
+      if (actif >= items.length) actif = 0;
+      items.forEach((b, i) => { b.classList.toggle('on', i === actif && !!txt.trim() && document.documentElement.classList.contains('ordi')); b.onclick = () => { const f = actions[b.dataset.r]; if (f) f(); }; });
+      B().querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { inp.value = txt = b.dataset.rec; bx.hidden = false; lancer(); });
+      const p = B().querySelector('#rsPlus'); if (p) p.onclick = () => { toutVoir = true; dessin(); };
+    }
+    async function chercherServeur(qq){
+      if (cache.has(qq)){ srv = cache.get(qq); srvQ = qq; dessin(); return; }
+      try { const j = await call({type: 'recherche', q: qq}); cache.set(qq, j); if (sansAcc(txt).trim() !== qq) return; srv = j; srvQ = qq; srvErr = ''; }
+      catch(e){ if (sansAcc(txt).trim() !== qq) return; srvErr = /réseau|fetch|connexion/i.test(e.message) ? 'Pas de connexion : seules les 200 commandes récentes sont cherchées.' : 'Recherche dans toutes les commandes impossible : ' + e.message; srvQ = qq; }
+      if (o.isConnected) dessin();
+    }
+    function lancer(){
+      actif = 0; toutVoir = false; srvErr = ''; dessin();
+      const qq = sansAcc(txt).trim(); clearTimeout(ts);
+      if (qq.replace(/\s/g, '').length >= 2) ts = setTimeout(() => chercherServeur(qq), 450);
+    }
+    inp.value = txt; bx.hidden = !txt;
+    inp.oninput = () => { txt = inp.value; bx.hidden = !txt; clearTimeout(tq); tq = setTimeout(lancer, 120); };
+    bx.onclick = () => { inp.value = txt = ''; bx.hidden = true; lancer(); inp.focus(); };
+    inp.onkeydown = e => {
+      const items = [...B().querySelectorAll('[data-r]')];
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if (!items.length) return; e.preventDefault(); actif = (actif + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach((b, i) => b.classList.toggle('on', i === actif)); items[actif].scrollIntoView({block: 'nearest'}); }
+      else if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(tq); if (txt !== inp.value){ txt = inp.value; dessin(); } const b = [...B().querySelectorAll('[data-r]')][actif]; if (b && txt.trim()) b.click(); else inp.blur(); }
+      else if (e.key === 'Escape'){ e.stopPropagation(); if (inp.value) bx.click(); else o.remove(); }
+    };
+    lancer();
+    setTimeout(() => inp.focus(), 50);
+    if (!PR) loadPR().then(() => { if (o.isConnected && txt.trim()) dessin(); }).catch(() => {});
+  }
+  // Ctrl + K (ou « / ») ouvre la recherche depuis n'importe quel écran
+  document.addEventListener('keydown', e => {
+    if (!key || !D) return;
+    const t = e.target, ecrit = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    const ctrlK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+    if (!ctrlK && !(e.key === '/' && !ecrit && view !== 'orders')) return;
+    if (document.querySelector('.editor, .pgp')) return;
+    e.preventDefault();
+    const deja = document.querySelector('.overlay.rsov #rsQ'); if (deja){ deja.focus(); deja.select(); return; }
+    rechercheUI();
+  });
+
   function settings(){
     const proprio = D.vendoo && D.vendoo.statut === 'proprietaire', abonne = VENDOO && D.vendoo && D.vendoo.statut !== 'proprietaire';
     const m = (id, icone, titre) => `<button class="mrow" data-mn="${id}">${ic(icone)}<span>${titre}</span></button>`;
-    app.innerHTML = `<h1 class="mtitre">Réglages</h1><div class="menu">
+    app.innerHTML = `<h1 class="mtitre">Réglages</h1><button type="button" class="rsbtn" id="mRech">${ic('loupe')}<span>Rechercher : commande, client, produit, écran…</span></button><div class="menu">
       ${m('home', 'accueil', 'Accueil')}${m('orders', 'commandes', 'Commandes')}${m('prep', 'preparer', 'Clients à préparer')}${m('avis', 'etoile', 'Avis clients')}${m('abandons', 'relances', 'Relances (paniers abandonnés)')}${m('products', 'produits', 'Produits')}
       ${m('direct', 'direct', 'Vue en direct')}${m('tiktok', 'tiktok', 'Promotions TikTok')}${m('pubs', 'pubs', 'Campagnes Facebook')}${m('point', 'point', 'Point du jour et de la semaine')}${m('caisse', 'argent', 'Argent des agences')}${m('appels', 'relances', 'Appels de confirmation')}${m('journal', 'abonnes', 'Équipe et journal')}${m('villes', 'point', 'Livraisons et rentabilité')}${m('ab', 'point', 'Tests A/B des pages')}
       <h3 class="mhd">Canaux de vente</h3>
@@ -8012,8 +8208,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       <button class="mrow" id="mForm">${ic('formation')}<span>Formations</span></button>
       <button class="mrow" id="mGear">${ic('reglages')}<span>Paramètres</span></button>
     </div>`;
-    app.querySelectorAll('[data-mn]').forEach(b => b.onclick = async () => {
-      const k = b.dataset.mn;
+    app.querySelectorAll('[data-mn]').forEach(b => b.onclick = () => ouvrirMenu(b.dataset.mn));
+    document.getElementById('mRech').onclick = () => rechercheUI();
+    document.getElementById('mGear').onclick = () => parametres();
+    document.getElementById('mForm').onclick = () => formations();
+    document.getElementById('mTuto').onclick = () => tutoriels();
+    if (!BQS) fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID})}).then(r => r.json()).then(j => { if (j.ok){ BQS = j; try { localStorage.setItem(K_BQS, JSON.stringify(j)); } catch(e){} } }).catch(() => {});
+  }
+  // Ouvre un écran du menu (aussi utilisé par la recherche rapide)
+  async function ouvrirMenu(k){
       if (k === 'tiktok'){ pubTab = 'tiktok'; S.set('adm_pubtab', 'tiktok'); }
       if (['home', 'orders', 'abandons', 'products', 'direct', 'tiktok', 'apercu'].includes(k)) return go(k);
       if (k === 'pubs') return ouvrirFacebook();
@@ -8028,11 +8231,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       if (k === 'boutiques') return mesBoutiques();
       if (k === 'vendoo') return vendooAdmin();
       if (k === 'lien'){ const u = lienSite(''); try { await navigator.clipboard.writeText(u); toast('Lien du site copié'); } catch(x){ prompt('Lien du site :', u); } }
-    });
-    document.getElementById('mGear').onclick = () => parametres();
-    document.getElementById('mForm').onclick = () => formations();
-    document.getElementById('mTuto').onclick = () => tutoriels();
-    if (!BQS) fetch(API, {method: 'POST', body: JSON.stringify({type: 'boutiques', key, v: VID})}).then(r => r.json()).then(j => { if (j.ok){ BQS = j; try { localStorage.setItem(K_BQS, JSON.stringify(j)); } catch(e){} } }).catch(() => {});
+      if (k === 'tuto') return tutoriels();
+      if (k === 'form') return formations();
   }
 
   /* ---------- Paramètres (plein écran, comme Shopify) : on touche une ligne, son contenu s'ouvre ---------- */
