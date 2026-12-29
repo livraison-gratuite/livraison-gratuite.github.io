@@ -983,7 +983,11 @@ html.ordi .apstage.ordi .apframe{height:calc(100vh - 230px)}
 .ptmod{font-style:normal;font-size:12px;font-weight:700;color:var(--main);margin-left:4px}
 .ptedit{display:block;margin-top:6px;font-weight:700;color:var(--main);padding:4px 0}
 .refbtn svg{width:20px;height:20px}
-.bar .rsgo{margin-left:auto}.bar .rsgo svg{width:20px;height:20px}
+.bar .rsgo svg{width:20px;height:20px}
+/* Barre du haut : nom de la boutique toujours au centre de l'écran, boutons à gauche et à droite */
+.bar>.avatar{flex:0 0 auto}
+.bar>.stwrap{margin:0 auto}
+.barR{flex:0 0 auto;display:flex;align-items:center;gap:10px}
 @media (hover: none) and (pointer: coarse){.refbtn{display:none}}
 /* Mes boutiques : ⋮, cadran des pays, copier/coller, réglages */
 .bqdots{width:40px;height:40px;border-radius:12px;font-size:22px;font-weight:900;line-height:1;color:var(--ink);background:var(--surface);display:grid;place-items:center}
@@ -4079,9 +4083,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <div class="avatar" aria-hidden="true">${nomVisible ? esc((D.boutique || 'AB').slice(0,2).toUpperCase()) : '<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 19.5c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6c.1.5-.3.9-.8.9H5.3c-.5 0-.9-.4-.8-.9z"/></svg>'}</div>
           <div class="stwrap"><button class="store" id="bqBtn" aria-label="Changer de boutique"><span class="stico" aria-hidden="true">${ICO_BOUTIQUE}</span><span class="stn">${nomVisible ? '<span class="stnom">' + esc(D.boutique || 'Ma boutique') + '</span>' : '<span class="stmask" aria-label="Nom masqué"><i></i><i></i><i></i></span>'}</span></button>
           <button class="eyebtn" id="eyeBtn" aria-label="${nomVisible ? 'Masquer' : 'Afficher'} le nom de la boutique" aria-pressed="${nomVisible}">${nomVisible ? ICO_OEIL_BARRE : ICO_OEIL}</button></div>
+          <div class="barR">
           <button class="iconbtn rsgo" id="rsBtn" aria-label="Rechercher" title="Rechercher (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
           <button class="iconbtn refbtn" id="refBtn" aria-label="Actualiser" title="Actualiser (F5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
           <button class="iconbtn nfbtn" id="nfBtn" aria-label="Notifications${D.notifs ? ' : ' + D.notifs + ' non lue' + (D.notifs > 1 ? 's' : '') : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${D.notifs ? `<span class="nfbadge">${compteBadge(D.notifs)}</span>` : ''}</button>
+          </div>
         </div>
 
         ${pushBanner()}
@@ -7785,7 +7791,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '236';
+  const VERSION_APP = '237';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */
