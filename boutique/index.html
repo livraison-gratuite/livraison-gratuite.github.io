@@ -1628,7 +1628,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
     v3Lancer();
     const th = $('thumbs'), sl = $('slides');
     if (th && sl){
-      th.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; sl.scrollTo({left: sl.children[i].offsetLeft - sl.children[0].offsetLeft, behavior: 'smooth'}); };
+      th.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; defilerVers(sl, +b.dataset.i); };
       sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / (sl.children[0].getBoundingClientRect().width || 1)); [...th.children].forEach((b, k) => b.classList.toggle('on', k === i)); }, {passive: true});
     }
     slider($('revs'), $('rdots'), true);
@@ -1730,12 +1730,17 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
       const timer = setInterval(() => {
         if (!el.isConnected){ clearInterval(timer); return; }
         if (paused || document.hidden || !el.children[0]) return;
-        const i = (idx() + 1) % n;
-        el.scrollTo({left: el.children[i].offsetLeft - el.children[0].offsetLeft, behavior:'smooth'});
+        defilerVers(el, (idx() + 1) % Math.min(n, el.children.length));
       }, 4500);
     }
   }
 
+  // Fait défiler un carrousel jusqu'à l'élément i, sans erreur si l'élément n'existe pas, même sur les vieux téléphones
+  function defilerVers(el, i){
+    const c = el && el.children[i], c0 = el && el.children[0]; if (!c || !c0) return;
+    const x = c.offsetLeft - c0.offsetLeft;
+    try { if (typeof el.scrollTo === 'function') el.scrollTo({left: x, behavior: 'smooth'}); else el.scrollLeft = x; } catch(e){ el.scrollLeft = x; }
+  }
   function bindForm(P, pays, px){
     const promo = Number(px.promoJour) || 0;
     const dev = pays.devise;
@@ -2497,7 +2502,7 @@ Heure de la livraison : ${r.livraison}`;
     const fichier = VID ? 'data/v-' + VID + (BQ ? '-' + BQ : '') + '.json' : BQ ? 'data/' + BQ + '.json' : 'data.json';
     const snap = fetch(fichier, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j && VID) indispo = true; if (!liveOk) use(j); }).catch(() => {});
     const live = fetch(API + (API.includes('?') ? '&' : '?') + (VID ? 'v=' + VID + '&' : '') + (BQ ? 'b=' + BQ + '&' : '') + 't=' + Date.now()).then(r => r.json()).then(j => { liveOk = true; use(j, true); }).catch(() => {})
-      .finally(() => { liveDone = true; if (D && shown && (pid && !D.produits.some(x => x.id === pid) || AB && !pid)) render(); });
+      .then(() => { liveDone = true; if (D && shown && (pid && !D.produits.some(x => x.id === pid) || AB && !pid)) render(); });
     await Promise.race([live, snap.then(() => D ? null : live)]);
     if (!D) await live;
     if (ready) await ready;
