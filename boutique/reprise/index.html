@@ -41,6 +41,11 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
 .charge{padding:40px 0;color:var(--soft);font-size:15px;text-align:center}
 .spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--main);border-radius:50%;animation:t .8s linear infinite}
 @keyframes t{to{transform:rotate(360deg)}}
+.audio{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 16px;padding:12px 14px;border:1px solid #CFE8D9;border-radius:14px;background:#F1FAF5;cursor:pointer;font:600 15px Inter,sans-serif;color:var(--ink);text-align:left}
+.audio .pl{flex:0 0 44px;height:44px;border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center}
+.audio .pl svg{width:20px;height:20px;fill:#fff}
+.audio small{display:block;font-weight:500;color:var(--soft);font-size:13px;margin-top:2px}
+.audio .bar{height:4px;border-radius:2px;background:#D6EBDF;margin-top:8px;overflow:hidden}.audio .bar i{display:block;height:100%;width:0;background:var(--ok)}
 .voir{display:block;margin:12px 0 2px;font-size:14.5px;font-weight:600;color:var(--main);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
@@ -60,11 +65,13 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
   try { var b = c.slice(0, c.lastIndexOf('.')).replace(/-/g, '+').replace(/_/g, '/'), j = JSON.parse(decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))))); V = j.v || ''; B = j.b || ''; } catch(e){}
   function photo(u){ u = String(u || ''); var m = u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); if (m) return 'https://drive.google.com/thumbnail?id=' + (m[1] || m[2]) + '&sz=w300'; return /^https?:/.test(u) ? u : (u ? '../' + u.replace(/^\.?\//, '') : ''); }
   var R = {}, choix = '';
+  var PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
   function formulaire(){
     var off = R.offres || [];
     z.innerHTML = '<div class="prod">' + (R.photo ? '<img alt="" src="' + esc(photo(R.photo)) + '">' : '') + '<div><span>Votre commande</span><b>' + esc(R.produit) + '</b></div></div>'
       + (/^https:\/\//.test(R.page || '') ? '<a class="voir" href="' + esc(R.page) + '">Revoir la page du produit (photos, vidéo, avis)</a>' : '')
       + '<h1>' + (R.nom ? esc(R.nom.split(/\s+/)[0]) + ', on' : 'On') + ' vous la livre ?</h1>'
+      + '<button type="button" class="audio" id="aud"><span class="pl" id="plI">' + PLAY + '</span><span style="flex:1"><b>Écoutez : comment valider en 30 secondes</b><small>Un message vocal pour vous guider</small><div class="bar"><i id="aBar"></i></div></span></button>'
       + '<p class="sous">Vérifiez vos informations puis validez : notre équipe vous appelle pour fixer l’heure de livraison.</p>'
       + (off.length > 1 ? '<div class="bloc"><div class="lib">Votre offre</div><div class="offres">' + off.map(function(o){ return '<button type="button" data-k="' + esc(o.key) + '"><span>' + esc(o.label) + '</span><b>' + money(o.prix, R.devise) + '</b></button>'; }).join('') + '</div></div>'
         : '<div class="bloc"><div class="lib">Votre offre</div><div class="offres"><button type="button" class="on" data-k="' + esc((off[0] || {}).key || '') + '"><span>' + esc((off[0] || {}).label || '') + '</span><b>' + money((off[0] || {}).prix, R.devise) + '</b></button></div></div>')
@@ -81,6 +88,12 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
       bt.onclick = function(){ choix = bt.getAttribute('data-k'); [].forEach.call(z.querySelectorAll('.offres button'), function(x){ x.classList.toggle('on', x === bt); }); };
     });
     document.getElementById('go').onclick = commander;
+    // Guide vocal : appuyer pour écouter (les téléphones bloquent le son automatique)
+    var A = new Audio('guide.mp3?v=1'), bt = document.getElementById('aud');
+    bt.onclick = function(){ if (A.paused) { A.play().catch(function(){}); } else A.pause(); };
+    A.onplay = function(){ document.getElementById('plI').innerHTML = PAUSE; };
+    A.onpause = A.onended = function(){ document.getElementById('plI').innerHTML = PLAY; };
+    A.ontimeupdate = function(){ if (A.duration) document.getElementById('aBar').style.width = (100 * A.currentTime / A.duration) + '%'; };
   }
   function commander(){
     var nom = document.getElementById('nom').value.trim(), ville = document.getElementById('ville').value.trim(), adr = document.getElementById('adr').value.trim(), er = document.getElementById('er'), go = document.getElementById('go');
@@ -116,6 +129,15 @@ input:focus{outline:2px solid #C9D6FF;border-color:var(--main)}
       + '<div class="ligne"><span>Produit</span><b>' + esc(x.produit) + '</b></div>'
       + (x.offre ? '<div class="ligne"><span>Offre</span><b>' + esc(x.offre) + '</b></div>' : '')
       + (x.total ? '<div class="ligne"><span>À payer à la réception</span><b>' + esc(x.total) + '</b></div>' : '') + '</div></div>';
+  }
+  // « Non, merci » sur WhatsApp : c'est noté, le client n'est plus relancé
+  if (new URLSearchParams(location.search).get('r') === '0') {
+    z.innerHTML = '<div class="charge"><div class="spin"></div>Un instant…</div>';
+    var fin = function(r){ z.innerHTML = '<div class="fin">' + coche + '<h1>C’est noté' + (r && r.prenom ? ', ' + esc(r.prenom) : '') + '</h1>'
+      + '<p class="sous">Merci pour votre réponse. Nous ne vous relancerons plus pour cette commande. Si vous changez d’avis, vous pouvez commander à tout moment.</p>'
+      + '<a class="btn clair" href="?c=' + encodeURIComponent(c) + '">Finalement, je veux être livré</a></div>'; };
+    appel({ type: 'repriseNon', c: c }).then(fin).catch(function(){ fin(null); });
+    return;
   }
   appel({ type: 'repriseInfos', c: c }).then(function(r){
     if (!r || !r.ok) return erreur((r && r.erreur) || 'Ce lien ne fonctionne pas.');

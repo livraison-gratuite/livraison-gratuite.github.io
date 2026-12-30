@@ -75,8 +75,12 @@ h1{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
     if (!R.bonus) return '';
     return '<div class="cadeau"><div class="ic">' + I.cadeau + '</div><div><b>Votre cadeau : « ' + esc(R.bonus.titre) + ' »</b><span>Un guide de ' + esc(R.bonus.pages) + ' pages offert, à télécharger dès que votre photo est validée.</span></div></div>';
   }
+  // Le guide reste accessible : gardé sur le téléphone, et renvoyé par le serveur chaque fois que le lien est rouvert
+  var KB = 'bonus_' + (c || '').slice(-24);
   function boutonCadeau(){
+    if (!R.bonus) { try { R.bonus = JSON.parse(localStorage.getItem(KB) || 'null'); } catch(e){} }
     if (!R.bonus) return '';
+    try { localStorage.setItem(KB, JSON.stringify(R.bonus)); } catch(e){}
     return '<div class="liste"><a class="btn vert" href="' + esc(R.bonus.url) + '" target="_blank" rel="noopener" download>' + I.telecharger + 'Télécharger mon guide offert (PDF)</a></div>';
   }
   var p = function(){ return R.prenom ? ' ' + esc(R.prenom) : ''; };
@@ -88,7 +92,7 @@ h1{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
       + '<h1>Merci' + p() + ', montrez-nous votre ' + esc(R.produit || 'produit') + '</h1>'
       + '<p class="sous">Prenez une photo du produit que vous avez reçu (le flacon ou la boîte). Elle confirme votre livraison.</p>'
       + (message ? '<div class="conseil or">' + I.info + '<span>' + message + '</span></div>' : '')
-      + blocCadeau()
+      + (R.dejaPhoto ? boutonCadeau() : blocCadeau())
       + '<div class="liste">'
       + '<button class="btn" id="bCam">' + I.photo + 'Prendre la photo maintenant</button>'
       + '<button class="btn clair" id="bGal">' + I.galerie + 'Choisir une photo déjà prise</button>'
@@ -126,7 +130,7 @@ h1{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
           return;
         }
         z.className = 'carte';
-        z.innerHTML = rond(I.coche, '', true) + '<h1>Livraison confirmée' + p() + ' !</h1><p class="sous">Votre photo est validée. Merci pour votre confiance. Voici votre cadeau, comme promis.</p>' + boutonCadeau()
+        z.innerHTML = rond(I.coche, '', true) + '<h1>Livraison confirmée' + p() + ' !</h1><p class="sous">Votre photo est validée. Merci pour votre confiance. Voici votre cadeau, comme promis : nous vous l’envoyons aussi sur WhatsApp pour que vous le gardiez.</p>' + boutonCadeau()
           + '<div class="conseil">' + I.info + '<span>Suivez bien les conseils d’utilisation de votre produit pour de meilleurs résultats.</span></div>';
       }).catch(function(){ demanderPhoto('Connexion coupée pendant l’envoi. Vérifiez votre internet puis réessayez.'); });
     });
