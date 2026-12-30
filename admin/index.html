@@ -5411,6 +5411,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const pareil = PR && JSON.stringify(PR) === JSON.stringify(j);
       PR = j; try { S.set('adm_prods', JSON.stringify(j)); } catch(e){}
       if (!pareil && view === 'products' && !document.querySelector('.overlay, .editor')) drawProducts();
+      modeleAuto();
     } catch(e){
       if (!PR && view === 'products'){ const pl = document.getElementById('pl'); if (pl) pl.innerHTML = /introuvable|inconnu/i.test(e.message) ? 'Mets à jour le code Apps Script (Code.gs), puis crée une nouvelle version.' : 'Connexion impossible. Réessaie.'; }
     } finally { prBusy = false; }
@@ -5575,6 +5576,31 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       }
     };
     document.body.appendChild(ov);
+  }
+  // Lien « ?modele=nom » : crée en brouillon un produit déjà rédigé (fichier modeles/nom.json), sur la base d'un produit
+  // de la boutique (mêmes prix, options et réglages), puis ouvre l'éditeur pour vérifier et mettre en ligne
+  let modeleFait = false;
+  async function modeleAuto(){
+    const nomM = slugJS(new URLSearchParams(location.search).get('modele') || '');
+    if (!nomM || modeleFait || !PR || !PR.produits) return; modeleFait = true;
+    try { const u = new URL(location.href); u.searchParams.delete('modele'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch(e){}
+    let M;
+    try { const r = await fetch('modeles/' + nomM + '.json', {cache: 'no-store'}); if (!r.ok) throw 0; M = await r.json(); }
+    catch(e){ alert('Ce modèle de produit est introuvable.'); return; }
+    const deja = PR.produits.find(p => p.nom === M.nom);
+    if (deja){ editer(deja, 'Ce produit existe déjà dans cette boutique.'); return; }
+    const src = PR.produits.find(p => p.id === M.base) || PR.produits.find(p => p.options && p.options.type === 'sante') || PR.produits[0];
+    const c = src ? JSON.parse(JSON.stringify(src)) : {prix: [], options: optionsVides('sante')};
+    c.id = idLibreLocal(M.id || M.nom); c.enLigne = false; c.nom = M.nom; c.accroche = M.accroche || '';
+    c.photos = M.photos || []; c.description = M.description || ''; c.avis = [];
+    c.avantages = (M.avantages || []).join('\n'); c.boite = (M.boite || []).join('\n');
+    c.faq = (M.faq || []).map(x => x.q + ' >> ' + x.r).join('\n');
+    if (M.cout != null) c.cout = String(M.cout);
+    c.options = Object.assign(optionsVides('sante'), c.options || {}, {type: 'sante', prudence: M.prudence || PRUDENCE_DEF});
+    c.options.autorite = Object.assign(optionsVides().autorite, c.options.autorite || {}, M.autorite || {});
+    PR.produits.push(c); memoPR();
+    enfiler({action: 'sauver', produit: c, ancienId: ''});
+    editer(c, 'Produit créé en brouillon ✓ Vérifie le coût d’achat et le stock, puis mets-le en ligne.');
   }
   function dupliquer(id){
     const src = PR && PR.produits.find(x => x.id === id); if (!src) return;
@@ -7791,7 +7817,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '237';
+  const VERSION_APP = '238';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */

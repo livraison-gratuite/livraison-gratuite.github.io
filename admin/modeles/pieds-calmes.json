@@ -1,0 +1,60 @@
+{
+ "id": "pieds-calmes",
+ "base": "calcium",
+ "nom": "Acide Alpha-Lipoïque 600 mg + Vitamine B12 + Curcuma",
+ "accroche": "Fini les pieds qui brûlent et fourmillent la nuit",
+ "photos": [
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-principale.webp#gif",
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-probleme.jpg",
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-avant-apres.jpg",
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-cliente.jpg",
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-marche.jpg",
+  "https://livraison-gratuite.github.io/boutique/medias/neuropieds-formule.jpg"
+ ],
+ "description": "<p>Vos pieds brûlent dès que vous vous couchez ? Des fourmis qui montent dans les orteils, des aiguilles sous la plante, ou pire : des pieds que vous ne sentez plus bien quand vous marchez ? Vous frottez, vous mettez les pieds dans l’eau froide, vous changez de position… et la nuit passe sans sommeil.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-probleme.jpg\"></p><p>Ce n’est pas « juste l’âge ». Ces brûlures et ces fourmillements viennent des nerfs des pieds qui s’abîment petit à petit, surtout quand le sucre est élevé, avec l’âge ou la fatigue. Et un nerf qui souffre ne se répare pas tout seul : il faut le nourrir et le protéger, chaque jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-formule.jpg\"></p><p>Sa force, c’est sa formule complète. L’acide alpha-lipoïque, l’actif de référence pour les nerfs des pieds, aide à les protéger et à calmer les brûlures. La vitamine B12 nourrit les nerfs et chasse la fatigue. Le curcuma apaise l’inflammation. Le sélénium et les vitamines C et E protègent vos cellules jour après jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-avant-apres.jpg\"></p><p>Les pommades et les antidouleurs calment quelques heures, puis tout recommence. Ici, vous agissez à la source, de l’intérieur, avec 2 gélules par jour. Semaine après semaine, les brûlures se calment, les fourmillements reculent et vous retrouvez vos nuits. Un flacon de 120 gélules, c’est 2 mois de cure. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p>",
+ "avantages": [
+  "Calmez enfin les brûlures dans vos pieds",
+  "Dites adieu aux fourmillements et aux picotements",
+  "Retrouvez des pieds que vous sentez, sans engourdissement",
+  "Dormez de nouveau des nuits entières"
+ ],
+ "boite": [
+  "120 gélules",
+  "2 gélules par jour",
+  "2 mois de cure"
+ ],
+ "faq": [
+  {
+   "q": "Est-ce que je paie avant la livraison ?",
+   "r": "Non. Vous payez uniquement quand le livreur vous remet le produit."
+  },
+  {
+   "q": "Combien de temps prend la livraison ?",
+   "r": "Aujourd’hui ou demain, selon ce que vous choisissez dans le formulaire."
+  },
+  {
+   "q": "Au bout de combien de temps je sens la différence ?",
+   "r": "Chaque corps est différent. Les premiers changements se sentent souvent après quelques semaines de prise régulière. Pour un résultat qui dure, faites la cure complète de 2 mois, sans interruption."
+  },
+  {
+   "q": "Je suis diabétique, est-ce que je peux le prendre ?",
+   "r": "Oui. Continuez simplement votre traitement et surveillez votre sucre comme d’habitude, car l’acide alpha-lipoïque peut le faire baisser un peu. En cas de doute, demandez l’avis de votre médecin."
+  },
+  {
+   "q": "Combien de flacons commander ?",
+   "r": "1 flacon = 2 mois de cure. Si vous souffrez depuis longtemps, prenez 2 flacons pour 4 mois de cure sans interruption."
+  },
+  {
+   "q": "Comment je sais que ma commande est prise en compte ?",
+   "r": "Notre équipe vous appelle pour confirmer avant la livraison."
+  }
+ ],
+ "cout": 2500,
+ "autorite": {
+  "photo": "https://livraison-gratuite.github.io/boutique/medias/neuropieds-conseil.jpg",
+  "titre": "",
+  "qualite": "",
+  "texte": "Prenez 2 gélules par jour, au cours d’un repas, avec un grand verre d’eau.\nLa régularité est la clé : prenez-les chaque jour, sans interruption, pendant toute la cure.\nUne question pendant votre cure ? Écrivez-nous sur WhatsApp, nous vous répondons."
+ },
+ "prudence": "Ce produit convient aux adultes, y compris aux personnes diabétiques ou hypertendues.\nSi vous prenez un traitement contre le diabète, continuez-le et surveillez votre sucre : l’acide alpha-lipoïque peut le faire baisser légèrement.\nDemandez simplement l’avis de votre médecin avant de commencer si vous :\n• êtes enceinte ou allaitez ;\n• prenez un traitement pour la thyroïde ;\n• prenez un médicament pour fluidifier le sang.\nNe pas dépasser 2 gélules par jour."
+}
