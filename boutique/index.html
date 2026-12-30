@@ -1639,7 +1639,8 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
   // Vraies photos envoyées par des clients après la livraison (boutiques ABROMARKET, pas les abonnés ni les lunettes)
   const PHOTOS_CLIENTS = [7, 6, 1, 5, 4, 2, 3].map(n => 'clients/client-' + n + '.webp');
   function photosClients(P){
-    if (VID || /lunette/i.test(P.id + ' ' + P.nom)) return '';
+    // Ces photos montrent le flacon de calcium : seulement sur les pages du calcium
+    if (VID || !/calcium/i.test(P.id + ' ' + P.nom)) return '';
     return `<section class="pcli"><h2>Photos de nos clients</h2><p class="pcsub">Envoyées par des clients après avoir reçu leur colis.</p>
       <div class="pcrow" tabindex="0" aria-label="Photos envoyées par nos clients">${PHOTOS_CLIENTS.map((s, i) => `<button type="button" class="pcph" data-pc="${i}" aria-label="Agrandir la photo ${i + 1}"><img src="${s}" alt="Colis reçu par un client" loading="lazy" decoding="async"></button>`).join('')}</div></section>`;
   }
