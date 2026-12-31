@@ -141,6 +141,7 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .pricetag{margin:16px 18px 0;background:var(--sun);border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
 .pricetag .now{font-family:"Inter",sans-serif;font-size:32px;font-weight:800;line-height:1}
 .pricetag .old{text-decoration:line-through;color:#574814;font-size:15px;margin-top:4px}
+.pricetag .pj{margin-top:6px;font-size:13px;color:#3d330e;font-weight:600;white-space:nowrap}.pricetag .pj b{font-weight:800}
 .pricetag .now{white-space:nowrap}
 .pricetag .off{flex:0 0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:9px 13px 8px;white-space:nowrap;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 16px rgba(20,26,46,.22)}
 .pricetag .off b{font-size:27px;font-weight:800;line-height:1;letter-spacing:-.02em}
@@ -1514,11 +1515,27 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
     const dev = (px && px.devise) || (pays ? pays.devise : '');
 
     let priceBlock = '', form = '';
+    // Prix par jour (valeur perçue) : calculé seulement si « Dans la boîte » dit combien de temps dure le produit
+    // ex. « 2 mois de cure », « 30 jours », ou « 120 gélules » + « 2 gélules par jour », « 40 patchs » + « 1 paire par jour »
+    function parJour(P, o){
+      const L = (P.boite || []).map(x => String(x).toLowerCase()); let j = 0;
+      L.forEach(x => { let m = x.match(/(\d+)\s*jours?\b/); if (m && !/par jour/.test(x)) j = j || +m[1]; m = x.match(/(\d+)\s*mois\b/); if (m) j = j || 30 * m[1]; });
+      if (!j){
+        const U = '(gélules?|capsules?|comprimés?|sachets?|patchs?|doses?|pastilles?)';
+        let n = 0, d = 0;
+        L.forEach(x => { let m = x.match(new RegExp('(\\d+)\\s*' + U)); if (m && !/par jour/.test(x)) n = n || +m[1];
+          m = x.match(new RegExp('(\\d+)\\s*(' + U.slice(1, -1) + '|paires?)?\\s*par jour')); if (m) d = d || (+m[1]) * (/paire/.test(m[2] || '') ? 2 : 1); });
+        if (n && d) j = n / d;
+      }
+      const q = Number(o && o.qte) || 1, v = j > 0 ? o.prix / (j * q) : 0;
+      return v >= 20 ? Math.ceil((v + 1) / 25) * 25 : 0;
+    }
     if (px){
       const off = o1.ancien > o1.prix ? Math.round((1 - o1.prix/o1.ancien)*100) : 0;
       const gifts = px.offres.filter(estCadeau), g0 = gifts[0];
       const giftBan = g0 ? `<button type="button" class="giftban" id="giftBan" data-k="${esc(g0.key)}"><span class="gic" aria-hidden="true">${GIFT}</span><span class="gbt"><small>Offre cadeau</small><b>Achetez ${cadeau(g0).a}, recevez ${cadeau(g0).a + cadeau(g0).o}</b>${gifts.length > 1 ? `<em>+ ${gifts.length - 1} autre${gifts.length > 2 ? 's' : ''} offre${gifts.length > 2 ? 's' : ''} cadeau</em>` : `<em>${cadeau(g0).o} pièce${cadeau(g0).o > 1 ? 's' : ''} offerte${cadeau(g0).o > 1 ? 's' : ''}</em>`}</span><span class="gch" aria-hidden="true">›</span></button>` : '';
-      priceBlock = `<div class="pricetag"><div><div class="now">${money(o1.prix, dev)}</div>${off?`<div class="old">${money(o1.ancien, dev)}</div>`:''}</div>${off?`<div class="off${fete() ? ' evp' + (fete().drap ? ' drap' : '') : ''}"><b>−${off} %</b><small>${etiquetteOffre()}</small></div>`:''}</div>${giftBan}
+      const pj = parJour(P, o1);
+      priceBlock = `<div class="pricetag"><div><div class="now">${money(o1.prix, dev)}</div>${off?`<div class="old">${money(o1.ancien, dev)}</div>`:''}${pj ? `<div class="pj">soit moins de <b>${money(pj, dev)}</b> par jour</div>` : ''}</div>${off?`<div class="off${fete() ? ' evp' + (fete().drap ? ' drap' : '') : ''}"><b>−${off} %</b><small>${etiquetteOffre()}</small></div>`:''}</div>${giftBan}
         ${P.stock === 'non' ? '' : `<div class="stk" id="stk" aria-live="polite"><div class="sl"><span class="st">Forte demande</span><span class="sn"><span id="stkTxt">Plus que <b id="stkN">${STK.n}</b> en stock</span></span></div><div class="bar"><i id="stkBar" style="width:${STK.n / 3 * 100}%"></i></div><small id="stkSub">Stock très limité : ${esc(P.nom.length > 40 ? P.nom.slice(0, 38).trim() + '…' : P.nom)} part très vite.</small></div>`}`;
       priceBlock += engagements();
       const promo = Number(px.promoJour) || 0;
