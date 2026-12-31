@@ -109,7 +109,7 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .v3k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .v3h h2{font-size:21px;font-weight:800;margin-top:8px;letter-spacing:-.01em}
 .v3stage{position:relative;aspect-ratio:1/1;max-height:560px;margin:0 auto;border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(110% 85% at 50% 22%,#FFFFFF 0%,#F2F4F9 58%,#E4E8F0 100%);border:1px solid var(--line);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.v3halo{position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--main) 20%,transparent),transparent 68%);z-index:-1}
+.v3halo{display:none;position:absolute;left:50%;top:44%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--main) 20%,transparent),transparent 68%);z-index:-1}
 .v3sol{position:absolute;left:50%;bottom:10%;width:46%;height:5.5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,26,46,.26),transparent);z-index:-1}
 .v3sp{position:relative;z-index:1;background-repeat:no-repeat;cursor:grab;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none;filter:drop-shadow(0 18px 22px rgba(20,26,46,.16))}
 .v3stage.pret .v3sp{opacity:1;transform:none}
@@ -249,7 +249,7 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 #sendBtn.rappel.pret{background:#128C4A;border-color:#128C4A;animation-name:vAnneauV}
 @keyframes vAnneauV{0%{box-shadow:0 0 0 0 rgba(18,140,74,.55)}75%,100%{box-shadow:0 0 0 14px rgba(18,140,74,0)}}
 @media (prefers-reduced-motion:reduce){.valider,.valider .vdot,.valider .vfl svg,#sendBtn.rappel{animation:none}.valider .vfl svg{opacity:.6}}
-.retour{margin:12px 18px 0;background:var(--surface);border-left:4px solid var(--main);color:var(--ink);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
+.retour{margin:12px 18px 0;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35}
 .retour b{font-size:15.5px}
 .retour span{color:var(--soft)}
 .retour a{color:var(--main);font-weight:800;margin-top:5px}
@@ -285,7 +285,7 @@ body.has-sticky:has(.sticky.brou){padding-bottom:116px}
 .nbcas{margin-top:10px;background:var(--surface);border-radius:10px;padding:11px 13px}
 .nbcas b{font-size:15px!important}
 .nbcas p{margin-top:3px!important}
-.nbw{margin-top:10px;background:var(--surface);border-left:3px solid var(--main);border-radius:10px;padding:13px 14px}
+.nbw{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
 .nbw b{display:block;font-size:15.5px;line-height:1.4;color:var(--ink)}
 .nbw span{display:block;margin-top:6px;font-weight:500;font-size:14.5px;line-height:1.45;color:var(--soft)}
 @media (min-width:1000px){.nbc{padding:26px 30px 22px}.nbh h2{font-size:25px}.nbi b{font-size:17.5px}}
@@ -371,12 +371,11 @@ details p{color:var(--soft);margin-top:8px}
 .trust .e.ic svg{width:24px;height:24px}
 
 /* Engagements (sous le prix et sur l'accueil) : livraison gratuite, paiement à la livraison, satisfait ou remboursé */
-.assur{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:14px 18px 0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
-.assur li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:13px 6px 12px;min-width:0}
-.assur li+li{border-left:1px solid var(--line)}
-.assur svg{width:26px;height:26px;color:var(--ok)}
-.assur b{font-size:13px;line-height:1.2;font-weight:800;color:var(--ink)}
-.assur small{display:block;font-size:11.5px;line-height:1.25;color:var(--soft);margin-top:2px}
+.assur{list-style:none;display:flex;flex-direction:column;margin:14px 18px 0;padding:4px 0}
+.assur li{display:flex;flex-direction:row;align-items:center;text-align:left;gap:12px;padding:7px 2px;min-width:0}
+.assur svg{flex:0 0 22px;width:22px;height:22px;color:var(--ok)}
+.assur b{font-size:14.5px;line-height:1.25;font-weight:700;color:var(--ink)}
+.assur small{display:none}
 .home .assur{margin:16px 16px 4px}
 
 /* Paiement sécurisé : aucun paiement en ligne, 3 étapes claires */
@@ -1536,7 +1535,10 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
       const giftBan = g0 ? `<button type="button" class="giftban" id="giftBan" data-k="${esc(g0.key)}"><span class="gic" aria-hidden="true">${GIFT}</span><span class="gbt"><small>Offre cadeau</small><b>Achetez ${cadeau(g0).a}, recevez ${cadeau(g0).a + cadeau(g0).o}</b>${gifts.length > 1 ? `<em>+ ${gifts.length - 1} autre${gifts.length > 2 ? 's' : ''} offre${gifts.length > 2 ? 's' : ''} cadeau</em>` : `<em>${cadeau(g0).o} pièce${cadeau(g0).o > 1 ? 's' : ''} offerte${cadeau(g0).o > 1 ? 's' : ''}</em>`}</span><span class="gch" aria-hidden="true">›</span></button>` : '';
       const pj = parJour(P, o1);
       priceBlock = `<div class="pricetag"><div><div class="now">${money(o1.prix, dev)}</div>${off?`<div class="old">${money(o1.ancien, dev)}</div>`:''}${pj ? `<div class="pj">soit moins de <b>${money(pj, dev)}</b> par jour</div>` : ''}</div>${off?`<div class="off${fete() ? ' evp' + (fete().drap ? ' drap' : '') : ''}"><b>−${off} %</b><small>${etiquetteOffre()}</small></div>`:''}</div>${giftBan}
-        ${P.stock === 'non' ? '' : `<div class="stk" id="stk" aria-live="polite"><div class="sl"><span class="st">Forte demande</span><span class="sn"><span id="stkTxt">Plus que <b id="stkN">${STK.n}</b> en stock</span></span></div><div class="bar"><i id="stkBar" style="width:${STK.n / 3 * 100}%"></i></div><small id="stkSub">Stock très limité : ${esc(P.nom.length > 40 ? P.nom.slice(0, 38).trim() + '…' : P.nom)} part très vite.</small></div>`}`;
+        ${(() => { // Stock réel seulement (jamais de chiffre inventé) : affiché quand il reste 10 pièces ou moins
+          const sr = /^\d+$/.test(String(P.stock || '').trim()) ? +String(P.stock).trim() : 0;
+          return sr >= 1 && sr <= 10 ? `<div class="stk${sr === 1 ? ' last' : ''}" id="stkR"><div class="sl"><span class="st">Stock limité</span><span class="sn">${sr === 1 ? '<b>Dernière pièce</b> disponible' : 'Plus que <b>' + sr + '</b> en stock'}</span></div><div class="bar"><i style="width:${Math.max(8, sr * 10)}%"></i></div></div>` : '';
+        })()}`;
       priceBlock += engagements();
       const promo = Number(px.promoJour) || 0;
       form = `<section id="commande"><h2>Passer ma commande</h2><p class="sub">Remplissez ce formulaire, ça prend moins d'une minute.</p>
