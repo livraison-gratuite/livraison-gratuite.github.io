@@ -1,0 +1,72 @@
+{
+ "id": "lunettes-pres-et-loin",
+ "ids": [
+  "lunettes-pres-et-loin"
+ ],
+ "type": "sante",
+ "page": "",
+ "nom": "Lecture de près et de loin ensemble",
+ "accroche": "Lisez de près et voyez de loin avec la même paire, livrée chez vous",
+ "prix": {
+  "p1": 25500,
+  "p2": 45000,
+  "p3": 60000
+ },
+ "photos": [
+  "https://drive.google.com/file/d/1Wy2FXI0bGAYKKsz9J0ZftDK7hX5j_Zcr/view",
+  "https://drive.google.com/file/d/1ckzOdh-asdiKvNA-zWObN_Fu4e_bjJew/view",
+  "https://drive.google.com/file/d/1LMCkaz8G4mFbQgPrbi2U8u8MlazaKv3l/view",
+  "https://drive.google.com/file/d/1sXuTyCptfj5aYMZOZlB06T4yeFhgEhjk/view",
+  "https://drive.google.com/file/d/1hLEqwflCLo9o8xBgEAqWx5UOcvxkXsa3/view",
+  "https://drive.google.com/file/d/1weJhF4rjiMLi3HkI8imCasXtlBDcwP4s/view",
+  "https://drive.google.com/file/d/1rvvG6zpQFhot9Y5LfNMN5y7uEEVg2Teq/view"
+ ],
+ "description": "<h3>Sans la vue, nous ne sommes rien.</h3><p>Vous éloignez votre téléphone pour lire un message ? Les lettres de votre Bible sont devenues trop petites ? Après 40 ans, l’œil perd peu à peu sa force pour voir net de près. Ça arrive à presque tout le monde.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/lunettes-vrai-prix.jpg\"></p><h3>Ce que coûte une paire chez l’opticien</h3><p>D’abord la consultation : 10 000 F au minimum. Ensuite l’opticien, la monture, et des verres de près et de loin fabriqués sur commande. Au total, 100 000 F et plus pour une seule paire. Elle se casse ou se perd ? Tout est à racheter. Votre vue change encore ? Tout recommence.</p><h3>2 visions dans 1 seul verre</h3><p>Le haut du verre pour voir de loin. Le bas du verre (+2,00) pour lire de près. Vous lisez votre message, vous levez les yeux pour voir qui arrive, sans jamais enlever vos lunettes.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/lunettes-ce-que-vous-recevez.jpg\"></p><p>Verres anti-lumière bleue, monture pliable, étui de protection : tout est dans le colis, livré chez vous. Prenez-en 2 ou 3 : une pour la maison, une pour le sac, une pour votre mari ou votre femme.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p><p><b>Commandez maintenant : rien à payer sur le site.</b></p>",
+ "avantages": [
+  "Lisez votre téléphone et votre Bible sans effort",
+  "Voyez de près et de loin avec une seule paire",
+  "Moins de fatigue devant les écrans",
+  "Pliables : toujours dans votre poche ou votre sac"
+ ],
+ "boite": [
+  "1 paire de lunettes pliables, monture argentée",
+  "Verres près et loin, correction de lecture +2,00",
+  "Verres anti-lumière bleue",
+  "1 étui de protection"
+ ],
+ "prudence": "Ces lunettes corrigent la vue fatiguée de près, très fréquente après 40 ans.\nConsultez un médecin des yeux si vous avez :\n• une douleur ou une rougeur de l’œil ;\n• une baisse brutale de la vue ;\n• une maladie connue de l’œil (glaucome, diabète…).",
+ "faq": [
+  {
+   "q": "C’est quoi +2,00 ?",
+   "r": "C’est la force du bas du verre, pour lire de près. Elle convient à la plupart des personnes de plus de 40 ans qui voient flou de près."
+  },
+  {
+   "q": "Est-ce que je peux les garder toute la journée ?",
+   "r": "Oui. Vous regardez par le haut du verre pour voir loin, et par le bas pour lire. Pas besoin de les enlever."
+  },
+  {
+   "q": "Ce n’est pas un peu cher ?",
+   "r": "Chez l’opticien, une paire de près et de loin coûte 100 000 F et plus, consultation comprise, et il faut attendre qu’elle soit fabriquée. Ici vous recevez la paire, les verres anti-lumière bleue et l’étui, livrés chez vous gratuitement."
+  },
+  {
+   "q": "C’est pour les hommes ou pour les femmes ?",
+   "r": "Pour les deux. La monture argentée, fine et élégante, va à tout le monde."
+  },
+  {
+   "q": "Quand est-ce que je paie ?",
+   "r": "Dans les grandes villes, seulement à la livraison, quand vous avez les lunettes entre les mains. Dans les autres villes, l’envoi se fait par expédition, après paiement."
+  },
+  {
+   "q": "Pourquoi en prendre 2 ou 3 ?",
+   "r": "Une pour la maison, une pour le sac ou le bureau, une pour votre mari ou votre femme. Et vous n’êtes jamais bloqué si une paire se perd."
+  },
+  {
+   "q": "Est-ce que ça remplace le médecin des yeux ?",
+   "r": "Elles corrigent la vue fatiguée de près, très fréquente après 40 ans. Si vous avez une douleur à l’œil, une baisse brutale de la vue ou une maladie connue de l’œil, consultez un médecin."
+  },
+  {
+   "q": "Et si elles ne me conviennent pas ?",
+   "r": "Écrivez-nous sur WhatsApp au +229 01 50 42 07 57 : nous trouvons une solution avec vous, ou nous vous remboursons. C’est notre garantie satisfait ou remboursé."
+  }
+ ]
+}

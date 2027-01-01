@@ -480,9 +480,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--main);outline:none}
 @keyframes gFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 14px)) rotate(var(--r)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.gic .glid,.choice.gift label::after,.giftban::after{animation:none}}
 .choice input:focus-visible+label,.cta:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-/* Visiteur venu d'une pub : la photo principale, le prix, 4 phrases, les offres et le formulaire. Le reste derrière « En savoir plus ». */
-body.lp .slides img:not(:first-child),body.lp .dots,body.lp .thumbs,body.lp .stars,body.lp .intro>p:not(.psub),body.lp .stk,body.lp .assur,body.lp .pbelow{display:none!important}
+/* Page « l'essentiel » (réglage du produit) : les photos, le prix, les garanties, les images qui montrent la valeur, le formulaire
+   et ce qui rassure (avis, photos de clients, garanties). Les textes longs (description, questions) restent derrière « En savoir plus ». */
+body.lp .thumbs,body.lp .pbelow>.auto,body.lp .pbelow>.sdesc,body.lp .pbelow>.sfaq,body.lp .pbelow>.nbz{display:none!important}
 body.lp .perks.top li:nth-child(n+5){display:none}
+.lpv{display:none}
+body.lp .lpv{display:block;margin:16px 0 4px}
+.lpv img{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 10px;background:#f4f4f4}
 .lpmore{display:none}
 body.lp .lpmore{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 6px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dispo{margin:4px 0 18px;padding:14px 16px;border-radius:14px;background:#FFF1F1;border:1.5px solid #F3B7B7;color:#C1121F;text-align:center;font:800 16.5px/1.35 "Inter",system-ui,sans-serif;letter-spacing:.035em;text-transform:uppercase;text-wrap:balance}
@@ -905,12 +909,24 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
     return ch.length >= 7 && ch.length <= 12;
   }
 
-  /* ---------- Visiteur venu d'une pub : page courte (photo, prix, 4 phrases, offres, formulaire) ---------- */
+  /* ---------- Page « l'essentiel » ou page complète (réglage de chaque produit) ---------- */
+  // Images de la description (sans celles déjà dans les photos) : sur la page « l'essentiel », elles parlent à la place du texte
+  function imagesDesc(P){
+    const s = decoder(String(P.description || '')), vu = new Set((P.photos || []).map(u => String(u).trim())), L = [];
+    const ajout = u => { u = String(u || '').trim(); if (/^https?:\/\//i.test(u) && !vu.has(u)){ vu.add(u); L.push(u); } };
+    if (BAL.test(s)) s.replace(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi, (_, u) => ajout(u));
+    else s.split(/\r?\n|\s*\|\s*/).forEach(l => { if (/^https?:\/\/\S+$/.test(l.trim())) ajout(l); });
+    return L.slice(0, 8);
+  }
   // Aperçu demandé depuis l'application : ?apercu=court (page des pubs) ou ?apercu=complet (page entière)
   const MODE_AP = params.get('apercu');
-  const LP_PUB = MODE_AP === 'court' || (MODE_AP !== 'complet' && ['tt', 'utm_source', 'fbclid', 'ttclid'].some(k => params.get(k)));
-  try { if (LP_PUB){ sessionStorage.setItem('lp', '1'); sessionStorage.removeItem('lpx'); } else if (MODE_AP === 'complet') sessionStorage.removeItem('lp'); } catch(e){}
-  const pageCourte = () => { try { return sessionStorage.getItem('lp') === '1' && sessionStorage.getItem('lpx') !== '1'; } catch(e){ return LP_PUB; } };
+  // Réglage de chaque produit dans l'application : « L'essentiel » (par défaut) ou « Page complète ».
+  // ?apercu=court / ?apercu=complet (aperçu depuis l'application) passe avant le réglage.
+  const pageCourte = P => {
+    if (MODE_AP === 'court') return true;
+    if (MODE_AP === 'complet' || (P && P.page === 'complet')) return false;
+    try { return sessionStorage.getItem('lpx:' + (P && P.id)) !== '1'; } catch(e){ return true; }
+  };
 
   /* ---------- Origine du client (quelle pub) ---------- */
   const ATT_KEYS = ['utm_source','utm_campaign','utm_term','utm_content','fbclid','ttclid','tt'];
@@ -1502,7 +1518,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
 
   /* ---------- Page produit ---------- */
   function renderProduct(P){
-    document.body.className = 'prod has-sticky' + (pageCourte() ? ' lp' : '');
+    document.body.className = 'prod has-sticky' + (pageCourte(P) ? ' lp' : '');
     appliquerTheme(themeDe(P));
     const avail = D.pays.filter(p => P.prix[p.code]);
     if (!country || !avail.some(p => p.code === country)) country = pickCountry(avail);
@@ -1625,6 +1641,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
           return `<a class="stars" href="#revs" aria-label="Note moyenne ${m.toFixed(1).replace('.', ',')} sur 5, ${nAvis} avis">${'★'.repeat(e)}${'☆'.repeat(5 - e)}<small>${m.toFixed(1).replace('.', ',')}/5 · ${nAvis} avis client${nAvis > 1 ? 's' : ''} vérifié${nAvis > 1 ? 's' : ''}</small></a>`; })() : ''}
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
       ${priceBlock}
+      ${(() => { const L = imagesDesc(P); return L.length ? `<div class="lpv" aria-label="En images">${L.map(u => `<img ${srcset(u)} alt="" width="600" height="600" loading="lazy" decoding="async">`).join('')}</div>` : ''; })()}
       ${form}${vue360(P)}${prudence}
       <button type="button" class="lpmore" id="lpMore">En savoir plus sur ce produit</button>
       </div></div><div class="pbelow">
@@ -1641,7 +1658,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
       ${px ? `<div class="sticky" id="sticky"><div class="nv" id="nv">N'oubliez pas de valider votre commande</div><div class="sp">${money(o1.prix, dev)}</div><a href="#commande" class="cta attn" id="stCta">Je commande</a></div>` : ''}`;
 
     bindCountry();
-    const lm = $('lpMore'); if (lm) lm.onclick = () => { try { sessionStorage.setItem('lpx', '1'); } catch(e){} document.body.classList.remove('lp');
+    const lm = $('lpMore'); if (lm) lm.onclick = () => { try { sessionStorage.setItem('lpx:' + P.id, '1'); } catch(e){} document.body.classList.remove('lp');
       const pb = document.querySelector('.pbelow'); if (pb) requestAnimationFrame(() => pb.scrollIntoView({behavior: 'smooth', block: 'start'})); };
     slider($('slides'), $('dots'), false);
     v3Lancer();

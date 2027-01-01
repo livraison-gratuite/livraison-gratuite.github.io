@@ -11,7 +11,7 @@
   "https://livraison-gratuite.github.io/boutique/medias/aisselles-confiance.jpg",
   "https://livraison-gratuite.github.io/boutique/medias/aisselles-utilisation.jpg"
  ],
- "description": "<p>Vous levez le bras pour saluer, pour danser, pour prendre une photo… et là, tout le monde voit l’auréole de sueur sous votre bras. Au bureau, à l’église, aux mariages, sous cette chaleur, la chemise est mouillée avant midi. Alors vous gardez les bras collés au corps, vous évitez les couleurs claires, et vos plus beaux habits finissent avec des taches jaunes qui ne partent plus.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-probleme.jpg\"></p><p>Transpirer, c’est normal, surtout chez nous avec la chaleur. Le vrai problème, c’est que la sueur traverse le tissu et se voit. Les déodorants parfument, mais ils n’empêchent pas la sueur de mouiller vos vêtements.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-fonctionnement.jpg\"></p><p>Ces patchs se collent à l’intérieur du vêtement, sous l’aisselle. Fins et doux, ils absorbent la sueur à la place de votre chemise : pas d’auréole, pas de tache, et personne ne voit rien, même de près. Le soir, vous le retirez et vous le jetez. Le lendemain, un patch neuf.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-ce-que-vous-recevez.jpg\"></p><p>Vous levez les bras sans y penser, vous portez enfin vos chemises claires et vos tenues de fête, et vos habits restent propres plus longtemps. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p>",
+ "description": "<p>Vous levez le bras pour saluer, pour danser, pour prendre une photo… et là, tout le monde voit l’auréole de sueur sous votre bras. Au bureau, à l’église, aux mariages, sous cette chaleur, la chemise est mouillée avant midi. Alors vous gardez les bras collés au corps, vous évitez les couleurs claires, et vos plus beaux habits finissent avec des taches jaunes qui ne partent plus.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-probleme.jpg\"></p><p>Transpirer, c’est normal, surtout chez nous avec la chaleur. Le vrai problème, c’est que la sueur traverse le tissu et se voit. Les déodorants parfument, mais ils n’empêchent pas la sueur de mouiller vos vêtements.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-fonctionnement.jpg\"></p><p>Ces patchs se collent à l’intérieur du vêtement, sous l’aisselle. Fins et doux, ils absorbent la sueur à la place de votre chemise : pas d’auréole, pas de tache, et personne ne voit rien, même de près. Le soir, vous le retirez et vous le jetez. Le lendemain, un patch neuf.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-ce-que-vous-recevez.jpg\"></p><p>Vous levez les bras sans y penser, vous portez enfin vos chemises claires et vos tenues de fête, et vos habits restent propres plus longtemps. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
  "avantages": [
   "Plus aucune auréole de sueur visible",
   "Protégez vos chemises et vos tenues de fête",
@@ -57,7 +57,7 @@
   },
   {
    "q": "Et si ça ne me convient pas ?",
-   "r": "Écrivez-nous sur WhatsApp au +229 01 50 42 07 57 : nous trouvons une solution avec vous ou nous vous remboursons, comme indiqué dans nos garanties."
+   "r": "Écrivez-nous sur WhatsApp au +229 01 50 42 07 57 : nous trouvons une solution avec vous, ou nous vous remboursons. C’est notre garantie satisfait ou remboursé."
   },
   {
    "q": "Comment je sais que ma commande est prise en compte ?",
@@ -71,5 +71,14 @@
   "qualite": "",
   "texte": "Retirez le papier au dos du patch.\nCollez-le à l’intérieur du vêtement, sous l’aisselle, en suivant la couture de la manche, puis appuyez.\nLe soir, retirez-le et jetez-le. Un patch neuf chaque jour.\nUne question ? Écrivez-nous sur WhatsApp, nous vous répondons."
  },
- "prudence": "Usage externe, à coller uniquement sur le vêtement, jamais directement sur la peau.\nUn patch ne s’utilise qu’une fois.\nRetirez-le avant de laver le vêtement.\nSur les tissus très fins ou délicats (soie), faites d’abord un essai sur une petite partie cachée."
+ "prudence": "Usage externe, à coller uniquement sur le vêtement, jamais directement sur la peau.\nUn patch ne s’utilise qu’une fois.\nRetirez-le avant de laver le vêtement.\nSur les tissus très fins ou délicats (soie), faites d’abord un essai sur une petite partie cachée.",
+ "ids": [
+  "aisselles-seches"
+ ],
+ "page": "",
+ "prix": {
+  "p1": 15500,
+  "p2": 27000,
+  "p3": 36000
+ }
 }

@@ -11,7 +11,7 @@
   "https://livraison-gratuite.github.io/boutique/medias/peaunette-confiance.jpg",
   "https://livraison-gratuite.github.io/boutique/medias/peaunette-usage.jpg"
  ],
- "description": "<p>Vous vous levez le matin et le premier réflexe, c’est de regarder dans le miroir combien de nouveaux boutons sont sortis ? Les boutons sur les joues, le front, le menton… les points noirs sur le nez… et ces petites taches qu’ils laissent derrière eux. Vous mettez du fond de teint pour cacher, vous évitez les photos, vous baissez la tête quand on vous regarde de près.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-probleme.jpg\"></p><p>Ce n’est pas un problème de propreté. Les boutons naissent quand les pores se bouchent : sébum, peau morte, poussière et chaleur s’accumulent, la peau s’enflamme, et le bouton apparaît. Tant que les pores restent bouchés, les boutons reviennent encore et encore.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-formule.jpg\"></p><p>Ce gel agit exactement là. L’acide salicylique entre dans les pores, les désincruste et aide à sécher les boutons. La sauge rouge (Salvia) apaise les rougeurs et l’irritation. Sa texture gel pénètre vite, ne graisse pas et ne laisse pas de traces : vous pouvez l’appliquer matin et soir, même sous le maquillage.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-ce-que-vous-recevez.jpg\"></p><p>Une noisette directement sur les boutons, matin et soir, sur une peau propre. Jour après jour, les boutons sèchent, les pores respirent et votre teint devient plus net et plus uni. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p>",
+ "description": "<p>Vous vous levez le matin et le premier réflexe, c’est de regarder dans le miroir combien de nouveaux boutons sont sortis ? Les boutons sur les joues, le front, le menton… les points noirs sur le nez… et ces petites taches qu’ils laissent derrière eux. Vous mettez du fond de teint pour cacher, vous évitez les photos, vous baissez la tête quand on vous regarde de près.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-probleme.jpg\"></p><p>Ce n’est pas un problème de propreté. Les boutons naissent quand les pores se bouchent : sébum, peau morte, poussière et chaleur s’accumulent, la peau s’enflamme, et le bouton apparaît. Tant que les pores restent bouchés, les boutons reviennent encore et encore.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-formule.jpg\"></p><p>Ce gel agit exactement là. L’acide salicylique entre dans les pores, les désincruste et aide à sécher les boutons. La sauge rouge (Salvia) apaise les rougeurs et l’irritation. Sa texture gel pénètre vite, ne graisse pas et ne laisse pas de traces : vous pouvez l’appliquer matin et soir, même sous le maquillage.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/peaunette-ce-que-vous-recevez.jpg\"></p><p>Une noisette directement sur les boutons, matin et soir, sur une peau propre. Jour après jour, les boutons sèchent, les pores respirent et votre teint devient plus net et plus uni. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
  "avantages": [
   "Séchez vos boutons plus vite",
   "Désincrustez vos pores et dites adieu aux points noirs",
@@ -57,7 +57,7 @@
   },
   {
    "q": "Et si ça ne me convient pas ?",
-   "r": "Écrivez-nous sur WhatsApp au +229 01 50 42 07 57 : nous trouvons une solution avec vous ou nous vous remboursons, comme indiqué dans nos garanties."
+   "r": "Écrivez-nous sur WhatsApp au +229 01 50 42 07 57 : nous trouvons une solution avec vous, ou nous vous remboursons. C’est notre garantie satisfait ou remboursé."
   },
   {
    "q": "Comment je sais que ma commande est prise en compte ?",
@@ -71,5 +71,14 @@
   "qualite": "",
   "texte": "Lavez votre visage avec de l’eau et un savon doux, puis séchez-le en tapotant.\nAppliquez une petite noisette de gel directement sur les boutons, matin et soir.\nLa régularité est la clé : utilisez-le chaque jour, sans arrêter, pour voir votre peau changer.\nUne question pendant votre soin ? Écrivez-nous sur WhatsApp, nous vous répondons."
  },
- "prudence": "Pour usage externe, sur le visage et le corps.\nFaites d’abord un essai sur une petite zone : en cas de rougeur ou de brûlure qui dure, arrêtez.\nÉvitez le contour des yeux, les lèvres et la peau abîmée.\nLe gel peut rendre la peau plus sensible au soleil : protégez votre visage pendant l’utilisation.\nDemandez l’avis d’un professionnel de santé avant de l’utiliser si vous êtes enceinte ou allaitez."
+ "prudence": "Pour usage externe, sur le visage et le corps.\nFaites d’abord un essai sur une petite zone : en cas de rougeur ou de brûlure qui dure, arrêtez.\nÉvitez le contour des yeux, les lèvres et la peau abîmée.\nLe gel peut rendre la peau plus sensible au soleil : protégez votre visage pendant l’utilisation.\nDemandez l’avis d’un professionnel de santé avant de l’utiliser si vous êtes enceinte ou allaitez.",
+ "ids": [
+  "peau-nette"
+ ],
+ "page": "",
+ "prix": {
+  "p1": 15500,
+  "p2": 27000,
+  "p3": 36000
+ }
 }

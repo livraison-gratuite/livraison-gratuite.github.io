@@ -5587,7 +5587,8 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     let M;
     try { const r = await fetch('modeles/' + nomM + '.json', {cache: 'no-store'}); if (!r.ok) throw 0; M = await r.json(); }
     catch(e){ alert('Ce modèle de produit est introuvable.'); return; }
-    const deja = PR.produits.find(p => p.nom === M.nom);
+    // Produit déjà là : même nom, ou (mise à jour) l'un des identifiants donnés par le modèle
+    const deja = PR.produits.find(p => p.nom === M.nom) || (maj ? PR.produits.find(p => (M.ids || []).indexOf(p.id) >= 0) : null);
     // « &maj=1 » : met à jour le produit déjà créé (photos, textes) en gardant ses prix, son stock, son coût et son statut
     if (deja && !maj){ editer(deja, 'Ce produit existe déjà dans cette boutique.'); return; }
     if (!deja && maj){ alert('Ce produit n’existe pas encore dans cette boutique.'); return; }
@@ -5599,12 +5600,16 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     c.avantages = (M.avantages || []).join('\n'); c.boite = (M.boite || []).join('\n');
     c.faq = (M.faq || []).map(x => x.q + ' >> ' + x.r).join('\n');
     if (M.cout != null && !deja) c.cout = String(M.cout);
-    c.options = Object.assign(optionsVides('sante'), c.options || {}, {type: 'sante', prudence: M.prudence || PRUDENCE_DEF});
+    const typeM = M.type || 'sante';
+    c.options = Object.assign(optionsVides(typeM), c.options || {}, {type: typeM, prudence: typeM === 'sante' ? (M.prudence || PRUDENCE_DEF) : ''});
     c.options.autorite = Object.assign(optionsVides().autorite, c.options.autorite || {}, M.autorite || {});
+    if (M.page != null) c.options.page = M.page === 'complet' ? 'complet' : '';
+    // Prix donnés par le modèle (ex. nouveau prix décidé) : appliqués à tous les pays de la boutique
+    if (M.prix && Array.isArray(c.prix)) c.prix.forEach(r => ['p1', 'p2', 'p3'].forEach(k => { if (M.prix[k] != null) r[k] = String(M.prix[k]); }));
     if (deja){
       PR.produits[PR.produits.indexOf(deja)] = c; memoPR();
       enfiler({action: 'sauver', produit: c, ancienId: deja.id});
-      editer(c, 'Photos et textes mis à jour ✓ Prix, stock et statut inchangés.');
+      editer(c, M.prix ? 'Photos, textes et prix mis à jour ✓ Stock et statut inchangés.' : 'Photos et textes mis à jour ✓ Prix, stock et statut inchangés.');
       return;
     }
     PR.produits.push(c); memoPR();
@@ -5888,7 +5893,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         '- Le danger se passe dans SA vie : ne plus pouvoir travailler, dépendre de ses enfants, ne plus porter son petit-fils, rester assis pendant que les autres dansent. ' +
         '- Le produit : UNE phrase sur comment il agit, puis surtout ce qu’elle va RESSENTIR. Pas de liste d’ingrédients ni de vitamines expliquées une par une. ' +
         '- Une projection : « Imaginez demain matin… » : elle se voit déjà soulagée. ' +
-        '- LA VALEUR PERÇUE, du début à la fin (sans JAMAIS citer de prix) : fais monter sans arrêt la valeur de ce qu’elle reçoit, pour qu’à la fin elle se dise « pour tout ça, c’est vraiment donné ». Montre ce que le problème lui coûte déjà chaque jour (nuits perdues, travail, habits abîmés, sorties refusées, regard des autres), tout ce qu’elle a déjà dépensé en solutions qui n’ont rien changé, tout ce que le produit réunit en un seul geste, combien de temps il dure (seulement si c’est écrit dans la page), et tout ce qui vient en plus : livraison gratuite chez elle, colis vu avant de payer, cadeau. Chaque partie doit ajouter de la valeur ; aucun chiffre inventé. ' +
+        '- LA VALEUR PERÇUE, du début à la fin (sans JAMAIS citer le prix du produit : elle le découvre seulement après avoir cliqué) : fais monter sans arrêt la valeur de ce qu’elle reçoit, pour qu’à la fin elle se dise « pour tout ça, c’est vraiment donné ». Tu PEUX citer ce que coûtent les autres solutions, si ces montants sont écrits dans la page ou donnés par le vendeur (ex. lunettes : la consultation, l’opticien, la monture, les verres, et tout recommencer quand elles cassent) : additionne-les pour que le vrai prix du problème paraisse énorme, puis dis que le produit remplace tout ça, livré chez elle. Montre ce que le problème lui coûte déjà chaque jour (nuits perdues, travail, habits abîmés, sorties refusées, regard des autres), tout ce qu’elle a déjà dépensé en solutions qui n’ont rien changé, tout ce que le produit réunit en un seul geste, combien de temps il dure (seulement si c’est écrit dans la page), et tout ce qui vient en plus : livraison gratuite chez elle, colis vu avant de payer, cadeau. Chaque partie doit ajouter de la valeur ; aucun chiffre inventé. ' +
         '- Rythme parlé : phrases de 3 à 12 mots, des pauses (« … »), une petite tournure de chez nous de temps en temps (« hein ? », « vraiment »), jamais deux phrases qui commencent pareil. Aucun mot creux (incroyable, révolutionnaire, magique, solution idéale). ' +
         'EXEMPLE DU NIVEAU ATTENDU (pour un autre produit : ne copie aucune phrase, garde seulement l’énergie) : « Vous tendez le bras pour lire un message… et les lettres dansent quand même. Au marché, vous demandez à l’enfant de lire le prix pour vous. Ça gêne, hein ? Et le soir, vos yeux piquent, comme du sable dedans. Ce n’est pas la fatigue. Avec l’âge, la petite loupe de votre œil devient dure, comme un vieux plastique : elle n’arrive plus à faire le point. Ce n’est pas votre faute. Mais chaque jour où vous forcez, les maux de tête s’installent, et un jour vous ne lisez plus vos papiers sans aide. Ces lunettes font le travail que votre œil ne fait plus, de près comme de loin. Imaginez demain matin : vous lisez votre message tout seul, du premier coup. Vous voyez votre colis avant de payer, rien à risquer. Et une fois livré, on vous envoie sur WhatsApp notre guide pour garder une bonne vue. Ne laissez plus personne lire à votre place. Commandez maintenant. » ' + VO_REGLES +
         'Chaque script fait ' + Math.max(40, cible - 14) + ' mots au total, JAMAIS plus de ' + Math.max(45, cible - 6) + ' (lu en ' + sec + ' secondes avec la phrase de fin : compte tes mots), répartis à peu près : signes 15 %, questions 10 %, explication 20 %, danger 15 %, traitement 20 %, confiance 7 %, cadeau 8 %, appel 5 %. N’écris PAS la phrase de fin (livraison, paiement) : elle est ajoutée automatiquement après « Commandez maintenant ». Pas de crochets ni d’indications de jeu, seulement ce qui est dit. ' +
@@ -6413,7 +6418,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       };
     });
   }
-  function optionsVides(t){ return {type: t || '', theme: '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: ''}; }
+  function optionsVides(t){ return {type: t || '', theme: '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: '', page: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
       const ov = document.createElement('div'); ov.className = 'overlay';
@@ -6467,7 +6472,11 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <option value="" ${P.options.type ? '' : 'selected'}>Non précisé</option>${TYPES_PRODUIT.map(([k, n]) => `<option value="${k}" ${P.options.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
           <p class="tag" style="margin-top:6px">${P.options.type === 'sante' ? 'Produit de santé : la fiche affiche l’avis d’un professionnel et un conseil de prudence (plus bas).' : 'Choisis « Santé et bien-être » pour ajouter l’avis d’un professionnel et un conseil de prudence.'}</p>
           <div class="iah thlab"><label class="lbl">Thème de la page</label><button class="iab" data-thia="1">L’IA choisit</button></div>
-          ${thCarteChoix(P.options.theme, P.options.type, 'eTheme')}</div>
+          ${thCarteChoix(P.options.theme, P.options.type, 'eTheme')}
+          <label class="lbl" for="ePage" style="margin-top:14px">Page montrée aux clients</label><select class="field" id="ePage">
+            <option value="" ${P.options.page === 'complet' ? '' : 'selected'}>L’essentiel : photos, prix, garanties, images et commande</option>
+            <option value="complet" ${P.options.page === 'complet' ? 'selected' : ''}>Page complète : tout, avec la description et les questions</option></select>
+          <p class="tag" style="margin-top:6px">${P.options.page === 'complet' ? 'Le client voit toute la page d’un coup.' : 'Le client voit d’abord ce qui fait acheter. Le reste s’ouvre avec « En savoir plus sur ce produit ».'}</p></div>
 
         <div class="card iacard"><button class="ianote" data-ia="note"><span>${ICN.loupe}</span><div><b>Un client achèterait-il ?</b><small>Une note sur 10 et la liste de ce qu’il faut améliorer avant de publier</small></div></button></div>
 
@@ -6580,6 +6589,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       const v = id => { const e = ed.querySelector('#' + id); return e ? e.value : ''; };
       P.nom = v('eNom'); P.accroche = v('eAcc'); if (ed.querySelector('#eCout')) P.cout = String(v('eCout')).replace(/[^\d]/g, ''); P.avantages = v('eAv'); P.boite = v('eBo'); P.stock = v('eSt'); P.id = v('eId');
       if (ed.querySelector('#eType')) P.options.type = v('eType');
+      if (ed.querySelector('#ePage')) P.options.page = v('ePage');
       if (ed.querySelector('#auT')){ P.options.autorite.texte = v('auT'); P.options.autorite.qualite = v('auQ'); P.options.autorite.titre = v('auN'); }
       if (ed.querySelector('#ePru')) P.options.prudence = v('ePru');
       const z = ed.querySelector('#eDesc'); if (z) descHtml = lireDesc(z);
@@ -6638,7 +6648,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       note: {lib: 'Un client achèterait-il ?', type: 'note', photo: 0, consigne: 'Imagine que tu es un client qui arrive sur cette page produit après avoir vu une publicité. Sois honnête et exigeant.\n1. Donne une note sur 10.\n2. Dis clairement « J’achèterais » ou « Je n’achèterais pas », et pourquoi, en 2 phrases.\n3. Donne les 5 améliorations les plus importantes, de la plus urgente à la moins urgente. Pour chacune : ce qui ne va pas, puis exactement quoi écrire ou changer.\nRéponds en texte simple avec des tirets.'},
       titre: {lib: 'Titre', type: 'liste', consigne: 'Propose 6 titres courts et accrocheurs pour ce produit (60 caractères maximum). Un titre par ligne, sans numéro.', mettre: v => P.nom = v},
       accroche: {lib: 'Accroche', type: 'liste', consigne: 'Propose 6 accroches : une phrase courte, sous le titre, qui donne envie d’acheter tout de suite. Une par ligne, sans numéro.', mettre: v => P.accroche = v},
-      description: {lib: 'Description', type: 'html', consigne: 'Écris la description complète de la page produit, pour donner envie d’acheter maintenant : le problème du client, comment le produit l’aide, comment l’utiliser, pourquoi commander aujourd’hui (paiement à la livraison). Utilise des petits titres et des listes. Format : HTML simple avec seulement <h3>, <p>, <b>, <ul> et <li>.'},
+      description: {lib: 'Description', type: 'html', consigne: 'Écris la description de la page produit, courte et qui va à l’essentiel, pour donner envie d’acheter maintenant : le problème du client, ce que lui coûtent déjà les autres solutions (seulement des montants écrits dans la fiche, jamais inventés), comment le produit l’aide, tout ce qu’il reçoit, et la réassurance (livraison gratuite, paiement à la livraison, produit vu avant de payer). Fais monter la valeur perçue à chaque phrase, pour que le prix paraisse petit à côté de tout ce qu’il reçoit. Peu de gens lisent : des phrases courtes, des petits titres. Format : HTML simple avec seulement <h3>, <p>, <b>, <ul> et <li>.'},
       avantages: {lib: 'Avantages', type: 'lignes', champ: 'avantages', consigne: 'Écris 4 avantages courts (6 à 10 mots) qui donnent envie d’acheter. Un par ligne, sans tiret ni numéro.'},
       boite: {lib: 'Dans la boîte', type: 'lignes', champ: 'boite', consigne: 'Liste ce que le client reçoit dans son colis. Un élément par ligne, sans tiret.'},
       faq: {lib: 'Questions fréquentes', type: 'faq', consigne: 'Écris les 6 questions que les clients posent le plus avant d’acheter ce produit, avec une réponse courte et rassurante. Une ligne par question, exactement comme ceci : Question ? >> Réponse'},
@@ -6858,6 +6868,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       ed.querySelectorAll('[data-amed]').forEach(b => b.onclick = () => { const [i, c] = b.dataset.amed.split('|'); ajouterMediaAvis(+i, c); });
       { const b = ed.querySelector('#eMemesBtn'); if (b) b.onclick = () => choisirMemes(P.id, memesSel, sel => { memesSel = sel; b.textContent = libMemes(sel); majActions(); }); }
       { const t = ed.querySelector('#eType'); if (t) t.onchange = maj(() => { if (P.options.type === 'sante' && !P.options.prudence.trim()) P.options.prudence = PRUDENCE_DEF; }); }
+      { const t = ed.querySelector('#ePage'); if (t) t.onchange = maj(() => {}); }
       { const b = ed.querySelector('#pruDef'); if (b) b.onclick = async () => { lire(); if (P.options.prudence.trim() && P.options.prudence.trim() !== PRUDENCE_DEF && !(await confirmer({titre: 'Remplacer le texte ?', texte: 'Ton texte actuel sera remplacé par le texte conseillé.', ok: 'Remplacer', annuler: 'Garder le mien'}))) return; P.options.prudence = PRUDENCE_DEF; sale = true; dessiner(); }; }
       { const b = ed.querySelector('#auPh'); if (b) b.onclick = async () => {
           const files = await choisirPhotos(false); if (!files.length) return; lire();
@@ -7827,7 +7838,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '240';
+  const VERSION_APP = '241';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */
