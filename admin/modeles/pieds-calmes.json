@@ -11,7 +11,7 @@
   "https://livraison-gratuite.github.io/boutique/medias/neuropieds-sommeil.jpg",
   "https://livraison-gratuite.github.io/boutique/medias/neuropieds-cure.jpg"
  ],
- "description": "<p>Vos pieds brûlent dès que vous vous couchez ? Des fourmis qui montent dans les orteils, des aiguilles sous la plante, ou pire : des pieds que vous ne sentez plus bien quand vous marchez ? Vous frottez, vous mettez les pieds dans l’eau froide, vous changez de position… et la nuit passe sans sommeil.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-probleme.jpg\"></p><p>Ce n’est pas « juste l’âge ». Ces brûlures et ces fourmillements viennent des nerfs des pieds qui s’abîment petit à petit, surtout quand le sucre est élevé, avec l’âge ou la fatigue. Et un nerf qui souffre ne se répare pas tout seul : il faut le nourrir et le protéger, chaque jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-formule.jpg\"></p><p>Sa force, c’est sa formule complète. L’acide alpha-lipoïque, l’actif de référence pour les nerfs des pieds, aide à les protéger et à calmer les brûlures. La vitamine B12 nourrit les nerfs et chasse la fatigue. Le curcuma apaise l’inflammation. Le sélénium et les vitamines C et E protègent vos cellules jour après jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-ce-que-vous-recevez.jpg\"></p><p>Les pommades et les antidouleurs calment quelques heures, puis tout recommence. Ici, vous agissez à la source, de l’intérieur, avec 2 gélules par jour. Semaine après semaine, les brûlures se calment, les fourmillements reculent et vous retrouvez vos nuits. Un flacon de 120 gélules, c’est 2 mois de cure. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
+ "description": "<p>Vos pieds brûlent dès que vous vous couchez ? Des fourmis qui montent dans les orteils, des aiguilles sous la plante, ou pire : des pieds que vous ne sentez plus bien quand vous marchez ? Vous frottez, vous mettez les pieds dans l’eau froide, vous changez de position… et la nuit passe sans sommeil.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/pieds-vrai-prix.jpg\"></p><h3>Ce que coûtent les autres solutions</h3><p>La consultation : 10 000 F. Les vitamines B : 5 000 F par mois. Les pommades : 5 000 F, pour un soulagement de quelques heures. Sur 2 mois, c’est 30 000 F, et tout est à racheter.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-probleme.jpg\"></p><p>Ce n’est pas « juste l’âge ». Ces brûlures et ces fourmillements viennent des nerfs des pieds qui s’abîment petit à petit, surtout quand le sucre est élevé, avec l’âge ou la fatigue. Et un nerf qui souffre ne se répare pas tout seul : il faut le nourrir et le protéger, chaque jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-formule.jpg\"></p><p>Sa force, c’est sa formule complète. L’acide alpha-lipoïque, l’actif de référence pour les nerfs des pieds, aide à les protéger et à calmer les brûlures. La vitamine B12 nourrit les nerfs et chasse la fatigue. Le curcuma apaise l’inflammation. Le sélénium et les vitamines C et E protègent vos cellules jour après jour.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/neuropieds-ce-que-vous-recevez.jpg\"></p><p>Les pommades et les antidouleurs calment quelques heures, puis tout recommence. Ici, vous agissez à la source, de l’intérieur, avec 2 gélules par jour. Semaine après semaine, les brûlures se calment, les fourmillements reculent et vous retrouvez vos nuits. Un flacon de 120 gélules, c’est 2 mois de cure. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
  "avantages": [
   "Calmez enfin les brûlures dans vos pieds",
   "Dites adieu aux fourmillements et aux picotements",
@@ -54,7 +54,7 @@
   },
   {
    "q": "Ce n’est pas un peu cher ?",
-   "r": "Regardez le prix par jour affiché sous le prix : c’est une cure complète de 2 mois, avec 6 actifs, la livraison gratuite, un guide de 62 pages offert et notre suivi sur WhatsApp. Comparez avec tout ce que vous avez déjà dépensé en pommades et comprimés qui ne calment que quelques heures."
+   "r": "La consultation, les vitamines B et les pommades coûtent environ 30 000 F sur 2 mois, et les pommades ne calment que quelques heures. Ici, c’est une cure complète de 2 mois avec 6 actifs, un guide de 62 pages offert et la livraison gratuite."
   },
   {
    "q": "Et si ça ne me convient pas ?",
@@ -81,5 +81,6 @@
   "p1": 25500,
   "p2": 45000,
   "p3": 60000
- }
+ },
+ "audio": "https://livraison-gratuite.github.io/boutique/medias/audio-pieds-calmes.mp3"
 }

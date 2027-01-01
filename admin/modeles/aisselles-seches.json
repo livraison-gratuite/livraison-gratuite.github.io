@@ -11,7 +11,7 @@
   "https://livraison-gratuite.github.io/boutique/medias/aisselles-confiance.jpg",
   "https://livraison-gratuite.github.io/boutique/medias/aisselles-utilisation.jpg"
  ],
- "description": "<p>Vous levez le bras pour saluer, pour danser, pour prendre une photo… et là, tout le monde voit l’auréole de sueur sous votre bras. Au bureau, à l’église, aux mariages, sous cette chaleur, la chemise est mouillée avant midi. Alors vous gardez les bras collés au corps, vous évitez les couleurs claires, et vos plus beaux habits finissent avec des taches jaunes qui ne partent plus.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-probleme.jpg\"></p><p>Transpirer, c’est normal, surtout chez nous avec la chaleur. Le vrai problème, c’est que la sueur traverse le tissu et se voit. Les déodorants parfument, mais ils n’empêchent pas la sueur de mouiller vos vêtements.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-fonctionnement.jpg\"></p><p>Ces patchs se collent à l’intérieur du vêtement, sous l’aisselle. Fins et doux, ils absorbent la sueur à la place de votre chemise : pas d’auréole, pas de tache, et personne ne voit rien, même de près. Le soir, vous le retirez et vous le jetez. Le lendemain, un patch neuf.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-ce-que-vous-recevez.jpg\"></p><p>Vous levez les bras sans y penser, vous portez enfin vos chemises claires et vos tenues de fête, et vos habits restent propres plus longtemps. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
+ "description": "<p>Vous levez le bras pour saluer, pour danser, pour prendre une photo… et là, tout le monde voit l’auréole de sueur sous votre bras. Au bureau, à l’église, aux mariages, sous cette chaleur, la chemise est mouillée avant midi. Alors vous gardez les bras collés au corps, vous évitez les couleurs claires, et vos plus beaux habits finissent avec des taches jaunes qui ne partent plus.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-vrai-prix.jpg\"></p><h3>Ce que coûte la sueur</h3><p>Les déodorants : 10 000 F par mois, soit 120 000 F sur un an, et les auréoles restent. Une chemise ou une robe tachée : 15 000 F à remplacer.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-probleme.jpg\"></p><p>Transpirer, c’est normal, surtout chez nous avec la chaleur. Le vrai problème, c’est que la sueur traverse le tissu et se voit. Les déodorants parfument, mais ils n’empêchent pas la sueur de mouiller vos vêtements.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-fonctionnement.jpg\"></p><p>Ces patchs se collent à l’intérieur du vêtement, sous l’aisselle. Fins et doux, ils absorbent la sueur à la place de votre chemise : pas d’auréole, pas de tache, et personne ne voit rien, même de près. Le soir, vous le retirez et vous le jetez. Le lendemain, un patch neuf.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-comparaison.jpg\"></p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/aisselles-ce-que-vous-recevez.jpg\"></p><p>Vous levez les bras sans y penser, vous portez enfin vos chemises claires et vos tenues de fête, et vos habits restent propres plus longtemps. Et vous payez seulement à la livraison, quand vous avez le produit entre les mains.</p><p><img src=\"https://livraison-gratuite.github.io/boutique/medias/commande-rassurante.jpg\"></p>",
  "avantages": [
   "Plus aucune auréole de sueur visible",
   "Protégez vos chemises et vos tenues de fête",
@@ -53,7 +53,7 @@
   },
   {
    "q": "Ce n’est pas un peu cher ?",
-   "r": "Une seule chemise tachée coûte souvent plus cher. Ici, vous protégez toutes vos tenues, vous avez la livraison gratuite, un guide de 60 pages offert et notre suivi sur WhatsApp, et vous ne payez qu’à la réception."
+   "r": "Les déodorants coûtent environ 10 000 F par mois, et une chemise ou une robe tachée 15 000 F à remplacer. Ici, vous recevez des patchs qui protègent vos habits, un guide de 60 pages offert et la livraison gratuite."
   },
   {
    "q": "Et si ça ne me convient pas ?",
@@ -80,5 +80,6 @@
   "p1": 15500,
   "p2": 27000,
   "p3": 36000
- }
+ },
+ "audio": "https://livraison-gratuite.github.io/boutique/medias/audio-aisselles-seches.mp3"
 }

@@ -5367,6 +5367,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       } else P.description = (await Promise.all(String(P.description || '').split('\n').map(resoudre))).filter(Boolean).join('\n');
       for (const a of P.avis || []) for (const c of ['photo', 'avatar', 'audio', 'video']) a[c] = await resoudre(a[c]);
       if (P.options && P.options.autorite && P.options.autorite.photo) P.options.autorite.photo = await resoudre(P.options.autorite.photo) || '';
+      if (P.options && P.options.audio) P.options.audio = await resoudre(P.options.audio) || '';
     }
     return Object.assign({type: 'produits'}, o);
   }
@@ -5604,6 +5605,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     c.options = Object.assign(optionsVides(typeM), c.options || {}, {type: typeM, prudence: typeM === 'sante' ? (M.prudence || PRUDENCE_DEF) : ''});
     c.options.autorite = Object.assign(optionsVides().autorite, c.options.autorite || {}, M.autorite || {});
     if (M.page != null) c.options.page = M.page === 'complet' ? 'complet' : '';
+    if (M.audio) c.options.audio = M.audio;
     // Prix donnés par le modèle (ex. nouveau prix décidé) : appliqués à tous les pays de la boutique
     if (M.prix && Array.isArray(c.prix)) c.prix.forEach(r => ['p1', 'p2', 'p3'].forEach(k => { if (M.prix[k] != null) r[k] = String(M.prix[k]); }));
     if (deja){
@@ -6251,6 +6253,15 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     if (!thDef(k) || k === 'classique') throw new Error('L’IA a mal répondu. Réessaie.');
     return k;
   }
+  // Texte de l'audio de présentation des pages produits
+  const AUDIO_CONSIGNE = 'Écris le texte d’un audio de 35 à 45 secondes (90 à 120 mots) qui sera lu par une voix douce et chaleureuse, en haut de la page produit, pour les visiteurs qui ne lisent pas. ' +
+    'Parle directement au client, avec douceur, comme une amie qui le comprend. Français très simple, phrases courtes, qu’un enfant de 10 ans comprend. ' +
+    '1) Commence par sa douleur ou sa gêne de tous les jours, avec des images concrètes. 2) S’il y en a dans la fiche, rappelle ce que lui coûtent déjà les autres solutions (seulement les montants écrits dans la fiche, en toutes lettres), et qu’elles ne règlent pas le problème. ' +
+    '3) Montre tout ce qu’il reçoit : ce que fait le produit, combien de temps il dure, ce qui est offert, la garantie. Chaque phrase doit lui faire sentir qu’il reçoit beaucoup. ' +
+    '4) Termine exactement par : « Commandez maintenant. Livraison gratuite partout, paiement à la livraison. » ' +
+    'INTERDIT : dire le prix du produit ou un chiffre de réduction ; les mots « valeur », « valeur perçue », « offre », « promotion » ; citer un pays ou une ville ; promettre une guérison ; inventer un chiffre. ' +
+    'Pas de titre, pas de liste, pas d’indication entre parenthèses : seulement le texte à lire.';
+  function lienAudioP(u){ u = String(u || ''); if (/^upload:/.test(u)) return apercus[u] || ''; const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/); return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : u; }
   const PRUDENCE_DEF = 'Demandez l’avis de votre médecin ou pharmacien avant de commencer si vous :\n• êtes enceinte ou allaitez ;\n• suivez un traitement médical ;\n• avez une maladie des reins, du foie ou du cœur.\nNe pas dépasser la dose indiquée sur la boîte.';
   // Pages reliées (« même produit ») : même règle que le serveur (lien « base » ou même « groupe »)
   function memesPages(id){
@@ -6418,7 +6429,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       };
     });
   }
-  function optionsVides(t){ return {type: t || '', theme: '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: '', page: ''}; }
+  function optionsVides(t){ return {type: t || '', theme: '', autorite: {photo: '', titre: '', texte: '', qualite: ''}, prudence: t === 'sante' ? PRUDENCE_DEF : '', base: '', groupe: '', page: '', audio: ''}; }
   function choisirTypeProduit(){
     return new Promise(ok => {
       const ov = document.createElement('div'); ov.className = 'overlay';
@@ -6487,6 +6498,13 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
           <div class="phgrid">${P.photos.map((u, i) => `<div class="ph"><img src="${esc(img(u))}" alt=""><button class="phedit" data-pe="${i}" aria-label="Options de la photo">⋮</button><div class="phb">${i ? `<button data-pl="${i}" aria-label="Avancer">◀</button>` : ''}<button data-pd="${i}" aria-label="Supprimer">✕</button>${i < P.photos.length - 1 ? `<button data-pr="${i}" aria-label="Reculer">▶</button>` : ''}</div></div>`).join('')}
             <button class="ph add" id="phAdd">＋<span>Ajouter</span></button></div>
           <button class="lnk" id="phUrl">Ou coller le lien d'une photo</button></div>
+
+        <div class="card"><div class="iah"><h3>Audio de présentation</h3></div>
+          <p class="tag">Une voix douce présente le produit à ceux qui ne lisent pas : tout ce qu’ils reçoivent, sans jamais dire le prix. Il s’affiche en haut de la page, sous le titre.</p>
+          ${P.options.audio ? `<audio controls preload="none" src="${esc(lienAudioP(P.options.audio))}" style="width:100%;margin-top:8px"></audio>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="btn ghost small" data-aud="creer">Refaire avec l’IA</button><button class="lnk" data-aud="retirer">Retirer l’audio</button></div>`
+            : `<button class="btn blue" data-aud="creer" style="margin-top:8px">Créer l’audio avec l’IA</button>`}
+          <div id="audZ"></div></div>
 
         <div class="card"><div class="iah"><h3>Description</h3><button class="iab" data-ia="description">Rédiger</button></div><p class="tag">Écris comme dans Shopify : gras, italique, alignement, liens, images, vidéos et tableaux. Touche une image pour la redimensionner ; touche-la 2 fois (double-clic sur ordinateur) pour la modifier avec l’IA, la remplacer ou la télécharger.</p>
           <div class="rte">
@@ -6666,6 +6684,31 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
         P.boite && 'Dans la boîte : ' + P.boite.split(/\n/).filter(Boolean).join(' ; '),
         faq.filter(f => f.q).length && 'Questions fréquentes : ' + faq.filter(f => f.q).map(f => f.q + ' → ' + f.r).join(' | '),
         'Nombre d’avis clients : ' + P.avis.length, 'Photos : ' + P.photos.length, 'Le client paie à la livraison.' ].filter(Boolean).join('\n');
+    }
+    // Audio de présentation : l'IA écrit le texte (Groq d'abord), tu le relis, puis ElevenLabs le lit avec la voix choisie
+    async function creerAudio(){
+      const Z = ed.querySelector('#audZ'); if (!Z) return;
+      Z.innerHTML = '<div class="iaload"><span class="spin"></span> <span>L’IA écrit le texte de l’audio…</span></div>';
+      let r; try { r = await callIA({type: 'ia', action: 'ia', mode: 'texte', rapide: true, contexte: iaContexte(), consigne: IA_REGLES + '\n\n' + AUDIO_CONSIGNE}, 150000); if (r && r.ok === false) throw new Error(r.erreur || 'L’IA ne répond pas'); }
+      catch(e){ Z.innerHTML = `<div class="iaerr">${esc(e.message)}</div>`; return; }
+      const texte = String((r && r.texte) || '').replace(/^["«\s]+|["»\s]+$/g, '').trim();
+      Z.innerHTML = `<label class="lbl" style="margin-top:10px">Texte de l’audio (tu peux le corriger)</label><textarea class="field" id="audTx" rows="9">${esc(texte)}</textarea>
+        <button class="btn blue" id="audGo" style="margin-top:8px">Choisir la voix et créer l’audio</button><small class="elinfo">Conseil : une voix douce, avec l’accent d’ici (ex. « Fatou »). Environ <span id="audN">${texte.length}</span> crédits ElevenLabs.</small>`;
+      const tx = Z.querySelector('#audTx'); tx.oninput = () => { Z.querySelector('#audN').textContent = tx.value.length; };
+      Z.querySelector('#audGo').onclick = async e => {
+        const bt = e.currentTarget, t = tx.value.trim(); if (!t) return;
+        bt.disabled = true; const voix = await choisirVoixEL('Créer l’audio avec cette voix'); bt.disabled = false; if (!voix) return;
+        Z.innerHTML = '<div class="iaload"><span class="spin"></span> <span>ElevenLabs enregistre l’audio… (10 à 40 secondes)</span></div>';
+        let j; try { j = await call({type: 'tts', action: 'generer', texte: t, voix}); } catch(x){ Z.innerHTML = `<div class="iaerr">${esc(x.message)}</div>`; return; }
+        if (j.sansCle){ Z.innerHTML = '<div class="iaerr">Branche d’abord ta clé ElevenLabs.<button class="btn blue2" data-k style="margin-top:8px">Brancher ElevenLabs</button></div>'; Z.querySelector('[data-k]').onclick = () => brancherIA(false); return; }
+        const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        try {
+          const tok = await fichierInstantane(new File([u8], nomFichier((P.nom || 'produit') + '-audio') + '.mp3', {type: 'audio/mpeg'}), (P.nom || 'produit') + '-audio');
+          uploads[tok].then(url => { if (P.options.audio === tok) P.options.audio = url; }).catch(x => alert('Envoi de l’audio impossible : ' + x.message));
+          maj(() => { P.options.audio = tok; })();
+          toast('Audio prêt · enregistre la fiche pour le mettre sur la page');
+        } catch(x){ Z.innerHTML = `<div class="iaerr">${esc(x.message)}</div>`; }
+      };
     }
     async function iaPhoto(u){
       try {
@@ -6869,6 +6912,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
       { const b = ed.querySelector('#eMemesBtn'); if (b) b.onclick = () => choisirMemes(P.id, memesSel, sel => { memesSel = sel; b.textContent = libMemes(sel); majActions(); }); }
       { const t = ed.querySelector('#eType'); if (t) t.onchange = maj(() => { if (P.options.type === 'sante' && !P.options.prudence.trim()) P.options.prudence = PRUDENCE_DEF; }); }
       { const t = ed.querySelector('#ePage'); if (t) t.onchange = maj(() => {}); }
+      ed.querySelectorAll('[data-aud]').forEach(bt => bt.onclick = () => bt.dataset.aud === 'retirer' ? maj(() => { P.options.audio = ''; })() : creerAudio());
       { const b = ed.querySelector('#pruDef'); if (b) b.onclick = async () => { lire(); if (P.options.prudence.trim() && P.options.prudence.trim() !== PRUDENCE_DEF && !(await confirmer({titre: 'Remplacer le texte ?', texte: 'Ton texte actuel sera remplacé par le texte conseillé.', ok: 'Remplacer', annuler: 'Garder le mien'}))) return; P.options.prudence = PRUDENCE_DEF; sale = true; dessiner(); }; }
       { const b = ed.querySelector('#auPh'); if (b) b.onclick = async () => {
           const files = await choisirPhotos(false); if (!files.length) return; lire();
@@ -7838,7 +7882,7 @@ Réponds UNIQUEMENT avec un tableau JSON valide, sans texte autour, sans balises
     etoile: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'
   };
   const ic = n => IC(ICONES[n] || '');
-  const VERSION_APP = '241';
+  const VERSION_APP = '242';
   /* ---------- Livraisons par ville, par produit et par pays : où l'argent se perd ---------- */
   /* Livraisons et rentabilité par ville, produit ou pays : calculées par le serveur sur TOUTES les commandes de la période.
      Marge avant pub = encaissé − achat − frais de l'agence ; pub maximum par commande = marge ÷ commandes reçues. */

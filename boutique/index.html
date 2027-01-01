@@ -137,6 +137,12 @@ header{display:flex;align-items:center;justify-content:center;gap:10px;padding:1
 .intro h1{font-size:28px;font-weight:800}
 .intro p{color:var(--soft);margin-top:8px;font-size:17px}
 .stars{display:block;color:#E9A300;font-size:15px;margin-top:8px;text-decoration:none}
+/* Audio de présentation (voix douce) : en haut de la fiche, pour ceux qui ne lisent pas */
+.paud{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:12px 14px;background:#fff;border:1px solid var(--line,#E3E7EE);border-radius:14px}
+.paudb{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;background:var(--main,#1E40AF);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.paudb svg{width:22px;height:22px;fill:currentColor}
+.paudt{flex:1;min-width:0}.paudt b{display:block;font-size:15.5px;line-height:1.25}.paudt small{display:block;font-size:13px;color:var(--soft,#5B6678);margin-top:2px}
+.paudbar{height:4px;border-radius:4px;background:#E9EDF3;margin-top:8px;overflow:hidden}.paudbar i{display:block;height:100%;width:0;background:var(--main,#1E40AF);transition:width .25s linear}
 .stars small{color:var(--soft);margin-left:6px}
 .pricetag{margin:16px 18px 0;background:var(--sun);border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
 .pricetag .now{font-family:"Inter",sans-serif;font-size:32px;font-weight:800;line-height:1}
@@ -1637,6 +1643,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
         <div class="thumbs" id="thumbs">${photos.map((s,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}" aria-label="Photo ${i+1}"><img src="${esc(imgM(s))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div><div class="pinfo">
       <div class="intro"><h1>${esc(titre(P.nom).t)}</h1>${titre(P.nom).s ? `<p class="psub">Avec ${esc(titre(P.nom).s)}</p>` : ''}${P.accroche?`<p>${esc(P.accroche)}</p>`:''}
+        ${audioPres(P)}
         ${nAvis ? (() => { const m = P.avis.reduce((x, a) => x + (Number(a.note) || 5), 0) / nAvis, e = Math.round(m);
           return `<a class="stars" href="#revs" aria-label="Note moyenne ${m.toFixed(1).replace('.', ',')} sur 5, ${nAvis} avis">${'★'.repeat(e)}${'☆'.repeat(5 - e)}<small>${m.toFixed(1).replace('.', ',')}/5 · ${nAvis} avis client${nAvis > 1 ? 's' : ''} vérifié${nAvis > 1 ? 's' : ''}</small></a>`; })() : ''}
         ${P.avantages.length ? `<ul class="perks top">${P.avantages.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>
@@ -1657,7 +1664,7 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
       <footer><a href="${ACCUEIL}">← Voir tous nos produits</a><br>${LEGAL()}© ${new Date().getFullYear()} ${esc(NOM())}</footer></div>
       ${px ? `<div class="sticky" id="sticky"><div class="nv" id="nv">N'oubliez pas de valider votre commande</div><div class="sp">${money(o1.prix, dev)}</div><a href="#commande" class="cta attn" id="stCta">Je commande</a></div>` : ''}`;
 
-    bindCountry();
+    bindCountry(); bindAudioPres();
     const lm = $('lpMore'); if (lm) lm.onclick = () => { try { sessionStorage.setItem('lpx:' + P.id, '1'); } catch(e){} document.body.classList.remove('lp');
       const pb = document.querySelector('.pbelow'); if (pb) requestAnimationFrame(() => pb.scrollIntoView({behavior: 'smooth', block: 'start'})); };
     slider($('slides'), $('dots'), false);
@@ -1670,6 +1677,25 @@ body[data-th="bebe"] .pbelow>.savis{order:1}body[data-th="bebe"] .pbelow>.auto{o
     slider($('revs'), $('rdots'), true);
     if (px){ bindForm(P, pays, px); stkPeindre(); stkDemarrer(); }
     galerieDiff();
+  }
+
+  // Audio de présentation (réglage du produit dans l'application) : lecture / pause, barre d'avancement
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+  function srcAudio(u){ u = String(u || '').trim(); const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/); return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : u; }
+  function audioPres(P){
+    if (!/^https?:\/\//.test(String(P.audio || ''))) return '';
+    return `<div class="paud" id="pAud"><button type="button" class="paudb" id="pAudB" aria-label="Écouter la présentation du produit">${PLAY}</button>
+      <div class="paudt"><b>Écoutez avant de commander</b><small id="pAudT">Moins d'une minute pour tout comprendre</small><div class="paudbar"><i id="pAudP"></i></div></div>
+      <audio id="pAudE" preload="none" src="${esc(srcAudio(P.audio))}"></audio></div>`;
+  }
+  function bindAudioPres(){
+    const b = $('pAudB'), a = $('pAudE'); if (!b || !a) return;
+    const t = $('pAudT'), p = $('pAudP'), mm = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    b.onclick = () => { if (a.paused){ a.play().catch(() => { t.textContent = 'Lecture impossible pour le moment'; }); } else a.pause(); };
+    a.onplay = () => { b.innerHTML = PAUSE; b.setAttribute('aria-label', 'Mettre en pause'); };
+    a.onpause = () => { b.innerHTML = PLAY; b.setAttribute('aria-label', 'Écouter la présentation du produit'); };
+    a.ontimeupdate = () => { if (a.duration){ p.style.width = (100 * a.currentTime / a.duration) + '%'; t.textContent = mm(a.currentTime) + ' / ' + mm(a.duration); } };
+    a.onended = () => { p.style.width = '100%'; t.textContent = 'Votre commande se passe juste en dessous'; };
   }
 
   // Vraies photos envoyées par des clients après la livraison (boutiques ABROMARKET, pas les abonnés ni les lunettes)
